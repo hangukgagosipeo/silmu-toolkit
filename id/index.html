@@ -390,38 +390,6 @@
     font-size: 12px;
     color: var(--muted);
   }
-
-  .langbar {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    margin: 0 0 12px;
-    padding: 0 0 2px;
-  }
-  .langbar::-webkit-scrollbar { display: none; }
-  .langbar a {
-    flex: 0 0 auto;
-    font-size: 12px;
-    font-weight: 600;
-    text-decoration: none;
-    color: var(--muted);
-    background: var(--surface);
-    border: 1px solid var(--line);
-    padding: 6px 11px;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-  .langbar a.active {
-    background: var(--accent-soft);
-    color: var(--accent);
-    border-color: var(--accent);
-  }
-  .note {
-    margin: 10px 0 0;
-    font-size: 12px;
-    color: var(--muted);
-  }
 </style>
 </head>
 <body>
@@ -819,7 +787,7 @@ function calcRent() {
     '[Rincian tagihan sewa]\n' +
     'Sewa pokok: ' + money(base) + '\n' +
     'PPN: ' + money(vat) + '\n' +
-    'Denda (' + days + ' hari x ' + (dayRate * 100) + '% per hari): ' + money(penalty) + '\n' +
+    'Denda (' + days + ' hari x ' + (dayRate * 100).toLocaleString(CUR.locale) + '% per hari): ' + money(penalty) + '\n' +
     'Total tagihan: ' + money(total) + '\n' +
     'PPh Final 10% dipotong penyewa: ' + money(pph) + '\n' +
     'Diterima pemilik: ' + money(total - pph) + '\n' +
