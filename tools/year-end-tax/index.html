@@ -1176,7 +1176,7 @@
     if (r.baseDed < r.basicCap) {
       $('extra-note').textContent = '기본한도를 다 채운 뒤에 더해집니다.';
     } else if (r.extra < r.extraCap) {
-      $('extra-note').textContent = '전통시장·대중교통·문화비로 ' + won(r.extraCap - r.extra) + ' 더 채울 수 있습니다.';
+      $('extra-note').textContent = (r.over70 ? '전통시장·대중교통으로 ' : '전통시장·대중교통·문화비로 ') + won(r.extraCap - r.extra) + ' 더 채울 수 있습니다.';
     } else {
       $('extra-note').textContent = '추가한도까지 모두 채웠습니다.';
     }
@@ -1349,8 +1349,13 @@
     } else if (full) {
       $('switch-txt').innerHTML = '한도를 모두 채운 상태라 결제수단을 바꿔도 공제액은 그대로입니다.';
     } else {
-      $('switch-txt').innerHTML = '지금은 <b>신용카드 사용액이 25% 문턱(' + won(r.minUse) + ')을 채우는 몫</b>에 걸쳐 있어, 체크로 옮긴 금액이 문턱을 채우는 데 먼저 쓰여 공제가 늘지 않습니다. 신용카드 사용액이 문턱보다 많아지면 옮긴 금액의 15%p가 그대로 공제로 쌓입니다.' +
-        (basicLeft > 0 ? ' 기본한도는 ' + won(basicLeft) + ' 남아 있으니, <b>새로 쓰는 돈</b>을 체크카드로 하면 30%가 그대로 쌓입니다.' : '');
+      var poolLimited = r.extra >= r.extraPool - 1 && r.extra < r.extraCap - 1 && (r.grossDed - r.basicCap) > r.extraPool;
+      if (poolLimited) {
+        $('switch-txt').innerHTML = '기본한도가 이미 차 있고, 추가공제는 <b>전통시장·대중교통 사용액</b>에서만 나옵니다. 그래서 신용→체크 전환으로는 공제가 늘지 않습니다. 전통시장·대중교통에서 새로 쓰는 돈만 40%로 쌓입니다.';
+      } else {
+        $('switch-txt').innerHTML = '지금은 <b>신용카드 사용액이 25% 문턱(' + won(r.minUse) + ')을 채우는 몫</b>에 걸쳐 있어, 체크로 옮긴 금액이 문턱을 채우는 데 먼저 쓰여 공제가 늘지 않습니다.' +
+          (basicLeft > 0 ? ' 기본한도는 ' + won(basicLeft) + ' 남아 있으니, <b>새로 쓰는 돈</b>을 체크카드로 하면 30%가 그대로 쌓입니다.' : '');
+      }
     }
   }
 
