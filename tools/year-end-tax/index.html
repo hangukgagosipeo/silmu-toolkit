@@ -1290,7 +1290,7 @@
         list.push({
           cls: 'gold', ico: '2',
           t: '전통시장·대중교통으로 ' + won(allNeed) + ' 더 쓰면 한도 전부 소진',
-          d: '기본·추가한도를 합쳐 <b>' + won(gain) + '</b>이 남았습니다. 전통시장·대중교통은 40%로 쌓여 ' + won(allNeed) + '이면 한도가 끝나고, 절세가 약 <b>' + won(Math.round(gain * r.rate * 1.1)) + '</b> 늘어납니다. 기본한도를 아직 못 채웠다면 그 몫까지 함께 채워집니다.'
+          d: '기본·추가한도를 합쳐 <b>' + won(gain) + '</b>이 남았습니다. 전통시장·대중교통은 40%로 쌓여 ' + won(allNeed) + '이면 한도가 끝나고, 절세가 약 <b>' + won(Math.round(gain * r.rate * 1.1)) + '</b> 늘어납니다.' + (r.baseDed < r.basicCap ? ' 기본한도를 아직 못 채운 상태라, 그 몫까지 함께 채우는 금액입니다.' : '')
         });
       } else {
         list.push({
