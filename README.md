@@ -28,16 +28,23 @@ Netlify(루트 `/`)와 GitHub Pages(`/silmu-toolkit/`) 어디에 올려도 그�
 | 🧾 세금·3.3%·부가세 | 부가세 10% 계산·역산, 3.3% 원천징수 실수령액, 임대수익률 계산 |
 | 🛠️ 이미지·글자수 | 이미지 용량 줄이기(JPG 압축·리사이즈), 글자수·공백 제외·EUC-KR 바이트(SMS/LMS) 계산 |
 
+### 단독 페이지 도구
+
+| 주소 | 기능 |
+| --- | --- |
+| `/tools/year-end-tax/` | 2026년 귀속 연말정산 신용카드·체크카드·현금영수증 소득공제 시뮬레이터 — 25% 문턱, 결제수단·사용처별 공제율, 2026년 자녀 수별 기본한도, 추가한도, 예상 절세액, 12월 맞춤 액션 |
+
 ## 구성
 
 ```
 index.html            한국어 (루트)
+tools/year-end-tax/index.html  연말정산 카드 소득공제 시뮬레이터 (한국어 단독 페이지)
 en/index.html         English (USD)
 id/index.html         Bahasa Indonesia (IDR)
 ja/index.html         日本語 (JPY)
 zh/index.html         简体中文 (CNY)
 robots.txt            검색엔진 수집 + 사이트맵 위치
-sitemap.xml           5개 언어 URL + hreflang 상호 참조
+sitemap.xml           5개 언어 URL + 연말정산 도구 URL
 netlify.toml          Netlify 배포 설정 (publish = ".")
 .nojekyll             GitHub Pages에서 Jekyll 처리 없이 그대로 서빙
 ```
