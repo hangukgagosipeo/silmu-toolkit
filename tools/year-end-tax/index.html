@@ -1151,7 +1151,7 @@
 
     // 히어로
     $('res-ded').innerHTML = Math.round(r.totalDed).toLocaleString('ko-KR') + '<small>원</small>';
-    $('res-ded-sub').textContent = r.totalDed > 0
+    $('res-ded-sub').textContent = r.minUse === 0 ? '총급여를 입력하면 계산됩니다' : r.totalDed > 0
       ? '기본 ' + won(r.baseDed) + ' + 추가 ' + won(r.extra) + ' · 한도 ' + won(r.basicCap) + ' / ' + won(r.extraCap)
       : (r.crossed ? '사용액이 한도 안에서 공제액을 만들지 못했습니다' : '아직 25% 문턱을 넘지 못했습니다');
     $('res-save').textContent = (r.save > 0 ? '+' : '') + won(r.save);
