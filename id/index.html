@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Kalkulator Denda Sewa, PPN, PPh Final &amp; Yield Properti (Rp) | Toolkit Web Gratis</title>
+<meta name="description" content="Hitung tunggakan sewa dan denda harian dalam Rupiah, PPN 11%, PPh Final sewa 10%, potongan deposit, estimasi PPh 21 freelance, dan rental yield. Lengkap dengan generator pesan sopan WhatsApp, kompresor gambar, dan penghitung karakter. Semua diproses di browser Anda.">
+<meta name="keywords" content="kalkulator denda sewa, PPN 11 persen, PPh final sewa 10 persen, PPh 21 freelance, rental yield properti, pesan tagihan sewa sopan, kompres gambar, penghitung karakter">
+<meta name="author" content="hangukgagosipeo">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://silmu-toolkit.netlify.app/id/">
+<link rel="alternate" hreflang="ko" href="https://silmu-toolkit.netlify.app/">
+<link rel="alternate" hreflang="en" href="https://silmu-toolkit.netlify.app/en/">
+<link rel="alternate" hreflang="id" href="https://silmu-toolkit.netlify.app/id/">
+<link rel="alternate" hreflang="ja" href="https://silmu-toolkit.netlify.app/ja/">
+<link rel="alternate" hreflang="zh" href="https://silmu-toolkit.netlify.app/zh/">
+<link rel="alternate" hreflang="x-default" href="https://silmu-toolkit.netlify.app/">
+<meta property="og:title" content="Kalkulator Denda Sewa, Pajak &amp; Yield Properti (Rp)">
+<meta property="og:description" content="Denda sewa, PPN, PPh Final, PPh 21, rental yield, pesan sopan, kompres gambar. Tanpa instalasi, tanpa unggah data.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://silmu-toolkit.netlify.app/id/">
+<meta property="og:site_name" content="Toolkit Web Gratis">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Kalkulator Denda Sewa, Pajak &amp; Yield Properti (Rp)">
+<meta name="twitter:description" content="Denda sewa, PPN, PPh Final, PPh 21, rental yield, pesan sopan, kompres gambar. Tanpa instalasi, tanpa unggah data.">
+<meta name="theme-color" content="#0E6B4E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Kalkulator Denda Sewa, Pajak & Yield Properti (Rp)",
+  "url": "https://silmu-toolkit.netlify.app/id/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "id",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "IDR"
+  },
+  "description": "Hitung tunggakan sewa dan denda harian dalam Rupiah, PPN 11%, PPh Final sewa 10%, potongan deposit, estimasi PPh 21 freelance, dan rental yield. Lengkap dengan generator pesan sopan WhatsApp, kompresor gambar, dan penghitung karakter. Semua diproses di browser Anda."
+}
+</script>
+<style>
+  :root {
+    --bg: #F6F4EF;
+    --surface: #FFFFFF;
+    --surface-2: #EFECE4;
+    --ink: #17191C;
+    --muted: #646870;
+    --line: #E2DED4;
+    --accent: #0E6B4E;
+    --accent-soft: #E5F3EE;
+    --accent-ink: #FFFFFF;
+    --warn: #B85D19;
+    --warn-soft: #FDF1E6;
+    --shadow: 0 1px 3px rgba(20, 24, 28, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121417;
+      --surface: #1B1E23;
+      --surface-2: #242830;
+      --ink: #F2F4F7;
+      --muted: #9BA1AB;
+      --line: #2C313A;
+      --accent: #2CC896;
+      --accent-soft: #132F26;
+      --accent-ink: #0B1914;
+      --warn: #F29D52;
+      --warn-soft: #2E2115;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+  }
+  body {
+    padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 2px 14px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 14px;
+  }
+  .brand-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 2px 0 0;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--surface-2);
+    padding: 5px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Navigation Tabs */
+  .tabs-wrap {
+    min-width: 0;
+    margin-bottom: 14px;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  /* Layout */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 760px) {
+    .grid.two {
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: start;
+    }
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .sub {
+    margin: 0 0 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Form controls */
+  .field { margin-bottom: 12px; }
+  .field:last-child { margin-bottom: 0; }
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  input[type="text"],
+  input[type="number"],
+  select,
+  textarea {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+  }
+  textarea {
+    resize: vertical;
+    min-height: 150px;
+    line-height: 1.55;
+  }
+  .seg {
+    display: flex;
+    background: var(--surface-2);
+    padding: 3px;
+    border-radius: 10px;
+    gap: 3px;
+  }
+  .seg button {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 6px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .seg button.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+
+  /* Result Ledger */
+  .hero-num {
+    background: var(--accent-soft);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .hero-num .k {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .hero-num .v {
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+  }
+  .kv {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 14px;
+  }
+  .kv:last-child { border-bottom: 0; }
+  .kv .k { color: var(--muted); }
+  .kv .v {
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .btn {
+    width: 100%;
+    border: 0;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 11px 14px;
+    border-radius: 11px;
+    cursor: pointer;
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+  }
+  .btn.secondary {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+  .btn.warn {
+    background: var(--warn-soft);
+    color: var(--warn);
+  }
+
+  .preview-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 14px;
+    white-space: pre-wrap;
+    line-height: 1.6;
+  }
+
+  .ad-slot {
+    margin-top: 16px;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--surface);
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: var(--surface);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 99;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .img-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .langbar {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 0 12px;
+    padding: 0 0 2px;
+  }
+  .langbar::-webkit-scrollbar { display: none; }
+  .langbar a {
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 6px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .langbar a.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .note {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .langbar {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 0 12px;
+    padding: 0 0 2px;
+  }
+  .langbar::-webkit-scrollbar { display: none; }
+  .langbar a {
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 6px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .langbar a.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .note {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="langbar" aria-label="Language / 언어">
+    <a href="../" hreflang="ko" lang="ko">🇰🇷 한국어</a>
+    <a href="../en/" hreflang="en" lang="en">🇺🇸 English</a>
+    <a href="./" hreflang="id" lang="id" class="active">🇮🇩 Indonesia</a>
+    <a href="../ja/" hreflang="ja" lang="ja">🇯🇵 日本語</a>
+    <a href="../zh/" hreflang="zh" lang="zh">🇨🇳 中文</a>
+  </nav>
+  <header>
+    <div>
+      <div class="brand-kicker">TOOLKIT WEB TANPA SERVER</div>
+      <h1>Toolkit Gratis Sewa, Pajak &amp; Administrasi</h1>
+    </div>
+    <span class="badge">Tanpa instalasi · Gratis</span>
+  </header>
+
+  <div class="tabs-wrap">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="rent">🏢 Denda &amp; pelunasan sewa</button>
+      <button class="tab" data-tab="msg">✉️ Pesan sopan</button>
+      <button class="tab" data-tab="tax">🧾 Pajak &amp; yield</button>
+      <button class="tab" data-tab="util">🛠️ Gambar &amp; teks</button>
+    </div>
+  </div>
+
+  <!-- 1. Denda & pelunasan sewa -->
+  <section id="panel-rent" class="panel active">
+    <div class="grid two">
+      <div class="card">
+        <h2>Data sewa &amp; denda</h2>
+        <p class="sub">Hitung tunggakan sewa, denda harian, PPN, PPh Final, dan potongan deposit sekaligus.</p>
+        <div class="field row-2">
+          <div>
+            <label>Sewa bulanan (Rp)</label>
+            <input id="r-rent" type="number" value="15000000" step="500000">
+          </div>
+          <div>
+            <label>PPN</label>
+            <select id="r-vat">
+              <option value="0">Tanpa PPN</option>
+              <option value="0.11" selected>PPN 11% (efektif)</option>
+              <option value="0.12">PPN 12%</option>
+            </select>
+          </div>
+        </div>
+        <div class="field row-2">
+          <div>
+            <label>Denda per hari (% dari sewa)</label>
+            <input id="r-rate" type="number" value="0.5" step="0.1" min="0">
+          </div>
+          <div>
+            <label>Hari keterlambatan</label>
+            <input id="r-days" type="number" value="30" min="0">
+          </div>
+        </div>
+        <div class="field row-2">
+          <div>
+            <label>PPh Final sewa 10%</label>
+            <select id="r-pph">
+              <option value="0" selected>Tidak dipotong</option>
+              <option value="0.1">Dipotong penyewa 10%</option>
+            </select>
+          </div>
+          <div>
+            <label>Deposit dipegang (Rp)</label>
+            <input id="r-dep" type="number" value="30000000" step="1000000">
+          </div>
+        </div>
+        <p class="note">Besaran denda mengikuti klausul kontrak (praktik umum 0,1%–1% per hari). PPN 11% adalah tarif efektif untuk barang/jasa non-mewah, sedangkan PPh Final sewa tanah/bangunan 10% dipotong oleh penyewa (PP 34/2017).</p>
+      </div>
+
+      <div class="card">
+        <h2>Rincian tagihan</h2>
+        <div class="hero-num">
+          <div class="k">Total tagihan (sewa + PPN + denda)</div>
+          <div class="v" id="r-total">Rp 0</div>
+        </div>
+        <div class="kv"><span class="k">Sewa pokok</span><span class="v" id="r-base">Rp 0</span></div>
+        <div class="kv"><span class="k">PPN</span><span class="v" id="r-vat-amt">Rp 0</span></div>
+        <div class="kv"><span class="k">Denda keterlambatan</span><span class="v" id="r-int">Rp 0</span></div>
+        <div class="kv"><span class="k">PPh Final dipotong</span><span class="v" id="r-pph-amt">Rp 0</span></div>
+        <div class="kv"><span class="k">Sisa deposit setelah tagihan</span><span class="v" id="r-rem">Rp 0</span></div>
+        <div class="preview-box" id="r-preview" style="margin-top:12px;"></div>
+        <button class="btn" id="r-copy">📋 Salin rincian</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Pesan sopan -->
+  <section id="panel-msg" class="panel">
+    <div class="grid two">
+      <div class="card">
+        <h2>Pilih situasi dan isi data</h2>
+        <p class="sub">Pesan sopan, jelas, dan meninggalkan jejak tertulis untuk WhatsApp atau email.</p>
+        <div class="field">
+          <label>Jenis pesan</label>
+          <select id="m-type">
+            <option value="pengingat">Pengingat sewa jatuh tempo</option>
+            <option value="bukti">Konfirmasi bukti transfer</option>
+            <option value="perpanjangan">Perpanjangan kontrak</option>
+            <option value="deposit">Pengembalian deposit</option>
+          </select>
+        </div>
+        <div class="field row-2">
+          <div>
+            <label>Penerima</label>
+            <input id="m-to" type="text" value="Bapak/Ibu penyewa">
+          </div>
+          <div>
+            <label>Pengirim</label>
+            <input id="m-from" type="text" value="Pengelola">
+          </div>
+        </div>
+        <div class="field row-2">
+          <div>
+            <label>Nominal</label>
+            <input id="m-amt" type="text" value="Rp 15.000.000">
+          </div>
+          <div>
+            <label>Batas waktu</label>
+            <input id="m-due" type="text" value="Jumat, 20 Desember">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Draf pesan</h2>
+        <div class="preview-box" id="m-out"></div>
+        <button class="btn" id="m-copy">📋 Salin pesan</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Pajak & yield -->
+  <section id="panel-tax" class="panel">
+    <div class="grid two">
+      <div class="card">
+        <h2>Pilih perhitungan</h2>
+        <p class="sub">PPN, PPh Final sewa, estimasi PPh 21, dan rental yield dalam satu tempat.</p>
+        <div class="field">
+          <div class="seg" id="t-mode">
+            <button class="active" data-mode="ppn">PPN</button>
+            <button data-mode="pph">PPh Final</button>
+            <button data-mode="pph21">PPh 21</button>
+            <button data-mode="yield">Yield</button>
+          </div>
+        </div>
+        <div id="t-inputs-1">
+          <div class="field row-2">
+            <div>
+              <label id="t-amt-label">Nilai tagihan (Rp)</label>
+              <input id="t-amt" type="number" value="15000000" step="500000">
+            </div>
+            <div id="t-rate-wrap">
+              <label>Tarif PPN</label>
+              <select id="t-rate">
+                <option value="0.11" selected>11% (efektif)</option>
+                <option value="0.12">12%</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" id="t-dir-wrap">
+            <label>Dasar perhitungan</label>
+            <select id="t-dir">
+              <option value="ex">DPP belum termasuk PPN → tambahkan PPN</option>
+              <option value="in">Nilai sudah termasuk PPN → hitung balik DPP</option>
+            </select>
+          </div>
+        </div>
+        <div id="t-inputs-yield" style="display:none;">
+          <div class="field row-2">
+            <div>
+              <label>Harga properti (Rp)</label>
+              <input id="y-price" type="number" value="2000000000" step="10000000">
+            </div>
+            <div>
+              <label>Sewa bulanan (Rp)</label>
+              <input id="y-rent" type="number" value="12000000" step="500000">
+            </div>
+          </div>
+          <div class="field">
+            <label>Biaya operasional setahun (Rp)</label>
+            <input id="y-exp" type="number" value="24000000" step="1000000">
+          </div>
+        </div>
+        <p class="note">Perkiraan untuk gambaran awal, bukan nasihat pajak. PPh 21 bukan pegawai memakai DPP 50% dari penghasilan bruto dan tarif Pasal 17. Untuk pengisian SPT, mohon dikonfirmasi ke konsultan pajak.</p>
+      </div>
+
+      <div class="card">
+        <h2>Hasil</h2>
+        <div class="hero-num">
+          <div class="k" id="t-hero-k">Total termasuk PPN</div>
+          <div class="v" id="t-hero-v">Rp 0</div>
+        </div>
+        <div class="kv" id="t-row1"><span class="k" id="t-k1">DPP</span><span class="v" id="t-v1">Rp 0</span></div>
+        <div class="kv" id="t-row2"><span class="k" id="t-k2">PPN</span><span class="v" id="t-v2">Rp 0</span></div>
+        <div class="kv" id="t-row3"><span class="k" id="t-k3">Tarif</span><span class="v" id="t-v3">11%</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Gambar & teks -->
+  <section id="panel-util" class="panel">
+    <div class="grid two">
+      <div class="card">
+        <h2>🖼️ Kompres gambar</h2>
+        <p class="sub">Diperkecil dan diubah ke JPG di dalam browser. Tidak ada data yang diunggah.</p>
+        <div class="field">
+          <label>Pilih foto</label>
+          <input id="u-file" type="file" accept="image/*">
+        </div>
+        <div class="field row-2">
+          <div>
+            <label>Lebar maksimal (px)</label>
+            <select id="u-width">
+              <option value="1920">1920px (kualitas tinggi)</option>
+              <option value="1280" selected>1280px (web / email)</option>
+              <option value="800">800px (lampiran ringan)</option>
+            </select>
+          </div>
+          <div>
+            <label>Kualitas</label>
+            <select id="u-qual">
+              <option value="0.85">Tinggi (85%)</option>
+              <option value="0.72" selected>Sedang (72%)</option>
+              <option value="0.55">Paling kecil (55%)</option>
+            </select>
+          </div>
+        </div>
+        <div id="u-info" class="img-meta" style="display:none;">
+          <span><span id="u-orig-label">Asli: </span><span id="u-orig">-</span></span>
+          <span><span id="u-comp-label">Setelah kompres: </span><span id="u-comp">-</span></span>
+        </div>
+        <a id="u-dl" class="btn" style="display:none;" download="compressed.jpg">⬇️ Simpan gambar</a>
+      </div>
+
+      <div class="card">
+        <h2>✍️ Penghitung karakter &amp; kata</h2>
+        <p class="sub">Jumlah karakter, kata, dan ukuran UTF-8 saat mengetik.</p>
+        <div class="field">
+          <textarea id="c-text" placeholder="Tempel teks atau isi pesan di sini..."></textarea>
+        </div>
+        <div class="kv"><span class="k">Karakter (dengan spasi)</span><span class="v" id="c-all">0</span></div>
+        <div class="kv"><span class="k">Karakter (tanpa spasi)</span><span class="v" id="c-no">0</span></div>
+        <div class="kv"><span class="k">Kata</span><span class="v" id="c-words">0</span></div>
+        <div class="kv"><span class="k">Byte (UTF-8)</span><span class="v" id="c-byte">0</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-slot">
+    📢 Ruang iklan untuk versi online (Google AdSense / jaringan lokal) · biaya server tetap nol
+  </div>
+</div>
+
+<div class="toast" id="toast">Tersalin</div>
+
+<script>
+const LANG = "id";
+const CUR = { code: "IDR", locale: "id-ID", dec: 0 };
+const MSG_COPIED = "Tersalin (jika tidak muncul, tekan dan tahan teks untuk menyalin)";
+const MSG_SELECTED = "Teks dipilih — tekan dan tahan untuk menyalin";
+const money = (n) => new Intl.NumberFormat(CUR.locale, {
+  style: 'currency', currency: CUR.code,
+  minimumFractionDigits: CUR.dec, maximumFractionDigits: CUR.dec
+}).format(Number.isFinite(n) ? n : 0);
+const pct = (n) => (Math.round(n * 100) / 100).toLocaleString(CUR.locale) + '%';
+const toast = (msg) => {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 1800);
+};
+const copyText = (elId) => {
+  const el = document.getElementById(elId);
+  const ta = document.createElement('textarea');
+  ta.value = el.textContent;
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  ta.remove();
+  if (ok) {
+    toast(MSG_COPIED);
+  } else {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    toast(MSG_SELECTED);
+  }
+};
+
+// Tabs
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+    try { sessionStorage.setItem('activeTab-' + LANG, btn.dataset.tab); } catch (e) {}
+  });
+});
+try {
+  const saved = sessionStorage.getItem('activeTab-' + LANG);
+  if (saved) {
+    const b = document.querySelector('.tab[data-tab="' + saved + '"]');
+    if (b) b.click();
+  }
+} catch (e) {}
+
+// Image compressor
+let lastFile = null;
+function compressImage() {
+  if (!lastFile) return;
+  const maxW = Number(document.getElementById('u-width').value);
+  const qual = Number(document.getElementById('u-qual').value);
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = img.width > maxW ? maxW / img.width : 1;
+      const w = Math.round(img.width * scale);
+      const h = Math.round(img.height * scale);
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const dl = document.getElementById('u-dl');
+        dl.href = url;
+        dl.download = 'compressed_' + (lastFile.name.replace(/\.[^.]+$/, '') || 'image') + '.jpg';
+        dl.style.display = 'inline-flex';
+        document.getElementById('u-info').style.display = 'flex';
+        document.getElementById('u-orig').textContent = Math.round(lastFile.size / 1024) + 'KB';
+        document.getElementById('u-comp').textContent = Math.round(blob.size / 1024) + 'KB';
+      }, 'image/jpeg', qual);
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(lastFile);
+}
+document.getElementById('u-file').addEventListener('change', (e) => {
+  lastFile = e.target.files[0];
+  compressImage();
+});
+document.getElementById('u-width').addEventListener('change', compressImage);
+document.getElementById('u-qual').addEventListener('change', compressImage);
+
+// Character / word counter
+const cText = document.getElementById('c-text');
+if (cText) {
+  cText.addEventListener('input', () => {
+    const s = cText.value;
+    const noSpace = s.replace(/\s/g, '');
+    const words = (s.trim().match(/[^\s]+/g) || []).length;
+    let bytes = 0;
+    try { bytes = new TextEncoder().encode(s).length; } catch (e) { bytes = s.length; }
+    document.getElementById('c-all').textContent = s.length;
+    document.getElementById('c-no').textContent = noSpace.length;
+    const wEl = document.getElementById('c-words');
+    if (wEl) wEl.textContent = words;
+    document.getElementById('c-byte').textContent = bytes;
+  });
+}
+
+// 1. Denda & pelunasan sewa
+function calcRent() {
+  const base = Number(document.getElementById('r-rent').value) || 0;
+  const vatRate = Number(document.getElementById('r-vat').value) || 0;
+  const dayRate = (Number(document.getElementById('r-rate').value) || 0) / 100;
+  const days = Number(document.getElementById('r-days').value) || 0;
+  const pphRate = Number(document.getElementById('r-pph').value) || 0;
+  const dep = Number(document.getElementById('r-dep').value) || 0;
+
+  const vat = Math.round(base * vatRate);
+  const penalty = Math.round(base * dayRate * days);
+  const total = base + vat + penalty;
+  const pph = Math.round(base * pphRate);
+  const rem = dep - total;
+
+  document.getElementById('r-base').textContent = money(base);
+  document.getElementById('r-vat-amt').textContent = money(vat);
+  document.getElementById('r-int').textContent = money(penalty);
+  document.getElementById('r-pph-amt').textContent = money(pph);
+  document.getElementById('r-total').textContent = money(total);
+  document.getElementById('r-rem').textContent = money(rem);
+  document.getElementById('r-preview').textContent =
+    '[Rincian tagihan sewa]\n' +
+    'Sewa pokok: ' + money(base) + '\n' +
+    'PPN: ' + money(vat) + '\n' +
+    'Denda (' + days + ' hari x ' + (dayRate * 100) + '% per hari): ' + money(penalty) + '\n' +
+    'Total tagihan: ' + money(total) + '\n' +
+    'PPh Final 10% dipotong penyewa: ' + money(pph) + '\n' +
+    'Diterima pemilik: ' + money(total - pph) + '\n' +
+    'Deposit dipegang: ' + money(dep) + ' | sisa setelah tagihan: ' + money(rem);
+}
+['r-rent', 'r-vat', 'r-rate', 'r-days', 'r-pph', 'r-dep'].forEach(id => {
+  document.getElementById(id).addEventListener('input', calcRent);
+});
+document.getElementById('r-copy').addEventListener('click', () => copyText('r-preview'));
+calcRent();
+
+// 2. Pesan sopan
+function buildMsg() {
+  const type = document.getElementById('m-type').value;
+  const to = document.getElementById('m-to').value.trim() || 'Bapak/Ibu';
+  const from = document.getElementById('m-from').value.trim() || 'Pengelola';
+  const amt = document.getElementById('m-amt').value.trim() || 'sewa bulan ini';
+  const due = document.getElementById('m-due').value.trim() || 'akhir minggu ini';
+
+  let out = '';
+  if (type === 'pengingat') {
+    out = `Selamat pagi/siang ${to},
+
+Saya ${from}, ingin menginformasikan bahwa pembayaran sewa sebesar ${amt} belum kami terima.
+
+Mohon kesediaan ${to} untuk melakukan pembayaran sebelum ${due}. Apabila ada kendala, silakan hubungi kami agar dapat dicarikan solusi bersama, termasuk kemungkinan penjadwalan pembayaran.
+
+Terima kasih atas perhatian dan kerja samanya.
+
+${from}`;
+  } else if (type === 'bukti') {
+    out = `Selamat pagi/siang ${to},
+
+Terima kasih atas informasi pembayaran sebesar ${amt}. Saat ini kami belum dapat mencocokkan dana tersebut di rekening kami.
+
+Mohon kirimkan bukti transfer (foto atau tangkapan layar) beserta nama pemilik rekening pengirim sebelum ${due}, agar dapat segera kami verifikasi dan catat.
+
+Terima kasih atas bantuannya.
+
+${from}`;
+  } else if (type === 'perpanjangan') {
+    out = `Selamat pagi/siang ${to},
+
+Saya ${from}. Masa sewa akan segera berakhir, dan kami ingin menyampaikan penawaran perpanjangan beserta ketentuannya agar dapat ${to} pelajari lebih dulu.
+
+Mohon konfirmasi sebelum ${due} apakah ${to} berminat memperpanjang. Bila ada ketentuan yang ingin didiskusikan, kami dengan senang hati mengatur pertemuan singkat.
+
+Terima kasih.
+
+${from}`;
+  } else {
+    out = `Selamat pagi/siang ${to},
+
+Saya ${from}. Berikut rincian pengembalian deposit setelah berakhirnya masa sewa.
+
+Deposit diterima: ${amt}
+Potongan (bila ada, disertai bukti):
+-
+
+Sisa deposit yang dikembalikan:
+
+Mohon konfirmasi nama dan nomor rekening penerima sebelum ${due}, agar dapat segera kami proses. Apabila terdapat selisih dengan catatan ${to}, mohon diberitahukan untuk kami periksa bersama.
+
+Terima kasih.
+
+${from}`;
+  }
+  document.getElementById('m-out').textContent = out;
+  return out;
+}
+['m-type', 'm-to', 'm-from', 'm-amt', 'm-due'].forEach(id => {
+  document.getElementById(id).addEventListener('input', buildMsg);
+});
+document.getElementById('m-type').addEventListener('change', buildMsg);
+document.getElementById('m-copy').addEventListener('click', () => copyText('m-out'));
+buildMsg();
+
+// 3. PPN / PPh Final / PPh 21 / yield
+let taxMode = 'ppn';
+function setRow(i, k, v) {
+  const row = document.getElementById('t-row' + i);
+  if (!row) return;
+  if (k === null) { row.style.display = 'none'; return; }
+  row.style.display = 'flex';
+  document.getElementById('t-k' + i).textContent = k;
+  document.getElementById('t-v' + i).textContent = v;
+}
+function pph21Annual(gross) {
+  const brackets = [[60000000, 0.05], [250000000, 0.15], [500000000, 0.25], [5000000000, 0.30], [Infinity, 0.35]];
+  let tax = 0;
+  let prev = 0;
+  for (const b of brackets) {
+    if (gross > prev) {
+      const part = Math.min(gross, b[0]) - prev;
+      tax += part * b[1];
+      prev = Math.min(gross, b[0]);
+    } else {
+      break;
+    }
+  }
+  return tax;
+}
+function calcTax() {
+  const amt = Number(document.getElementById('t-amt').value) || 0;
+  const dir = document.getElementById('t-dir').value;
+  if (taxMode === 'ppn') {
+    const rate = Number(document.getElementById('t-rate').value) || 0;
+    let dpp, ppn, total;
+    if (dir === 'ex') {
+      dpp = amt;
+      ppn = Math.round(amt * rate);
+      total = dpp + ppn;
+    } else {
+      total = amt;
+      dpp = Math.round(amt / (1 + rate));
+      ppn = total - dpp;
+    }
+    document.getElementById('t-hero-k').textContent = dir === 'ex' ? 'Total termasuk PPN' : 'DPP (PPN dihitung balik)';
+    document.getElementById('t-hero-v').textContent = money(dir === 'ex' ? total : dpp);
+    setRow(1, 'DPP', money(dpp));
+    setRow(2, 'PPN', money(ppn));
+    setRow(3, 'Tarif PPN', pct(rate * 100));
+  } else if (taxMode === 'pph') {
+    const tax = Math.round(amt * 0.1);
+    document.getElementById('t-hero-k').textContent = 'PPh Final sewa (10%)';
+    document.getElementById('t-hero-v').textContent = money(tax);
+    setRow(1, 'Sewa bruto', money(amt));
+    setRow(2, 'Diterima pemilik', money(amt - tax));
+    setRow(3, 'Tarif', '10%');
+  } else if (taxMode === 'pph21') {
+    const annual = amt * 12;
+    const dpp = annual * 0.5;
+    const taxYear = pph21Annual(dpp);
+    const eff = annual > 0 ? (taxYear / annual) * 100 : 0;
+    document.getElementById('t-hero-k').textContent = 'Estimasi PPh 21 per bulan';
+    document.getElementById('t-hero-v').textContent = money(taxYear / 12);
+    setRow(1, 'DPP setahun (50% bruto)', money(dpp));
+    setRow(2, 'PPh 21 setahun', money(taxYear));
+    setRow(3, 'Tarif efektif', pct(eff));
+  } else {
+    const price = Number(document.getElementById('y-price').value) || 0;
+    const rent = Number(document.getElementById('y-rent').value) || 0;
+    const exp = Number(document.getElementById('y-exp').value) || 0;
+    const annual = rent * 12;
+    const net = annual - exp;
+    const grossPct = price > 0 ? (annual / price) * 100 : 0;
+    const netPct = price > 0 ? (net / price) * 100 : 0;
+    document.getElementById('t-hero-k').textContent = 'Rental yield bruto';
+    document.getElementById('t-hero-v').textContent = pct(grossPct);
+    setRow(1, 'Sewa bruto setahun', money(annual));
+    setRow(2, 'Setelah biaya operasional', money(net));
+    setRow(3, 'Yield neto', pct(netPct));
+  }
+}
+document.querySelectorAll('#t-mode button').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#t-mode button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    taxMode = b.dataset.mode;
+    const isYield = taxMode === 'yield';
+    const isPpn = taxMode === 'ppn';
+    document.getElementById('t-inputs-1').style.display = isYield ? 'none' : 'block';
+    document.getElementById('t-inputs-yield').style.display = isYield ? 'block' : 'none';
+    document.getElementById('t-rate-wrap').style.display = isPpn ? 'block' : 'none';
+    document.getElementById('t-dir-wrap').style.display = isPpn ? 'block' : 'none';
+    const lbl = document.getElementById('t-amt-label');
+    if (isPpn) lbl.textContent = 'Nilai tagihan (Rp)';
+    else if (taxMode === 'pph') lbl.textContent = 'Sewa bruto per bulan (Rp)';
+    else lbl.textContent = 'Honorarium per bulan (Rp)';
+    calcTax();
+  });
+});
+['t-amt', 't-dir', 't-rate', 'y-price', 'y-rent', 'y-exp'].forEach(id => {
+  document.getElementById(id).addEventListener('input', calcTax);
+});
+calcTax();
+
+</script>
+</body>
+</html>

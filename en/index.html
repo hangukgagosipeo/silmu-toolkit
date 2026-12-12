@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Free Toolkit for Rent, Late Fees, Tax &amp; Yield (USD) | Zero-Server Web Toolkit</title>
+<meta name="description" content="Calculate unpaid rent and late fees in USD, offset a security deposit, generate polite tenant notices, run sales tax forward and reverse, estimate the 1099 tax reserve and rental yield, and compress images or count words. Everything runs in your browser; nothing is uploaded.">
+<meta name="keywords" content="rent late fee calculator, security deposit offset, rent statement, polite rent reminder, sales tax reverse calculator, 1099 estimated tax, gross rental yield calculator, image compressor, word counter">
+<meta name="author" content="hangukgagosipeo">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://silmu-toolkit.netlify.app/en/">
+<link rel="alternate" hreflang="ko" href="https://silmu-toolkit.netlify.app/">
+<link rel="alternate" hreflang="en" href="https://silmu-toolkit.netlify.app/en/">
+<link rel="alternate" hreflang="id" href="https://silmu-toolkit.netlify.app/id/">
+<link rel="alternate" hreflang="ja" href="https://silmu-toolkit.netlify.app/ja/">
+<link rel="alternate" hreflang="zh" href="https://silmu-toolkit.netlify.app/zh/">
+<link rel="alternate" hreflang="x-default" href="https://silmu-toolkit.netlify.app/">
+<meta property="og:title" content="Free Rent, Tax &amp; Yield Toolkit (USD)">
+<meta property="og:description" content="Rent and late fee statement, polite tenant notices, sales tax, 1099 reserve and rental yield, image compression and word count. No install, no upload.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://silmu-toolkit.netlify.app/en/">
+<meta property="og:site_name" content="Zero-Server Web Toolkit">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Rent, Tax &amp; Yield Toolkit (USD)">
+<meta name="twitter:description" content="Rent and late fee statement, polite tenant notices, sales tax, 1099 reserve and rental yield, image compression and word count. No install, no upload.">
+<meta name="theme-color" content="#0E6B4E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free Rent, Tax & Yield Toolkit (USD)",
+  "url": "https://silmu-toolkit.netlify.app/en/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Calculate unpaid rent and late fees in USD, offset a security deposit, generate polite tenant notices, run sales tax forward and reverse, estimate the 1099 tax reserve and rental yield, and compress images or count words. Everything runs in your browser; nothing is uploaded."
+}
+</script>
+<style>
+  :root {
+    --bg: #F6F4EF;
+    --surface: #FFFFFF;
+    --surface-2: #EFECE4;
+    --ink: #17191C;
+    --muted: #646870;
+    --line: #E2DED4;
+    --accent: #0E6B4E;
+    --accent-soft: #E5F3EE;
+    --accent-ink: #FFFFFF;
+    --warn: #B85D19;
+    --warn-soft: #FDF1E6;
+    --shadow: 0 1px 3px rgba(20, 24, 28, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121417;
+      --surface: #1B1E23;
+      --surface-2: #242830;
+      --ink: #F2F4F7;
+      --muted: #9BA1AB;
+      --line: #2C313A;
+      --accent: #2CC896;
+      --accent-soft: #132F26;
+      --accent-ink: #0B1914;
+      --warn: #F29D52;
+      --warn-soft: #2E2115;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+  }
+  body {
+    padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 2px 14px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 14px;
+  }
+  .brand-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 2px 0 0;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--surface-2);
+    padding: 5px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Navigation Tabs */
+  .tabs-wrap {
+    min-width: 0;
+    margin-bottom: 14px;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  /* Layout */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 760px) {
+    .grid.two {
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: start;
+    }
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .sub {
+    margin: 0 0 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Form controls */
+  .field { margin-bottom: 12px; }
+  .field:last-child { margin-bottom: 0; }
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  input[type="text"],
+  input[type="number"],
+  select,
+  textarea {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+  }
+  textarea {
+    resize: vertical;
+    min-height: 150px;
+    line-height: 1.55;
+  }
+  .seg {
+    display: flex;
+    background: var(--surface-2);
+    padding: 3px;
+    border-radius: 10px;
+    gap: 3px;
+  }
+  .seg button {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 6px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .seg button.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+
+  /* Result Ledger */
+  .hero-num {
+    background: var(--accent-soft);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .hero-num .k {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .hero-num .v {
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+  }
+  .kv {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 14px;
+  }
+  .kv:last-child { border-bottom: 0; }
+  .kv .k { color: var(--muted); }
+  .kv .v {
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .btn {
+    width: 100%;
+    border: 0;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 11px 14px;
+    border-radius: 11px;
+    cursor: pointer;
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+  }
+  .btn.secondary {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+  .btn.warn {
+    background: var(--warn-soft);
+    color: var(--warn);
+  }
+
+  .preview-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 14px;
+    white-space: pre-wrap;
+    line-height: 1.6;
+  }
+
+  .ad-slot {
+    margin-top: 16px;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--surface);
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: var(--surface);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 99;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .img-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .langbar {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 0 12px;
+    padding: 0 0 2px;
+  }
+  .langbar::-webkit-scrollbar { display: none; }
+  .langbar a {
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 6px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .langbar a.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .note {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .langbar {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 0 12px;
+    padding: 0 0 2px;
+  }
+  .langbar::-webkit-scrollbar { display: none; }
+  .langbar a {
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 6px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .langbar a.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .note {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="langbar" aria-label="Language / 언어">
+    <a href="../" hreflang="ko" lang="ko">🇰🇷 한국어</a>
+    <a href="./" hreflang="en" lang="en" class="active">🇺🇸 English</a>
+    <a href="../id/" hreflang="id" lang="id">🇮🇩 Indonesia</a>
+    <a href="../ja/" hreflang="ja" lang="ja">🇯🇵 日本語</a>
+    <a href="../zh/" hreflang="zh" lang="zh">🇨🇳 中文</a>
+  </nav>
+  <header>
+    <div>
+      <div class="brand-kicker">ZERO-SERVER WEB TOOLKIT</div>
+      <h1>Free Toolkit for Rent, Tax &amp; Everyday Admin</h1>
+    </div>
+    <span class="badge">No install · No server bill</span>
+  </header>
+
+  <div class="tabs-wrap">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="rent">🏢 Rent &amp; late fee</button>
+      <button class="tab" data-tab="msg">✉️ Polite notice</button>
+      <button class="tab" data-tab="tax">🧾 Tax &amp; yield</button>
+      <button class="tab" data-tab="util">🛠️ Image &amp; text</button>
+    </div>
+  </div>
+
+  <!-- 1. Rent & late fee -->
+  <section id="panel-rent" class="panel active">
+    <div class="grid two">
+      <div class="card">
+        <h2>Rent &amp; late fee inputs</h2>
+        <p class="sub">Work out unpaid rent, the late fee and what the deposit would cover.</p>
+        <div class="field row-2">
+          <div>
+            <label>Monthly rent (USD)</label>
+            <input id="r-rent" type="number" value="2500" step="50">
+          </div>
+          <div>
+            <label>Late fee rate (annual %)</label>
+            <input id="r-rate" type="number" value="12" step="0.5">
+          </div>
+        </div>
+        <div class="field row-2">
+          <div>
+            <label>Overdue days</label>
+            <input id="r-days" type="number" value="30" min="0">
+          </div>
+          <div>
+            <label>Security deposit held (USD)</label>
+            <input id="r-dep" type="number" value="5000" step="100">
+          </div>
+        </div>
+        <p class="note">Some states cap late fees (often 4–5% of rent, or a flat amount). Check your lease and local limit before you send a statement.</p>
+      </div>
+
+      <div class="card">
+        <h2>Statement</h2>
+        <div class="hero-num">
+          <div class="k">Total due (rent + late fee)</div>
+          <div class="v" id="r-total">$0.00</div>
+        </div>
+        <div class="kv"><span class="k">Monthly rent</span><span class="v" id="r-base">$0.00</span></div>
+        <div class="kv"><span class="k">Late fee</span><span class="v" id="r-int">$0.00</span></div>
+        <div class="kv"><span class="k">Deposit balance after offset</span><span class="v" id="r-rem">$0.00</span></div>
+        <div class="preview-box" id="r-preview" style="margin-top:12px;"></div>
+        <button class="btn" id="r-copy">📋 Copy statement</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Polite notice generator -->
+  <section id="panel-msg" class="panel">
+    <div class="grid two">
+      <div class="card">
+        <h2>Situation and details</h2>
+        <p class="sub">Polite, clear wording that keeps a record and lowers friction.</p>
+        <div class="field">
+          <label>Notice type</label>
+          <select id="m-type">
+            <option value="overdue">Overdue rent reminder</option>
+            <option value="confirm">Payment verification request</option>
+            <option value="renew">Lease renewal notice</option>
+            <option value="deposit">Security deposit settlement</option>
+          </select>
+        </div>
+        <div class="field row-2">
+          <div>
+            <label>Recipient</label>
+            <input id="m-to" type="text" value="Tenant">
+          </div>
+          <div>
+            <label>From</label>
+            <input id="m-from" type="text" value="Property Manager">
+          </div>
+        </div>
+        <div class="field row-2">
+          <div>
+            <label>Amount</label>
+            <input id="m-amt" type="text" value="$2,500.00">
+          </div>
+          <div>
+            <label>Deadline</label>
+            <input id="m-due" type="text" value="Friday this week">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Draft</h2>
+        <div class="preview-box" id="m-out"></div>
+        <button class="btn" id="m-copy">📋 Copy message</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Tax & yield -->
+  <section id="panel-tax" class="panel">
+    <div class="grid two">
+      <div class="card">
+        <h2>What do you need?</h2>
+        <p class="sub">Sales tax both ways, the 1099 tax reserve, and rental yield.</p>
+        <div class="field">
+          <div class="seg" id="t-mode">
+            <button class="active" data-mode="st">Sales tax</button>
+            <button data-mode="contractor">1099 reserve</button>
+            <button data-mode="yield">Rental yield</button>
+          </div>
+        </div>
+        <div id="t-inputs-1">
+          <div class="field row-2">
+            <div>
+              <label id="t-amt-label">Amount (USD)</label>
+              <input id="t-amt" type="number" value="1000" step="10">
+            </div>
+            <div id="t-rate-wrap">
+              <label id="t-rate-label">Sales tax rate (%)</label>
+              <input id="t-rate" type="number" value="8.25" step="0.05">
+            </div>
+          </div>
+          <div class="field" id="t-dir-wrap">
+            <label>Basis</label>
+            <select id="t-dir">
+              <option value="ex">Amount excludes tax → add tax</option>
+              <option value="in">Amount includes tax → reverse it out</option>
+            </select>
+          </div>
+        </div>
+        <div id="t-inputs-yield" style="display:none;">
+          <div class="field row-2">
+            <div>
+              <label>Purchase price (USD)</label>
+              <input id="y-price" type="number" value="400000" step="5000">
+            </div>
+            <div>
+              <label>Monthly rent (USD)</label>
+              <input id="y-rent" type="number" value="2600" step="50">
+            </div>
+          </div>
+          <div class="field">
+            <label>Annual operating expenses (USD)</label>
+            <input id="y-exp" type="number" value="8000" step="500">
+          </div>
+        </div>
+        <p class="note">Estimates only, not tax advice. Rates differ by state, county and income; confirm with a CPA before you set money aside or file.</p>
+      </div>
+
+      <div class="card">
+        <h2>Result</h2>
+        <div class="hero-num">
+          <div class="k" id="t-hero-k">Total with tax</div>
+          <div class="v" id="t-hero-v">$1,082.50</div>
+        </div>
+        <div class="kv" id="t-row1"><span class="k" id="t-k1">Subtotal</span><span class="v" id="t-v1">$1,000.00</span></div>
+        <div class="kv" id="t-row2"><span class="k" id="t-k2">Sales tax</span><span class="v" id="t-v2">$82.50</span></div>
+        <div class="kv" id="t-row3"><span class="k" id="t-k3">Rate applied</span><span class="v" id="t-v3">8.25%</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Image compressor & text counter -->
+  <section id="panel-util" class="panel">
+    <div class="grid two">
+      <div class="card">
+        <h2>🖼️ Compress an image</h2>
+        <p class="sub">Resized and re-encoded as JPG inside your browser. Nothing is uploaded.</p>
+        <div class="field">
+          <label>Choose a photo</label>
+          <input id="u-file" type="file" accept="image/*">
+        </div>
+        <div class="field row-2">
+          <div>
+            <label>Max width (px)</label>
+            <select id="u-width">
+              <option value="1920">1920px (high quality)</option>
+              <option value="1280" selected>1280px (web / email)</option>
+              <option value="800">800px (light attachment)</option>
+            </select>
+          </div>
+          <div>
+            <label>Quality</label>
+            <select id="u-qual">
+              <option value="0.85">High (85%)</option>
+              <option value="0.72" selected>Medium (72%)</option>
+              <option value="0.55">Smallest (55%)</option>
+            </select>
+          </div>
+        </div>
+        <div id="u-info" class="img-meta" style="display:none;">
+          <span><span id="u-orig-label">Original: </span><span id="u-orig">-</span></span>
+          <span><span id="u-comp-label">Compressed: </span><span id="u-comp">-</span></span>
+        </div>
+        <a id="u-dl" class="btn" style="display:none;" download="compressed.jpg">⬇️ Save compressed image</a>
+      </div>
+
+      <div class="card">
+        <h2>✍️ Word &amp; character count</h2>
+        <p class="sub">Characters, words and UTF-8 size as you type.</p>
+        <div class="field">
+          <textarea id="c-text" placeholder="Paste your text here..."></textarea>
+        </div>
+        <div class="kv"><span class="k">Characters (with spaces)</span><span class="v" id="c-all">0</span></div>
+        <div class="kv"><span class="k">Characters (no spaces)</span><span class="v" id="c-no">0</span></div>
+        <div class="kv"><span class="k">Words</span><span class="v" id="c-words">0</span></div>
+        <div class="kv"><span class="k">Bytes (UTF-8)</span><span class="v" id="c-byte">0</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-slot">
+    📢 Ad slot for deployment (Google AdSense / media.net) · server cost stays at zero
+  </div>
+</div>
+
+<div class="toast" id="toast">Copied</div>
+
+<script>
+const LANG = "en";
+const CUR = { code: "USD", locale: "en-US", dec: 2 };
+const MSG_COPIED = "Copied (if nothing appears, press and hold the text to copy)";
+const MSG_SELECTED = "Text selected — press and hold to copy";
+const money = (n) => new Intl.NumberFormat(CUR.locale, {
+  style: 'currency', currency: CUR.code,
+  minimumFractionDigits: CUR.dec, maximumFractionDigits: CUR.dec
+}).format(Number.isFinite(n) ? n : 0);
+const pct = (n) => (Math.round(n * 100) / 100).toLocaleString(CUR.locale) + '%';
+const toast = (msg) => {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 1800);
+};
+const copyText = (elId) => {
+  const el = document.getElementById(elId);
+  const ta = document.createElement('textarea');
+  ta.value = el.textContent;
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  ta.remove();
+  if (ok) {
+    toast(MSG_COPIED);
+  } else {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    toast(MSG_SELECTED);
+  }
+};
+
+// Tabs
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+    try { sessionStorage.setItem('activeTab-' + LANG, btn.dataset.tab); } catch (e) {}
+  });
+});
+try {
+  const saved = sessionStorage.getItem('activeTab-' + LANG);
+  if (saved) {
+    const b = document.querySelector('.tab[data-tab="' + saved + '"]');
+    if (b) b.click();
+  }
+} catch (e) {}
+
+// Image compressor
+let lastFile = null;
+function compressImage() {
+  if (!lastFile) return;
+  const maxW = Number(document.getElementById('u-width').value);
+  const qual = Number(document.getElementById('u-qual').value);
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = img.width > maxW ? maxW / img.width : 1;
+      const w = Math.round(img.width * scale);
+      const h = Math.round(img.height * scale);
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const dl = document.getElementById('u-dl');
+        dl.href = url;
+        dl.download = 'compressed_' + (lastFile.name.replace(/\.[^.]+$/, '') || 'image') + '.jpg';
+        dl.style.display = 'inline-flex';
+        document.getElementById('u-info').style.display = 'flex';
+        document.getElementById('u-orig').textContent = Math.round(lastFile.size / 1024) + 'KB';
+        document.getElementById('u-comp').textContent = Math.round(blob.size / 1024) + 'KB';
+      }, 'image/jpeg', qual);
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(lastFile);
+}
+document.getElementById('u-file').addEventListener('change', (e) => {
+  lastFile = e.target.files[0];
+  compressImage();
+});
+document.getElementById('u-width').addEventListener('change', compressImage);
+document.getElementById('u-qual').addEventListener('change', compressImage);
+
+// Character / word counter
+const cText = document.getElementById('c-text');
+if (cText) {
+  cText.addEventListener('input', () => {
+    const s = cText.value;
+    const noSpace = s.replace(/\s/g, '');
+    const words = (s.trim().match(/[^\s]+/g) || []).length;
+    let bytes = 0;
+    try { bytes = new TextEncoder().encode(s).length; } catch (e) { bytes = s.length; }
+    document.getElementById('c-all').textContent = s.length;
+    document.getElementById('c-no').textContent = noSpace.length;
+    const wEl = document.getElementById('c-words');
+    if (wEl) wEl.textContent = words;
+    document.getElementById('c-byte').textContent = bytes;
+  });
+}
+
+// 1. Rent & late fee
+function calcRent() {
+  const base = Number(document.getElementById('r-rent').value) || 0;
+  const rate = (Number(document.getElementById('r-rate').value) || 0) / 100;
+  const days = Number(document.getElementById('r-days').value) || 0;
+  const dep = Number(document.getElementById('r-dep').value) || 0;
+  const late = Math.round(base * rate * (days / 365) * 100) / 100;
+  const total = base + late;
+  const rem = dep - total;
+  document.getElementById('r-base').textContent = money(base);
+  document.getElementById('r-int').textContent = money(late);
+  document.getElementById('r-total').textContent = money(total);
+  document.getElementById('r-rem').textContent = money(rem);
+  document.getElementById('r-preview').textContent =
+    '[Rent statement]\n' +
+    'Monthly rent: ' + money(base) + '\n' +
+    'Late fee (' + days + ' days at ' + (rate * 100) + '% per year): ' + money(late) + '\n' +
+    'Total due: ' + money(total) + '\n' +
+    'Security deposit held: ' + money(dep) + '\n' +
+    'Balance after offsetting the deposit: ' + money(rem) +
+    (rem < 0 ? ' (shortfall - collect separately)' : '');
+}
+['r-rent', 'r-rate', 'r-days', 'r-dep'].forEach(id => {
+  document.getElementById(id).addEventListener('input', calcRent);
+});
+document.getElementById('r-copy').addEventListener('click', () => copyText('r-preview'));
+calcRent();
+
+// 2. Polite notice generator
+function buildMsg() {
+  const type = document.getElementById('m-type').value;
+  const to = document.getElementById('m-to').value.trim() || 'Tenant';
+  const from = document.getElementById('m-from').value.trim() || 'Property Manager';
+  const amt = document.getElementById('m-amt').value.trim() || 'the amount due';
+  const due = document.getElementById('m-due').value.trim() || 'this week';
+
+  let out = '';
+  if (type === 'overdue') {
+    out = `Hello ${to},
+
+This is ${from}. I'm writing about the outstanding balance of ${amt} on your account.
+
+To keep the lease in good standing, could you arrange payment by ${due}? If a short payment plan would help, tell me and I'll see what can be arranged.
+
+A quick note once the transfer is made is enough - I'll confirm receipt and send the receipt or invoice the same day.
+
+Thank you,
+${from}`;
+  } else if (type === 'confirm') {
+    out = `Hello ${to},
+
+This is ${from}. Thank you for letting me know about the payment of ${amt}; I'm not able to match it on our side yet.
+
+If you're not sure which account it went out from, your bank's app or online banking can usually search transactions by amount or by recipient name.
+
+Could you send a screenshot or PDF of the transfer confirmation by ${due}? Once it arrives I'll mark the account settled and confirm in writing.
+
+Thank you,
+${from}`;
+  } else if (type === 'renew') {
+    out = `Hello ${to},
+
+This is ${from}. Your lease is coming up for renewal and I'd like to share the terms early so you have time to consider them.
+
+Could you let me know by ${due} whether you'd like to renew, and whether anything in the terms needs discussing? I'm happy to set up a short call at a time that suits you.
+
+Thank you,
+${from}`;
+  } else {
+    out = `Hello ${to},
+
+This is ${from}. Following the end of your lease, here is the security deposit settlement.
+
+Deposit held: ${amt}
+Deductions (with receipts attached):
+-
+
+Balance to be returned:
+
+Please confirm the account you'd like the refund sent to and I'll process it by ${due}. If anything above differs from your records, tell me and we'll go through it together.
+
+Thank you,
+${from}`;
+  }
+  document.getElementById('m-out').textContent = out;
+  return out;
+}
+['m-type', 'm-to', 'm-from', 'm-amt', 'm-due'].forEach(id => {
+  document.getElementById(id).addEventListener('input', buildMsg);
+});
+document.getElementById('m-type').addEventListener('change', buildMsg);
+document.getElementById('m-copy').addEventListener('click', () => copyText('m-out'));
+buildMsg();
+
+// 3. Sales tax / 1099 reserve / rental yield
+let taxMode = 'st';
+function setRow(i, k, v) {
+  const row = document.getElementById('t-row' + i);
+  if (!row) return;
+  if (k === null) { row.style.display = 'none'; return; }
+  row.style.display = 'flex';
+  document.getElementById('t-k' + i).textContent = k;
+  document.getElementById('t-v' + i).textContent = v;
+}
+function calcTax() {
+  const amt = Number(document.getElementById('t-amt').value) || 0;
+  const dir = document.getElementById('t-dir').value;
+  if (taxMode === 'st') {
+    const rate = (Number(document.getElementById('t-rate').value) || 0) / 100;
+    let sup, tax, tot;
+    if (dir === 'ex') {
+      sup = amt;
+      tax = Math.round(amt * rate * 100) / 100;
+      tot = sup + tax;
+    } else {
+      tot = amt;
+      sup = Math.round(amt / (1 + rate) * 100) / 100;
+      tax = Math.round((tot - sup) * 100) / 100;
+    }
+    document.getElementById('t-hero-k').textContent = dir === 'ex' ? 'Total with tax' : 'Subtotal (tax reversed out)';
+    document.getElementById('t-hero-v').textContent = money(dir === 'ex' ? tot : sup);
+    setRow(1, 'Subtotal', money(sup));
+    setRow(2, 'Sales tax', money(tax));
+    setRow(3, 'Rate applied', pct(rate * 100));
+  } else if (taxMode === 'contractor') {
+    const rate = (Number(document.getElementById('t-rate').value) || 0) / 100;
+    const reserve = Math.round(amt * rate * 100) / 100;
+    const take = amt - reserve;
+    document.getElementById('t-hero-k').textContent = 'Set aside for taxes';
+    document.getElementById('t-hero-v').textContent = money(reserve);
+    setRow(1, 'Invoice amount', money(amt));
+    setRow(2, 'Keep after reserve', money(take));
+    setRow(3, 'Quarterly set-aside', money(reserve / 4));
+  } else {
+    const price = Number(document.getElementById('y-price').value) || 0;
+    const rent = Number(document.getElementById('y-rent').value) || 0;
+    const exp = Number(document.getElementById('y-exp').value) || 0;
+    const annual = rent * 12;
+    const net = annual - exp;
+    const grossPct = price > 0 ? (annual / price) * 100 : 0;
+    const netPct = price > 0 ? (net / price) * 100 : 0;
+    document.getElementById('t-hero-k').textContent = 'Gross rental yield';
+    document.getElementById('t-hero-v').textContent = pct(grossPct);
+    setRow(1, 'Annual gross rent', money(annual));
+    setRow(2, 'Annual after expenses', money(net));
+    setRow(3, 'Net yield', pct(netPct));
+  }
+}
+document.querySelectorAll('#t-mode button').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#t-mode button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    taxMode = b.dataset.mode;
+    const isYield = taxMode === 'yield';
+    const isSt = taxMode === 'st';
+    document.getElementById('t-inputs-1').style.display = isYield ? 'none' : 'block';
+    document.getElementById('t-inputs-yield').style.display = isYield ? 'block' : 'none';
+    document.getElementById('t-dir-wrap').style.display = isSt ? 'block' : 'none';
+    document.getElementById('t-amt-label').textContent = isSt ? 'Amount (USD)' : 'Invoice amount (USD)';
+    document.getElementById('t-rate-label').textContent = isSt ? 'Sales tax rate (%)' : 'Estimated reserve (%)';
+    document.getElementById('t-rate').value = isSt ? 8.25 : 30;
+    if (isSt) {
+      document.getElementById('t-dir').options[0].text = 'Amount excludes tax → add tax';
+      document.getElementById('t-dir').options[1].text = 'Amount includes tax → reverse it out';
+    }
+    calcTax();
+  });
+});
+['t-amt', 't-dir', 't-rate', 'y-price', 'y-rent', 'y-exp'].forEach(id => {
+  document.getElementById(id).addEventListener('input', calcTax);
+});
+calcTax();
+
+</script>
+</body>
+</html>

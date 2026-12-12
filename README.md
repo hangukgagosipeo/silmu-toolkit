@@ -3,7 +3,21 @@
 설치도, 서버도, 회원가입도 없이 브라우저에서 바로 쓰는 실무 계산·문구 도구 모음입니다.
 모든 입력값과 파일은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.
 
-**바로 쓰기 → https://hangukgagosipeo.github.io/silmu-toolkit/**
+**대표 주소 → https://silmu-toolkit.netlify.app/**
+**미러(GitHub Pages) → https://hangukgagosipeo.github.io/silmu-toolkit/**
+
+## 언어
+
+| 언어 | 주소 | 통화·세법 기준 |
+| --- | --- | --- |
+| 🇰🇷 한국어 | `/` | KRW · 부가세 10%, 3.3% 원천징수 |
+| 🇺🇸 English | `/en/` | USD · Sales Tax, 1099 reserve |
+| 🇮🇩 Indonesia | `/id/` | IDR · PPN 11%, PPh Final 10%, PPh 21 |
+| 🇯🇵 日本語 | `/ja/` | JPY · 消費税 10%/8%, 源泉徴収 10.21% |
+| 🇨🇳 中文 | `/zh/` | CNY · 增值税 6/9/13%, 劳务报酬个税 |
+
+모든 페이지 상단의 언어 바와 내부 링크는 상대경로(`./en/`, `../ja/` 등)라서
+Netlify(루트 `/`)와 GitHub Pages(`/silmu-toolkit/`) 어디에 올려도 그대로 동작합니다.
 
 ## 들어 있는 도구
 
@@ -16,13 +30,30 @@
 
 ## 구성
 
-- `index.html` — 전부 들어 있는 단일 페이지 (외부 라이브러리·CDN 없음)
-- `robots.txt`, `sitemap.xml` — 검색엔진 수집용
-- `.nojekyll` — GitHub Pages에서 Jekyll 처리 없이 그대로 서빙
+```
+index.html            한국어 (루트)
+en/index.html         English (USD)
+id/index.html         Bahasa Indonesia (IDR)
+ja/index.html         日本語 (JPY)
+zh/index.html         简体中文 (CNY)
+robots.txt            검색엔진 수집 + 사이트맵 위치
+sitemap.xml           5개 언어 URL + hreflang 상호 참조
+netlify.toml          Netlify 배포 설정 (publish = ".")
+.nojekyll             GitHub Pages에서 Jekyll 처리 없이 그대로 서빙
+```
+
+각 페이지는 외부 라이브러리·CDN 없이 CSS·JS를 모두 인라인으로 담은 단일 HTML입니다.
+번역본은 한국어 페이지의 CSS·구조(ID 체계)를 그대로 쓰므로, 디자인을 바꿀 때는 5개 파일을 함께 고치면 됩니다.
+
+## 배포
+
+- **Netlify**: 저장소 루트가 그대로 사이트 루트입니다. Git 연동 시 push만으로 재배포되고,
+  수동 배포는 이 폴더(`silmu-toolkit/`) 전체를 Netlify Drop에 끌어다 놓으면 됩니다.
+- **GitHub Pages**: `main` 브랜치 루트를 그대로 서빙합니다(`/silmu-toolkit/` 하위 경로).
 
 ## 로컬에서 보기
 
-`index.html`을 브라우저로 열면 됩니다.
+`index.html`을 브라우저로 열면 됩니다. 언어별 페이지는 `en/index.html` 등 폴더째 열면 상대경로가 유지됩니다.
 
 ## 라이선스
 

@@ -1,9 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://hangukgagosipeo.github.io/silmu-toolkit/</loc>
+    <loc>https://silmu-toolkit.netlify.app/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://silmu-toolkit.netlify.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://silmu-toolkit.netlify.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://silmu-toolkit.netlify.app/id/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://silmu-toolkit.netlify.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://silmu-toolkit.netlify.app/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://silmu-toolkit.netlify.app/"/>
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://silmu-toolkit.netlify.app/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://silmu-toolkit.netlify.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://silmu-toolkit.netlify.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://silmu-toolkit.netlify.app/id/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://silmu-toolkit.netlify.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://silmu-toolkit.netlify.app/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://silmu-toolkit.netlify.app/"/>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://silmu-toolkit.netlify.app/id/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://silmu-toolkit.netlify.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://silmu-toolkit.netlify.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://silmu-toolkit.netlify.app/id/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://silmu-toolkit.netlify.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://silmu-toolkit.netlify.app/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://silmu-toolkit.netlify.app/"/>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://silmu-toolkit.netlify.app/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://silmu-toolkit.netlify.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://silmu-toolkit.netlify.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://silmu-toolkit.netlify.app/id/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://silmu-toolkit.netlify.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://silmu-toolkit.netlify.app/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://silmu-toolkit.netlify.app/"/>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://silmu-toolkit.netlify.app/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://silmu-toolkit.netlify.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://silmu-toolkit.netlify.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://silmu-toolkit.netlify.app/id/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://silmu-toolkit.netlify.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://silmu-toolkit.netlify.app/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://silmu-toolkit.netlify.app/"/>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>

@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>家賃延滞損害金・消費税・利回り計算機｜無料Webツールキット</title>
+<meta name="description" content="家賃の滞納額と延滞損害金（年14.6%など）、消費税10%・軽減8%の税込・税抜換算、源泉徴収10.21%、不動産の表面利回りをその場で計算。丁寧なビジネス文例の作成、画像圧縮、文字数・バイト数カウントも。入力内容はブラウザ内だけで処理されます。">
+<meta name="keywords" content="家賃 延滞損害金 計算, 賃料 滞納 計算機, 消費税 税込 税抜 計算, 源泉徴収 10.21, 表面利回り 計算, 賃貸 文例 テンプレート, 画像圧縮, 文字数 カウント">
+<meta name="author" content="hangukgagosipeo">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://silmu-toolkit.netlify.app/ja/">
+<link rel="alternate" hreflang="ko" href="https://silmu-toolkit.netlify.app/">
+<link rel="alternate" hreflang="en" href="https://silmu-toolkit.netlify.app/en/">
+<link rel="alternate" hreflang="id" href="https://silmu-toolkit.netlify.app/id/">
+<link rel="alternate" hreflang="ja" href="https://silmu-toolkit.netlify.app/ja/">
+<link rel="alternate" hreflang="zh" href="https://silmu-toolkit.netlify.app/zh/">
+<link rel="alternate" hreflang="x-default" href="https://silmu-toolkit.netlify.app/">
+<meta property="og:title" content="家賃延滞・消費税・利回りの無料計算ツール">
+<meta property="og:description" content="家賃延滞・精算、丁寧な文例、消費税・源泉徴収・利回り、画像圧縮と文字数カウント。インストール不要、送信なし。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://silmu-toolkit.netlify.app/ja/">
+<meta property="og:site_name" content="無料Webツールキット">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="家賃延滞・消費税・利回りの無料計算ツール">
+<meta name="twitter:description" content="家賃延滞・精算、丁寧な文例、消費税・源泉徴収・利回り、画像圧縮と文字数カウント。インストール不要、送信なし。">
+<meta name="theme-color" content="#0E6B4E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "家賃延滞・消費税・利回りの無料計算ツール",
+  "url": "https://silmu-toolkit.netlify.app/ja/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ja",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JPY"
+  },
+  "description": "家賃の滞納額と延滞損害金（年14.6%など）、消費税10%・軽減8%の税込・税抜換算、源泉徴収10.21%、不動産の表面利回りをその場で計算。丁寧なビジネス文例の作成、画像圧縮、文字数・バイト数カウントも。入力内容はブラウザ内だけで処理されます。"
+}
+</script>
+<style>
+  :root {
+    --bg: #F6F4EF;
+    --surface: #FFFFFF;
+    --surface-2: #EFECE4;
+    --ink: #17191C;
+    --muted: #646870;
+    --line: #E2DED4;
+    --accent: #0E6B4E;
+    --accent-soft: #E5F3EE;
+    --accent-ink: #FFFFFF;
+    --warn: #B85D19;
+    --warn-soft: #FDF1E6;
+    --shadow: 0 1px 3px rgba(20, 24, 28, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121417;
+      --surface: #1B1E23;
+      --surface-2: #242830;
+      --ink: #F2F4F7;
+      --muted: #9BA1AB;
+      --line: #2C313A;
+      --accent: #2CC896;
+      --accent-soft: #132F26;
+      --accent-ink: #0B1914;
+      --warn: #F29D52;
+      --warn-soft: #2E2115;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+  }
+  body {
+    padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 2px 14px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 14px;
+  }
+  .brand-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 2px 0 0;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--surface-2);
+    padding: 5px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Navigation Tabs */
+  .tabs-wrap {
+    min-width: 0;
+    margin-bottom: 14px;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  /* Layout */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 760px) {
+    .grid.two {
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: start;
+    }
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .sub {
+    margin: 0 0 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Form controls */
+  .field { margin-bottom: 12px; }
+  .field:last-child { margin-bottom: 0; }
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  input[type="text"],
+  input[type="number"],
+  select,
+  textarea {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+  }
+  textarea {
+    resize: vertical;
+    min-height: 150px;
+    line-height: 1.55;
+  }
+  .seg {
+    display: flex;
+    background: var(--surface-2);
+    padding: 3px;
+    border-radius: 10px;
+    gap: 3px;
+  }
+  .seg button {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 6px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .seg button.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+
+  /* Result Ledger */
+  .hero-num {
+    background: var(--accent-soft);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .hero-num .k {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .hero-num .v {
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+  }
+  .kv {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 14px;
+  }
+  .kv:last-child { border-bottom: 0; }
+  .kv .k { color: var(--muted); }
+  .kv .v {
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .btn {
+    width: 100%;
+    border: 0;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 11px 14px;
+    border-radius: 11px;
+    cursor: pointer;
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+  }
+  .btn.secondary {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+  .btn.warn {
+    background: var(--warn-soft);
+    color: var(--warn);
+  }
+
+  .preview-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 14px;
+    white-space: pre-wrap;
+    line-height: 1.6;
+  }
+
+  .ad-slot {
+    margin-top: 16px;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--surface);
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: var(--surface);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 99;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .img-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .langbar {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 0 12px;
+    padding: 0 0 2px;
+  }
+  .langbar::-webkit-scrollbar { display: none; }
+  .langbar a {
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 6px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .langbar a.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .note {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .langbar {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 0 12px;
+    padding: 0 0 2px;
+  }
+  .langbar::-webkit-scrollbar { display: none; }
+  .langbar a {
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 6px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .langbar a.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .note {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="langbar" aria-label="Language / 언어">
+    <a href="../" hreflang="ko" lang="ko">🇰🇷 한국어</a>
+    <a href="../en/" hreflang="en" lang="en">🇺🇸 English</a>
+    <a href="../id/" hreflang="id" lang="id">🇮🇩 Indonesia</a>
+    <a href="./" hreflang="ja" lang="ja" class="active">🇯🇵 日本語</a>
+    <a href="../zh/" hreflang="zh" lang="zh">🇨🇳 中文</a>
+  </nav>
+  <header>
+    <div>
+      <div class="brand-kicker">ゼロサーバー・ウェブツールキット</div>
+      <h1>賃貸・税金・日常業務の無料ツール</h1>
+    </div>
+    <span class="badge">インストール不要・サーバー代0円</span>
+  </header>
+
+  <div class="tabs-wrap">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="rent">🏢 家賃延滞・精算</button>
+      <button class="tab" data-tab="msg">✉️ 丁寧な文例</button>
+      <button class="tab" data-tab="tax">🧾 税金・利回り</button>
+      <button class="tab" data-tab="util">🛠️ 画像・文字数</button>
+    </div>
+  </div>
+
+  <!-- 1. 家賃延滞・精算 -->
+  <section id="panel-rent" class="panel active">
+    <div class="grid two">
+      <div class="card">
+        <h2>家賃・延滞の入力</h2>
+        <p class="sub">未納家賃、消費税、延滞損害金、敷金の充当額をまとめて精算します。</p>
+        <div class="field row-2">
+          <div>
+            <label>月額家賃（円）</label>
+            <input id="r-rent" type="number" value="120000" step="1000">
+          </div>
+          <div>
+            <label>消費税</label>
+            <select id="r-vat">
+              <option value="0.1" selected>10%（店舗・事務所）</option>
+              <option value="0.08">8%（住宅・軽減税率）</option>
+              <option value="0">非課税／税込</option>
+            </select>
+          </div>
+        </div>
+        <div class="field row-2">
+          <div>
+            <label>遅延日数</label>
+            <input id="r-days" type="number" value="30" min="0">
+          </div>
+          <div>
+            <label>延滞損害金の年率（%）</label>
+            <input id="r-rate" type="number" value="14.6" step="0.1">
+          </div>
+        </div>
+        <div class="field">
+          <label>預かり敷金（円・充当確認用）</label>
+          <input id="r-dep" type="number" value="240000" step="10000">
+        </div>
+        <p class="note">延滞損害金は契約条項によりますが、上限は年14.6%（利息制限法）が目安です。日割りは365日で計算しています。</p>
+      </div>
+
+      <div class="card">
+        <h2>精算結果</h2>
+        <div class="hero-num">
+          <div class="k">ご請求合計（家賃＋消費税＋延滞損害金）</div>
+          <div class="v" id="r-total">￥0</div>
+        </div>
+        <div class="kv"><span class="k">月額家賃（税抜）</span><span class="v" id="r-base">￥0</span></div>
+        <div class="kv"><span class="k">消費税</span><span class="v" id="r-vat-amt">￥0</span></div>
+        <div class="kv"><span class="k">延滞損害金</span><span class="v" id="r-int">￥0</span></div>
+        <div class="kv"><span class="k">敷金相殺後の残額</span><span class="v" id="r-rem">￥0</span></div>
+        <div class="preview-box" id="r-preview" style="margin-top:12px;"></div>
+        <button class="btn" id="r-copy">📋 精算内容をコピー</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 丁寧な文例 -->
+  <section id="panel-msg" class="panel">
+    <div class="grid two">
+      <div class="card">
+        <h2>状況の選択と入力</h2>
+        <p class="sub">角を立てず、記録にも残るビジネス文面をその場で作成します。</p>
+        <div class="field">
+          <label>文面の種類</label>
+          <select id="m-type">
+            <option value="overdue">家賃のお振込みのお願い</option>
+            <option value="confirm">入金確認のお願い</option>
+            <option value="renew">契約更新のご案内</option>
+            <option value="deposit">敷金精算のご案内</option>
+          </select>
+        </div>
+        <div class="field row-2">
+          <div>
+            <label>宛名</label>
+            <input id="m-to" type="text" value="入居者">
+          </div>
+          <div>
+            <label>差出人</label>
+            <input id="m-from" type="text" value="担当者">
+          </div>
+        </div>
+        <div class="field row-2">
+          <div>
+            <label>金額</label>
+            <input id="m-amt" type="text" value="132,000円">
+          </div>
+          <div>
+            <label>期限</label>
+            <input id="m-due" type="text" value="今週金曜日まで">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>作成された文面</h2>
+        <div class="preview-box" id="m-out"></div>
+        <button class="btn" id="m-copy">📋 文面をコピー</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 税金・利回り -->
+  <section id="panel-tax" class="panel">
+    <div class="grid two">
+      <div class="card">
+        <h2>計算の種類</h2>
+        <p class="sub">消費税の税込・税抜換算、源泉徴収、表面利回りをすぐに計算します。</p>
+        <div class="field">
+          <div class="seg" id="t-mode">
+            <button class="active" data-mode="shouhi">消費税</button>
+            <button data-mode="gensen">源泉徴収</button>
+            <button data-mode="yield">利回り</button>
+          </div>
+        </div>
+        <div id="t-inputs-1">
+          <div class="field row-2">
+            <div>
+              <label id="t-amt-label">金額（円）</label>
+              <input id="t-amt" type="number" value="100000" step="1000">
+            </div>
+            <div id="t-rate-wrap">
+              <label>税率</label>
+              <select id="t-rate">
+                <option value="0.1" selected>10%</option>
+                <option value="0.08">8%（軽減税率）</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" id="t-dir-wrap">
+            <label>基準</label>
+            <select id="t-dir">
+              <option value="ex">税抜金額 → 税込を計算</option>
+              <option value="in">税込金額 → 税抜を逆算</option>
+            </select>
+          </div>
+        </div>
+        <div id="t-inputs-yield" style="display:none;">
+          <div class="field row-2">
+            <div>
+              <label>物件価格（円）</label>
+              <input id="y-price" type="number" value="30000000" step="1000000">
+            </div>
+            <div>
+              <label>月額家賃（円）</label>
+              <input id="y-rent" type="number" value="150000" step="5000">
+            </div>
+          </div>
+          <div class="field">
+            <label>年間経費（円）</label>
+            <input id="y-exp" type="number" value="240000" step="10000">
+          </div>
+        </div>
+        <p class="note">概算の目安です。税務の判断は税理士・所轄税務署にご確認ください。源泉徴収は原稿料・業務委託料などが対象で、100万円を超える部分は20.42%で計算します。</p>
+      </div>
+
+      <div class="card">
+        <h2>計算結果</h2>
+        <div class="hero-num">
+          <div class="k" id="t-hero-k">税込合計</div>
+          <div class="v" id="t-hero-v">￥110,000</div>
+        </div>
+        <div class="kv" id="t-row1"><span class="k" id="t-k1">税抜金額</span><span class="v" id="t-v1">￥100,000</span></div>
+        <div class="kv" id="t-row2"><span class="k" id="t-k2">消費税</span><span class="v" id="t-v2">￥10,000</span></div>
+        <div class="kv" id="t-row3"><span class="k" id="t-k3">税率</span><span class="v" id="t-v3">10%</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 画像・文字数 -->
+  <section id="panel-util" class="panel">
+    <div class="grid two">
+      <div class="card">
+        <h2>🖼️ 画像を軽くする</h2>
+        <p class="sub">ブラウザ内で縮小しJPGに変換します。どこにも送信されません。</p>
+        <div class="field">
+          <label>写真を選択</label>
+          <input id="u-file" type="file" accept="image/*">
+        </div>
+        <div class="field row-2">
+          <div>
+            <label>最大幅（px）</label>
+            <select id="u-width">
+              <option value="1920">1920px（高画質）</option>
+              <option value="1280" selected>1280px（メール・Web用）</option>
+              <option value="800">800px（軽い添付用）</option>
+            </select>
+          </div>
+          <div>
+            <label>画質</label>
+            <select id="u-qual">
+              <option value="0.85">高（85%）</option>
+              <option value="0.72" selected>中（72%）</option>
+              <option value="0.55">最小（55%）</option>
+            </select>
+          </div>
+        </div>
+        <div id="u-info" class="img-meta" style="display:none;">
+          <span><span id="u-orig-label">元：</span><span id="u-orig">-</span></span>
+          <span><span id="u-comp-label">圧縮後：</span><span id="u-comp">-</span></span>
+        </div>
+        <a id="u-dl" class="btn" style="display:none;" download="compressed.jpg">⬇️ 画像を保存</a>
+      </div>
+
+      <div class="card">
+        <h2>✍️ 文字数・バイト数カウンター</h2>
+        <p class="sub">入力しながら文字数・単語数・UTF-8のバイト数を確認できます。</p>
+        <div class="field">
+          <textarea id="c-text" placeholder="ここに文章やメッセージを貼り付けてください..."></textarea>
+        </div>
+        <div class="kv"><span class="k">文字数（空白含む）</span><span class="v" id="c-all">0</span></div>
+        <div class="kv"><span class="k">文字数（空白除く）</span><span class="v" id="c-no">0</span></div>
+        <div class="kv"><span class="k">単語数</span><span class="v" id="c-words">0</span></div>
+        <div class="kv"><span class="k">バイト数（UTF-8）</span><span class="v" id="c-byte">0</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-slot">
+    📢 公開時の広告枠（Google AdSense 等）· サーバー維持費は0円
+  </div>
+</div>
+
+<div class="toast" id="toast">コピーしました</div>
+
+<script>
+const LANG = "ja";
+const CUR = { code: "JPY", locale: "ja-JP", dec: 0 };
+const MSG_COPIED = "コピーしました（反映されない場合は文面を長押ししてコピーしてください）";
+const MSG_SELECTED = "文面を選択しました。長押ししてコピーしてください";
+const money = (n) => new Intl.NumberFormat(CUR.locale, {
+  style: 'currency', currency: CUR.code,
+  minimumFractionDigits: CUR.dec, maximumFractionDigits: CUR.dec
+}).format(Number.isFinite(n) ? n : 0);
+const pct = (n) => (Math.round(n * 100) / 100).toLocaleString(CUR.locale) + '%';
+const toast = (msg) => {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 1800);
+};
+const copyText = (elId) => {
+  const el = document.getElementById(elId);
+  const ta = document.createElement('textarea');
+  ta.value = el.textContent;
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  ta.remove();
+  if (ok) {
+    toast(MSG_COPIED);
+  } else {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    toast(MSG_SELECTED);
+  }
+};
+
+// Tabs
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+    try { sessionStorage.setItem('activeTab-' + LANG, btn.dataset.tab); } catch (e) {}
+  });
+});
+try {
+  const saved = sessionStorage.getItem('activeTab-' + LANG);
+  if (saved) {
+    const b = document.querySelector('.tab[data-tab="' + saved + '"]');
+    if (b) b.click();
+  }
+} catch (e) {}
+
+// Image compressor
+let lastFile = null;
+function compressImage() {
+  if (!lastFile) return;
+  const maxW = Number(document.getElementById('u-width').value);
+  const qual = Number(document.getElementById('u-qual').value);
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = img.width > maxW ? maxW / img.width : 1;
+      const w = Math.round(img.width * scale);
+      const h = Math.round(img.height * scale);
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const dl = document.getElementById('u-dl');
+        dl.href = url;
+        dl.download = 'compressed_' + (lastFile.name.replace(/\.[^.]+$/, '') || 'image') + '.jpg';
+        dl.style.display = 'inline-flex';
+        document.getElementById('u-info').style.display = 'flex';
+        document.getElementById('u-orig').textContent = Math.round(lastFile.size / 1024) + 'KB';
+        document.getElementById('u-comp').textContent = Math.round(blob.size / 1024) + 'KB';
+      }, 'image/jpeg', qual);
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(lastFile);
+}
+document.getElementById('u-file').addEventListener('change', (e) => {
+  lastFile = e.target.files[0];
+  compressImage();
+});
+document.getElementById('u-width').addEventListener('change', compressImage);
+document.getElementById('u-qual').addEventListener('change', compressImage);
+
+// Character / word counter
+const cText = document.getElementById('c-text');
+if (cText) {
+  cText.addEventListener('input', () => {
+    const s = cText.value;
+    const noSpace = s.replace(/\s/g, '');
+    const words = (s.trim().match(/[^\s]+/g) || []).length;
+    let bytes = 0;
+    try { bytes = new TextEncoder().encode(s).length; } catch (e) { bytes = s.length; }
+    document.getElementById('c-all').textContent = s.length;
+    document.getElementById('c-no').textContent = noSpace.length;
+    const wEl = document.getElementById('c-words');
+    if (wEl) wEl.textContent = words;
+    document.getElementById('c-byte').textContent = bytes;
+  });
+}
+
+// 1. 家賃延滞・精算
+function calcRent() {
+  const base = Number(document.getElementById('r-rent').value) || 0;
+  const vatRate = Number(document.getElementById('r-vat').value) || 0;
+  const days = Number(document.getElementById('r-days').value) || 0;
+  const rate = (Number(document.getElementById('r-rate').value) || 0) / 100;
+  const dep = Number(document.getElementById('r-dep').value) || 0;
+
+  const vat = Math.round(base * vatRate);
+  const rentWithVat = base + vat;
+  const penalty = Math.round(rentWithVat * rate * (days / 365));
+  const total = rentWithVat + penalty;
+  const rem = dep - total;
+
+  document.getElementById('r-base').textContent = money(base);
+  document.getElementById('r-vat-amt').textContent = money(vat);
+  document.getElementById('r-int').textContent = money(penalty);
+  document.getElementById('r-total').textContent = money(total);
+  document.getElementById('r-rem').textContent = money(rem);
+  document.getElementById('r-preview').textContent =
+    '【家賃精算のご案内】\n' +
+    '・月額家賃（税抜）：' + money(base) + '\n' +
+    '・消費税：' + money(vat) + '\n' +
+    '・延滞損害金（' + days + '日・年' + (rate * 100) + '%）：' + money(penalty) + '\n' +
+    '・ご請求合計：' + money(total) + '\n' +
+    '・預かり敷金：' + money(dep) + '（相殺後の残額 ' + money(rem) + '）';
+}
+['r-rent', 'r-vat', 'r-days', 'r-rate', 'r-dep'].forEach(id => {
+  document.getElementById(id).addEventListener('input', calcRent);
+});
+document.getElementById('r-copy').addEventListener('click', () => copyText('r-preview'));
+calcRent();
+
+// 2. 丁寧な文例
+function buildMsg() {
+  const type = document.getElementById('m-type').value;
+  const to = document.getElementById('m-to').value.trim() || '入居者';
+  const from = document.getElementById('m-from').value.trim() || '担当者';
+  const amt = document.getElementById('m-amt').value.trim() || '未納家賃';
+  const due = document.getElementById('m-due').value.trim() || '今週中';
+
+  let out = '';
+  if (type === 'overdue') {
+    out = `${to} 様
+
+いつもお世話になっております。${from}でございます。
+
+このたび、${amt}のお振込みがまだ確認できておりません。ご多用のところ恐れ入りますが、${due}にお振込みいただけますと幸いです。
+
+ご都合がつきにくい場合は、分割でのお支払いなどもご相談を承りますので、お気軽にお知らせください。
+
+お手数をおかけしますが、何卒よろしくお願い申し上げます。
+
+${from}`;
+  } else if (type === 'confirm') {
+    out = `${to} 様
+
+いつもお世話になっております。${from}でございます。
+
+${amt}のお振込みについてご連絡をいただいておりますが、こちらでは入金の確認が取れておりません。行き違いでしたら恐れ入りますが、${due}に振込控え（画面のスクリーンショットでも結構です）をお送りいただけますでしょうか。
+
+確認でき次第、改めてご連絡申し上げます。
+
+${from}`;
+  } else if (type === 'renew') {
+    out = `${to} 様
+
+いつもお世話になっております。${from}でございます。
+
+契約期間の満了が近づいてまいりましたので、更新条件を事前にご案内申し上げます。${due}にご意向をお聞かせいただけますと幸いです。
+
+条件についてご相談がございましたら、お気軽にお申し付けください。日時を調整のうえ、改めてご説明いたします。
+
+${from}`;
+  } else {
+    out = `${to} 様
+
+いつもお世話になっております。${from}でございます。
+
+退去に伴う敷金の精算についてご案内申し上げます。
+
+・お預かり敷金：${amt}
+・差し引き額（原状回復等・明細を添付いたします）
+　-
+・返還額：
+
+ご指定の口座をお知らせいただければ、${due}に返還手続きを進めます。金額にお気づきの点がございましたら、お知らせください。あらためて確認のうえご説明いたします。
+
+${from}`;
+  }
+  document.getElementById('m-out').textContent = out;
+  return out;
+}
+['m-type', 'm-to', 'm-from', 'm-amt', 'm-due'].forEach(id => {
+  document.getElementById(id).addEventListener('input', buildMsg);
+});
+document.getElementById('m-type').addEventListener('change', buildMsg);
+document.getElementById('m-copy').addEventListener('click', () => copyText('m-out'));
+buildMsg();
+
+// 3. 消費税 / 源泉徴収 / 表面利回り
+let taxMode = 'shouhi';
+function setRow(i, k, v) {
+  const row = document.getElementById('t-row' + i);
+  if (!row) return;
+  if (k === null) { row.style.display = 'none'; return; }
+  row.style.display = 'flex';
+  document.getElementById('t-k' + i).textContent = k;
+  document.getElementById('t-v' + i).textContent = v;
+}
+function calcTax() {
+  const amt = Number(document.getElementById('t-amt').value) || 0;
+  const dir = document.getElementById('t-dir').value;
+  if (taxMode === 'shouhi') {
+    const rate = Number(document.getElementById('t-rate').value) || 0;
+    let ex, tax, inc;
+    if (dir === 'ex') {
+      ex = amt;
+      tax = Math.round(amt * rate);
+      inc = ex + tax;
+    } else {
+      inc = amt;
+      ex = Math.round(amt / (1 + rate));
+      tax = inc - ex;
+    }
+    document.getElementById('t-hero-k').textContent = dir === 'ex' ? '税込合計' : '税抜金額（逆算）';
+    document.getElementById('t-hero-v').textContent = money(dir === 'ex' ? inc : ex);
+    setRow(1, '税抜金額', money(ex));
+    setRow(2, '消費税', money(tax));
+    setRow(3, '税率', pct(rate * 100));
+  } else if (taxMode === 'gensen') {
+    let tax;
+    if (amt <= 1000000) {
+      tax = Math.round(amt * 0.1021);
+    } else {
+      tax = Math.round(1000000 * 0.1021 + (amt - 1000000) * 0.2042);
+    }
+    document.getElementById('t-hero-k').textContent = '源泉徴収税額';
+    document.getElementById('t-hero-v').textContent = money(tax);
+    setRow(1, '報酬額（税抜）', money(amt));
+    setRow(2, '差し引き後の受取額', money(amt - tax));
+    setRow(3, '実効税率', pct(amt > 0 ? (tax / amt) * 100 : 0));
+  } else {
+    const price = Number(document.getElementById('y-price').value) || 0;
+    const rent = Number(document.getElementById('y-rent').value) || 0;
+    const exp = Number(document.getElementById('y-exp').value) || 0;
+    const annual = rent * 12;
+    const net = annual - exp;
+    const grossPct = price > 0 ? (annual / price) * 100 : 0;
+    const netPct = price > 0 ? (net / price) * 100 : 0;
+    document.getElementById('t-hero-k').textContent = '表面利回り';
+    document.getElementById('t-hero-v').textContent = pct(grossPct);
+    setRow(1, '年間家賃収入', money(annual));
+    setRow(2, '年間経費を引いた額', money(net));
+    setRow(3, '実質利回り', pct(netPct));
+  }
+}
+document.querySelectorAll('#t-mode button').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#t-mode button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    taxMode = b.dataset.mode;
+    const isYield = taxMode === 'yield';
+    const isShouhi = taxMode === 'shouhi';
+    document.getElementById('t-inputs-1').style.display = isYield ? 'none' : 'block';
+    document.getElementById('t-inputs-yield').style.display = isYield ? 'block' : 'none';
+    document.getElementById('t-rate-wrap').style.display = isShouhi ? 'block' : 'none';
+    document.getElementById('t-dir-wrap').style.display = isShouhi ? 'block' : 'none';
+    document.getElementById('t-amt-label').textContent = isShouhi ? '金額（円）' : '報酬額（税抜・円）';
+    calcTax();
+  });
+});
+['t-amt', 't-dir', 't-rate', 'y-price', 'y-rent', 'y-exp'].forEach(id => {
+  document.getElementById(id).addEventListener('input', calcTax);
+});
+calcTax();
+
+</script>
+</body>
+</html>
