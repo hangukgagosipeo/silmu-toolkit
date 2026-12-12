@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>실무·생활 무료 툴킷 | 임대료 연체이자·부가세·3.3%·임대수익률 계산기</title>
 <meta name="description" content="임대료 연체이자 정산, 부가세 역산, 3.3% 원천징수, 임대수익률 계산과 정중한 문자 생성, 이미지 용량 줄이기, 글자수·SMS 바이트 계산을 설치 없이 무료로 쓰는 웹툴킷입니다. 모든 계산은 브라우저 안에서만 처리됩니다.">
-<meta name="keywords" content="임대료 연체이자 계산기, 부가세 역산, 3.3% 계산기, 임대수익률, 이미지 용량 줄이기, 글자수 세기">
+<meta name="keywords" content="임대료 연체이자 계산기, 부가세 역산, 3.3% 계산기, 임대수익률, 이미지 용량 줄이기, 글자수 세기, 연말정산 신용카드 소득공제 계산기">
 <meta name="author" content="hangukgagosipeo">
 <meta name="robots" content="index, follow">
 <meta name="naver-site-verification" content="7d3c1cce9144d9351b5485f480f4392e99f323ab" />
@@ -387,6 +387,65 @@
     font-size: 12px;
     color: var(--muted);
   }
+
+  /* Featured tool */
+  .feature {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    background: var(--accent-soft);
+    background: linear-gradient(140deg, var(--accent-soft), var(--surface));
+    border: 1px solid var(--line);
+    border-color: rgba(14, 107, 78, 0.28);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    text-decoration: none;
+    color: var(--ink);
+    box-shadow: var(--shadow);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .feature:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 26px -16px rgba(20, 46, 38, 0.7);
+  }
+  .feature .f-ico {
+    flex: 0 0 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+  }
+  .feature .f-body { min-width: 0; }
+  .feature .f-k {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  .feature .f-t {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin: 1px 0 2px;
+  }
+  .feature .f-d {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .feature .f-go {
+    margin-left: auto;
+    flex: 0 0 auto;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent);
+  }
 </style>
 </head>
 <body>
@@ -405,6 +464,16 @@
     </div>
     <span class="badge">설치·서버비 0원</span>
   </header>
+
+  <a class="feature" href="tools/year-end-tax/">
+    <span class="f-ico">🎴</span>
+    <span class="f-body">
+      <span class="f-k">2026 연말정산 시즌 신규</span>
+      <span class="f-t" style="display:block;">신용카드·체크카드 소득공제 시뮬레이터</span>
+      <span class="f-d" style="display:block;">총급여 25% 문턱·자녀 수별 한도·12월 맞춤 액션까지 한 번에 계산합니다.</span>
+    </span>
+    <span class="f-go">→</span>
+  </a>
 
   <div class="tabs-wrap">
     <div class="tabs" role="tablist">
