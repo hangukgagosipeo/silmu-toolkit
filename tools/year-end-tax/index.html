@@ -842,6 +842,7 @@
               <span><b id="extra-pct">0%</b> · <span id="extra-txt">0 / 0원</span></span>
             </div>
             <div class="bar"><div class="bar-fill gold" id="bar-extra"></div></div>
+            <div class="bar-meta" id="extra-note"></div>
           </div>
         </div>
 
@@ -1149,10 +1150,10 @@
     $('min-use-hint').textContent = won(r.minUse);
 
     // 히어로
-    $('res-ded').textContent = won(r.totalDed);
+    $('res-ded').innerHTML = Math.round(r.totalDed).toLocaleString('ko-KR') + '<small>원</small>';
     $('res-ded-sub').textContent = r.totalDed > 0
-      ? '공제가능금액 ' + won(r.grossDed) + ' 중 한도 적용'
-      : (r.crossed ? '한도·사용액 기준 공제액이 없습니다' : '아직 25% 문턱을 넘지 못했습니다');
+      ? '기본 ' + won(r.baseDed) + ' + 추가 ' + won(r.extra) + ' · 한도 ' + won(r.basicCap) + ' / ' + won(r.extraCap)
+      : (r.crossed ? '사용액이 한도 안에서 공제액을 만들지 못했습니다' : '아직 25% 문턱을 넘지 못했습니다');
     $('res-save').textContent = (r.save > 0 ? '+' : '') + won(r.save);
     $('res-rate').textContent = '추정 한계세율 ' + (r.rate * 100).toFixed(0) + '% (지방소득세 포함 ' + (r.rate * 110).toFixed(1) + '%) · 추정 과세표준 ' + won(r.estBase);
 
@@ -1172,6 +1173,13 @@
     $('extra-pct').textContent = pctOf(r.extra, r.extraCap).toFixed(0) + '%';
     $('extra-txt').textContent = won(r.extra) + ' / ' + won(r.extraCap);
     $('bar-extra').style.width = pctOf(r.extra, r.extraCap) + '%';
+    if (r.baseDed < r.basicCap) {
+      $('extra-note').textContent = '기본한도를 다 채운 뒤에 더해집니다.';
+    } else if (r.extra < r.extraCap) {
+      $('extra-note').textContent = '전통시장·대중교통·문화비로 ' + won(r.extraCap - r.extra) + ' 더 채울 수 있습니다.';
+    } else {
+      $('extra-note').textContent = '추가한도까지 모두 채웠습니다.';
+    }
 
     // 표
     var rows = [
@@ -1199,9 +1207,9 @@
     $('lg-total').textContent = won(r.totalDed);
 
     // 액션 가이드
-    renderActions(r);
+    renderActions(p, r);
     renderSwitch(p, r);
-    renderPreview(r);
+    renderPreview(p, r);
 
     $('stamp').textContent = r.over70 ? '2026년 귀속 · 7천만 초과' : '2026년 귀속';
   }
@@ -1213,9 +1221,33 @@
     return Math.max(0, Math.round(ms / 86400000)) + 1;
   }
 
-  function renderActions(r) {
+  function cloneParams(p) {
+    return {
+      gross: p.gross, credit: p.credit, check: p.check, market: p.market,
+      transit: p.transit, culture: p.culture, kids: p.kids, rateMode: p.rateMode
+    };
+  }
+
+  /* 특정 항목을 더 썼을 때 목표 공제액에 도달하는 추가 사용액 (이분탐색) */
+  function spendToReach(p, key, target) {
+    if (calc(p).totalDed >= target) return 0;
+    var probe = cloneParams(p);
+    probe[key] = probe[key] + 300000000;
+    if (calc(probe).totalDed < target) return null;
+    var lo = 0, hi = 300000000, mid, test;
+    for (var i = 0; i < 50; i++) {
+      mid = Math.floor((lo + hi) / 2);
+      test = cloneParams(p);
+      test[key] = test[key] + mid;
+      if (calc(test).totalDed >= target) hi = mid; else lo = mid + 1;
+    }
+    return hi;
+  }
+
+  function renderActions(p, r) {
     var list = [];
     var dLeft = daysLeftInYear();
+    var fullCap = r.basicCap + r.extraCap;
 
     if (r.minUse === 0) {
       list.push({ cls: 'warn', ico: '!', t: '총급여를 입력하세요', d: '총급여를 입력하면 25% 문턱과 예상 공제액이 계산됩니다.' });
@@ -1232,14 +1264,14 @@
         d: '문턱을 넘는 순간부터 <b>체크카드·현금영수증 30%</b>가 적용됩니다. 같은 돈이면 신용카드(15%)보다 두 배로 쌓입니다.'
       });
     } else {
-      var basicLeft = Math.max(0, r.basicCap - r.baseDed);
-      if (basicLeft > 0) {
-        var needCheck = Math.ceil(basicLeft / RATE_CHECK);
-        var needCredit = Math.ceil(basicLeft / RATE_CREDIT);
+      // 1) 기본한도
+      if (r.baseDed < r.basicCap) {
+        var needBase = spendToReach(p, 'check', r.basicCap);
+        var baseNeed = needBase == null ? 0 : needBase;
         list.push({
           cls: '', ico: '1',
-          t: '체크·현금으로 ' + won(needCheck) + ' 더 쓰면 기본한도 소진',
-          d: '기본한도가 <b>' + won(basicLeft) + '</b> 남았습니다. 체크카드·현금영수증이면 ' + won(needCheck) + ', 신용카드로는 ' + won(needCredit) + '을 더 써야 같은 공제가 됩니다. 하루 약 <b>' + won(needCheck / dLeft) + '</b>씩.'
+          t: '체크·현금으로 ' + won(baseNeed) + ' 더 쓰면 기본한도 소진',
+          d: '기본한도가 <b>' + won(r.basicCap - r.baseDed) + '</b> 남았습니다. 체크카드·현금영수증(30%)이면 ' + won(baseNeed) + ', 신용카드(15%)로는 ' + won(Math.ceil((r.basicCap - r.baseDed) / RATE_CREDIT)) + '을 더 써야 같은 공제가 됩니다. 하루 약 <b>' + won(baseNeed / dLeft) + '</b>씩.'
         });
       } else {
         list.push({
@@ -1249,23 +1281,26 @@
         });
       }
 
-      var extraLeft = Math.max(0, r.extraCap - r.extra);
-      if (extraLeft > 0) {
-        var needMarket = Math.ceil(extraLeft / RATE_MARKET);
+      // 2) 기본+추가한도 전부
+      if (r.totalDed < fullCap) {
+        var needAll = spendToReach(p, 'market', fullCap);
+        var allNeed = needAll == null ? 0 : needAll;
+        var gain = fullCap - r.totalDed;
         list.push({
           cls: 'gold', ico: '2',
-          t: '전통시장·대중교통으로 ' + won(needMarket) + ' 더 쓰면 추가한도 소진',
-          d: '추가한도가 <b>' + won(extraLeft) + '</b> 남았습니다. 전통시장·대중교통은 40%로 쌓여 ' + won(needMarket) + '이면 한도가 끝납니다(추가 절세 약 <b>' + won(Math.round(extraLeft * r.rate * 1.1)) + '</b>).'
+          t: '전통시장·대중교통으로 ' + won(allNeed) + ' 더 쓰면 한도 전부 소진',
+          d: '기본·추가한도를 합쳐 <b>' + won(gain) + '</b>이 남았습니다. 전통시장·대중교통은 40%로 쌓여 ' + won(allNeed) + '이면 한도가 끝나고, 절세가 약 <b>' + won(Math.round(gain * r.rate * 1.1)) + '</b> 늘어납니다. 기본한도를 아직 못 채웠다면 그 몫까지 함께 채워집니다.'
         });
       } else {
         list.push({
           cls: 'gold', ico: '2',
-          t: '추가한도까지 모두 채웠습니다',
+          t: '기본·추가한도까지 모두 채웠습니다',
           d: '올해 카드 공제는 <b>' + won(r.totalDed) + '</b>으로 최대치입니다. 남은 지출은 내년 문턱(총급여 25%)을 위해 아껴 두는 편이 낫습니다.'
         });
       }
 
-      var over = Math.max(0, r.grossDed - r.basicCap - r.extra);
+      // 3) 한도 초과 사용분
+      var over = Math.max(0, r.grossDed - fullCap);
       if (over > 0) {
         list.push({
           cls: 'warn', ico: '3',
@@ -1298,17 +1333,27 @@
       rateMode: p.rateMode
     });
     var diff = moved.totalDed - r.totalDed;
+    var basicLeft = r.basicCap - r.baseDed;
+    var full = r.totalDed >= r.basicCap + r.extraCap;
+
     $('switch-ded').textContent = (diff > 0 ? '+' : '') + won(diff);
+
     if (amt <= 0) {
       $('switch-txt').textContent = '돌릴 금액을 입력하면 공제가 얼마나 늘어나는지 보여 드립니다.';
     } else if (diff > 0) {
-      $('switch-txt').innerHTML = '신용카드 ' + won(amt) + '을 체크카드로 돌리면 소득공제가 <b>' + won(diff) + '</b> 늘고, 절세액은 약 <b>' + won(Math.round(diff * r.rate * 1.1)) + '</b> 늘어납니다.';
+      var full15 = amt * (RATE_CHECK - RATE_CREDIT);
+      var partial = diff < full15 - 1;
+      $('switch-txt').innerHTML = '신용카드 ' + won(amt) + '을 체크카드로 돌리면 소득공제가 <b>' + won(diff) + '</b> 늘고, 절세액은 약 <b>' + won(Math.round(diff * r.rate * 1.1)) + '</b> 늘어납니다.' +
+        (partial ? ' 옮긴 금액 중 일부는 25% 문턱을 채우는 몫에 먼저 쓰여 이득이 줄었습니다(전액 이득이면 ' + won(full15) + ').' : '');
+    } else if (full) {
+      $('switch-txt').innerHTML = '한도를 모두 채운 상태라 결제수단을 바꿔도 공제액은 그대로입니다.';
     } else {
-      $('switch-txt').innerHTML = '지금은 한도를 이미 채워 추가 공제 효과가 없습니다. 결제수단을 바꿔도 공제액은 그대로입니다.';
+      $('switch-txt').innerHTML = '지금은 <b>신용카드 사용액이 25% 문턱(' + won(r.minUse) + ')을 채우는 몫</b>에 걸쳐 있어, 체크로 옮긴 금액이 문턱을 채우는 데 먼저 쓰여 공제가 늘지 않습니다. 신용카드 사용액이 문턱보다 많아지면 옮긴 금액의 15%p가 그대로 공제로 쌓입니다.' +
+        (basicLeft > 0 ? ' 기본한도는 ' + won(basicLeft) + ' 남아 있으니, <b>새로 쓰는 돈</b>을 체크카드로 하면 30%가 그대로 쌓입니다.' : '');
     }
   }
 
-  function buildSummary(r) {
+  function buildSummary(p, r) {
     var lines = [];
     lines.push('[2026년 귀속 연말정산 · 신용카드 등 소득공제 예상]');
     lines.push('- 총급여: ' + won(r.gross) + ' (최저사용금액 25% = ' + won(r.minUse) + ')');
@@ -1321,22 +1366,29 @@
     lines.push('- 최종 예상 소득공제액: ' + won(r.totalDed));
     lines.push('- 예상 절세액(지방소득세 포함, 한계세율 ' + (r.rate * 100).toFixed(0) + '%): ' + won(r.save));
 
+    var fullCap = r.basicCap + r.extraCap;
     if (r.minUse > 0 && !r.crossed) {
       lines.push('- 12월 액션: ' + won(r.minUse - r.total) + '을 더 쓰면 25% 문턱을 넘고 공제가 시작됩니다.');
     } else if (r.minUse > 0) {
-      var basicLeft = Math.max(0, r.basicCap - r.baseDed);
-      var extraLeft = Math.max(0, r.extraCap - r.extra);
-      if (basicLeft > 0) lines.push('- 12월 액션: 체크·현금영수증으로 ' + won(Math.ceil(basicLeft / RATE_CHECK)) + '을 더 쓰면 기본한도 소진.');
-      if (extraLeft > 0) lines.push('- 12월 액션: 전통시장·대중교통으로 ' + won(Math.ceil(extraLeft / RATE_MARKET)) + '을 더 쓰면 추가한도 소진.');
-      if (basicLeft <= 0 && extraLeft <= 0) lines.push('- 12월 액션: 한도를 모두 채웠습니다. 추가 지출은 공제에 영향이 없습니다.');
+      if (r.baseDed < r.basicCap) {
+        var nb = spendToReach(p, 'check', r.basicCap);
+        lines.push('- 12월 액션: 체크·현금영수증으로 ' + won(nb == null ? 0 : nb) + '을 더 쓰면 기본한도 소진.');
+      }
+      if (r.totalDed < fullCap) {
+        var na = spendToReach(p, 'market', fullCap);
+        lines.push('- 12월 액션: 전통시장·대중교통으로 ' + won(na == null ? 0 : na) + '을 더 쓰면 기본·추가한도 모두 소진(절세 약 ' + won(Math.round((fullCap - r.totalDed) * r.rate * 1.1)) + ' 증가).');
+      } else {
+        lines.push('- 12월 액션: 한도를 모두 채웠습니다. 추가 지출은 공제에 영향이 없습니다.');
+      }
     }
     lines.push('※ 참고용 추정치입니다. 실제 공제·환급액은 국세청 홈택스 연말정산 미리보기로 확인하세요.');
     return lines.join('\n');
   }
 
-  function renderPreview(r) {
-    $('preview').textContent = buildSummary(r);
-    $('preview').setAttribute('data-summary', buildSummary(r));
+  function renderPreview(p, r) {
+    var text = buildSummary(p, r);
+    $('preview').textContent = text;
+    $('preview').setAttribute('data-summary', text);
   }
 
   /* ---------- 이벤트 ---------- */
