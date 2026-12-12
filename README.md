@@ -33,18 +33,20 @@ Netlify(루트 `/`)와 GitHub Pages(`/silmu-toolkit/`) 어디에 올려도 그�
 | 주소 | 기능 |
 | --- | --- |
 | `/tools/year-end-tax/` | 2026년 귀속 연말정산 신용카드·체크카드·현금영수증 소득공제 시뮬레이터 — 25% 문턱, 결제수단·사용처별 공제율, 2026년 자녀 수별 기본한도, 추가한도, 예상 절세액, 12월 맞춤 액션 |
+| `/prompts/` | 실무 AI 프롬프트·문서 템플릿 팩 Vol.1 쇼케이스 — 무료 샘플 3종 인터랙티브 체험(변수 입력 → 프롬프트 완성·복사), 포함 30종 목록, 가격·구매 버튼 자리(판매처 링크는 `prompts/index.html`의 `PURCHASE_LINKS`에 넣으면 바로 판매) |
 
 ## 구성
 
 ```
 index.html            한국어 (루트)
 tools/year-end-tax/index.html  연말정산 카드 소득공제 시뮬레이터 (한국어 단독 페이지)
+prompts/index.html    프롬프트·템플릿 팩 Vol.1 쇼케이스 (샘플 3종 체험)
 en/index.html         English (USD)
 id/index.html         Bahasa Indonesia (IDR)
 ja/index.html         日本語 (JPY)
 zh/index.html         简体中文 (CNY)
 robots.txt            검색엔진 수집 + 사이트맵 위치
-sitemap.xml           5개 언어 URL + 연말정산 도구 URL
+sitemap.xml           5개 언어 URL + 연말정산·프롬프트 쇼케이스 URL
 netlify.toml          Netlify 배포 설정 (publish = ".")
 .nojekyll             GitHub Pages에서 Jekyll 처리 없이 그대로 서빙
 ```
