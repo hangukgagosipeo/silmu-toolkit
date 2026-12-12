@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AI 프롬프트·문서 템플릿 30종 팩 | 계약·미납·고객응대 실무 (무료 3종 체험)</title>
+<meta name="description" content="미납 독촉, 계약서 독소조항 점검, 회의록 정리, 컴플레인 응대, 가격 인상 통보까지 — 실무에서 막히는 30가지 상황을 AI로 10분에 끝내는 프롬프트 30종(한국어 20 + 영어 10)과 문서 템플릿 5종. 샘플 3종을 페이지에서 바로 체험해 보세요.">
+<meta name="keywords" content="AI 프롬프트, 프롬프트 템플릿, 계약서 검토 체크리스트, 미납 독촉 문자, 회의록 템플릿, 고객 응대 스크립트, 챗GPT 업무 활용, 업무 자동화">
+<meta name="author" content="hangukgagosipeo">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://silmu-toolkit.netlify.app/prompts/">
+<link rel="alternate" hreflang="ko" href="https://silmu-toolkit.netlify.app/prompts/">
+<link rel="alternate" hreflang="x-default" href="https://silmu-toolkit.netlify.app/prompts/">
+<meta property="og:title" content="AI 프롬프트·문서 템플릿 30종 팩 — 계약·미납·고객응대 실무">
+<meta property="og:description" content="역할·입력변수·출력형식·실제 예시까지 갖춘 실무 프롬프트 30종. 샘플 3종 무료 체험, 문서 템플릿 5종 포함.">
+<meta property="og:type" content="product">
+<meta property="og:url" content="https://silmu-toolkit.netlify.app/prompts/">
+<meta property="og:site_name" content="실무·생활 무료 툴킷">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI 프롬프트·문서 템플릿 30종 팩">
+<meta name="twitter:description" content="미납 독촉·계약 검토·회의록·컴플레인 응대를 AI로 10분에. 샘플 3종 무료 체험.">
+<meta name="theme-color" content="#0E6B4E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Product",
+      "name": "실무 AI 프롬프트 & 문서 템플릿 마스터 팩 Vol.1",
+      "description": "비즈니스·계약·임대·고객응대 실무 AI 프롬프트 30종(한국어 20 + 영어 10)과 문서 템플릿 5종. 역할·입력변수·출력형식·실제 예시 포함.",
+      "brand": { "@type": "Brand", "name": "실무·생활 무료 툴킷" },
+      "category": "Business",
+      "offers": [
+        { "@type": "Offer", "price": "9900", "priceCurrency": "KRW", "availability": "https://schema.org/PreOrder" },
+        { "@type": "Offer", "price": "9", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "프롬프트를 몰라도 쓸 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 대괄호로 표시된 부분만 내 상황으로 바꿔 붙여 넣으면 됩니다. 프롬프트마다 출력 형식과 실제 예시 출력이 함께 들어 있어 결과가 어떻게 나오는지 미리 알 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 AI에서 쓸 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "ChatGPT, Claude, Gemini, Microsoft Copilot 등 문장으로 지시할 수 있는 AI면 모두 사용할 수 있습니다. 별도 프로그램이나 API 키는 필요하지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "한국어와 영어가 모두 들어 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "한국어 프롬프트 20종과 영문 프롬프트 10종, 그리고 복사해 쓰는 문서 템플릿 5종이 포함됩니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --bg: #F6F4EF;
+    --surface: #FFFFFF;
+    --surface-2: #EFECE4;
+    --ink: #17191C;
+    --muted: #646870;
+    --line: #E2DED4;
+    --accent: #0E6B4E;
+    --accent-soft: #E5F3EE;
+    --accent-ink: #FFFFFF;
+    --warn: #B85D19;
+    --warn-soft: #FDF1E6;
+    --shadow: 0 1px 3px rgba(20, 24, 28, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121417;
+      --surface: #1B1E23;
+      --surface-2: #242830;
+      --ink: #F2F4F7;
+      --muted: #9BA1AB;
+      --line: #2C313A;
+      --accent: #2CC896;
+      --accent-soft: #132F26;
+      --accent-ink: #0B1914;
+      --warn: #F29D52;
+      --warn-soft: #2E2115;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55;
+  }
+  body { padding: 14px 16px calc(30px + env(safe-area-inset-bottom)); }
+  .wrap { max-width: 960px; margin: 0 auto; }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 7px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .back:hover { color: var(--accent); border-color: var(--accent); }
+  .topbar .tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid rgba(14, 107, 78, 0.24);
+    padding: 6px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  header.hero {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px 18px 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .kicker {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 5px 0 6px;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.3;
+  }
+  h1 .num { color: var(--accent); }
+  .lede {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .pains {
+    display: grid;
+    gap: 6px;
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+  }
+  .pains li {
+    font-size: 13.5px;
+    color: var(--ink);
+    padding-left: 18px;
+    position: relative;
+  }
+  .pains li::before {
+    content: "·";
+    position: absolute;
+    left: 6px;
+    color: var(--accent);
+    font-weight: 800;
+  }
+  .price-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .price {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .price small { font-size: 13px; font-weight: 600; color: var(--muted); margin-left: 4px; }
+  .price-sub { font-size: 12.5px; color: var(--muted); }
+  .hero-cta { display: flex; gap: 8px; margin-left: auto; }
+  .btn {
+    border: 0;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 11px 16px;
+    border-radius: 11px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn.secondary {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+  .btn.small { font-size: 13px; padding: 9px 13px; }
+  .btn.block { width: 100%; }
+
+  h2.section {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 22px 0 4px;
+  }
+  p.section-sub {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  /* 목록 */
+  .cols { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 760px) { .cols { grid-template-columns: 1fr 1fr; } }
+  .list-card h3 {
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .list-card h3 span {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 8px;
+    border-radius: 999px;
+    margin-left: 6px;
+  }
+  ol.items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: it;
+  }
+  ol.items li {
+    counter-increment: it;
+    display: flex;
+    gap: 9px;
+    font-size: 13px;
+    padding: 5px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  ol.items li:last-child { border-bottom: 0; }
+  ol.items li::before {
+    content: counter(it);
+    flex: 0 0 20px;
+    height: 20px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 10.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  ol.items li b { font-weight: 700; }
+  ol.items li em {
+    font-style: normal;
+    color: var(--muted);
+    font-size: 12px;
+    display: block;
+  }
+
+  /* 샘플 체험 */
+  .tabs {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-bottom: 10px;
+    padding-bottom: 2px;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 13px;
+    border-radius: 11px;
+    cursor: pointer;
+  }
+  .tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  #sample { scroll-margin-top: 12px; }
+  .sample-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 800px) {
+    .sample-grid { grid-template-columns: 0.95fr 1.05fr; align-items: start; }
+  }
+  .field { margin-bottom: 10px; }
+  .field:last-child { margin-bottom: 0; }
+  label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  input[type="text"] {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    padding: 9px 11px;
+    border-radius: 9px;
+    outline: none;
+  }
+  input[type="text"]:focus { border-color: var(--accent); }
+  .sample-desc {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .preview-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 340px;
+    overflow-y: auto;
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    color: var(--ink);
+  }
+  .preview-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .preview-head .t { font-size: 12.5px; font-weight: 800; }
+  .preview-head .len { font-size: 11px; color: var(--muted); }
+
+  /* 가격 */
+  .price-card {
+    background: linear-gradient(140deg, var(--accent-soft), var(--surface));
+    border: 1px solid rgba(14, 107, 78, 0.28);
+  }
+  .price-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 12px 0;
+  }
+  @media (max-width: 420px) { .price-options { grid-template-columns: 1fr; } }
+  .price-opt {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .price-opt .k { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .price-opt .v {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 2px 0 6px;
+  }
+  .price-opt .d { font-size: 12px; color: var(--muted); }
+  .checklist { margin: 0; padding: 0; list-style: none; }
+  .checklist li {
+    font-size: 13px;
+    padding: 5px 0 5px 22px;
+    position: relative;
+  }
+  .checklist li::before {
+    content: "✓";
+    position: absolute;
+    left: 2px;
+    top: 5px;
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 12px;
+  }
+  .note {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin: 10px 0 0;
+  }
+
+  details {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 11px 14px;
+    margin-bottom: 8px;
+  }
+  details summary {
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after {
+    content: "+";
+    float: right;
+    color: var(--accent);
+    font-weight: 800;
+  }
+  details[open] summary::after { content: "−"; }
+  details p {
+    margin: 8px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  footer {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    justify-content: space-between;
+  }
+  footer a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(18px);
+    background: var(--ink);
+    color: var(--surface);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 99;
+    max-width: 88vw;
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="back" href="../">← 실무·생활 무료 툴킷</a>
+    <span class="tag">한국어 20 + 영어 10 + 템플릿 5</span>
+  </div>
+
+  <header class="hero">
+    <div class="kicker">AI Prompt &amp; Template Pack · Vol.1</div>
+    <h1>실무 AI 프롬프트 &amp; 문서 템플릿<br><span class="num">30종</span> 마스터 팩</h1>
+    <p class="lede">메일 한 통에 30분씩 쓰는 일 — 미납 독촉, 계약서 검토, 회의록 정리, 컴플레인 응대, 가격 인상 통보까지. 상황에 맞는 프롬프트를 복사해 붙여 넣으면 <b>10분 안에 초안</b>이 나옵니다.</p>
+    <ul class="pains">
+      <li>“뭐라고 써야 하지”에서 막히는 실무 문서 30가지 상황</li>
+      <li>역할 · 입력변수 · 출력형식 · <b>실제 예시 출력</b>까지 들어 있는 프롬프트</li>
+      <li>법률·세무 단정 없이, 확인이 필요한 부분은 표시해 주는 안전한 설계</li>
+    </ul>
+    <div class="price-row">
+      <div>
+        <div class="price">9,900원<small>/ 글로벌 $9</small></div>
+        <div class="price-sub">1회 구매 · 평생 사용 · 업데이트 무료</div>
+      </div>
+      <div class="hero-cta">
+        <a class="btn small secondary" href="#sample">무료 샘플 3종 체험</a>
+        <button class="btn small" id="cta-buy" type="button">구매하기</button>
+      </div>
+    </div>
+  </header>
+
+  <h2 class="section">무료 샘플 3종 — 지금 바로 체험</h2>
+  <p class="section-sub">값을 입력하면 프롬프트가 완성됩니다. 복사해서 ChatGPT·Claude·Gemini에 그대로 붙여 넣어 보세요.</p>
+
+  <div id="sample">
+    <div class="tabs" id="sample-tabs" role="tablist"></div>
+    <div class="sample-grid">
+      <div class="card">
+        <p class="sample-desc" id="sample-desc"></p>
+        <div id="sample-fields"></div>
+      </div>
+      <div class="card">
+        <div class="preview-head">
+          <span class="t">완성된 프롬프트</span>
+          <span class="len" id="sample-len">0자</span>
+        </div>
+        <div class="preview-box" id="sample-out"></div>
+        <button class="btn block" id="sample-copy" type="button">📋 이 프롬프트 복사</button>
+        <p class="note">복사가 안 되면 위 문장을 길게 눌러 전체 선택 후 복사하세요.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section">팩에 들어 있는 30종</h2>
+  <p class="section-sub">각 프롬프트마다 이럴 때 쓰는지, 무엇을 넣는지, 결과가 어떻게 나오는지가 함께 들어 있습니다.</p>
+  <div class="cols">
+    <div class="card list-card">
+      <h3>한국어 20종<span>prompts-ko.md</span></h3>
+      <ol class="items">
+        <li><span><b>미납 대금·임대료 3단계 독촉</b><em>정중한 확인 → 기한 통보 → 최종 통보</em></span></li>
+        <li><span><b>임대료 인상·갱신 협상 메일</b><em>시세 근거 + A/B 두 가지 안 제시</em></span></li>
+        <li><span><b>계약서 독소조항·리스크 점검</b><em>조항별 위험도·수정 문구·협상 순서</em></span></li>
+        <li><span><b>계약 조항 쉬운 말 해설</b><em>중학생도 이해하는 말 + 물어볼 질문</em></span></li>
+        <li><span><b>회의록 → 액션아이템</b><em>결정·담당·기한·완료 기준으로 분해</em></span></li>
+        <li><span><b>컴플레인 방어 응대</b><em>감정은 낮추고 책임 범위는 명확히</em></span></li>
+        <li><span><b>지연·실수 사과 및 재발방지</b><em>변명 없는 사과 + 절차 개선</em></span></li>
+        <li><span><b>보고서·제안서 1페이지 요약</b><em>600자 안에 결론·숫자·요청</em></span></li>
+        <li><span><b>견적·단가 협상 전략</b><em>양보 3단계와 실제 대사</em></span></li>
+        <li><span><b>가격 인상 통보 메일</b><em>이탈 줄이는 2개 옵션 설계</em></span></li>
+        <li><span><b>정중한 거절·불가 통보</b><em>관계 유지하며 “안 됩니다”</em></span></li>
+        <li><span><b>업무 지시·위임 메시지</b><em>완료 기준·권한·보고 시점</em></span></li>
+        <li><span><b>클레임 원인분석(5Why)</b><em>사람 탓 아닌 구조 개선안</em></span></li>
+        <li><span><b>채용 면접 질문지·평가표</b><em>역량별 신호와 가중치 점수</em></span></li>
+        <li><span><b>세금계산서·정산 확인 메일</b><em>금액 차이를 감정 없이 정리</em></span></li>
+        <li><span><b>신사업 아이디어 검증</b><em>가설·판정 기준·중단 기준</em></span></li>
+        <li><span><b>임대차 만기 안내·갱신 제안</b><em>조건 비교표 + 퇴거 대응</em></span></li>
+        <li><span><b>사업 홍보 글 3버전</b><em>블로그·SNS·문자 동시에</em></span></li>
+        <li><span><b>상사 보고용 문제-원인-대안</b><em>30초 구두 보고까지</em></span></li>
+        <li><span><b>문서 톤 변환·예절 교정</b><em>정중·표준·단호 3버전</em></span></li>
+      </ol>
+    </div>
+    <div class="card list-card">
+      <h3>영어 10종<span>prompts-en.md</span></h3>
+      <ol class="items">
+        <li><span><b>Overdue invoice follow-up</b><em>3-stage sequence with late-fee wording</em></span></li>
+        <li><span><b>Contract clause risk review</b><em>rated clause table + redline sentences</em></span></li>
+        <li><span><b>Meeting notes → action items</b><em>owner, due date, definition of done</em></span></li>
+        <li><span><b>Client complaint de-escalation</b><em>acknowledge, hold the line, offer two options</em></span></li>
+        <li><span><b>One-page executive summary</b><em>bottom line first, numbers only</em></span></li>
+        <li><span><b>Scope creep pushback</b><em>absorb / add-on / phase options with cost</em></span></li>
+        <li><span><b>Price increase announcement</b><em>60-day notice + prepay option</em></span></li>
+        <li><span><b>Proposal / pitch outline</b><em>decision-maker specific structure</em></span></li>
+        <li><span><b>Apology and remediation email</b><em>facts, fix, one small remedy</em></span></li>
+        <li><span><b>Negotiation preparation brief</b><em>concession table + walk-away lines</em></span></li>
+      </ol>
+    </div>
+  </div>
+
+  <h2 class="section">문서 템플릿 5종</h2>
+  <p class="section-sub">노션·워드·엑셀에 복사해 바로 쓰는 서식입니다.</p>
+  <div class="card">
+    <ul class="checklist">
+      <li><b>표준 계약 검토 체크리스트</b> — 필수 확인 12항목 + 수정 요청 메일 문구</li>
+      <li><b>월간 정산표 구조</b> — 표준 14컬럼, 검산 규칙 4가지, 월 마감 5단계</li>
+      <li><b>회의록 템플릿</b> — 결정·액션·보류·공유 요약까지 한 페이지</li>
+      <li><b>미납 독촉 문자 3단계</b> — 변수만 바꿔 쓰는 문자 원문</li>
+      <li><b>고객 응대 기록부(CS 로그)</b> — 요구·사실·과실·대안을 분리 기록</li>
+    </ul>
+  </div>
+
+  <h2 class="section">가격과 구성</h2>
+  <div class="card price-card">
+    <div class="price-options">
+      <div class="price-opt">
+        <div class="k">국내 (원화 결제)</div>
+        <div class="v">9,900원</div>
+        <div class="d">한국어 20종 + 영어 10종 + 템플릿 5종</div>
+      </div>
+      <div class="price-opt">
+        <div class="k">Global (USD)</div>
+        <div class="v">$9</div>
+        <div class="d">All 30 prompts + 5 templates</div>
+      </div>
+    </div>
+    <ul class="checklist">
+      <li>프롬프트 본문 + 출력 형식 + <b>실제 예시 출력</b> (결과를 미리 보고 구매)</li>
+      <li>프롬프트마다 “이 결과가 마음에 안 들 때” 쓰는 보정 문장</li>
+      <li>ChatGPT · Claude · Gemini · Copilot 적용 팁</li>
+      <li>구매처 등록용 상품 소개 문구(국내·글로벌) 포함</li>
+      <li>업데이트 무료 — 다음 판이 나오면 같은 링크에서 받습니다</li>
+    </ul>
+    <div class="hero-cta" style="margin:14px 0 0;">
+      <button class="btn block" id="cta-buy-2" type="button">구매하기 (9,900원 / $9)</button>
+    </div>
+    <p class="note" id="buy-note">판매처 연결을 준비하고 있습니다. 연결되면 이 버튼에서 바로 결제할 수 있습니다.</p>
+  </div>
+
+  <h2 class="section">자주 묻는 질문</h2>
+  <details>
+    <summary>프롬프트를 몰라도 쓸 수 있나요?</summary>
+    <p>네. 대괄호로 표시된 부분만 내 상황으로 바꿔 붙여 넣으면 됩니다. 프롬프트마다 출력 형식과 실제 예시 출력이 함께 들어 있어 결과가 어떻게 나오는지 먼저 확인할 수 있습니다.</p>
+  </details>
+  <details>
+    <summary>어떤 AI에서 쓸 수 있나요?</summary>
+    <p>ChatGPT, Claude, Gemini, Microsoft Copilot 등 문장으로 지시할 수 있는 AI면 모두 됩니다. 별도 프로그램이나 API 키는 필요하지 않습니다. 계약서·회의록처럼 긴 문서는 Claude에 붙여 넣을 때 가장 잘 정리됩니다.</p>
+  </details>
+  <details>
+    <summary>한국어와 영어가 모두 들어 있나요?</summary>
+    <p>한국어 프롬프트 20종, 영문 프롬프트 10종, 문서 템플릿 5종이 포함됩니다. 해외 클라이언트 응대나 글로벌 판매용으로 영문 세트를 함께 넣었습니다.</p>
+  </details>
+  <details>
+    <summary>법률 검토를 대신해 주나요?</summary>
+    <p>아니요. 프롬프트는 1차 점검과 초안 작성을 돕는 도구입니다. 금액이 크거나 분쟁 가능성이 있는 계약은 반드시 변호사 등 전문가의 검토를 받으세요. 프롬프트도 그렇게 안내하도록 설계되어 있습니다.</p>
+  </details>
+  <details>
+    <summary>환불과 사용 범위는 어떻게 되나요?</summary>
+    <p>디지털 파일 특성상 다운로드 후에는 환불이 어렵습니다. 대신 구매 전에 이 페이지의 샘플 3종으로 결과물 수준을 확인하실 수 있습니다. 사용 범위는 구매자 본인과 그 사업장 내 사용이며, 재판매·재배포는 허용되지 않습니다.</p>
+  </details>
+
+  <footer>
+    <span>© 2026 실무·생활 무료 툴킷 · 디지털 상품 Vol.1</span>
+    <span><a href="../">홈</a> · <a href="../tools/year-end-tax/">연말정산 계산기</a></span>
+  </footer>
+</div>
+
+<div class="toast" id="toast">복사되었습니다</div>
+
+<script>
+  /* 판매처 링크: 비어 있으면 "준비 중" 안내만 뜹니다.
+     Gumroad / 크몽 상품 링크가 나오면 아래 두 줄에 주소만 넣으면 바로 판매됩니다. */
+  var PURCHASE_LINKS = {
+    gumroad: "",
+    kmong: ""
+  };
+
+  var toastTimer = null;
+  function toast(msg) {
+    var el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) { clearTimeout(toastTimer); }
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+  }
+
+  function copyText(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (ok) {
+      toast('프롬프트를 복사했습니다. AI에 붙여 넣으세요.');
+      return;
+    }
+    var box = document.getElementById('sample-out');
+    var range = document.createRange();
+    range.selectNodeContents(box);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    toast('선택되었습니다. 길게 눌러 복사하세요.');
+  }
+
+  function buy() {
+    var url = PURCHASE_LINKS.gumroad || PURCHASE_LINKS.kmong;
+    if (url) { window.open(url, '_blank', 'noopener'); return; }
+    toast('판매처 연결 준비 중입니다. 곧 이 버튼에서 바로 결제할 수 있어요.');
+  }
+
+  var SAMPLES = [
+    {
+      id: 'dun',
+      name: '① 미납 독촉',
+      desc: '입금일이 지났을 때 쓰는 2단계 문자입니다. 금액·기한만 넣으면 바로 보낼 수 있는 문장이 나옵니다.',
+      fields: [
+        { key: 'to', label: '상대방', value: '○○호 사장님' },
+        { key: 'amt', label: '미납 금액', value: '3,850,000원' },
+        { key: 'due', label: '납부 기한', value: '12월 31일' },
+        { key: 'acc', label: '입금 계좌', value: '○○은행 000-000-000000' }
+      ],
+      build: function (v) {
+        return '너는 15년 차 채권 관리 실무자다. 아래 정보로 미납 안내 문자를 2단계로 작성한다.\n\n'
+          + '[상대] ' + v.to + '\n'
+          + '[미납 금액] ' + v.amt + '\n'
+          + '[납부 기한] ' + v.due + '\n'
+          + '[입금 계좌] ' + v.acc + '\n\n'
+          + '규칙:\n'
+          + '1. 1단계는 사실 확인 중심으로 정중하게, 2단계는 기한과 불이익을 분명히 적는다.\n'
+          + '2. 금액·기한·계약 근거를 반드시 넣고, 비난·추측·감정 표현은 넣지 않는다.\n'
+          + '3. 각 단계는 300자 이내, 줄바꿈으로 읽기 쉽게.\n'
+          + '4. 법적 절차는 "예정"으로만 쓰고 단정하지 않는다.\n\n'
+          + '출력: 2단계 표(보내는 시점 / 문자 본문 / 목적) + 이 상황에서 남겨야 할 증빙 3가지.';
+      }
+    },
+    {
+      id: 'meet',
+      name: '② 회의록 정리',
+      desc: '회의 메모를 결정·담당·기한이 있는 액션아이템으로 바꿉니다. 회의 직후 5분이면 끝납니다.',
+      fields: [
+        { key: 'title', label: '회의 이름', value: '신규 거래처 첫 미팅' },
+        { key: 'who', label: '참석자', value: '대표, 영업, 운영, 회계' },
+        { key: 'notes', label: '회의 메모(간단히)', value: '12월 시범 공급 1회 진행, 단가 5% 할인, 계약서는 표준 양식에 특약 2건만 수정. 물류비는 상대 견적 확인 후 결정.' }
+      ],
+      build: function (v) {
+        return '너는 프로젝트 관리(PM) 실무자다. 아래 회의 내용을 실행 가능한 액션아이템으로 바꾼다.\n\n'
+          + '[회의] ' + v.title + '\n'
+          + '[참석자] ' + v.who + '\n'
+          + '[회의 내용] ' + v.notes + '\n\n'
+          + '규칙:\n'
+          + '1. 실제로 나온 내용만 액션으로 만든다. 없는 일을 만들지 않는다.\n'
+          + '2. "결정된 것"과 "논의만 된 것"을 구분하고, 결정되지 않은 것은 보류로 보낸다.\n'
+          + '3. 액션은 동사로 시작하고 담당·기한·완료 기준을 붙인다. 담당이 없으면 "미지정"으로 표시한다.\n'
+          + '4. 기한이 없으면 합리적 기한을 제안하되 "(제안)"으로 표시한다.\n\n'
+          + '출력: [결정사항] / [액션아이템 표] / [보류·확인 필요] / [공유용 5줄 요약]';
+      }
+    },
+    {
+      id: 'contract',
+      name: '③ 계약서 점검',
+      desc: '서명 전 계약서에서 위험한 조항만 골라 위험도와 수정 문구를 제시합니다. 변호사 검토 전 1차 점검용입니다.',
+      fields: [
+        { key: 'pos', label: '내 위치', value: '을(용역을 수행하고 대금을 받는 쪽)' },
+        { key: 'type', label: '계약 유형', value: '용역계약' },
+        { key: 'clause', label: '검토할 조항(일부)', value: '제7조 을은 귀책 여부와 무관하게 발생한 모든 손해를 배상한다. 제12조 갑의 검수 완료 후 대금을 지급한다.' }
+      ],
+      build: function (v) {
+        return '너는 중소기업 계약 검토를 주로 하는 실무 법무 담당자다. 아래 계약 조항을 1차 점검한다.\n\n'
+          + '[내 위치] ' + v.pos + '\n'
+          + '[계약 유형] ' + v.type + '\n'
+          + '[조항]\n' + v.clause + '\n\n'
+          + '규칙:\n'
+          + '1. 조항 번호를 그대로 인용하고, 없는 조항을 만들어내지 않는다.\n'
+          + '2. 위험도를 상/중/저로 나누고 "발생 가능한 상황 → 금전적 결과"로 설명한다.\n'
+          + '3. 일방 해지권, 무한 책임, 검수·지급 조건, 위약금, 자동갱신, 분쟁 관할을 반드시 확인한다.\n'
+          + '4. 법령 위반 가능성은 "확인 필요(전문가 검토)"로 표시하고 단정하지 않는다.\n'
+          + '5. 조항별 수정 제안 문구를 1개씩, 계약서에 그대로 넣을 수 있는 문장으로 쓴다.\n\n'
+          + '출력: [서명 전 반드시 고칠 3개] / [조항별 표: 조항·위험도·문제·수정 문구] / [누락 리스크] / [협상 순서]';
+      }
+    }
+  ];
+
+  var current = 0;
+  var inputs = {};
+
+  function renderTabs() {
+    var box = document.getElementById('sample-tabs');
+    box.innerHTML = '';
+    for (var i = 0; i < SAMPLES.length; i++) {
+      var b = document.createElement('button');
+      b.className = 'tab' + (i === current ? ' active' : '');
+      b.type = 'button';
+      b.textContent = SAMPLES[i].name;
+      b.setAttribute('data-idx', String(i));
+      b.addEventListener('click', onTabClick);
+      box.appendChild(b);
+    }
+  }
+
+  function onTabClick(e) {
+    var idx = Number(e.currentTarget.getAttribute('data-idx'));
+    current = idx;
+    var tabs = document.querySelectorAll('#sample-tabs .tab');
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].className = 'tab' + (i === idx ? ' active' : '');
+    }
+    renderSample();
+  }
+
+  function renderSample() {
+    var s = SAMPLES[current];
+    document.getElementById('sample-desc').textContent = s.desc;
+    var box = document.getElementById('sample-fields');
+    box.innerHTML = '';
+    inputs = {};
+    for (var i = 0; i < s.fields.length; i++) {
+      var f = s.fields[i];
+      var wrap = document.createElement('div');
+      wrap.className = 'field';
+      var lb = document.createElement('label');
+      lb.setAttribute('for', 'f-' + s.id + '-' + f.key);
+      lb.textContent = f.label;
+      var inp = document.createElement('input');
+      inp.type = 'text';
+      inp.id = 'f-' + s.id + '-' + f.key;
+      inp.value = f.value;
+      inp.setAttribute('data-key', f.key);
+      inp.addEventListener('input', updatePreview);
+      wrap.appendChild(lb);
+      wrap.appendChild(inp);
+      box.appendChild(wrap);
+      inputs[f.key] = inp;
+    }
+    updatePreview();
+  }
+
+  function gather() {
+    var v = {};
+    var s = SAMPLES[current];
+    for (var i = 0; i < s.fields.length; i++) {
+      var key = s.fields[i].key;
+      var raw = inputs[key] ? inputs[key].value : '';
+      v[key] = raw ? raw : SAMPLES[current].fields[i].value;
+    }
+    return v;
+  }
+
+  function updatePreview() {
+    var s = SAMPLES[current];
+    var text = s.build(gather());
+    document.getElementById('sample-out').textContent = text;
+    document.getElementById('sample-len').textContent = text.length + '자';
+  }
+
+  document.getElementById('sample-copy').addEventListener('click', function () {
+    copyText(document.getElementById('sample-out').textContent);
+  });
+  document.getElementById('cta-buy').addEventListener('click', buy);
+  document.getElementById('cta-buy-2').addEventListener('click', buy);
+
+  renderTabs();
+  renderSample();
+</script>
+</body>
+</html>
