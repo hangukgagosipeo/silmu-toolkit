@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>실무·생활 무료 툴킷 | 임대료 연체이자·부가세·3.3%·임대수익률 계산기</title>
+<meta name="description" content="임대료 연체이자 정산, 부가세 역산, 3.3% 원천징수, 임대수익률 계산과 정중한 문자 생성, 이미지 용량 줄이기, 글자수·SMS 바이트 계산을 설치 없이 무료로 쓰는 웹툴킷입니다. 모든 계산은 브라우저 안에서만 처리됩니다.">
+<meta name="keywords" content="임대료 연체이자 계산기, 부가세 역산, 3.3% 계산기, 임대수익률, 이미지 용량 줄이기, 글자수 세기">
+<meta name="author" content="hangukgagosipeo">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hangukgagosipeo.github.io/silmu-toolkit/">
+<meta property="og:title" content="실무·생활 무료 툴킷 | 임대료 연체이자·부가세·3.3%·임대수익률 계산기">
+<meta property="og:description" content="임대 정산·연체이자, 정중한 문자 생성, 부가세·3.3%·임대수익률 계산, 이미지 압축·글자수 계산까지 설치 없이 무료로. 서버 전송 없이 브라우저에서만 처리됩니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hangukgagosipeo.github.io/silmu-toolkit/">
+<meta property="og:site_name" content="실무·생활 무료 툴킷">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="실무·생활 무료 툴킷">
+<meta name="twitter:description" content="임대 정산·연체이자, 부가세·3.3%·임대수익률 계산, 정중한 문자 생성, 이미지 압축·글자수 계산을 설치 없이 무료로.">
+<meta name="theme-color" content="#0E6B4E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "실무·생활 무료 툴킷",
+  "url": "https://hangukgagosipeo.github.io/silmu-toolkit/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "임대료 연체이자 정산, 부가세 역산, 3.3% 원천징수, 임대수익률, 이미지 용량 줄이기, 글자수·SMS 바이트 계산을 제공하는 무료 웹툴킷."
+}
+</script>
+<style>
+  :root {
+    --bg: #F6F4EF;
+    --surface: #FFFFFF;
+    --surface-2: #EFECE4;
+    --ink: #17191C;
+    --muted: #646870;
+    --line: #E2DED4;
+    --accent: #0E6B4E;
+    --accent-soft: #E5F3EE;
+    --accent-ink: #FFFFFF;
+    --warn: #B85D19;
+    --warn-soft: #FDF1E6;
+    --shadow: 0 1px 3px rgba(20, 24, 28, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121417;
+      --surface: #1B1E23;
+      --surface-2: #242830;
+      --ink: #F2F4F7;
+      --muted: #9BA1AB;
+      --line: #2C313A;
+      --accent: #2CC896;
+      --accent-soft: #132F26;
+      --accent-ink: #0B1914;
+      --warn: #F29D52;
+      --warn-soft: #2E2115;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+  }
+  body {
+    padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 2px 14px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 14px;
+  }
+  .brand-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 2px 0 0;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--surface-2);
+    padding: 5px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Navigation Tabs */
+  .tabs-wrap {
+    min-width: 0;
+    margin-bottom: 14px;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  /* Layout */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 760px) {
+    .grid.two {
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: start;
+    }
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .sub {
+    margin: 0 0 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Form controls */
+  .field { margin-bottom: 12px; }
+  .field:last-child { margin-bottom: 0; }
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  input[type="text"],
+  input[type="number"],
+  select,
+  textarea {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+  }
+  textarea {
+    resize: vertical;
+    min-height: 150px;
+    line-height: 1.55;
+  }
+  .seg {
+    display: flex;
+    background: var(--surface-2);
+    padding: 3px;
+    border-radius: 10px;
+    gap: 3px;
+  }
+  .seg button {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 6px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .seg button.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+
+  /* Result Ledger */
+  .hero-num {
+    background: var(--accent-soft);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .hero-num .k {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .hero-num .v {
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+  }
+  .kv {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 14px;
+  }
+  .kv:last-child { border-bottom: 0; }
+  .kv .k { color: var(--muted); }
+  .kv .v {
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .btn {
+    width: 100%;
+    border: 0;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 11px 14px;
+    border-radius: 11px;
+    cursor: pointer;
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+  }
+  .btn.secondary {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+  .btn.warn {
+    background: var(--warn-soft);
+    color: var(--warn);
+  }
+
+  .preview-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 14px;
+    white-space: pre-wrap;
+    line-height: 1.6;
+  }
+
+  .ad-slot {
+    margin-top: 16px;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--surface);
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: var(--surface);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 99;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .img-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="brand-kicker">ZERO-SERVER WEB TOOLKIT</div>
+      <h1>실무·생활 무료 툴킷</h1>
+    </div>
+    <span class="badge">설치·서버비 0원</span>
+  </header>
+
+  <div class="tabs-wrap">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="rent">🏢 임대 정산·연체</button>
+      <button class="tab" data-tab="msg">✉️ 정중 문자 생성</button>
+      <button class="tab" data-tab="tax">🧾 세금·3.3%·부가세</button>
+      <button class="tab" data-tab="util">🛠️ 이미지·글자수</button>
+    </div>
+  </div>
+
+  <!-- 1. 임대 정산·연체이자 계산기 -->
+  <section id="panel-rent" class="panel active">
+    <div class="grid two">
+      <div class="card">
+        <h2>임대료 · 연체이자 입력</h2>
+        <p class="sub">상가·주택 미납 임대료와 연체이자, 부가세를 한 번에 정산합니다.</p>
+        <div class="field row-2">
+          <div>
+            <label>월 임대료 (원)</label>
+            <input id="r-rent" type="number" value="3500000" step="10000">
+          </div>
+          <div>
+            <label>부가세 (상가 등)</label>
+            <select id="r-vat">
+              <option value="0.1" selected>10% 별도 (상가)</option>
+              <option value="0">면세 / 포함 (주택 등)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field row-2">
+          <div>
+            <label>미납 개월 / 일수(연체일)</label>
+            <input id="r-days" type="number" value="45" min="0">
+          </div>
+          <div>
+            <label>약정 연체이율 (연 %)</label>
+            <input id="r-rate" type="number" value="12" step="0.5">
+          </div>
+        </div>
+        <div class="field">
+          <label>보유 보증금 (원, 공제 확인용)</label>
+          <input id="r-dep" type="number" value="50000000" step="1000000">
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>정산 결과</h2>
+        <div class="hero-num">
+          <div class="k">총 청구 합계 (임대료+부가세+연체이자)</div>
+          <div class="v" id="r-total">0원</div>
+        </div>
+        <div class="kv"><span class="k">월 임대료(공급가액)</span><span class="v" id="r-base">0원</span></div>
+        <div class="kv"><span class="k">부가세 (10%)</span><span class="v" id="r-vat-amt">0원</span></div>
+        <div class="kv"><span class="k">일할 연체이자</span><span class="v" id="r-int">0원</span></div>
+        <div class="kv"><span class="k">보증금 공제 후 잔액</span><span class="v" id="r-rem">0원</span></div>
+        <div class="preview-box" id="r-preview" style="margin-top:12px;"></div>
+        <button class="btn" id="r-copy">📋 정산 내역 전체 선택·복사</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 정중 문자·안내문 생성기 -->
+  <section id="panel-msg" class="panel">
+    <div class="grid two">
+      <div class="card">
+        <h2>상황 선택 및 정보 입력</h2>
+        <p class="sub">분쟁을 줄이고 증빙을 남기는 정중한 안내 문구를 바로 만듭니다.</p>
+        <div class="field">
+          <label>문구 유형</label>
+          <select id="m-type">
+            <option value="confirm">입금 미확인 · 이체확인증 요청</option>
+            <option value="overdue">임대료 미납 · 납부 요청</option>
+            <option value="renew">계약 갱신 · 조건 협의 안내</option>
+            <option value="reply">거래처 · 민원 정중 회신</option>
+          </select>
+        </div>
+        <div class="field row-2">
+          <div>
+            <label>상대방 성함/상호</label>
+            <input id="m-to" type="text" value="임차인">
+          </div>
+          <div>
+            <label>보내는 분</label>
+            <input id="m-from" type="text" value="이주계">
+          </div>
+        </div>
+        <div class="field row-2">
+          <div>
+            <label>금액 (원)</label>
+            <input id="m-amt" type="text" value="3,850,000원">
+          </div>
+          <div>
+            <label>확인·납부 기한</label>
+            <input id="m-due" type="text" value="이번 주 금요일 오후 3시">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>생성된 문자</h2>
+        <div class="preview-box" id="m-out"></div>
+        <button class="btn" id="m-copy">📋 문자 전체 복사</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 세금·3.3%·부가세 계산기 -->
+  <section id="panel-tax" class="panel">
+    <div class="grid two">
+      <div class="card">
+        <h2>계산 종류 선택</h2>
+        <p class="sub">자주 찾는 부가세 역산, 3.3% 원천징수, 임대수익률을 즉시 계산합니다.</p>
+        <div class="field">
+          <div class="seg" id="t-mode">
+            <button class="active" data-mode="vat">부가세 10%</button>
+            <button data-mode="free">3.3% 원천징수</button>
+            <button data-mode="yield">임대수익률</button>
+          </div>
+        </div>
+        <div id="t-inputs-1">
+          <div class="field">
+            <label id="t-amt-label">금액 입력 (원)</label>
+            <input id="t-amt" type="number" value="1000000" step="10000">
+          </div>
+          <div class="field" id="t-dir-wrap">
+            <label>기준 선택</label>
+            <select id="t-dir">
+              <option value="ex">공급가액(세전) 기준 → 합계 계산</option>
+              <option value="in">합계금액(세후/VAT포함) 기준 → 역산</option>
+            </select>
+          </div>
+        </div>
+        <div id="t-inputs-yield" style="display:none;">
+          <div class="field row-2">
+            <div>
+              <label>매수가 / 투자금 (원)</label>
+              <input id="y-price" type="number" value="500000000" step="10000000">
+            </div>
+            <div>
+              <label>보증금 (원)</label>
+              <input id="y-dep" type="number" value="50000000" step="5000000">
+            </div>
+          </div>
+          <div class="field">
+            <label>월 순임대료 (원)</label>
+            <input id="y-rent" type="number" value="2500000" step="100000">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>계산 결과</h2>
+        <div class="hero-num">
+          <div class="k" id="t-hero-k">부가세 포함 합계</div>
+          <div class="v" id="t-hero-v">1,100,000원</div>
+        </div>
+        <div class="kv"><span class="k" id="t-k1">공급가액</span><span class="v" id="t-v1">1,000,000원</span></div>
+        <div class="kv"><span class="k" id="t-k2">부가세 (10%)</span><span class="v" id="t-v2">100,000원</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 이미지 용량 줄이기 · 글자수/바이트 -->
+  <section id="panel-util" class="panel">
+    <div class="grid two">
+      <div class="card">
+        <h2>🖼️ 이미지 용량 줄이기</h2>
+        <p class="sub">서버 전송 없이 브라우저 안에서 바로 JPG로 압축합니다.</p>
+        <div class="field">
+          <label>사진 선택</label>
+          <input id="u-file" type="file" accept="image/*">
+        </div>
+        <div class="field row-2">
+          <div>
+            <label>최대 너비 (px)</label>
+            <select id="u-width">
+              <option value="1920">1920px (고화질)</option>
+              <option value="1280" selected>1280px (문서·웹용)</option>
+              <option value="800">800px (가벼운 전송)</option>
+            </select>
+          </div>
+          <div>
+            <label>압축 품질</label>
+            <select id="u-qual">
+              <option value="0.85">높음 (85%)</option>
+              <option value="0.72" selected>보통 (72%)</option>
+              <option value="0.55">최대 압축 (55%)</option>
+            </select>
+          </div>
+        </div>
+        <div id="u-info" class="img-meta" style="display:none;">
+          <span id="u-orig">원본: -</span>
+          <span id="u-comp">압축 후: -</span>
+        </div>
+        <a id="u-dl" class="btn" style="display:none;" download="compressed.jpg">⬇️ 압축 이미지 저장</a>
+      </div>
+
+      <div class="card">
+        <h2>✍️ 글자수 · SMS 바이트 계산</h2>
+        <p class="sub">문자(90B/2000B) 및 서류 글자수를 즉시 확인합니다.</p>
+        <div class="field">
+          <textarea id="c-text" placeholder="여기에 글이나 문자 내용을 붙여넣으세요..."></textarea>
+        </div>
+        <div class="kv"><span class="k">공백 포함</span><span class="v" id="c-all">0자</span></div>
+        <div class="kv"><span class="k">공백 제외</span><span class="v" id="c-no">0자</span></div>
+        <div class="kv"><span class="k">바이트 (EUC-KR 기준)</span><span class="v" id="c-byte">0 B (SMS 단문)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-slot">
+    📢 웹 배포 시 광고(구글 애드센스 · 카카오 애드핏) 배너가 들어갈 자리 · 서버 유지비 0원
+  </div>
+</div>
+
+<div class="toast" id="toast">복사되었습니다</div>
+
+<script>
+const fmt = (n) => Math.round(n).toLocaleString('ko-KR') + '원';
+const toast = (msg) => {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 1800);
+};
+const copyText = (elId) => {
+  const el = document.getElementById(elId);
+  const ta = document.createElement('textarea');
+  ta.value = el.textContent;
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch {}
+  ta.remove();
+  if (ok) {
+    toast('복사되었습니다 (안 되면 위 문구를 길게 눌러 복사하세요)');
+  } else {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    toast('문구가 선택되었습니다. 길게 눌러 복사하세요');
+  }
+};
+
+// Tabs
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+    try { sessionStorage.setItem('activeTab', btn.dataset.tab); } catch {}
+  });
+});
+
+// 1. Rent Calculator
+function calcRent() {
+  const base = Number(document.getElementById('r-rent').value) || 0;
+  const vatRate = Number(document.getElementById('r-vat').value) || 0;
+  const days = Number(document.getElementById('r-days').value) || 0;
+  const rate = (Number(document.getElementById('r-rate').value) || 0) / 100;
+  const dep = Number(document.getElementById('r-dep').value) || 0;
+
+  const vat = Math.round(base * vatRate);
+  const rentWithVat = base + vat;
+  const interest = Math.round(rentWithVat * rate * (days / 365));
+  const total = rentWithVat + interest;
+  const rem = dep - total;
+
+  document.getElementById('r-base').textContent = fmt(base);
+  document.getElementById('r-vat-amt').textContent = fmt(vat);
+  document.getElementById('r-int').textContent = fmt(interest);
+  document.getElementById('r-total').textContent = fmt(total);
+  document.getElementById('r-rem').textContent = fmt(rem);
+  const preview = `[임대료 정산 안내]\n- 월 임대료: ${fmt(base)}\n- 부가세: ${fmt(vat)}\n- 연체이자(${days}일): ${fmt(interest)}\n- 총 정산 합계: ${fmt(total)}`;
+  document.getElementById('r-preview').textContent = preview;
+  return { base, vat, interest, total, rem, days };
+}
+['r-rent', 'r-vat', 'r-days', 'r-rate', 'r-dep'].forEach(id => {
+  document.getElementById(id).addEventListener('input', calcRent);
+});
+document.getElementById('r-copy').addEventListener('click', () => copyText('r-preview'));
+calcRent();
+
+// 2. Message Generator
+function buildMsg() {
+  const type = document.getElementById('m-type').value;
+  const to = document.getElementById('m-to').value.trim() || '고객';
+  const from = document.getElementById('m-from').value.trim() || '담당자';
+  const amt = document.getElementById('m-amt').value.trim() || '정산 금액';
+  const due = document.getElementById('m-due').value.trim() || '이번 주 내';
+
+  let out = '';
+  if (type === 'confirm') {
+    out = `안녕하세요, ${to}님. ${from}입니다.\n\n말씀하신 ${amt} 입금 내역이 아직 확인되지 않아 연락드립니다.\n어느 계좌로 보내셨는지 기억이 안 나시면, 토스 앱이나 주거래 은행 앱의 '다른 금융(오픈뱅킹)' 메뉴에서 성함이나 금액(${amt})으로 검색하시면 바로 찾으실 수 있습니다.\n\n확인 후 이체확인증(또는 송금 내역 화면)을 ${due}까지 보내주시면 감사하겠습니다.`;
+  } else if (type === 'overdue') {
+    out = `안녕하세요, ${to}님. ${from}입니다.\n\n현재 미납된 ${amt}에 대해 정산 안내드립니다. 원활한 계약 유지를 위해 ${due}까지 지정 계좌로 입금 부탁드리며, 입금 후 회신 주시면 확인 후 세금계산서 등 후속 절차를 진행하겠습니다.`;
+  } else if (type === 'renew') {
+    out = `안녕하세요, ${to}님. ${from}입니다.\n\n다가오는 임대차 계약 만기와 관련해 갱신 조건을 미리 안내드립니다. 변경 또는 유지 조건을 검토하신 뒤 ${due}까지 편하신 시간에 회신 주시면 감사하겠습니다.`;
+  } else {
+    out = `안녕하세요, ${to}님. ${from}입니다.\n\n문의 주신 건 확인하였습니다. 요청하신 사항은 내부 검토 후 ${due}까지 다시 안내드리겠습니다. 감사합니다.`;
+  }
+  document.getElementById('m-out').textContent = out;
+  return out;
+}
+['m-type', 'm-to', 'm-from', 'm-amt', 'm-due'].forEach(id => {
+  document.getElementById(id).addEventListener('input', buildMsg);
+});
+document.getElementById('m-copy').addEventListener('click', () => copyText('m-out'));
+buildMsg();
+
+// 3. Tax / 3.3% / Yield
+let taxMode = 'vat';
+function calcTax() {
+  const amt = Number(document.getElementById('t-amt').value) || 0;
+  const dir = document.getElementById('t-dir').value;
+  if (taxMode === 'vat') {
+    let sup = 0, vat = 0, tot = 0;
+    if (dir === 'ex') { sup = amt; vat = Math.round(amt * 0.1); tot = sup + vat; }
+    else { tot = amt; sup = Math.round(amt / 1.1); vat = tot - sup; }
+    document.getElementById('t-hero-k').textContent = dir === 'ex' ? '부가세 포함 합계' : '공급가액 (역산)';
+    document.getElementById('t-hero-v').textContent = fmt(dir === 'ex' ? tot : sup);
+    document.getElementById('t-k1').textContent = '공급가액';
+    document.getElementById('t-v1').textContent = fmt(sup);
+    document.getElementById('t-k2').textContent = '부가세 (10%)';
+    document.getElementById('t-v2').textContent = fmt(vat);
+  } else if (taxMode === 'free') {
+    let gross = 0, tax = 0, net = 0;
+    if (dir === 'ex') { gross = amt; tax = Math.round(amt * 0.033); net = gross - tax; }
+    else { net = amt; gross = Math.round(amt / 0.967); tax = gross - net; }
+    document.getElementById('t-hero-k').textContent = dir === 'ex' ? '3.3% 공제 후 실수령액' : '세전 계약금액 (역산)';
+    document.getElementById('t-hero-v').textContent = fmt(dir === 'ex' ? net : gross);
+    document.getElementById('t-k1').textContent = '세전 금액';
+    document.getElementById('t-v1').textContent = fmt(gross);
+    document.getElementById('t-k2').textContent = '원천징수 (3.3%)';
+    document.getElementById('t-v2').textContent = fmt(tax);
+  } else {
+    const price = Number(document.getElementById('y-price').value) || 0;
+    const dep = Number(document.getElementById('y-dep').value) || 0;
+    const rent = Number(document.getElementById('y-rent').value) || 0;
+    const netInv = Math.max(price - dep, 1);
+    const annual = rent * 12;
+    const pct = ((annual / netInv) * 100).toFixed(2) + '%';
+    document.getElementById('t-hero-k').textContent = '연 임대수익률 (실투자금 기준)';
+    document.getElementById('t-hero-v').textContent = pct;
+    document.getElementById('t-k1').textContent = '실투자금 (매수가-보증금)';
+    document.getElementById('t-v1').textContent = fmt(netInv);
+    document.getElementById('t-k2').textContent = '연 임대수입 (12개월)';
+    document.getElementById('t-v2').textContent = fmt(annual);
+  }
+}
+document.querySelectorAll('#t-mode button').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#t-mode button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    taxMode = b.dataset.mode;
+    const isYield = taxMode === 'yield';
+    document.getElementById('t-inputs-1').style.display = isYield ? 'none' : 'block';
+    document.getElementById('t-inputs-yield').style.display = isYield ? 'block' : 'none';
+    if (taxMode === 'vat') {
+      document.getElementById('t-dir').options[0].text = '공급가액(세전) 기준 → 합계 계산';
+      document.getElementById('t-dir').options[1].text = '합계금액(VAT포함) 기준 → 역산';
+    } else if (taxMode === 'free') {
+      document.getElementById('t-dir').options[0].text = '세전 금액 기준 → 실수령액 계산';
+      document.getElementById('t-dir').options[1].text = '실수령액(세후) 기준 → 역산';
+    }
+    calcTax();
+  });
+});
+['t-amt', 't-dir', 'y-price', 'y-dep', 'y-rent'].forEach(id => {
+  document.getElementById(id).addEventListener('input', calcTax);
+});
+calcTax();
+
+// 4. Image Compressor & Text Counter
+let lastFile = null;
+function compressImage() {
+  if (!lastFile) return;
+  const maxW = Number(document.getElementById('u-width').value);
+  const qual = Number(document.getElementById('u-qual').value);
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = img.width > maxW ? maxW / img.width : 1;
+      const w = Math.round(img.width * scale);
+      const h = Math.round(img.height * scale);
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const dl = document.getElementById('u-dl');
+        dl.href = url;
+        dl.download = 'compressed_' + (lastFile.name.replace(/\.[^.]+$/, '') || 'image') + '.jpg';
+        dl.style.display = 'inline-flex';
+        document.getElementById('u-info').style.display = 'flex';
+        document.getElementById('u-orig').textContent = '원본: ' + Math.round(lastFile.size / 1024) + 'KB';
+        document.getElementById('u-comp').textContent = '압축: ' + Math.round(blob.size / 1024) + 'KB';
+      }, 'image/jpeg', qual);
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(lastFile);
+}
+document.getElementById('u-file').addEventListener('change', (e) => {
+  lastFile = e.target.files[0];
+  compressImage();
+});
+document.getElementById('u-width').addEventListener('change', compressImage);
+document.getElementById('u-qual').addEventListener('change', compressImage);
+
+document.getElementById('c-text').addEventListener('input', (e) => {
+  const s = e.target.value;
+  const no = s.replace(/\s/g, '');
+  let bytes = 0;
+  for (let i = 0; i < s.length; i++) bytes += s.charCodeAt(i) > 127 ? 2 : 1;
+  document.getElementById('c-all').textContent = s.length + '자';
+  document.getElementById('c-no').textContent = no.length + '자';
+  const kind = bytes <= 90 ? 'SMS 단문' : (bytes <= 2000 ? 'LMS 장문' : '장문 초과');
+  document.getElementById('c-byte').textContent = `${bytes} B (${kind})`;
+});
+</script>
+</body>
+</html>
