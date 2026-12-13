@@ -1415,7 +1415,9 @@
     var p = readParams();
     var r = calc(p);
 
-    $('rate-tag').textContent = '공제율 ' + (r.rate * 110).toFixed(1) + '% (소득세 ' + (r.rate * 100).toFixed(0) + '% + 지방소득세)';
+    $('rate-tag').textContent = r.income <= 0
+      ? '소득 입력 후 공제율 결정'
+      : '공제율 ' + (r.rate * 110).toFixed(1) + '% (소득세 ' + (r.rate * 100).toFixed(0) + '% + 지방소득세)';
 
     // 히어로
     $('res-total').innerHTML = comma(r.appliedTotalCredit) + '<small>원</small>';
