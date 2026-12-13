@@ -1565,31 +1565,41 @@
     // 플래너 노트
     var notes = [];
     if (r.income <= 0) {
-      notes.push({ cls: 'warn', ico: '!', t: '소득을 먼저 입력하세요', d: '총급여(또는 종합소득금액)를 넣으면 공제율과 한도가 계산됩니다.' });
+      notes.push({ cls: 'warn', t: '소득을 먼저 입력하세요', d: '총급여(또는 종합소득금액)를 넣으면 공제율과 한도가 계산됩니다.' });
     }
     if (r.totalRoom > 0) {
-      notes.push({ cls: '', ico: '1', t: '12월 31일까지 넣으면 2026년 귀속', d: '금융회사별 마감 시간(보통 12월 31일 오후 4시 전후)이 있습니다. <b>12월 30일까지</b> 넣으면 안전합니다.' });
+      notes.push({ cls: '', t: '12월 31일까지 넣으면 2026년 귀속', d: '금융회사별 마감 시간(보통 12월 31일 오후 4시 전후)이 있습니다. <b>12월 30일까지</b> 넣으면 안전합니다.' });
     }
     if (r.psExcess > 0) {
-      notes.push({ cls: 'warn', ico: '2', t: '연금저축 600만원 초과 ' + won(r.psExcess), d: '초과분은 공제되지 않습니다.' + (r.roomLeft > 0 && r.totalRoom > 0 ? ' IRP에 여유가 있으면 IRP로 넣으세요.' : ' 산출세액 여력이 없으면 추가 납입의 공제 효과도 없습니다.') });
+      var psExcessDesc = (r.isa > 0 && r.isaTarget === 'ps')
+        ? 'ISA 전환금액이 연금저축 납입액에 포함되면서 600만원을 넘었습니다. 초과분은 공제되지 않습니다.'
+        : '초과분은 공제되지 않습니다.';
+      if (r.roomLeft > 0 && r.totalRoom > 0) psExcessDesc += ' IRP에 여유가 있으면 IRP로 넣으세요.';
+      else psExcessDesc += ' 산출세액 여력이 없으면 추가 납입의 공제 효과도 없습니다.';
+      notes.push({ cls: 'warn', t: '연금저축 600만원 초과 ' + won(r.psExcess), d: psExcessDesc });
     }
     if (r.irpExcess > 0) {
-      notes.push({ cls: 'warn', ico: '3', t: '합산 900만원 초과 ' + won(r.irpExcess), d: '연금저축·IRP 합산 900만원을 넘는 금액은 공제되지 않습니다.' });
+      var irpExcessDesc = (r.isa > 0 && r.isaTarget === 'irp')
+        ? 'ISA 전환금액이 IRP 납입액에 포함되면서 합산 900만원을 넘었습니다. 초과분은 공제되지 않습니다.'
+        : '연금저축·IRP 합산 900만원을 넘는 금액은 공제되지 않습니다.';
+      notes.push({ cls: 'warn', t: '합산 900만원 초과 ' + won(r.irpExcess), d: irpExcessDesc });
     }
     if (r.isa > 0 && r.isaTarget === 'ps') {
-      notes.push({ cls: 'warn', ico: '4', t: 'ISA를 연금저축으로 옮기면 600만원 한도', d: '같은 금액을 IRP로 옮기면 합산 900만원까지 인정됩니다. 계좌 선택을 다시 확인하세요.' });
+      notes.push({ cls: 'warn', t: 'ISA를 연금저축으로 옮기면 600만원 한도', d: '같은 금액을 IRP로 옮기면 합산 900만원까지 인정됩니다. 계좌 선택을 다시 확인하세요.' });
     }
     if (r.isa > 0 && r.isaExtraRoom > 0) {
-      notes.push({ cls: 'gold', ico: '5', t: 'ISA 전환 추가한도 ' + won(r.isaExtraRoom) + ' 남음', d: '전환금액을 ' + won(r.isa + r.isaMoreNeeded) + '까지 늘리면(만기일부터 60일 이내) 추가 한도를 채웁니다.' });
+      notes.push({ cls: 'gold', t: 'ISA 전환 추가한도 ' + won(r.isaExtraRoom) + ' 남음', d: '전환금액을 ' + won(r.isa + r.isaMoreNeeded) + '까지 늘리면(만기일부터 60일 이내) 추가 한도를 채웁니다.' });
     }
     if (r.limited) {
-      notes.push({ cls: 'warn', ico: '6', t: '산출세액 여력이 ' + won(r.roomLeft) + ' 남음', d: '추가 납입의 환급 효과는 이 여력까지만 발생합니다. 다른 세액공제가 있으면 여력은 더 줄어듭니다.' });
+      notes.push({ cls: 'warn', t: '산출세액 여력이 ' + won(r.roomLeft) + ' 남음', d: '추가 납입의 환급 효과는 이 여력까지만 발생합니다. 다른 세액공제가 있으면 여력은 더 줄어듭니다.' });
     }
 
     var html = '';
+    var noteNo = 0;
     for (var i = 0; i < notes.length; i++) {
       var a = notes[i];
-      html += '<div class="act ' + a.cls + '"><div class="ico">' + a.ico + '</div><div class="body"><p class="t">' + a.t + '</p><p class="d">' + a.d + '</p></div></div>';
+      var ico = a.cls === 'warn' ? '!' : String(++noteNo);
+      html += '<div class="act ' + a.cls + '"><div class="ico">' + ico + '</div><div class="body"><p class="t">' + a.t + '</p><p class="d">' + a.d + '</p></div></div>';
     }
     $('plan-notes').innerHTML = html;
   }
