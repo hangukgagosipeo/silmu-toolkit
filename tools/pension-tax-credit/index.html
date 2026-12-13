@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2026 연말정산 연금저축·IRP 세액공제 계산기 | 12월 막차 납입·환급액</title>
+<meta name="description" content="총급여와 연금저축·IRP·ISA 전환 납입액을 넣으면 2026년 귀속 연금계좌 세액공제(16.5%·13.2%)와 예상 환급액, 12월 31일까지 더 넣을 수 있는 금액과 추가 절세액을 바로 계산합니다.">
+<meta name="keywords" content="연금저축 세액공제 계산기, IRP 세액공제, 연말정산 연금저축, 연금계좌 세액공제, ISA 만기 연금전환, 12월 연금저축 납입, 연금저축 600만원, IRP 900만원, 세액공제 16.5%, 13.2%, 연말정산 막차">
+<meta name="author" content="hangukgagosipeo">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://silmu-toolkit.netlify.app/tools/pension-tax-credit/">
+<meta property="og:title" content="2026 연말정산 연금저축·IRP 세액공제 계산기">
+<meta property="og:description" content="연금저축 600만·IRP 합산 900만·ISA 전환 +300만 한도까지. 예상 세액공제와 12월 막차 추가 납입 환급액을 한 번에 계산합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://silmu-toolkit.netlify.app/tools/pension-tax-credit/">
+<meta property="og:site_name" content="실무·생활 무료 툴킷">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2026 연말정산 연금저축·IRP 세액공제 계산기">
+<meta name="twitter:description" content="600만·900만·ISA +300만 한도, 12월 막차 납입 환급액까지 한 번에. 입력값은 서버로 전송되지 않습니다.">
+<meta name="theme-color" content="#0E6B4E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026 연말정산 연금저축·IRP 세액공제 계산기",
+  "url": "https://silmu-toolkit.netlify.app/tools/pension-tax-credit/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "총급여와 연금저축·IRP·ISA 전환 납입액으로 2026년 귀속 연금계좌 세액공제액, 12월 추가 납입 여력, 산출세액 한도를 계산합니다. 입력값은 서버로 전송되지 않습니다."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "12월 31일에 연금저축에 넣어도 올해 세액공제되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 2026년 1월 1일부터 12월 31일 사이에 납입한 금액이 2026년 귀속 공제 대상입니다. 다만 금융회사별로 12월 31일 마감 시간이 있어 당일 오후 이체는 다음 날로 넘어갈 수 있으므로 12월 30일까지 넣는 편이 안전합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "연금저축 600만원과 IRP 900만원은 어떻게 나눠 넣어야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "공제율은 같습니다. 연금저축만으로는 600만원, IRP를 더하면 합산 900만원까지 인정됩니다. 흔히 연금저축 600만원과 IRP 300만원으로 채웁니다. 세액만 보면 조합은 상관없고, 인출 유연성을 원하면 연금저축 비중을 높이는 편이 낫습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "총급여가 5,500만원을 넘으면 얼마나 손해인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "공제율이 16.5%에서 13.2%로 3.3%포인트 내려갑니다. 900만원 기준 148만 5,000원에서 118만 8,000원으로 29만 7,000원 줄어듭니다. 성과급과 상여도 총급여에 포함되므로 연말에 기준을 넘는지 확인해야 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "ISA 만기자금을 연금계좌로 옮기면 1,200만원까지 공제되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "전환금액이 그해 연금계좌 납입액으로 인정되어 기본 900만원 한도를 채우고, 전환금액의 10%(최대 300만원)가 추가됩니다. 다른 납입이 없어도 3,000만원을 IRP로 옮기면 1,200만원이 공제 대상입니다. 연금저축으로 옮기면 600만원 한도에 먼저 걸려 900만원까지만 인정됩니다. 만기일부터 60일 이내여야 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "연금저축이나 IRP를 중도해지하면 세액공제가 환수되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "연금수령 요건 전에 해지하면 세액공제 받은 납입액과 운용수익에 기타소득세 16.5%가 부과됩니다. 16.5% 구간이면 받은 공제를 그대로 토해내는 셈이고, 13.2% 구간이면 3.3%포인트만큼 오히려 손해입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "세액공제액을 전부 환급받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "세액공제는 산출세액 안에서만 가능합니다. 다른 세액공제를 반영하고 남은 세금이 있어야 연금 공제가 실제로 줄어듭니다. 환급액은 기납부세액에 따라 달라지므로 홈택스 연말정산 미리보기로 확인해야 합니다." }
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --bg: #F6F4EF;
+    --surface: #FFFFFF;
+    --surface-2: #EFECE4;
+    --ink: #17191C;
+    --muted: #646870;
+    --line: #E2DED4;
+    --accent: #0E6B4E;
+    --accent-soft: #E5F3EE;
+    --accent-ink: #FFFFFF;
+    --gold: #9A7B33;
+    --gold-soft: #F7EFDC;
+    --warn: #B85D19;
+    --warn-soft: #FDF1E6;
+    --shadow: 0 1px 3px rgba(20, 24, 28, 0.06);
+    --shadow-lg: 0 12px 32px -18px rgba(20, 46, 38, 0.55);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121417;
+      --surface: #1B1E23;
+      --surface-2: #242830;
+      --ink: #F2F4F7;
+      --muted: #9BA1AB;
+      --line: #2C313A;
+      --accent: #2CC896;
+      --accent-soft: #132F26;
+      --accent-ink: #0B1914;
+      --gold: #D6B36A;
+      --gold-soft: #2B2417;
+      --warn: #F29D52;
+      --warn-soft: #2E2115;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 12px 32px -18px rgba(0, 0, 0, 0.8);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+  }
+  body { padding: 14px 14px calc(34px + env(safe-area-inset-bottom)); }
+  .wrap { max-width: 1000px; margin: 0 auto; }
+
+  .topnav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 7px 12px;
+    border-radius: 999px;
+  }
+  .back:hover { color: var(--accent); border-color: var(--accent); }
+  .topnav .site {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  header.hero-head {
+    padding: 2px 2px 18px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+  .kicker {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  h1 {
+    margin: 6px 0 8px;
+    font-size: clamp(21px, 5.4vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+  .lede {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    max-width: 64ch;
+  }
+  .head-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+  .tag.gold { color: var(--gold); background: var(--gold-soft); }
+
+  .presets {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 0 4px;
+    margin-bottom: 16px;
+  }
+  .presets::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .15s ease;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 900px) {
+    .grid.two { grid-template-columns: 0.94fr 1.06fr; align-items: start; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .card + .card { margin-top: 14px; }
+  .grid.two > .col > .card + .card { margin-top: 14px; }
+  .card h2 {
+    margin: 0 0 3px;
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .card .sub { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); }
+  .sect-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 18px 0 8px;
+  }
+  .sect-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  .field { margin-bottom: 12px; }
+  .field:last-child { margin-bottom: 0; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .hint {
+    display: block;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.45;
+    font-weight: 400;
+  }
+  .hint b { color: var(--ink); }
+  input[type="text"], select {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 12px;
+    border-radius: 11px;
+    outline: none;
+    font-variant-numeric: tabular-nums;
+    -moz-appearance: textfield;
+  }
+  input[type="text"] { text-align: right; }
+  input:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .money { position: relative; }
+  .money .unit {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .money input { padding-right: 32px; }
+  .money.big input { font-size: 18px; font-weight: 800; }
+  .seg {
+    display: flex;
+    background: var(--surface-2);
+    padding: 3px;
+    border-radius: 11px;
+    gap: 3px;
+  }
+  .seg button {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 8px 4px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .seg button.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+
+  .limit-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 14px;
+  }
+  .limit-inline span {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 8px;
+  }
+  .limit-inline b { color: var(--accent); }
+  .limit-inline .gold b { color: var(--gold); }
+
+  .result { box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--accent) 22%, var(--line)); }
+  .res-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .stamp {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    border-radius: 999px;
+    padding: 3px 9px;
+    white-space: nowrap;
+  }
+  .hero {
+    background: linear-gradient(155deg, var(--accent-soft) 0%, var(--surface) 78%);
+    border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--line));
+    border-radius: 15px;
+    padding: 16px;
+  }
+  .hero .k {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+  }
+  .hero .v {
+    font-size: clamp(28px, 8vw, 38px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .hero .v small { font-size: 0.5em; font-weight: 700; color: var(--muted); margin-left: 3px; }
+  .hero .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .save-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    background: var(--gold-soft);
+    border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 800;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+  }
+  .save-pill span.lbl { font-weight: 700; font-size: 11.5px; opacity: .9; }
+  .cliff-note {
+    margin-top: 9px;
+    font-size: 11.5px;
+    color: var(--warn);
+    background: var(--warn-soft);
+    border: 1px solid color-mix(in srgb, var(--warn) 22%, transparent);
+    border-radius: 10px;
+    padding: 8px 10px;
+    line-height: 1.55;
+  }
+
+  .bar {
+    position: relative;
+    height: 9px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .bar-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    background: var(--accent);
+    transition: width .35s cubic-bezier(.2,.7,.3,1);
+  }
+  .bar-fill.gold { background: var(--gold); }
+  .bar-fill.warn { background: var(--warn); }
+  .bar-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 5px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .gauges { margin-top: 14px; display: grid; gap: 12px; }
+  .gauge .g-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 12.5px;
+  }
+  .gauge .g-top b { font-weight: 800; font-variant-numeric: tabular-nums; }
+  .gauge .g-top .name { color: var(--muted); font-weight: 700; }
+
+  .kv {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 13.5px;
+  }
+  .kv:last-child { border-bottom: 0; }
+  .kv .k { color: var(--muted); }
+  .kv .v { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+
+  .table-scroll { overflow-x: auto; margin: 0 -2px; }
+  table.ledger {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    min-width: 360px;
+  }
+  table.ledger th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+    padding: 0 6px 7px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  table.ledger td {
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--line);
+    font-variant-numeric: tabular-nums;
+    vertical-align: middle;
+  }
+  table.ledger tr:last-child td { border-bottom: 0; }
+  table.ledger .num { text-align: right; white-space: nowrap; }
+  table.ledger td.name { font-weight: 700; }
+  table.ledger td.name em {
+    display: block;
+    font-style: normal;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  table.ledger tr.muted td { color: var(--muted); }
+  .ledger-foot { margin-top: 12px; border-top: 2px solid var(--ink); padding-top: 2px; }
+  .ledger-foot .ln {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 0;
+    font-size: 13px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .ledger-foot .ln span { color: var(--muted); }
+  .ledger-foot .ln b { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .ledger-foot .ln.total { border-bottom: 0; padding-top: 9px; font-size: 15px; }
+  .ledger-foot .ln.total span { color: var(--ink); font-weight: 800; }
+  .ledger-foot .ln.total b { font-weight: 800; color: var(--accent); }
+  .ledger-foot .ln.cut b { color: var(--warn); }
+
+  .act {
+    display: flex;
+    gap: 11px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--bg);
+  }
+  .act + .act { margin-top: 9px; }
+  .act .ico {
+    flex: 0 0 26px;
+    height: 26px;
+    border-radius: 9px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .act.gold .ico { background: var(--gold-soft); color: var(--gold); }
+  .act.warn .ico { background: var(--warn-soft); color: var(--warn); }
+  .act .body { min-width: 0; }
+  .act .t { font-size: 13px; font-weight: 800; margin: 0 0 2px; }
+  .act .d { font-size: 12.5px; color: var(--muted); margin: 0; }
+  .act .d b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .mini {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 11px 12px;
+  }
+  .mini .k { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .mini .v {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+    letter-spacing: -0.02em;
+  }
+  .mini .d { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+
+  .plan {
+    margin-top: 12px;
+    border: 1px solid color-mix(in srgb, var(--gold) 30%, var(--line));
+    background: linear-gradient(150deg, var(--gold-soft), var(--surface));
+    border-radius: 14px;
+    padding: 13px;
+  }
+  .plan .p-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .plan .p-num {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-top: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  .plan .p-num small { font-size: 0.5em; font-weight: 700; color: var(--muted); margin-left: 2px; }
+  .plan .p-desc { font-size: 12.5px; color: var(--muted); line-height: 1.6; margin-top: 4px; }
+  .plan .p-desc b { color: var(--ink); }
+  .plan .split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .plan .split .box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+  .plan .split .box span { display: block; font-size: 10.5px; font-weight: 700; color: var(--muted); }
+  .plan .split .box b { font-size: 14px; font-variant-numeric: tabular-nums; }
+
+  .switch-box {
+    margin-top: 12px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 13px;
+    background: var(--bg);
+  }
+  .switch-box .sb-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .switch-box .sb-top .t { font-size: 12.5px; font-weight: 800; }
+  .switch-result {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .switch-result b { color: var(--accent); font-variant-numeric: tabular-nums; }
+
+  .alert {
+    border: 1px solid color-mix(in srgb, var(--warn) 25%, transparent);
+    background: var(--warn-soft);
+    color: var(--warn);
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+  .alert b { color: inherit; font-variant-numeric: tabular-nums; }
+  .alert.ok {
+    border-color: color-mix(in srgb, var(--accent) 25%, transparent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .alert.neutral {
+    border-color: var(--line);
+    background: var(--bg);
+    color: var(--muted);
+  }
+
+  .btn {
+    width: 100%;
+    border: 0;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 12px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn.secondary {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn-row .btn { margin-top: 12px; }
+
+  .preview-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 13px;
+    white-space: pre-wrap;
+    line-height: 1.65;
+    user-select: text;
+    -webkit-user-select: text;
+    font-variant-numeric: tabular-nums;
+    margin-top: 12px;
+  }
+  .preview-box:empty { display: none; }
+
+  .notes { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+  .notes ol, .notes ul { margin: 6px 0 0; padding-left: 18px; }
+  .notes li { margin-bottom: 5px; }
+  .notes b { color: var(--ink); font-weight: 700; }
+  .src {
+    margin-top: 12px;
+    font-size: 11.5px;
+    color: var(--muted);
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+    line-height: 1.6;
+  }
+
+  details.adv {
+    margin-top: 14px;
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+  }
+  details.adv summary {
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  details.adv summary::-webkit-details-marker { display: none; }
+  details.adv summary::after { content: "＋"; color: var(--accent); font-weight: 800; }
+  details.adv[open] summary::after { content: "−"; }
+
+  details.faq { border-bottom: 1px solid var(--line); padding: 11px 0; }
+  details.faq:last-of-type { border-bottom: 0; }
+  details.faq summary {
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 700;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after {
+    content: "+";
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 16px;
+    line-height: 1;
+    flex: 0 0 auto;
+  }
+  details.faq[open] summary::after { content: "−"; }
+  details.faq p { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+  details.faq p b { color: var(--ink); }
+
+  footer.foot {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 11.5px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    justify-content: space-between;
+  }
+  footer.foot a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--line); }
+  footer.foot a:hover { color: var(--accent); }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: var(--surface);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all .2s ease;
+    z-index: 99;
+    max-width: 88vw;
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 420px) {
+    .card { padding: 15px; }
+    .row-2 { grid-template-columns: 1fr; }
+    .btn-row { grid-template-columns: 1fr; }
+    .btn-row .btn + .btn { margin-top: 0; }
+    .mini-grid { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .topnav, .presets, .no-print, .btn, .switch-box, footer.foot .print-hide { display: none !important; }
+    .card { box-shadow: none; border-color: #bbb; break-inside: avoid; }
+    .grid.two { grid-template-columns: 1fr; }
+    .hero { background: #f4f6f5; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="topnav" aria-label="상위 메뉴">
+    <a class="back" href="../../">← 실무·생활 툴킷</a>
+    <span class="site">silmu-toolkit</span>
+  </nav>
+
+  <header class="hero-head">
+    <div class="kicker">2026년 귀속 연말정산 · 12월 막차</div>
+    <h1>연금저축·IRP 세액공제<br>계산기</h1>
+    <p class="lede">연금저축 600만원, IRP 합산 900만원, ISA 전환 +300만원. 지금까지 넣은 금액으로 예상 환급액을 계산하고, 12월 31일까지 더 넣을 수 있는 금액과 그에 따른 추가 절세액을 바로 확인하세요. 모든 계산은 브라우저 안에서만 처리됩니다.</p>
+    <div class="head-tags">
+      <span class="tag">소득세법 제59조의3</span>
+      <span class="tag">2026년 귀속</span>
+      <span class="tag gold">12월 31일까지 납입</span>
+    </div>
+  </header>
+
+  <div class="presets" role="group" aria-label="상황별 예시 불러오기">
+    <button class="chip" type="button" data-preset="junior">연봉 4,200만 · 사회초년생</button>
+    <button class="chip active" type="button" data-preset="office">연봉 6,500만 · 직장인</button>
+    <button class="chip" type="button" data-preset="high">연봉 1억 · 맞벌이·고소득</button>
+    <button class="chip" type="button" data-preset="isa">ISA 전환 포함</button>
+    <button class="chip" type="button" data-preset="reset">초기화</button>
+  </div>
+
+  <div class="grid two">
+
+    <!-- ===== 입력 ===== -->
+    <div class="col">
+      <section class="card" aria-labelledby="in-title">
+        <h2 id="in-title">1. 소득과 공제율</h2>
+        <p class="sub">공제율은 근로소득만 있으면 총급여, 그 외에는 종합소득금액으로 정해집니다.</p>
+
+        <div class="field">
+          <label>소득 기준</label>
+          <div class="seg" id="income-mode" role="group" aria-label="소득 기준 선택">
+            <button class="active" type="button" data-mode="salary">총급여 (직장인)</button>
+            <button type="button" data-mode="total">종합소득금액</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="income" id="income-label">총급여 (연봉)</label>
+          <div class="money big">
+            <input id="income" type="text" inputmode="numeric" value="65,000,000" autocomplete="off" aria-describedby="income-hint">
+            <span class="unit">원</span>
+          </div>
+          <span class="hint" id="income-hint">총급여 5,500만원 이하 <b>16.5%</b> · 초과 <b>13.2%</b> (지방소득세 포함). 비과세 소득은 제외한 금액입니다.</span>
+        </div>
+
+        <div style="margin-top:2px;">
+          <span class="tag" id="rate-tag">공제율 13.2% (지방소득세 포함)</span>
+        </div>
+
+        <details class="adv">
+          <summary>산출세액을 알고 있다면 직접 입력</summary>
+          <div class="field" style="margin-top:10px;">
+            <label for="tax-direct">2026년 귀속 산출세액 (선택)</label>
+            <div class="money">
+              <input id="tax-direct" type="text" inputmode="numeric" value="" autocomplete="off" placeholder="자동 추정">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint">홈택스 ‘연말정산 미리보기’의 산출세액을 넣으면 한도 진단이 더 정확해집니다. 비워 두면 소득으로 추정합니다.</span>
+          </div>
+        </details>
+      </section>
+
+      <section class="card" aria-labelledby="pay-title">
+        <h2 id="pay-title">2. 올해 납입액</h2>
+        <p class="sub">2026년 1월 1일~12월 31일 본인이 넣은 금액. 회사 부담금과 퇴직금 이전액은 빼고 넣으세요.</p>
+
+        <div class="limit-inline" aria-label="2026년 세액공제 한도 요약">
+          <span>연금저축 <b>600만</b></span>
+          <span>합산 <b>900만</b></span>
+          <span class="gold">ISA <b>+300만</b></span>
+          <span>최대 <b>1,200만</b></span>
+        </div>
+
+        <div class="field">
+          <label for="ps">연금저축 납입액</label>
+          <div class="money">
+            <input id="ps" type="text" inputmode="numeric" value="3,000,000" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+          <span class="hint">세액공제 한도 600만원 · 초과분은 공제되지 않습니다.</span>
+        </div>
+
+        <div class="field">
+          <label for="irp">IRP·DC형 개인 추가납입액</label>
+          <div class="money">
+            <input id="irp" type="text" inputmode="numeric" value="3,000,000" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+          <span class="hint">연금저축과 합산 900만원 한도. 회사가 넣은 퇴직연금 부담금은 제외합니다.</span>
+        </div>
+
+        <div class="field">
+          <label for="isa">ISA 만기 전환금액</label>
+          <div class="money">
+            <input id="isa" type="text" inputmode="numeric" value="" autocomplete="off" placeholder="없으면 비움">
+            <span class="unit">원</span>
+          </div>
+          <span class="hint">만기일부터 <b>60일 이내</b> 전환분. 위 연금저축·IRP 납입액에 넣지 말고 여기에 따로 입력하세요. 전환액의 10%(최대 300만원)가 추가 한도로 인정됩니다.</span>
+        </div>
+
+        <div class="field">
+          <label for="isa-target">ISA를 옮긴 계좌</label>
+          <select id="isa-target">
+            <option value="irp" selected>IRP (권장 · 합산 900만원을 채움)</option>
+            <option value="ps">연금저축 (600만원 한도 적용)</option>
+          </select>
+          <span class="hint">전환금액은 옮긴 계좌의 납입액으로도 인정됩니다. 연금저축으로 옮기면 600만원 한도에 먼저 걸립니다.</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== 결과 ===== -->
+    <div class="col">
+      <section class="card result" aria-labelledby="res-title">
+        <div class="res-head">
+          <h2 id="res-title">예상 세액공제</h2>
+          <span class="stamp" id="stamp">2026년 귀속</span>
+        </div>
+
+        <div class="hero" aria-live="polite">
+          <div class="k">예상 세액공제액 (지방소득세 포함)</div>
+          <div class="v" id="res-total">0<small>원</small></div>
+          <div class="sub" id="res-sub">소득세 0원 + 지방소득세 0원</div>
+          <div class="bar"><div class="bar-fill" id="bar-total"></div></div>
+          <div class="save-pill">
+            <span class="lbl">인정 납입액</span>
+            <span id="res-base">0원</span>
+          </div>
+          <div class="sub" id="res-cap" style="margin-top:6px;">최대 1,200만원까지 인정됩니다.</div>
+          <div class="cliff-note" id="rate-note" style="display:none;"></div>
+        </div>
+
+        <div class="gauges">
+          <div class="gauge">
+            <div class="g-top">
+              <span class="name">연금저축 한도 (600만원)</span>
+              <span><b id="ps-pct">0%</b> · <span id="ps-txt">0 / 0원</span></span>
+            </div>
+            <div class="bar"><div class="bar-fill" id="bar-ps"></div></div>
+          </div>
+          <div class="gauge">
+            <div class="g-top">
+              <span class="name">합산 한도 (900만원)</span>
+              <span><b id="sum-pct">0%</b> · <span id="sum-txt">0 / 0원</span></span>
+            </div>
+            <div class="bar"><div class="bar-fill" id="bar-sum"></div></div>
+          </div>
+          <div class="gauge">
+            <div class="g-top">
+              <span class="name">ISA 전환 추가한도 (300만원)</span>
+              <span><b id="isa-pct">0%</b> · <span id="isa-txt">0 / 0원</span></span>
+            </div>
+            <div class="bar"><div class="bar-fill gold" id="bar-isa"></div></div>
+          </div>
+        </div>
+
+        <div id="limit-alert"></div>
+
+        <div class="sect-label">세목별 공제 내역</div>
+        <p class="hint" style="margin:-2px 0 8px;">ISA 전환금액은 옮긴 계좌(연금저축·IRP)의 납입액으로 인정되고, 같은 금액의 10%가 추가한도로 한 번 더 인정됩니다. 아래 표에서는 전환금액을 계좌 행에 포함해 보여 주고, ISA 행에는 추가 10%만 표시합니다.</p>
+        <div class="table-scroll">
+          <table class="ledger">
+            <thead>
+              <tr>
+                <th scope="col">구분</th>
+                <th scope="col" class="num">납입·전환액</th>
+                <th scope="col" class="num">인정 납입액</th>
+                <th scope="col" class="num">소득세 공제</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="row-ps">
+                <td class="name">연금저축<em id="em-ps">한도 600만원</em></td>
+                <td class="num" id="paid-ps">0원</td>
+                <td class="num" id="rec-ps">0원</td>
+                <td class="num" id="cr-ps">0원</td>
+              </tr>
+              <tr id="row-irp">
+                <td class="name">IRP·DC 개인납입<em id="em-irp">합산 900만원</em></td>
+                <td class="num" id="paid-irp">0원</td>
+                <td class="num" id="rec-irp">0원</td>
+                <td class="num" id="cr-irp">0원</td>
+              </tr>
+              <tr id="row-isa">
+                <td class="name">ISA 전환 추가<em id="em-isa">전환액의 10% · 최대 300만원</em></td>
+                <td class="num" id="paid-isa">—</td>
+                <td class="num" id="rec-isa">0원</td>
+                <td class="num" id="cr-isa">0원</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ledger-foot">
+          <div class="ln"><span>연금저축 600만원 초과분</span><b id="lg-ps-excess">0원</b></div>
+          <div class="ln"><span>합산 900만원 초과분</span><b id="lg-irp-excess">0원</b></div>
+          <div class="ln"><span>ISA 추가한도 300만원 초과분</span><b id="lg-isa-excess">0원</b></div>
+          <div class="ln"><span>공제 대상 납입액</span><b id="lg-base">0원</b></div>
+          <div class="ln"><span>소득세 공제</span><b id="lg-income">0원</b></div>
+          <div class="ln"><span>지방소득세 (10%)</span><b id="lg-local">0원</b></div>
+          <div class="ln cut"><span>산출세액 한도 조정</span><b id="lg-cut">0원</b></div>
+          <div class="ln total"><span>최종 예상 세액공제</span><b id="lg-total">0원</b></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="plan-title">
+        <h2 id="plan-title">3. 12월 막차 납입 플래너</h2>
+        <p class="sub" id="plan-sub">2026년 12월 31일까지 남은 기간에 무엇을 더 넣으면 얼마가 돌아오는지 계산했습니다.</p>
+
+        <div class="mini-grid">
+          <div class="mini">
+            <div class="k">연금저축 잔여 한도</div>
+            <div class="v" id="cap-ps">0원</div>
+            <div class="d" id="cap-ps-d">연금저축 600만원 기준</div>
+          </div>
+          <div class="mini">
+            <div class="k">IRP 포함 합산 잔여</div>
+            <div class="v" id="cap-sum">0원</div>
+            <div class="d" id="cap-sum-d">연금저축+IRP 900만원 기준</div>
+          </div>
+        </div>
+
+        <div class="plan" id="plan-box">
+          <div class="p-top">
+            <span>한도 채우는 조합</span>
+            <span id="plan-tag">추가 환급</span>
+          </div>
+          <div class="p-num" id="plan-num">0<small>원</small></div>
+          <div class="p-desc" id="plan-desc">금액을 입력하면 계산됩니다.</div>
+          <div class="split">
+            <div class="box"><span>연금저축</span><b id="plan-ps">0원</b></div>
+            <div class="box"><span>IRP</span><b id="plan-irp">0원</b></div>
+          </div>
+        </div>
+
+        <div class="switch-box no-print">
+          <div class="sb-top">
+            <span class="t">12월에 추가로 넣을 금액</span>
+          </div>
+          <div class="money">
+            <input id="add-amount" type="text" inputmode="numeric" value="3,000,000" autocomplete="off" aria-label="12월 추가 납입액">
+            <span class="unit">원</span>
+          </div>
+          <div class="switch-result" id="add-result">금액을 입력하면 추가 환급액을 계산합니다.</div>
+        </div>
+
+        <div id="plan-notes" style="margin-top:12px;"></div>
+
+        <div class="btn-row no-print">
+          <button class="btn" id="copy-btn" type="button">📋 결과 요약 복사</button>
+          <button class="btn secondary" id="print-btn" type="button">🖨️ 인쇄·PDF</button>
+        </div>
+        <div class="preview-box" id="preview" aria-label="복사할 결과 요약"></div>
+      </section>
+
+      <section class="card" aria-labelledby="limit-title">
+        <h2 id="limit-title">4. 세액공제 한도 진단</h2>
+        <p class="sub">세액공제는 산출세액을 넘을 수 없습니다. 소득으로 추정한 값이라 실제와 다를 수 있습니다.</p>
+
+        <div class="kv"><span class="k">추정 과세표준</span><span class="v" id="lim-base">0원</span></div>
+        <div class="kv"><span class="k">산출세액 추정</span><span class="v" id="lim-tax">0원</span></div>
+        <div class="kv"><span class="k">근로소득세액공제 (추정)</span><span class="v" id="lim-labor">—</span></div>
+        <div class="kv"><span class="k">연금공제 여력</span><span class="v" id="lim-room">0원</span></div>
+        <div class="kv"><span class="k">이번 공제 적용 (소득세)</span><span class="v" id="lim-used">0원</span></div>
+        <div class="bar"><div class="bar-fill warn" id="bar-room"></div></div>
+        <div class="bar-meta"><span id="lim-meta">0%</span><span id="lim-meta-2"></span></div>
+        <div id="lim-note" class="alert neutral">소득을 입력하면 한도를 계산합니다.</div>
+      </section>
+
+      <section class="card" aria-labelledby="claw-title">
+        <h2 id="claw-title">5. 중도해지하면 환수됩니다</h2>
+        <p class="sub">55세·가입 5년 등 연금수령 요건 전에 해지하면, 받은 세액공제가 기타소득세 16.5%로 돌아옵니다.</p>
+
+        <div class="kv"><span class="k">올해 받는 세액공제</span><span class="v" id="cb-credit">0원</span></div>
+        <div class="kv"><span class="k">중도해지 기타소득세 (공제받은 납입액×16.5%)</span><span class="v" id="cb-tax">0원</span></div>
+        <div class="kv"><span class="k">차액</span><span class="v" id="cb-net">0원</span></div>
+        <div class="alert" id="cb-note">납입액을 입력하면 환수액을 계산합니다.</div>
+        <p class="hint" style="margin-top:10px;">운용수익에도 기타소득세 16.5%가 부과됩니다. 여러 해 납입분이 쌓이면 환수액도 그만큼 커집니다. 이 계산은 올해분만 반영한 예시이며, 산출세액 한도에 걸린 경우 실제 환수 기준은 달라질 수 있습니다.</p>
+      </section>
+    </div>
+  </div>
+
+  <!-- ===== 기준 ===== -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="rule-title">
+    <h2 id="rule-title">계산 기준 (2026년 귀속)</h2>
+    <div class="notes">
+      <ol>
+        <li><b>공제율</b>: 연금계좌 납입액의 12%. 근로소득만 있는 경우 총급여 5,500만원 이하(종합소득금액 4,500만원 이하)는 15%입니다. 지방소득세 10%를 더하면 <b>16.5% / 13.2%</b>가 됩니다.</li>
+        <li><b>기본 한도</b>: 연금저축계좌 납입액 연 600만원, 연금저축(600만원 이내)과 퇴직연금계좌(IRP·DC형) 개인 납입액을 합해 연 900만원입니다. IRP에만 900만원을 넣어도 됩니다.</li>
+        <li><b>ISA 만기 전환</b>: 만기일부터 60일 이내에 잔액을 연금계좌로 옮기면 전환금액이 그해 납입액으로 인정되고, 전환금액의 10% 또는 300만원 중 적은 금액이 추가 한도로 붙습니다. 전환금액을 연금저축으로 옮기면 600만원 한도에 먼저 걸리고, IRP로 옮기면 900만원을 채울 수 있습니다.</li>
+        <li><b>공제 대상에서 빠지는 금액</b>: 회사가 넣은 퇴직연금 부담금, 퇴직금 이전액, 연금계좌 간 계약 이전액, 소득세가 원천징수되지 않은 과세이연 소득. 연간 납입한도(1,800만원)와 세액공제 한도(900만원)는 다른 개념입니다.</li>
+        <li><b>산출세액 한도</b>: 세액공제는 산출세액 안에서만 가능합니다. 자녀·의료비·교육비·월세 등 다른 세액공제를 반영하고 남은 세금이 있어야 연금 공제가 실제로 줄어듭니다. 이 계산기의 산출세액은 총급여에서 근로소득공제·공적보험료(9.4%)·기본공제(150만원)를 빼고 기본세율을 적용한 뒤 근로소득세액공제를 반영한 <b>추정치</b>입니다.</li>
+        <li><b>중도해지</b>: 연금수령 요건을 갖추지 않고 인출하면 세액공제 받은 납입액과 운용수익에 기타소득세 16.5%가 부과됩니다. 13.2% 구간은 받은 공제보다 환수액이 커질 수 있습니다.</li>
+        <li><b>납입 기한</b>: 2026년 12월 31일까지 납입분이 2026년 귀속으로 인정됩니다. 금융회사별 마감 시간이 있으니 12월 30일까지 넣는 편이 안전합니다.</li>
+      </ol>
+      <div class="src">
+        근거: 「소득세법」 제59조의3(연금계좌세액공제, 2026. 7. 1. 시행) · 같은 법 시행령 제40조의2·제118조의2 · 「조세특례제한법」 제91조의18(ISA). 2026년 12월 8일 열람한 현행 조문 기준이며, 2027년 이후 귀속분의 제도 변경은 반영되지 않았습니다.<br>
+        이 페이지는 참고용 계산기이며 세무 자문이 아닙니다. 실제 환급액은 국세청 홈택스 연말정산 미리보기와 회사 원천징수 내역으로 확인하세요.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문</h2>
+
+    <details class="faq">
+      <summary>12월 31일에 연금저축에 넣어도 올해 세액공제되나요?</summary>
+      <p>네. 2026년 1월 1일부터 12월 31일 사이에 납입한 금액이 2026년 귀속 공제 대상입니다. 다만 금융회사별로 12월 31일 마감 시간(보통 오후 4시 전후)이 있어 당일 오후 이체는 다음 날로 넘어갈 수 있습니다. <b>12월 30일까지</b> 넣는 편이 안전합니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>연금저축 600만원, IRP 900만원은 어떻게 나눠 넣어야 하나요?</summary>
+      <p>공제율은 같습니다. 연금저축만으로는 600만원, IRP를 더하면 합산 900만원까지 인정됩니다. 흔히 <b>연금저축 600만원 + IRP 300만원</b>으로 채웁니다. 세액만 보면 조합은 상관없고, 연금저축은 부분인출이 상대적으로 자유롭고 IRP는 중도인출이 제한되는 대신 투자 선택지가 넓습니다. 인출 유연성을 원하면 연금저축 비중을 높이세요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>총급여가 5,500만원을 넘으면 얼마나 손해인가요?</summary>
+      <p>공제율이 16.5%에서 13.2%로 3.3%포인트 내려갑니다. 900만원 기준 <b>1,485,000원 → 1,188,000원</b>으로 297,000원 줄어듭니다. 성과급·상여도 총급여에 포함되므로 12월에 기준을 넘는지 확인하세요. 비과세 소득은 총급여에서 빠집니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>ISA 만기자금을 옮기면 정말 1,200만원까지 공제되나요?</summary>
+      <p>전환금액이 그해 연금계좌 납입액으로 인정되어 기본 900만원 한도를 채우고, 전환금액의 10%(최대 300만원)가 추가됩니다. 그래서 다른 납입이 없어도 <b>3,000만원을 IRP로 옮기면 1,200만원</b>이 공제 대상입니다. 단, 연금저축으로 옮기면 600만원 한도에 먼저 걸려 900만원까지만 인정됩니다. 만기일부터 60일 이내여야 하고, 두 해에 나눠 옮기면 추가 300만원은 전년에 적용받은 금액만큼 차감됩니다. ISA는 최초 가입 후 3년이 지나면 만기 전이라도 연금계좌로 옮기면 만기된 것으로 보며, 전환금액은 연 1,800만원 납입한도와 별도로 인정됩니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>중도해지하면 세액공제가 어떻게 되나요?</summary>
+      <p>연금수령 요건(55세·가입 5년 등) 전에 해지하면 세액공제 받은 납입액과 운용수익에 기타소득세 <b>16.5%</b>가 부과됩니다. 16.5% 구간이면 받은 공제를 그대로 토해내는 셈이고, 13.2% 구간이면 3.3%포인트만큼 오히려 손해입니다. 급하게 쓸 돈은 연금계좌 밖에 두는 편이 안전합니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>세액공제액을 전부 환급받을 수 있나요?</summary>
+      <p>세액공제는 산출세액 안에서만 가능합니다. 다른 세액공제(자녀·의료비·교육비·월세 등)를 먼저 반영하고 남은 세금이 있어야 연금 공제가 실제로 줄어듭니다. 또 환급액은 기납부세액에 따라 달라져, 기납부세액이 결정세액보다 많으면 환급, 적으면 추가 납부입니다. 이 계산기의 산출세액은 소득으로 추정한 값이므로 <b>홈택스 연말정산 미리보기</b>로 확인하세요.</p>
+    </details>
+  </section>
+
+  <footer class="foot">
+    <span>© 실무·생활 무료 툴킷 · 입력값은 서버로 전송되지 않습니다.</span>
+    <span><a href="../../">다른 도구 보기</a> · <a href="https://www.nts.go.kr" target="_blank" rel="noopener">국세청</a> · <a href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스</a></span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">복사되었습니다</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var digits = function (v) { return Number(String(v == null ? '' : v).replace(/[^0-9]/g, '')) || 0; };
+  var comma = function (n) {
+    var s = String(Math.round(n));
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  };
+  var won = function (n) { return comma(n) + '원'; };
+  var pct = function (n) { return Math.round(n) + '%'; };
+  var pctOf = function (a, b) { return b > 0 ? Math.max(0, Math.min(100, (a / b) * 100)) : 0; };
+
+  /* ---------- 입력 서식 (천 단위 콤마 + 커서 유지) ---------- */
+  function formatMoney(el) {
+    var before = el.value.slice(0, el.selectionStart == null ? 0 : el.selectionStart);
+    var caretDigits = before.replace(/[^0-9]/g, '').length;
+    var raw = el.value.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '').slice(0, 12);
+    var out = raw ? comma(Number(raw)) : '';
+    el.value = out;
+    if (document.activeElement === el) {
+      var pos = 0, seen = 0;
+      if (caretDigits > 0) {
+        for (var i = 0; i < out.length; i++) {
+          if (out.charCodeAt(i) >= 48 && out.charCodeAt(i) <= 57) {
+            seen++;
+            if (seen === caretDigits) { pos = i + 1; break; }
+          }
+        }
+        if (seen < caretDigits) pos = out.length;
+      }
+      try { el.setSelectionRange(pos, pos); } catch (e) { /* noop */ }
+    }
+  }
+
+  /* ---------- 2026년 기준 파라미터 ---------- */
+  var CAP_PS = 6000000;        // 연금저축 세액공제 한도
+  var CAP_SUM = 9000000;       // 연금저축 + 퇴직연금 합산 한도
+  var CAP_ISA = 3000000;       // ISA 전환 추가 한도
+  var ISA_RATE = 0.10;         // 전환금액의 10%
+  var RATE_LOW = 0.15;         // 총급여 5,500만 / 종합소득 4,500만 이하
+  var RATE_HIGH = 0.12;
+  var LOCAL_RATE = 0.10;       // 지방소득세 = 소득세의 10%
+  var CLAWBACK = 0.165;        // 중도해지 기타소득세
+  var THRESHOLD_SALARY = 55000000;
+  var THRESHOLD_TOTAL = 45000000;
+
+  /* 근로소득공제 (소득세법 제47조) */
+  function laborDeduction(g) {
+    if (g <= 5000000) return Math.min(g * 0.70, 3500000);
+    if (g <= 15000000) return 3500000 + (g - 5000000) * 0.40;
+    if (g <= 45000000) return 7500000 + (g - 15000000) * 0.15;
+    if (g <= 100000000) return 12000000 + (g - 45000000) * 0.05;
+    return Math.min(14750000 + (g - 100000000) * 0.02, 20000000);
+  }
+
+  /* 기본세율 (2026년 귀속) */
+  function progressiveTax(base) {
+    if (base <= 0) return 0;
+    if (base <= 14000000) return base * 0.06;
+    if (base <= 50000000) return base * 0.15 - 1260000;
+    if (base <= 88000000) return base * 0.24 - 5760000;
+    if (base <= 150000000) return base * 0.35 - 15440000;
+    if (base <= 300000000) return base * 0.38 - 19940000;
+    if (base <= 500000000) return base * 0.40 - 25940000;
+    if (base <= 1000000000) return base * 0.42 - 35940000;
+    return base * 0.45 - 65940000;
+  }
+
+  /* 근로소득세액공제 (소득세법 제59조) */
+  function laborTaxCredit(tax, gross) {
+    var c;
+    if (tax <= 1300000) c = tax * 0.55;
+    else c = 715000 + (tax - 1300000) * 0.30;
+    var cap = gross <= 33000000 ? 740000
+      : gross <= 70000000 ? 660000
+      : gross <= 120000000 ? 500000
+      : 200000;
+    return Math.min(c, cap);
+  }
+
+  /* ---------- 상태 ---------- */
+  var incomeMode = 'salary';
+
+  var PRESETS = {
+    junior: { income: 42000000, ps: 2000000, irp: 0, isa: 0, isaTarget: 'irp' },
+    office: { income: 65000000, ps: 3000000, irp: 3000000, isa: 0, isaTarget: 'irp' },
+    high:   { income: 100000000, ps: 4000000, irp: 2000000, isa: 0, isaTarget: 'irp' },
+    isa:    { income: 55000000, ps: 6000000, irp: 3000000, isa: 20000000, isaTarget: 'irp' }
+  };
+
+  var MONEY_IDS = ['income', 'ps', 'irp', 'isa', 'tax-direct', 'add-amount'];
+
+  function readParams() {
+    return {
+      mode: incomeMode,
+      income: digits($('income').value),
+      ps: digits($('ps').value),
+      irp: digits($('irp').value),
+      isa: digits($('isa').value),
+      isaTarget: $('isa-target').value,
+      directTax: digits($('tax-direct').value),
+      add: digits($('add-amount').value)
+    };
+  }
+
+  /* ---------- 계산 엔진 ---------- */
+  function calc(p) {
+    var threshold = p.mode === 'salary' ? THRESHOLD_SALARY : THRESHOLD_TOTAL;
+    var rate = p.income > threshold ? RATE_HIGH : RATE_LOW;
+
+    // ISA 전환금액은 옮긴 계좌의 납입액으로도 인정
+    var psPool = p.ps + (p.isaTarget === 'ps' ? p.isa : 0);
+    var irpPool = p.irp + (p.isaTarget === 'irp' ? p.isa : 0);
+
+    var psr = Math.min(psPool, CAP_PS);
+    var irpCap = Math.max(0, CAP_SUM - psr);
+    var irpr = Math.min(irpPool, irpCap);
+    var ordinaryBase = psr + irpr;
+
+    var isaBase = Math.min(p.isa * ISA_RATE, CAP_ISA);
+    var base = ordinaryBase + isaBase;
+
+    var psExcess = Math.max(0, psPool - CAP_PS);
+    var irpExcess = Math.max(0, irpPool - irpCap);
+    var isaExcess = Math.max(0, p.isa * ISA_RATE - CAP_ISA);
+
+    var rawIncomeCredit = base * rate;
+    var rawLocalCredit = rawIncomeCredit * LOCAL_RATE;
+    var rawTotalCredit = rawIncomeCredit + rawLocalCredit;
+
+    // 산출세액 추정
+    var estBase, estTax, laborCredit, estimated = true;
+    if (p.mode === 'salary') {
+      var laborIncome = Math.max(0, p.income - laborDeduction(p.income));
+      estBase = Math.max(0, laborIncome - p.income * 0.094 - 1500000);
+      estTax = progressiveTax(estBase);
+      laborCredit = laborTaxCredit(estTax, p.income);
+    } else {
+      estBase = Math.max(0, p.income - 1500000);
+      estTax = progressiveTax(estBase);
+      laborCredit = 0;
+    }
+    if (p.directTax > 0) {
+      estTax = p.directTax;
+      laborCredit = p.mode === 'salary' ? laborTaxCredit(estTax, p.income) : 0;
+      estimated = false;
+    }
+
+    var room = Math.max(0, estTax - laborCredit);
+    var appliedIncomeCredit = Math.min(rawIncomeCredit, room);
+    var appliedLocalCredit = appliedIncomeCredit * LOCAL_RATE;
+    var appliedTotalCredit = appliedIncomeCredit + appliedLocalCredit;
+    var limited = rawIncomeCredit > room + 1;
+    var limitCut = rawIncomeCredit - appliedIncomeCredit;
+    var limitCutTotal = limitCut * (1 + LOCAL_RATE);
+    var roomLeft = Math.max(0, room - appliedIncomeCredit);
+    var neededBase = rate > 0 ? room / rate : 0;
+
+    // 12월 추가 납입 여력
+    var psRoom = Math.max(0, CAP_PS - psr);
+    var totalRoom = Math.max(0, CAP_SUM - ordinaryBase);
+    var planPs = Math.min(psRoom, totalRoom);
+    var planIrp = totalRoom - planPs;
+    var maxAddRawIncome = totalRoom * rate;
+    var maxAddIncome = Math.min(maxAddRawIncome, roomLeft);
+    var maxAddTotal = maxAddIncome * (1 + LOCAL_RATE);
+    var maxAddLimited = maxAddRawIncome > roomLeft + 1;
+
+    // 입력한 12월 추가 납입액
+    var addRecognized = Math.min(p.add, totalRoom);
+    var addUnrecognized = Math.max(0, p.add - totalRoom);
+    var addRawIncome = addRecognized * rate;
+    var addIncome = Math.min(addRawIncome, roomLeft);
+    var addTotal = addIncome * (1 + LOCAL_RATE);
+    var addLimited = addRawIncome > roomLeft + 1;
+
+    // 중도해지 환수 (세액공제 받은 납입액 기준)
+    var creditedBase = limited && rate > 0 ? Math.min(base, room / rate) : base;
+    var clawTax = creditedBase * CLAWBACK;
+    var clawNet = appliedTotalCredit - clawTax;
+
+    // ISA 추가 여지
+    var isaExtraRoom = Math.max(0, CAP_ISA - isaBase);
+    var isaMoreNeeded = ISA_RATE > 0 ? isaExtraRoom / ISA_RATE : 0;
+
+    return {
+      mode: p.mode,
+      income: p.income,
+      threshold: threshold,
+      rate: rate,
+      ps: p.ps,
+      irp: p.irp,
+      isa: p.isa,
+      isaTarget: p.isaTarget,
+      psPool: psPool,
+      irpPool: irpPool,
+      psr: psr,
+      irpr: irpr,
+      irpCap: irpCap,
+      ordinaryBase: ordinaryBase,
+      isaBase: isaBase,
+      base: base,
+      psExcess: psExcess,
+      irpExcess: irpExcess,
+      isaExcess: isaExcess,
+      rawIncomeCredit: rawIncomeCredit,
+      rawLocalCredit: rawLocalCredit,
+      rawTotalCredit: rawTotalCredit,
+      estBase: estBase,
+      estTax: estTax,
+      laborCredit: laborCredit,
+      estimated: estimated,
+      room: room,
+      appliedIncomeCredit: appliedIncomeCredit,
+      appliedLocalCredit: appliedLocalCredit,
+      appliedTotalCredit: appliedTotalCredit,
+      limited: limited,
+      limitCut: limitCut,
+      limitCutTotal: limitCutTotal,
+      roomLeft: roomLeft,
+      neededBase: neededBase,
+      psRoom: psRoom,
+      totalRoom: totalRoom,
+      planPs: planPs,
+      planIrp: planIrp,
+      maxAddTotal: maxAddTotal,
+      maxAddLimited: maxAddLimited,
+      addRecognized: addRecognized,
+      addUnrecognized: addUnrecognized,
+      addTotal: addTotal,
+      addLimited: addLimited,
+      clawTax: clawTax,
+      clawNet: clawNet,
+      isaExtraRoom: isaExtraRoom,
+      isaMoreNeeded: isaMoreNeeded
+    };
+  }
+
+  /* ---------- 2026년 12월 31일까지 남은 날 ---------- */
+  function daysLeft2026() {
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var end = new Date(2026, 11, 31);
+    return Math.round((end - today) / 86400000); // 12/31 = 0
+  }
+
+  /* ---------- 라벨 ---------- */
+  function syncModeUI() {
+    var isSalary = incomeMode === 'salary';
+    $('income-label').textContent = isSalary ? '총급여 (연봉)' : '종합소득금액';
+    $('income-hint').innerHTML = isSalary
+      ? '총급여 5,500만원 이하 <b>16.5%</b> · 초과 <b>13.2%</b> (지방소득세 포함). 비과세 소득은 제외한 금액입니다.'
+      : '종합소득금액 4,500만원 이하 <b>16.5%</b> · 초과 <b>13.2%</b> (지방소득세 포함). 사업소득 등을 합산한 금액입니다.';
+    var btns = document.querySelectorAll('#income-mode button');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('active', btns[i].getAttribute('data-mode') === incomeMode);
+    }
+  }
+
+  /* ---------- 렌더 ---------- */
+  function render() {
+    var p = readParams();
+    var r = calc(p);
+
+    $('rate-tag').textContent = '공제율 ' + (r.rate * 100).toFixed(0) + '% (지방소득세 포함 ' + (r.rate * 110).toFixed(1) + '%)';
+
+    // 히어로
+    $('res-total').innerHTML = comma(r.appliedTotalCredit) + '<small>원</small>';
+    if (r.income <= 0) {
+      $('res-sub').textContent = '소득을 입력하면 공제율과 환급액이 계산됩니다';
+    } else if (r.limited) {
+      $('res-sub').textContent = '소득세 ' + won(r.appliedIncomeCredit) + ' + 지방소득세 ' + won(r.appliedLocalCredit) + ' · 산출세액 한도 적용';
+    } else {
+      $('res-sub').textContent = '소득세 ' + won(r.appliedIncomeCredit) + ' + 지방소득세 ' + won(r.appliedLocalCredit) + ' · 공제율 ' + (r.rate * 110).toFixed(1) + '%';
+    }
+    $('res-base').textContent = won(r.base) + ' / 1,200만원';
+    $('res-cap').textContent = r.limited
+      ? '산출세액 한도 때문에 ' + won(r.limitCutTotal) + '이 반영되지 않았습니다.'
+      : '인정 납입액 ' + won(r.base) + ' · 최대 1,200만원 중 ' + pct(r.base / 12000000 * 100) + ' 채움';
+    $('bar-total').style.width = pctOf(r.base, 12000000) + '%';
+
+    // 공제율 경계 안내
+    var note = '';
+    var isSalary = r.mode === 'salary';
+    var incomeLabel = isSalary ? '총급여' : '종합소득금액';
+    var incomeParticle = isSalary ? '가' : '이';
+    var gapWarn = 3000000;
+    if (r.income === r.threshold && r.income > 0) {
+      note = incomeLabel + incomeParticle + ' 기준(' + comma(r.threshold / 10000) + '만원)에 딱 맞아 16.5%가 적용됩니다. 1원이라도 넘으면 13.2%로 내려갑니다.';
+    } else if (r.income > r.threshold && r.income <= r.threshold + gapWarn) {
+      note = incomeLabel + incomeParticle + ' 기준(' + comma(r.threshold / 10000) + '만원)을 ' + won(r.income - r.threshold) + ' 넘어 공제율 13.2%가 적용됩니다. 900만원 기준 16.5%보다 ' + won(9000000 * 0.033) + ' 적습니다.';
+    } else if (r.income > 0 && r.income <= r.threshold && r.income > r.threshold - gapWarn) {
+      note = incomeLabel + ' 기준(' + comma(r.threshold / 10000) + '만원)까지 ' + won(r.threshold - r.income) + ' 남았습니다. 성과급·상여로 넘으면 공제율이 13.2%로 내려갑니다.';
+    }
+    if (note) {
+      $('rate-note').textContent = note;
+      $('rate-note').style.display = 'block';
+    } else {
+      $('rate-note').style.display = 'none';
+    }
+
+    // 게이지
+    $('ps-pct').textContent = pct(pctOf(r.psr, CAP_PS));
+    $('ps-txt').textContent = won(r.psr) + ' / ' + won(CAP_PS);
+    $('bar-ps').style.width = pctOf(r.psr, CAP_PS) + '%';
+
+    $('sum-pct').textContent = pct(pctOf(r.ordinaryBase, CAP_SUM));
+    $('sum-txt').textContent = won(r.ordinaryBase) + ' / ' + won(CAP_SUM);
+    $('bar-sum').style.width = pctOf(r.ordinaryBase, CAP_SUM) + '%';
+
+    $('isa-pct').textContent = pct(pctOf(r.isaBase, CAP_ISA));
+    $('isa-txt').textContent = won(r.isaBase) + ' / ' + won(CAP_ISA);
+    $('bar-isa').style.width = pctOf(r.isaBase, CAP_ISA) + '%';
+
+    // 표
+    var isaInPs = r.isaTarget === 'ps' && r.isa > 0;
+    var isaInIrp = r.isaTarget === 'irp' && r.isa > 0;
+    $('em-ps').textContent = isaInPs ? 'ISA 전환 포함 · 한도 600만원' : '한도 600만원';
+    $('em-irp').textContent = isaInIrp ? 'ISA 전환 포함 · 합산 900만원' : '합산 900만원';
+
+    $('paid-ps').textContent = won(r.psPool);
+    $('rec-ps').textContent = won(r.psr);
+    $('cr-ps').textContent = won(r.psr * r.rate);
+
+    $('paid-irp').textContent = won(r.irpPool);
+    $('rec-irp').textContent = won(r.irpr);
+    $('cr-irp').textContent = won(r.irpr * r.rate);
+
+    $('em-isa').textContent = r.isa > 0 ? '전환 ' + won(r.isa) + '의 10% · 최대 300만원' : '전환액의 10% · 최대 300만원';
+    $('paid-isa').textContent = '—';
+    $('rec-isa').textContent = won(r.isaBase);
+    $('cr-isa').textContent = won(r.isaBase * r.rate);
+
+    $('row-ps').classList.toggle('muted', r.psPool === 0);
+    $('row-irp').classList.toggle('muted', r.irpPool === 0);
+    $('row-isa').classList.toggle('muted', r.isa === 0);
+
+    $('lg-ps-excess').textContent = won(r.psExcess);
+    $('lg-irp-excess').textContent = won(r.irpExcess);
+    $('lg-isa-excess').textContent = won(r.isaExcess);
+    $('lg-base').textContent = won(r.base);
+    $('lg-income').textContent = won(r.rawIncomeCredit);
+    $('lg-local').textContent = won(r.rawLocalCredit);
+    $('lg-cut').textContent = r.limited ? '−' + won(r.limitCutTotal) : '0원';
+    $('lg-total').textContent = won(r.appliedTotalCredit);
+
+    // 결과 카드 안내
+    if (r.income <= 0) {
+      $('limit-alert').innerHTML = '<div class="alert neutral">소득을 입력하면 공제율과 산출세액 한도를 계산합니다.</div>';
+    } else if (r.limited) {
+      $('limit-alert').innerHTML = '<div class="alert">산출세액(추정)이 ' + won(r.estTax) + '이라 연금 세액공제는 <b>' + won(r.appliedTotalCredit) + '</b>까지만 반영됩니다. 초과분 ' + won(r.limitCutTotal) + '은 다른 세액공제와 마찬가지로 한도에 걸립니다. 세금만 생각하면 공제 대상 납입액 <b>' + won(r.neededBase) + '</b> 정도면 충분합니다.</div>';
+    } else if (r.room > 0 && r.rawIncomeCredit > r.room * 0.8) {
+      $('limit-alert').innerHTML = '<div class="alert neutral">산출세액 여력 ' + won(r.room) + ' 중 <b>' + pct(r.rawIncomeCredit / r.room * 100) + '</b>를 사용합니다. 자녀·의료비·교육비·월세 등 다른 세액공제가 있으면 한도에 걸릴 수 있습니다.</div>';
+    } else {
+      $('limit-alert').innerHTML = '';
+    }
+
+    renderPlan(r);
+    renderLimit(r);
+    renderClawback(r);
+    renderPreview(r);
+
+    $('stamp').textContent = r.limited ? '2026년 귀속 · 한도 적용' : '2026년 귀속';
+  }
+
+  function renderPlan(r) {
+    var d = daysLeft2026();
+    var sub;
+    if (d < 0) sub = '2026년 납입 기한이 지났습니다. 다음 연도분은 새해에 다시 계산하세요.';
+    else if (d === 0) sub = '오늘(12월 31일)이 2026년 마지막 납입일입니다. 금융사 마감 시간을 확인하세요.';
+    else sub = '오늘 기준 2026년 12월 31일까지 ' + (d + 1) + '일 남았습니다. 남은 기간에 더 넣을 수 있는 금액과 추가 환급액입니다.';
+    $('plan-sub').textContent = sub;
+
+    $('cap-ps').textContent = won(r.psRoom);
+    $('cap-ps-d').textContent = r.psRoom > 0
+      ? '연금저축 600만원까지 ' + won(r.psRoom) + ' 남음'
+      : '연금저축 한도(600만원)를 채움';
+    $('cap-sum').textContent = won(r.totalRoom);
+    $('cap-sum-d').textContent = r.totalRoom > 0
+      ? 'IRP 포함 합산 900만원까지 ' + won(r.totalRoom) + ' 남음'
+      : '합산 900만원 한도를 채움';
+
+    if (r.totalRoom > 0) {
+      $('plan-tag').textContent = r.maxAddTotal > 0 ? '추가 환급' : '여력 없음';
+      $('plan-num').innerHTML = comma(r.maxAddTotal) + '<small>원</small>';
+      if (r.maxAddTotal <= 0 && r.roomLeft <= 0) {
+        $('plan-desc').innerHTML = '연금저축 <b>' + won(r.planPs) + '</b> + IRP <b>' + won(r.planIrp) + '</b>만큼 한도는 남았지만, 산출세액 여력이 없어 추가 세액공제는 없습니다. 다른 세액공제를 반영하면 여력은 더 줄어듭니다.';
+      } else {
+        $('plan-desc').innerHTML = '연금저축 <b>' + won(r.planPs) + '</b> + IRP <b>' + won(r.planIrp) + '</b> = <b>' + won(r.totalRoom) + '</b>을 12월 31일까지 더 넣으면 공제 대상이 ' + won(r.totalRoom) + ' 늘어 예상 세액공제가 <b>' + won(r.maxAddTotal) + '</b> 늘어납니다.' +
+          (r.maxAddLimited ? ' 산출세액 여력이 부족해 실제 증가는 이보다 작습니다.' : '');
+      }
+    } else {
+      $('plan-tag').textContent = '한도 소진';
+      $('plan-num').innerHTML = '0<small>원</small>';
+      $('plan-desc').innerHTML = '합산 900만원 한도를 이미 채웠습니다. 추가 납입은 세액공제가 늘지 않습니다.' +
+        (r.psRoom > 0 ? ' 연금저축 잔여 한도는 있지만, IRP 등 다른 계좌 납입으로 합산 한도가 차 있으면 추가 공제가 없습니다.' : '');
+    }
+    $('plan-ps').textContent = won(r.planPs);
+    $('plan-irp').textContent = won(r.planIrp);
+
+    // 추가 납입 시뮬레이션
+    var add = digits($('add-amount').value);
+    if (add <= 0) {
+      $('add-result').textContent = '금액을 입력하면 추가 환급액을 계산합니다.';
+    } else {
+      var out = won(r.addRecognized) + '이 공제 대상으로 인정되어 추가 세액공제 <b>' + won(r.addTotal) + '</b>.';
+      if (r.addUnrecognized > 0) {
+        out += ' ' + won(r.addUnrecognized) + '은 합산 900만원 한도를 넘어 인정되지 않습니다.';
+      }
+      if (r.addLimited) {
+        out += ' 산출세액 여력(' + won(r.roomLeft) + ')이 부족해 실제 반영은 ' + won(r.addTotal) + '까지입니다.';
+      }
+      $('add-result').innerHTML = out;
+    }
+
+    // 플래너 노트
+    var notes = [];
+    if (r.income <= 0) {
+      notes.push({ cls: 'warn', ico: '!', t: '소득을 먼저 입력하세요', d: '총급여(또는 종합소득금액)를 넣으면 공제율과 한도가 계산됩니다.' });
+    }
+    if (r.totalRoom > 0) {
+      notes.push({ cls: '', ico: '1', t: '12월 31일까지 넣으면 2026년 귀속', d: '금융회사별 마감 시간(보통 12월 31일 오후 4시 전후)이 있습니다. <b>12월 30일까지</b> 넣으면 안전합니다.' });
+    }
+    if (r.psExcess > 0) {
+      notes.push({ cls: 'warn', ico: '2', t: '연금저축 600만원 초과 ' + won(r.psExcess), d: '초과분은 공제되지 않습니다.' + (r.roomLeft > 0 && r.totalRoom > 0 ? ' IRP에 여유가 있으면 IRP로 넣으세요.' : ' 산출세액 여력이 없으면 추가 납입의 공제 효과도 없습니다.') });
+    }
+    if (r.irpExcess > 0) {
+      notes.push({ cls: 'warn', ico: '3', t: '합산 900만원 초과 ' + won(r.irpExcess), d: '연금저축·IRP 합산 900만원을 넘는 금액은 공제되지 않습니다.' });
+    }
+    if (r.isa > 0 && r.isaTarget === 'ps') {
+      notes.push({ cls: 'warn', ico: '4', t: 'ISA를 연금저축으로 옮기면 600만원 한도', d: '같은 금액을 IRP로 옮기면 합산 900만원까지 인정됩니다. 계좌 선택을 다시 확인하세요.' });
+    }
+    if (r.isa > 0 && r.isaExtraRoom > 0) {
+      notes.push({ cls: 'gold', ico: '5', t: 'ISA 전환 추가한도 ' + won(r.isaExtraRoom) + ' 남음', d: '전환금액을 ' + won(r.isa + r.isaMoreNeeded) + '까지 늘리면(만기일부터 60일 이내) 추가 한도를 채웁니다.' });
+    }
+    if (r.limited) {
+      notes.push({ cls: 'warn', ico: '6', t: '산출세액 여력이 ' + won(r.roomLeft) + ' 남음', d: '추가 납입의 환급 효과는 이 여력까지만 발생합니다. 다른 세액공제가 있으면 여력은 더 줄어듭니다.' });
+    }
+
+    var html = '';
+    for (var i = 0; i < notes.length; i++) {
+      var a = notes[i];
+      html += '<div class="act ' + a.cls + '"><div class="ico">' + a.ico + '</div><div class="body"><p class="t">' + a.t + '</p><p class="d">' + a.d + '</p></div></div>';
+    }
+    $('plan-notes').innerHTML = html;
+  }
+
+  function renderLimit(r) {
+    $('lim-base').textContent = won(r.estBase) + (r.estimated ? '' : ' (소득 기준)');
+    $('lim-tax').textContent = won(r.estTax) + (r.estimated ? ' (추정)' : ' (직접 입력)');
+    $('lim-labor').textContent = r.laborCredit > 0 ? won(r.laborCredit) : '—';
+    $('lim-room').textContent = won(r.room);
+    $('lim-used').textContent = won(r.appliedIncomeCredit) + ' / ' + won(r.room);
+    $('bar-room').style.width = pctOf(r.appliedIncomeCredit, r.room) + '%';
+    $('lim-meta').textContent = '여력 사용 ' + pct(pctOf(r.appliedIncomeCredit, r.room));
+    $('lim-meta-2').textContent = r.roomLeft > 0 ? '남은 여력 ' + won(r.roomLeft) : '여력 소진';
+
+    var msg = r.estimated
+      ? (r.mode === 'salary' ? '총급여로 추정한 산출세액입니다. ' : '종합소득금액으로 추정한 산출세액입니다. ') + '다른 세액공제와 기납부세액은 반영하지 않았습니다.'
+      : '직접 입력한 산출세액 기준입니다. 다른 세액공제는 반영하지 않았습니다.';
+    if (r.income <= 0) {
+      msg = '소득을 입력하면 산출세액과 연금공제 여력을 계산합니다.';
+    } else if (r.limited) {
+      msg += ' 여력이 ' + won(r.room) + '뿐이라 공제 대상 납입액 <b>' + won(r.neededBase) + '</b>을 넘는 부분은 올해 세금을 줄이지 못합니다. 노후자금 목적이면 더 넣어도 되지만, 절세만 보면 이 금액이면 충분합니다.';
+    } else if (r.room > 0 && r.rawIncomeCredit > r.room * 0.8) {
+      msg += ' 여력의 ' + pct(r.rawIncomeCredit / r.room * 100) + '를 사용하고 있어, 다른 세액공제가 많으면 일부가 한도에 걸릴 수 있습니다.';
+    } else if (r.room > 0) {
+      msg += ' 여력이 충분합니다.';
+    }
+    $('lim-note').innerHTML = msg;
+    $('lim-note').className = r.limited ? 'alert' : 'alert neutral';
+  }
+
+  function renderClawback(r) {
+    $('cb-credit').textContent = won(r.appliedTotalCredit);
+    $('cb-tax').textContent = won(r.clawTax);
+    var netRounded = Math.round(r.clawNet);
+    $('cb-net').textContent = netRounded === 0 ? '0원' : (netRounded > 0 ? '+' : '−') + won(Math.abs(netRounded));
+    $('cb-net').style.color = r.clawNet < 0 ? 'var(--warn)' : 'var(--accent)';
+
+    if (r.base <= 0) {
+      $('cb-note').textContent = '납입액을 입력하면 중도해지 환수액을 계산합니다.';
+    } else if (r.clawNet < 0) {
+      $('cb-note').innerHTML = '공제율 13.2% 구간이라 중도해지하면 받은 세액공제보다 <b>' + won(-r.clawNet) + '</b> 더 많이 토해냅니다.';
+    } else {
+      $('cb-note').innerHTML = '공제율 16.5% 구간이라 중도해지하면 받은 세액공제를 그대로 토해내는 셈입니다. 운용수익에 대한 16.5%는 별도입니다.';
+    }
+  }
+
+  function buildSummary(r) {
+    var lines = [];
+    lines.push('[2026년 귀속 연말정산 · 연금저축·IRP 세액공제 예상]');
+    lines.push('- 기준: ' + (r.mode === 'salary' ? '총급여' : '종합소득금액') + ' ' + won(r.income) + ' / 공제율 ' + (r.rate * 110).toFixed(1) + '% (지방소득세 포함)');
+    lines.push('- 납입: 연금저축 ' + won(r.ps) + ' / IRP ' + won(r.irp) + ' / ISA 전환 ' + won(r.isa) + (r.isa > 0 ? ' (' + (r.isaTarget === 'irp' ? 'IRP' : '연금저축') + '로 전환)' : ''));
+    lines.push('- 인정 납입액: 연금저축 ' + won(r.psr) + ' + IRP ' + won(r.irpr) + ' + ISA 추가 ' + won(r.isaBase) + ' = ' + won(r.base));
+    lines.push('- 예상 세액공제: ' + won(r.appliedTotalCredit) + ' (소득세 ' + won(r.appliedIncomeCredit) + ' + 지방소득세 ' + won(r.appliedLocalCredit) + ')');
+    if (r.psExcess > 0) lines.push('- 연금저축 600만원 초과(공제 제외): ' + won(r.psExcess));
+    if (r.irpExcess > 0) lines.push('- 합산 900만원 초과(공제 제외): ' + won(r.irpExcess));
+    if (r.isaExcess > 0) lines.push('- ISA 추가한도 300만원 초과(공제 제외): ' + won(r.isaExcess));
+    if (r.totalRoom > 0) {
+      lines.push('- 12월 추가 여력: 연금저축 ' + won(r.planPs) + ' + IRP ' + won(r.planIrp) + ' = ' + won(r.totalRoom) + ' → 추가 세액공제 ' + won(r.maxAddTotal));
+    } else {
+      lines.push('- 12월 추가 여력: 없음 (합산 900만원 한도 소진)');
+    }
+    if (r.limited) {
+      lines.push('- 산출세액 한도: 추정 ' + won(r.estTax) + ' / 적용 ' + won(r.appliedTotalCredit) + ' (초과분 ' + won(r.limitCutTotal) + ')');
+    } else {
+      lines.push('- 산출세액 추정 ' + won(r.estTax) + ' / 연금공제 여력 ' + won(r.room));
+    }
+    lines.push('※ 참고용 추정치입니다. 실제 환급액은 홈택스 연말정산 미리보기와 회사 원천징수 내역으로 확인하세요.');
+    return lines.join('\n');
+  }
+
+  function renderPreview(r) {
+    var text = buildSummary(r);
+    $('preview').textContent = text;
+    $('preview').setAttribute('data-summary', text);
+  }
+
+  /* ---------- 이벤트 ---------- */
+  var i;
+  for (i = 0; i < MONEY_IDS.length; i++) {
+    (function (el) {
+      el.addEventListener('input', function () { formatMoney(el); render(); });
+      el.addEventListener('blur', function () { formatMoney(el); render(); });
+    })($(MONEY_IDS[i]));
+  }
+
+  $('isa-target').addEventListener('change', render);
+
+  var modeBtns = document.querySelectorAll('#income-mode button');
+  for (i = 0; i < modeBtns.length; i++) {
+    (function (btn) {
+      btn.addEventListener('click', function () {
+        incomeMode = btn.getAttribute('data-mode');
+        syncModeUI();
+        render();
+      });
+    })(modeBtns[i]);
+  }
+
+  document.querySelectorAll('.chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var key = chip.getAttribute('data-preset');
+      document.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('active'); });
+      if (key === 'reset') {
+        incomeMode = 'salary';
+        syncModeUI();
+        $('income').value = '';
+        $('ps').value = '';
+        $('irp').value = '';
+        $('isa').value = '';
+        $('isa-target').value = 'irp';
+        $('tax-direct').value = '';
+        $('add-amount').value = '';
+      } else {
+        var ps = PRESETS[key];
+        if (ps) {
+          chip.classList.add('active');
+          incomeMode = 'salary';
+          syncModeUI();
+          $('income').value = comma(ps.income);
+          $('ps').value = comma(ps.ps);
+          $('irp').value = comma(ps.irp);
+          $('isa').value = ps.isa ? comma(ps.isa) : '';
+          $('isa-target').value = ps.isaTarget;
+          $('tax-direct').value = '';
+          var r0 = calc(readParams());
+          $('add-amount').value = r0.totalRoom ? comma(r0.totalRoom) : '';
+        }
+      }
+      render();
+    });
+  });
+
+  /* 복사 (iPhone 대응: execCommand + 선택 fallback) */
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove('show'); }, 2000);
+  }
+
+  $('copy-btn').addEventListener('click', function () {
+    var box = $('preview');
+    var text = box.getAttribute('data-summary') || box.textContent;
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+
+    if (ok) {
+      toast('결과 요약을 복사했습니다');
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast('결과 요약을 복사했습니다');
+      }).catch(function () {
+        selectPreview();
+      });
+    } else {
+      selectPreview();
+    }
+  });
+
+  function selectPreview() {
+    var box = $('preview');
+    var range = document.createRange();
+    range.selectNodeContents(box);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    toast('요약이 선택되었습니다. 길게 눌러 복사하세요');
+  }
+
+  $('print-btn').addEventListener('click', function () { window.print(); });
+
+  syncModeUI();
+  render();
+})();
+</script>
+</body>
+</html>
