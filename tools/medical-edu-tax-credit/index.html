@@ -1196,12 +1196,40 @@
         <div class="checklist" id="checklist"></div>
         <div id="med-alert"></div>
       </section>
+
+      <section class="card" aria-labelledby="diag-title">
+        <h2 id="diag-title">5. 요건·한도 점검</h2>
+        <p class="sub">입력한 내용과 어긋나는 부분, 한도에 걸린 금액을 모았습니다.</p>
+        <div id="diag-list"></div>
+        <div class="mini-grid" style="margin-top:12px;">
+          <div class="mini">
+            <div class="k">표준세액공제 13만원</div>
+            <div class="v" id="mini-std">비교 전</div>
+            <div class="d" id="mini-std-d">특례·일반 기부금 공제를 받으면 선택 불가</div>
+          </div>
+          <div class="mini">
+            <div class="k">소득세 공제 합계</div>
+            <div class="v" id="mini-tax">0원</div>
+            <div class="d" id="mini-tax-d">지방세 포함 0원</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>결과 저장</h2>
+        <p class="sub">요약을 복사해 연말정산 서류 준비에 쓰거나 PDF로 인쇄하세요.</p>
+        <div class="btn-row no-print">
+          <button class="btn" id="copy-btn" type="button">📋 결과 요약 복사</button>
+          <button class="btn secondary" id="print-btn" type="button">🖨️ 인쇄·PDF</button>
+        </div>
+        <div class="preview-box" id="preview" aria-label="복사할 결과 요약"></div>
+      </section>
     </div>
   </div>
 
   <!-- ===== 공제 내역 ===== -->
   <section class="card" style="margin-top:14px;" aria-labelledby="ledger-title">
-    <h2 id="ledger-title">5. 공제 내역</h2>
+    <h2 id="ledger-title">6. 공제 내역</h2>
     <p class="sub">인정액은 문턱·실손·한도를 적용한 뒤의 금액입니다. 세액공제는 소득세에서 직접 빼는 금액이고, 지방소득세 10%를 더하면 실제로 줄어드는 세금이 됩니다.</p>
     <div class="table-scroll">
       <table class="ledger">
@@ -1315,7 +1343,7 @@
   <div class="grid two" style="margin-top:14px;">
     <div class="col">
       <section class="card" aria-labelledby="sim-title">
-        <h2 id="sim-title">6. 12월 막차 시뮬레이터</h2>
+        <h2 id="sim-title">7. 12월 막차 시뮬레이터</h2>
         <p class="sub">2026년 귀속은 12월 31일까지 낸 금액으로 정해집니다. 남은 기간에 쓸 금액을 넣어 환급이 얼마나 늘어나는지 보세요.</p>
 
         <div class="field">
@@ -1346,44 +1374,12 @@
       </section>
 
       <section class="card" aria-labelledby="act-title">
-        <h2 id="act-title">7. 12월에 챙길 것</h2>
+        <h2 id="act-title">8. 12월에 챙길 것</h2>
         <p class="sub">입력한 내용에서 계산한 남은 여지와 놓치기 쉬운 지점입니다.</p>
         <div id="action-list"></div>
       </section>
     </div>
 
-    <div class="col">
-      <section class="card" aria-labelledby="diag-title">
-        <h2 id="diag-title">8. 요건·한도 점검</h2>
-        <p class="sub">입력한 내용과 어긋나는 부분, 한도에 걸린 금액을 모았습니다.</p>
-        <div id="diag-list"></div>
-        <div class="mini-grid" style="margin-top:12px;">
-          <div class="mini">
-            <div class="k">표준세액공제 13만원</div>
-            <div class="v" id="mini-std">비교 전</div>
-            <div class="d" id="mini-std-d">특례·일반 기부금 공제를 받으면 선택 불가</div>
-          </div>
-          <div class="mini">
-            <div class="k">소득세 공제 합계</div>
-            <div class="v" id="mini-tax">0원</div>
-            <div class="d" id="mini-tax-d">지방세 포함 0원</div>
-          </div>
-        </div>
-      </section>
-
-      <section class="card">
-        <h2>결과 저장</h2>
-        <p class="sub">요약을 복사해 연말정산 서류 준비에 쓰거나 PDF로 인쇄하세요.</p>
-        <div class="btn-row no-print">
-          <button class="btn" id="copy-btn" type="button">📋 결과 요약 복사</button>
-          <button class="btn secondary" id="print-btn" type="button">🖨️ 인쇄·PDF</button>
-        </div>
-        <div class="preview-box" id="preview" aria-label="복사할 결과 요약"></div>
-      </section>
-    </div>
-  </div>
-
-  <div class="grid two" style="margin-top:14px;">
     <div class="col">
       <section class="card" aria-labelledby="case-title">
         <h2 id="case-title">9. 이럴 때 이렇게</h2>
@@ -1391,9 +1387,9 @@
         <div id="case-list"></div>
       </section>
     </div>
+  </div>
 
-    <div class="col">
-      <section class="card" aria-labelledby="rule-title">
+  <section class="card" style="margin-top:14px;" aria-labelledby="rule-title">
         <h2 id="rule-title">계산 기준 (2026년 귀속)</h2>
         <div class="notes">
           <ol>
@@ -1411,9 +1407,7 @@
             이 페이지는 참고용 계산기이며 세무 자문이 아닙니다. 실제 공제·환급액은 홈택스 연말정산 미리보기, 회사 원천징수 내역, 국세상담센터(126)로 확인하세요.
           </div>
         </div>
-      </section>
-    </div>
-  </div>
+  </section>
 
   <!-- ===== FAQ ===== -->
   <section class="card" style="margin-top:14px;" aria-labelledby="faq-title">
