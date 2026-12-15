@@ -1340,39 +1340,41 @@
     </div>
   </section>
 
+  <section class="card" style="margin-top:14px;" aria-labelledby="sim-title">
+    <h2 id="sim-title">7. 12월 막차 시뮬레이터</h2>
+    <p class="sub">2026년 귀속은 12월 31일까지 낸 금액으로 정해집니다. 남은 기간에 쓸 금액을 넣어 환급이 얼마나 늘어나는지 보세요.</p>
+
+    <div class="row-2">
+      <div class="field">
+        <label for="sim-med">12월에 추가로 낼 의료비</label>
+        <div class="money">
+          <input id="sim-med" type="text" inputmode="numeric" value="" autocomplete="off" placeholder="예: 300,000">
+          <span class="unit">원</span>
+        </div>
+        <span class="hint">병원·약국·건강검진·안경(1명당 50만)은 대상, 미용·성형·건강기능식품은 제외입니다.</span>
+      </div>
+
+      <div class="field">
+        <label for="sim-donate">추가로 낼 고향사랑기부금</label>
+        <div class="money">
+          <input id="sim-donate" type="text" inputmode="numeric" value="" autocomplete="off" placeholder="예: 100,000">
+          <span class="unit">원</span>
+        </div>
+        <span class="hint">10만원까지는 지방세 포함 전액이 돌아오고 답례품 30%가 더해집니다.</span>
+      </div>
+    </div>
+
+    <div class="sim-result zero" id="sim-out">
+      <span class="small">추가 금액을 넣으면 환급 증가분을 계산합니다.</span>
+    </div>
+
+    <div class="alert neutral" id="sim-note" style="margin-top:10px;">
+      세금을 돌려받으려고 필요 없는 지출을 늘리면 손해입니다. 100만원을 더 쓰면 15만원을 돌려받는 구조(지방세 포함 16.5%)이니, 어차피 낼 돈인지 먼저 따져 보세요.
+    </div>
+  </section>
+
   <div class="grid two" style="margin-top:14px;">
     <div class="col">
-      <section class="card" aria-labelledby="sim-title">
-        <h2 id="sim-title">7. 12월 막차 시뮬레이터</h2>
-        <p class="sub">2026년 귀속은 12월 31일까지 낸 금액으로 정해집니다. 남은 기간에 쓸 금액을 넣어 환급이 얼마나 늘어나는지 보세요.</p>
-
-        <div class="field">
-          <label for="sim-med">12월에 추가로 낼 의료비</label>
-          <div class="money">
-            <input id="sim-med" type="text" inputmode="numeric" value="" autocomplete="off" placeholder="예: 300,000">
-            <span class="unit">원</span>
-          </div>
-          <span class="hint">병원·약국·건강검진·안경(1명당 50만)은 대상, 미용·성형·건강기능식품은 제외입니다.</span>
-        </div>
-
-        <div class="field">
-          <label for="sim-donate">추가로 낼 고향사랑기부금</label>
-          <div class="money">
-            <input id="sim-donate" type="text" inputmode="numeric" value="" autocomplete="off" placeholder="예: 100,000">
-            <span class="unit">원</span>
-          </div>
-          <span class="hint">10만원까지는 지방세 포함 전액이 돌아오고 답례품 30%가 더해집니다.</span>
-        </div>
-
-        <div class="sim-result zero" id="sim-out">
-          <span class="small">추가 금액을 넣으면 환급 증가분을 계산합니다.</span>
-        </div>
-
-        <div class="alert neutral" id="sim-note" style="margin-top:10px;">
-          세금을 돌려받으려고 필요 없는 지출을 늘리면 손해입니다. 100만원을 더 쓰면 15만원을 돌려받는 구조(지방세 포함 16.5%)이니, 어차피 낼 돈인지 먼저 따져 보세요.
-        </div>
-      </section>
-
       <section class="card" aria-labelledby="act-title">
         <h2 id="act-title">8. 12월에 챙길 것</h2>
         <p class="sub">입력한 내용에서 계산한 남은 여지와 놓치기 쉬운 지점입니다.</p>
