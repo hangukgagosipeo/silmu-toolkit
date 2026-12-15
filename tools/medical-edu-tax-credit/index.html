@@ -1,0 +1,2287 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2026 연말정산 의료비·교육비·기부금 세액공제 계산기 | 3% 문턱·한도·환급액</title>
+<meta name="description" content="총급여와 의료비·교육비·기부금 지출액을 넣으면 2026년 귀속 특별세액공제(의료비 15~30%, 교육비 15%, 기부금 15~30%)와 지방소득세 포함 예상 환급액을 한 번에 계산합니다. 총급여 3% 문턱, 700만원·300만원·900만원 한도, 고향사랑 10만원 전액 환급까지.">
+<meta name="keywords" content="연말정산 의료비 세액공제 계산기, 의료비 3% 문턱, 교육비 세액공제 한도, 기부금 세액공제 15% 30%, 고향사랑기부금 10만원, 정치자금기부금, 난임시술비 30%, 산후조리원 200만원, 학자금대출 원리금, 2026 연말정산 특별세액공제, 지방소득세 포함 환급">
+<meta name="author" content="hangukgagosipeo">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://silmu-toolkit.netlify.app/tools/medical-edu-tax-credit/">
+<meta property="og:title" content="2026 연말정산 의료비·교육비·기부금 세액공제 계산기">
+<meta property="og:description" content="총급여 3% 문턱부터 700만·300만·900만 한도, 난임 30%, 고향사랑 100/110까지. 지방소득세 포함 실제 환급 예상액을 한 화면에서.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://silmu-toolkit.netlify.app/tools/medical-edu-tax-credit/">
+<meta property="og:site_name" content="실무·생활 무료 툴킷">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2026 연말정산 의료비·교육비·기부금 세액공제 계산기">
+<meta name="twitter:description" content="의료비·교육비·기부금 특별세액공제와 12월 막차 점검. 입력값은 서버로 전송되지 않습니다.">
+<meta name="theme-color" content="#0E6B4E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026 연말정산 의료비·교육비·기부금 세액공제 계산기",
+  "url": "https://silmu-toolkit.netlify.app/tools/medical-edu-tax-credit/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "총급여와 의료비·교육비·기부금 지출액으로 2026년 귀속 특별세액공제를 계산합니다. 의료비 총급여 3% 문턱과 일반 700만원 한도, 본인·65세 이상·장애인·6세 이하·난임 30%·미숙아 20%·산후조리원 200만원, 교육비 본인 한도 없음·취학전 및 초중고 300만원·대학생 900만원, 기부금 15%/30%와 고향사랑 100/110·정치자금·특례·일반기부금 한도를 반영하고 지방소득세 10%를 더한 예상 환급액을 보여 줍니다. 입력값은 서버로 전송되지 않습니다."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "의료비 세액공제의 총급여 3% 문턱은 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "연간 의료비 합계에서 총급여액의 3%를 뺀 금액에만 공제율을 적용합니다. 문턱은 한도가 있는 일반 부양가족 의료비에서 먼저 차감하고, 일반 의료비가 문턱보다 적으면 모자란 만큼을 한도 없는 의료비(본인·65세 이상·장애인·6세 이하 등)에서 뺍니다. 그래서 의료비 합계가 총급여의 3%를 넘지 못하면 세액공제는 0원입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "실손의료보험금을 받은 의료비는 어떻게 입력해야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "실손보험 등으로 보전받은 금액은 의료비 지출액에서 빼야 합니다. 보험금을 받고도 빼지 않고 공제받으면 나중에 소득세를 추징당하고 가산세가 붙을 수 있습니다. 이 계산기는 실손 수령액을 일반 의료비부터 차감합니다. 보전받은 항목이 난임시술비나 미숙아 의료비라면 그 항목에서 직접 빼고 입력하는 편이 정확합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "자녀 대학원 등록금도 교육비 세액공제가 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "자녀(부양가족)의 대학원 등록금은 공제 대상이 아닙니다. 부양가족 교육비는 취학 전 아동·초중고생 1명당 연 300만원, 대학생 1명당 연 900만원까지이고 대학원생은 빠집니다. 반면 근로자 본인의 교육비는 대학원과 직업능력개발훈련 수강료까지 한도 없이 15% 공제됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "학자금대출 원리금 상환액은 누가 공제받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "근로자 본인 명의로 받은 학자금대출을 본인이 상환한 원리금만 교육비 세액공제 대상입니다. 자녀 명의 대출을 부모가 대신 갚은 금액은 공제되지 않고, 그 자녀가 취업해 본인이 상환할 때 공제받습니다. 연체이자, 감면·면제받은 금액, 지자체 지원금으로 상환한 금액은 제외합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "고향사랑기부금 10만원은 정말 전액 돌려받나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "10만원까지는 기부액의 110분의 100을 소득세에서 공제하고 지방소득세 10%까지 더해 10만원을 돌려받습니다. 여기에 기부액의 30% 범위에서 답례품을 받을 수 있습니다. 2026년 1월 1일 이후 기부분부터 10만원 초과 20만원 이하 구간은 40%, 20만원 초과분은 15%(특별재난지역 30%)가 적용되고, 본인이 주민등록을 둔 지방자치단체에는 기부할 수 없으며 1인당 연 2,000만원까지입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "기부금 세액공제를 받으면 표준세액공제 13만원을 못 받나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "특례기부금·일반기부금 세액공제를 받으면 표준세액공제 13만원을 선택할 수 없습니다. 두 공제의 합계가 13만원보다 작다면 표준세액공제가 오히려 유리합니다. 다만 고향사랑기부금과 정치자금기부금은 표준세액공제와 함께 받을 수 있습니다." }
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --bg: #F6F4EF;
+    --surface: #FFFFFF;
+    --surface-2: #EFECE4;
+    --ink: #17191C;
+    --muted: #646870;
+    --line: #E2DED4;
+    --accent: #0E6B4E;
+    --accent-soft: #E5F3EE;
+    --accent-ink: #FFFFFF;
+    --gold: #9A7B33;
+    --gold-soft: #F7EFDC;
+    --warn: #B85D19;
+    --warn-soft: #FDF1E6;
+    --shadow: 0 1px 3px rgba(20, 24, 28, 0.06);
+    --shadow-lg: 0 12px 32px -18px rgba(20, 46, 38, 0.55);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121417;
+      --surface: #1B1E23;
+      --surface-2: #242830;
+      --ink: #F2F4F7;
+      --muted: #9BA1AB;
+      --line: #2C313A;
+      --accent: #2CC896;
+      --accent-soft: #132F26;
+      --accent-ink: #0B1914;
+      --gold: #D6B36A;
+      --gold-soft: #2B2417;
+      --warn: #F29D52;
+      --warn-soft: #2E2115;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 12px 32px -18px rgba(0, 0, 0, 0.8);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+  }
+  body { padding: 14px 14px calc(34px + env(safe-area-inset-bottom)); }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+
+  .topnav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 7px 12px;
+    border-radius: 999px;
+  }
+  .back:hover { color: var(--accent); border-color: var(--accent); }
+  .topnav .site {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  header.hero-head {
+    padding: 2px 2px 18px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+  .kicker {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  h1 {
+    margin: 6px 0 8px;
+    font-size: clamp(21px, 5.4vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+  .lede {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    max-width: 68ch;
+  }
+  .head-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+  .tag.gold { color: var(--gold); background: var(--gold-soft); }
+
+  .presets {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 0 4px;
+    margin-bottom: 16px;
+  }
+  .presets::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .15s ease;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 900px) {
+    .grid.two { grid-template-columns: 0.94fr 1.06fr; align-items: start; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .card + .card { margin-top: 14px; }
+  .grid.two > .col > .card + .card { margin-top: 14px; }
+  .card h2 {
+    margin: 0 0 3px;
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .card .sub { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); }
+  .sect-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 18px 0 8px;
+  }
+  .sect-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  .field { margin-bottom: 12px; }
+  .field:last-child { margin-bottom: 0; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .hint {
+    display: block;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.45;
+    font-weight: 400;
+  }
+  .hint b { color: var(--ink); }
+  input[type="text"], select {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 12px;
+    border-radius: 11px;
+    outline: none;
+    font-variant-numeric: tabular-nums;
+    -moz-appearance: textfield;
+  }
+  select { font-size: 13.5px; }
+  input[type="text"] { text-align: right; }
+  input:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .money { position: relative; }
+  .money .unit {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .money input { padding-right: 32px; }
+  .money.big input { font-size: 18px; font-weight: 800; }
+
+  .seg {
+    display: flex;
+    background: var(--surface-2);
+    padding: 3px;
+    border-radius: 11px;
+    gap: 3px;
+  }
+  .seg button {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 8px 4px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .seg button.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+
+  .limit-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 14px;
+  }
+  .limit-inline span {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 8px;
+  }
+  .limit-inline b { color: var(--accent); }
+  .limit-inline .gold b { color: var(--gold); }
+
+  .result { box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--accent) 22%, var(--line)); }
+  .res-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .stamp {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    border-radius: 999px;
+    padding: 3px 9px;
+    white-space: nowrap;
+  }
+  .hero {
+    background: linear-gradient(155deg, var(--accent-soft) 0%, var(--surface) 78%);
+    border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--line));
+    border-radius: 15px;
+    padding: 16px;
+  }
+  .hero .k {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+  }
+  .hero .v {
+    font-size: clamp(28px, 8vw, 38px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .hero .v small { font-size: 0.5em; font-weight: 700; color: var(--muted); margin-left: 3px; }
+  .hero .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .save-pill {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+    background: var(--gold-soft);
+    border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 800;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+  }
+  .save-pill span.lbl { font-weight: 700; font-size: 11.5px; opacity: .9; }
+  .verdict {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    border-radius: 999px;
+    padding: 5px 11px;
+  }
+  .verdict.warn { color: var(--warn); background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 25%, transparent); }
+  .cliff-note {
+    margin-top: 9px;
+    font-size: 11.5px;
+    color: var(--warn);
+    background: var(--warn-soft);
+    border: 1px solid color-mix(in srgb, var(--warn) 22%, transparent);
+    border-radius: 10px;
+    padding: 8px 10px;
+    line-height: 1.55;
+  }
+
+  .bar {
+    position: relative;
+    height: 9px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .bar-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    background: var(--accent);
+    transition: width .35s cubic-bezier(.2,.7,.3,1);
+  }
+  .bar-fill.gold { background: var(--gold); }
+  .bar-fill.warn { background: var(--warn); }
+  .bar-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 5px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .gauges { margin-top: 14px; display: grid; gap: 12px; }
+  .gauge .g-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 12.5px;
+  }
+  .gauge .g-top b { font-weight: 800; font-variant-numeric: tabular-nums; }
+  .gauge .g-top .name { color: var(--muted); font-weight: 700; }
+
+  .kv {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 13.5px;
+  }
+  .kv:last-child { border-bottom: 0; }
+  .kv .k { color: var(--muted); }
+  .kv .v { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+
+  .checklist { display: grid; gap: 7px; }
+  .chk {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .chk .m {
+    flex: 0 0 18px;
+    height: 18px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+  .chk.ok .m { background: var(--accent-soft); color: var(--accent); }
+  .chk.bad .m { background: var(--warn-soft); color: var(--warn); }
+  .chk .t { font-weight: 700; }
+  .chk .d { display: block; font-size: 11px; font-weight: 400; color: var(--muted); margin-top: 1px; }
+
+  .table-scroll { overflow-x: auto; margin: 0 -2px; }
+  table.ledger {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    min-width: 560px;
+  }
+  table.ledger th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+    padding: 0 6px 7px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  table.ledger td {
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--line);
+    font-variant-numeric: tabular-nums;
+    vertical-align: middle;
+  }
+  table.ledger tr:last-child td { border-bottom: 0; }
+  table.ledger .num { text-align: right; white-space: nowrap; }
+  table.ledger .rate { text-align: center; color: var(--muted); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  table.ledger td.name { font-weight: 700; }
+  table.ledger td.name em {
+    display: block;
+    font-style: normal;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  table.ledger tr.group td {
+    background: var(--surface-2);
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    padding: 6px;
+  }
+  table.ledger tr.muted td { color: var(--muted); }
+  .ledger-foot { margin-top: 12px; border-top: 2px solid var(--ink); padding-top: 2px; }
+  .ledger-foot .ln {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 0;
+    font-size: 13px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .ledger-foot .ln span { color: var(--muted); }
+  .ledger-foot .ln b { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .ledger-foot .ln.total { border-bottom: 0; padding-top: 9px; font-size: 15px; }
+  .ledger-foot .ln.total span { color: var(--ink); font-weight: 800; }
+  .ledger-foot .ln.total b { font-weight: 800; color: var(--accent); }
+  .ledger-foot .ln.cut b { color: var(--warn); }
+
+  .act {
+    display: flex;
+    gap: 11px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--bg);
+  }
+  .act + .act { margin-top: 9px; }
+  .act .ico {
+    flex: 0 0 26px;
+    height: 26px;
+    border-radius: 9px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .act.gold .ico { background: var(--gold-soft); color: var(--gold); }
+  .act.warn .ico { background: var(--warn-soft); color: var(--warn); }
+  .act .body { min-width: 0; }
+  .act .t { font-size: 13px; font-weight: 800; margin: 0 0 2px; }
+  .act .d { font-size: 12.5px; color: var(--muted); margin: 0; }
+  .act .d b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .mini-grid.three { grid-template-columns: repeat(3, 1fr); }
+  .mini {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 11px 12px;
+  }
+  .mini .k { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .mini .v {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+    letter-spacing: -0.02em;
+  }
+  .mini .d { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+
+  .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 12px; }
+  .cmp .box {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 13px;
+    padding: 12px;
+  }
+  .cmp .box.win {
+    border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+    background: linear-gradient(150deg, var(--accent-soft), var(--surface));
+  }
+  .cmp .box .k { font-size: 11.5px; font-weight: 800; color: var(--muted); }
+  .cmp .box .v {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-top: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .cmp .box .d { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+  .cmp .box.win .v { color: var(--accent); }
+
+  .sim-result {
+    margin-top: 12px;
+    border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--line));
+    background: var(--accent-soft);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .sim-result b { color: var(--accent); font-variant-numeric: tabular-nums; font-size: 15px; }
+  .sim-result .small { display: block; font-size: 11.5px; font-weight: 600; opacity: .85; margin-top: 3px; }
+  .sim-result.zero { border-color: var(--line); background: var(--bg); color: var(--muted); }
+
+  .alert {
+    border: 1px solid color-mix(in srgb, var(--warn) 25%, transparent);
+    background: var(--warn-soft);
+    color: var(--warn);
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+  .alert b { color: inherit; font-variant-numeric: tabular-nums; }
+  .alert.ok {
+    border-color: color-mix(in srgb, var(--accent) 25%, transparent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .alert.neutral {
+    border-color: var(--line);
+    background: var(--bg);
+    color: var(--muted);
+  }
+
+  .btn {
+    width: 100%;
+    border: 0;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 12px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn.secondary {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn-row .btn { margin-top: 12px; }
+
+  .preview-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 13px;
+    white-space: pre-wrap;
+    line-height: 1.65;
+    user-select: text;
+    -webkit-user-select: text;
+    font-variant-numeric: tabular-nums;
+    margin-top: 12px;
+  }
+  .preview-box:empty { display: none; }
+
+  .notes { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+  .notes ol, .notes ul { margin: 6px 0 0; padding-left: 18px; }
+  .notes li { margin-bottom: 5px; }
+  .notes b { color: var(--ink); font-weight: 700; }
+  .src {
+    margin-top: 12px;
+    font-size: 11.5px;
+    color: var(--muted);
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+    line-height: 1.6;
+  }
+  .src a { color: var(--muted); }
+
+  details.adv {
+    margin-top: 14px;
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+  }
+  details.adv summary {
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  details.adv summary::-webkit-details-marker { display: none; }
+  details.adv summary::after { content: "＋"; color: var(--accent); font-weight: 800; }
+  details.adv[open] summary::after { content: "−"; }
+
+  details.faq { border-bottom: 1px solid var(--line); padding: 11px 0; }
+  details.faq:last-of-type { border-bottom: 0; }
+  details.faq summary {
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 700;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after {
+    content: "+";
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 16px;
+    line-height: 1;
+    flex: 0 0 auto;
+  }
+  details.faq[open] summary::after { content: "−"; }
+  details.faq p { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+  details.faq p b { color: var(--ink); }
+
+  footer.foot {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 11.5px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    justify-content: space-between;
+  }
+  footer.foot a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--line); }
+  footer.foot a:hover { color: var(--accent); }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: var(--surface);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all .2s ease;
+    z-index: 99;
+    max-width: 88vw;
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 560px) {
+    .mini-grid.three { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 420px) {
+    .card { padding: 15px; }
+    .row-2 { grid-template-columns: 1fr; }
+    .btn-row { grid-template-columns: 1fr; }
+    .btn-row .btn + .btn { margin-top: 0; }
+    .mini-grid { grid-template-columns: 1fr; }
+    .cmp { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .topnav, .presets, .no-print, .btn, footer.foot .print-hide { display: none !important; }
+    .card { box-shadow: none; border-color: #bbb; break-inside: avoid; }
+    .grid.two { grid-template-columns: 1fr; }
+    .hero { background: #f4f6f5; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="topnav" aria-label="상위 메뉴">
+    <a class="back" href="../../">← 실무·생활 툴킷</a>
+    <span class="site">silmu-toolkit</span>
+  </nav>
+
+  <header class="hero-head">
+    <div class="kicker">2026년 귀속 연말정산 · 특별세액공제</div>
+    <h1>의료비·교육비·기부금<br>세액공제 계산기</h1>
+    <p class="lede">총급여 3% 문턱과 700만·300만·900만원 한도, 난임 30%, 고향사랑 100/110까지 한 화면에서 계산합니다. 세 공제를 합친 지방소득세 포함 예상 환급액과 12월에 남은 절세 액션을 함께 보여 드립니다. 모든 계산은 브라우저 안에서만 처리됩니다.</p>
+    <div class="head-tags">
+      <span class="tag">소득세법 제59조의4</span>
+      <span class="tag">조특법 제58조·제76조</span>
+      <span class="tag">2026년 귀속</span>
+      <span class="tag gold">지방소득세 10% 포함</span>
+    </div>
+  </header>
+
+  <div class="presets" role="group" aria-label="상황별 예시 불러오기">
+    <button class="chip" type="button" data-preset="single">미혼 직장인</button>
+    <button class="chip" type="button" data-preset="couple">맞벌이 영유아·난임</button>
+    <button class="chip" type="button" data-preset="family">초중고·대학생 자녀</button>
+    <button class="chip" type="button" data-preset="donor">고향사랑+기부금</button>
+    <button class="chip" type="button" data-preset="reset">초기화</button>
+  </div>
+
+  <div class="grid two">
+
+    <!-- ===== 입력 ===== -->
+    <div class="col">
+      <section class="card" aria-labelledby="in-title">
+        <h2 id="in-title">1. 소득</h2>
+        <p class="sub">연말정산 서류의 총급여액(비과세 제외)을 넣으세요. 세 공제 모두 이 금액에서 문턱과 한도가 정해집니다.</p>
+
+        <div class="field">
+          <label for="gross">총급여 (연봉에서 비과세 제외)</label>
+          <div class="money big">
+            <input id="gross" type="text" inputmode="numeric" value="50,000,000" autocomplete="off" aria-describedby="gross-hint">
+            <span class="unit">원</span>
+          </div>
+          <span class="hint" id="gross-hint">비과세 식대·차량운행보조금 등은 빼고 입력합니다. 부양가족이 있어도 총급여는 본인 것만 넣습니다.</span>
+        </div>
+
+        <div class="limit-inline" aria-label="총급여로 자동 계산되는 기준">
+          <span>의료비 문턱 (3%) <b id="auto-threshold">—</b></span>
+          <span>근로소득금액 <b id="auto-labor">—</b></span>
+        </div>
+        <span class="hint">근로소득금액(총급여 − 근로소득공제)은 기부금 공제한도의 기준입니다. 의료비는 이 금액과 상관없이 <b>총급여의 3%</b>가 문턱입니다.</span>
+      </section>
+
+      <section class="card" aria-labelledby="med-title">
+        <h2 id="med-title">2. 의료비</h2>
+        <p class="sub">2026년 1월 1일~12월 31일 실제로 낸 금액. 실손보험금을 받은 금액은 빼고 넣는 것이 원칙입니다.</p>
+
+        <div class="limit-inline" aria-label="2026년 의료비 세액공제 요약">
+          <span>문턱 <b>총급여 3%</b></span>
+          <span>일반 <b>700만 한도</b></span>
+          <span>본인 등 <b>한도 없음</b></span>
+          <span class="gold">난임 <b>30%</b></span>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="med-general">일반 부양가족 의료비</label>
+            <div class="money">
+              <input id="med-general" type="text" inputmode="numeric" value="1,000,000" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint">연 700만원 한도 · 15%. 배우자·자녀·부모 중 아래 '한도 없음'에 해당하지 않는 분.</span>
+          </div>
+          <div class="field">
+            <label for="med-family">본인·65세 이상·장애인·6세 이하</label>
+            <div class="money">
+              <input id="med-family" type="text" inputmode="numeric" value="1,500,000" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint">한도 없음 · 15%. 산정특례자(중증·희귀난치·결핵) 포함. 6세 이하는 2026년 1월 1일 기준.</span>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="med-infer">난임시술비</label>
+            <div class="money">
+              <input id="med-infer" type="text" inputmode="numeric" value="" autocomplete="off" placeholder="없으면 비움">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint">한도 없음 · <b>30%</b>. 체외수정·인공수정 등 보조생식술과 관련 처방약.</span>
+          </div>
+          <div class="field">
+            <label for="med-premature">미숙아·선천성이상아 의료비</label>
+            <div class="money">
+              <input id="med-premature" type="text" inputmode="numeric" value="" autocomplete="off" placeholder="없으면 비움">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint">한도 없음 · <b>20%</b>. 건강보험 산정특례를 받은 경우가 대상입니다.</span>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="med-postpartum">산후조리원 비용</label>
+            <div class="money">
+              <input id="med-postpartum" type="text" inputmode="numeric" value="" autocomplete="off" placeholder="없으면 비움">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint">출산 1회당 <b>200만원</b> 한도 · 15%. 총급여 제한은 없습니다.</span>
+          </div>
+          <div class="field">
+            <label for="birth-count">2026년 출산 횟수</label>
+            <select id="birth-count">
+              <option value="1" selected>1회</option>
+              <option value="2">2회</option>
+              <option value="3">3회</option>
+            </select>
+            <span class="hint">산후조리원 한도 = 200만원 × 출산 횟수.</span>
+          </div>
+        </div>
+
+        <details class="adv">
+          <summary>안경·콘택트렌즈, 실손보험금 받은 금액 반영</summary>
+          <div style="margin-top:10px;">
+            <div class="row-2">
+              <div class="field">
+                <label for="med-glasses">안경·콘택트렌즈 구입비</label>
+                <div class="money">
+                  <input id="med-glasses" type="text" inputmode="numeric" value="" autocomplete="off" placeholder="없으면 비움">
+                  <span class="unit">원</span>
+                </div>
+                <span class="hint">1명당 연 <b>50만원</b> 한도. 시력 교정용만 해당합니다.</span>
+              </div>
+              <div class="field">
+                <label for="glasses-count">안경 구입 인원</label>
+                <select id="glasses-count">
+                  <option value="1" selected>1명</option>
+                  <option value="2">2명</option>
+                  <option value="3">3명</option>
+                  <option value="4">4명</option>
+                </select>
+                <span class="hint">한도 = 50만원 × 인원.</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="med-insurance">실손의료보험 수령액</label>
+              <div class="money">
+                <input id="med-insurance" type="text" inputmode="numeric" value="" autocomplete="off" placeholder="없으면 비움">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">간소화 자료의 의료비에는 보험금이 반영되지 않습니다. 받은 금액을 넣으면 일반 의료비 → 본인 등 → 산후조리원 → 미숙아 → 난임 순으로 차감합니다.</span>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="card" aria-labelledby="edu-title">
+        <h2 id="edu-title">3. 교육비</h2>
+        <p class="sub">공제율은 모두 15%입니다. 부양가족 교육비는 나이 제한이 없지만 직계존속(부모·조부모) 일반 교육비는 빠집니다.</p>
+
+        <div class="limit-inline" aria-label="2026년 교육비 세액공제 요약">
+          <span>공제율 <b>15%</b></span>
+          <span>본인 <b>한도 없음</b></span>
+          <span>취학전·초중고 <b>1명당 300만</b></span>
+          <span class="gold">대학생 <b>1명당 900만</b></span>
+        </div>
+
+        <div class="field">
+          <label for="edu-self">본인 교육비 (대학·대학원·직업능력개발)</label>
+          <div class="money">
+            <input id="edu-self" type="text" inputmode="numeric" value="" autocomplete="off" placeholder="없으면 비움">
+            <span class="unit">원</span>
+          </div>
+          <span class="hint">한도 없음 · 15%. 직장에서 비과세로 지원받은 학자금은 빼고 입력합니다.</span>
+        </div>
+
+        <div class="field">
+          <label for="edu-loan">본인 학자금대출 원리금 상환액</label>
+          <div class="money">
+            <input id="edu-loan" type="text" inputmode="numeric" value="" autocomplete="off" placeholder="없으면 비움">
+            <span class="unit">원</span>
+          </div>
+          <span class="hint">본인 명의 대출을 본인이 상환한 원리금만. 연체이자·감면액·지자체 지원금은 제외합니다.</span>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="edu-k12">취학 전·초중고 교육비</label>
+            <div class="money">
+              <input id="edu-k12" type="text" inputmode="numeric" value="" autocomplete="off" placeholder="없으면 비움">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint">1명당 300만원 한도. 교복(중·고 50만)·현장체험학습(30만)은 그 안에서 별도 한도입니다.</span>
+          </div>
+          <div class="field">
+            <label for="k12-count">해당 자녀 수</label>
+            <select id="k12-count">
+              <option value="1" selected>1명</option>
+              <option value="2">2명</option>
+              <option value="3">3명</option>
+              <option value="4">4명</option>
+            </select>
+            <span class="hint">한도 = 300만원 × 자녀 수.</span>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="edu-college">대학생 교육비 (등록금)</label>
+            <div class="money">
+              <input id="edu-college" type="text" inputmode="numeric" value="" autocomplete="off" placeholder="없으면 비움">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint">1명당 900만원 한도. <b>대학원</b> 등록금은 자녀 몫으로는 공제되지 않습니다.</span>
+          </div>
+          <div class="field">
+            <label for="college-count">해당 자녀 수</label>
+            <select id="college-count">
+              <option value="1" selected>1명</option>
+              <option value="2">2명</option>
+              <option value="3">3명</option>
+            </select>
+            <span class="hint">한도 = 900만원 × 자녀 수.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="edu-special">장애인 특수교육비</label>
+          <div class="money">
+            <input id="edu-special" type="text" inputmode="numeric" value="" autocomplete="off" placeholder="없으면 비움">
+            <span class="unit">원</span>
+          </div>
+          <span class="hint">한도 없음 · 15%. 기본공제대상 장애인의 재활교육비. <b>직계존속</b>도 대상에 포함됩니다.</span>
+        </div>
+        <span class="hint" style="margin-top:2px;">2026년부터 직계비속의 소득요건이 폐지되고, 9세 미만 또는 초등 2학년 이하의 예능학원·체육시설 수강료도 공제 대상에 들어갑니다(2026.1.1. 이후 지출분).</span>
+      </section>
+
+      <section class="card" aria-labelledby="don-title">
+        <h2 id="don-title">4. 기부금</h2>
+        <p class="sub">2026년 12월 31일까지 실제로 낸 금액. 종류마다 공제율과 한도가 다르고, 한도는 근로소득금액으로 정해집니다.</p>
+
+        <div class="limit-inline" aria-label="2026년 기부금 세액공제 요약">
+          <span>특례·일반 <b>15% / 30%</b></span>
+          <span>고향사랑 10만 <b>100/110</b></span>
+          <span>정치자금 10만 <b>100/110</b></span>
+          <span class="gold">지방세 포함 <b>16.5% / 33%</b></span>
+        </div>
+
+        <div class="field">
+          <label for="don-hometown">고향사랑기부금</label>
+          <div class="money">
+            <input id="don-hometown" type="text" inputmode="numeric" value="" autocomplete="off" placeholder="없으면 비움">
+            <span class="unit">원</span>
+          </div>
+          <span class="hint">10만원까지 100/110(전액 환급), 10만~20만원 40%, 20만원 초과 15%. 연 <b>2,000만원</b>까지. 주민등록지 지자체에는 기부할 수 없습니다.</span>
+          <label class="chk" style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink);margin-top:8px;">
+            <input type="checkbox" id="don-disaster" style="width:16px;height:16px;">
+            <span>특별재난지역에 기부 (20만원 초과분 30%)</span>
+          </label>
+        </div>
+
+        <div class="field">
+          <label for="don-political">정치자금기부금</label>
+          <div class="money">
+            <input id="don-political" type="text" inputmode="numeric" value="" autocomplete="off" placeholder="없으면 비움">
+            <span class="unit">원</span>
+          </div>
+          <span class="hint">10만원까지 100/110, 초과분 15%(3,000만원 초과 25%). 본인이 낸 것만, 이월은 없습니다.</span>
+        </div>
+
+        <div class="field">
+          <label for="don-special">특례기부금 (국가·지방자치단체·국방헌금·이재민 구호)</label>
+          <div class="money">
+            <input id="don-special" type="text" inputmode="numeric" value="" autocomplete="off" placeholder="없으면 비움">
+            <span class="unit">원</span>
+          </div>
+          <span class="hint">소득금액 전액 한도. 일반기부금과 <b>합산</b>해 1,000만원까지 15%, 초과분 30%.</span>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="don-religious">일반기부금 — 종교단체</label>
+            <div class="money">
+              <input id="don-religious" type="text" inputmode="numeric" value="" autocomplete="off" placeholder="없으면 비움">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint">소득금액의 10% + 종교 외 기부와 합산한 한도.</span>
+          </div>
+          <div class="field">
+            <label for="don-nonreligious">일반기부금 — 종교단체 외</label>
+            <div class="money">
+              <input id="don-nonreligious" type="text" inputmode="numeric" value="" autocomplete="off" placeholder="없으면 비움">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint">소득금액의 30% 한도(종교 기부가 있으면 10%+20% 구조).</span>
+          </div>
+        </div>
+        <span class="hint">한도를 넘은 특례·일반기부금은 다음 해부터 <b>10년</b> 동안 이월해 공제받습니다. 고향사랑·정치자금은 이월되지 않습니다.</span>
+      </section>
+    </div>
+
+    <!-- ===== 결과 ===== -->
+    <div class="col">
+      <section class="card result" aria-labelledby="res-title">
+        <div class="res-head">
+          <h2 id="res-title">예상 환급액</h2>
+          <span class="stamp" id="stamp">2026년 귀속</span>
+        </div>
+
+        <div class="hero" aria-live="polite">
+          <div class="k">세 공제 합계 · 지방소득세 포함</div>
+          <div class="v" id="res-total">0<small>원</small></div>
+          <div class="sub" id="res-sub">의료비 0원 + 교육비 0원 + 기부금 0원</div>
+          <div class="bar"><div class="bar-fill" id="bar-total"></div></div>
+          <div class="save-pill">
+            <span class="lbl">공제 대상 금액</span>
+            <span id="res-base">0원</span>
+          </div>
+          <div style="margin-top:8px;"><span class="verdict" id="res-verdict">입력 대기</span></div>
+          <div class="cliff-note" id="res-note" style="display:none;"></div>
+        </div>
+
+        <div class="mini-grid three" style="margin-top:14px;">
+          <div class="mini">
+            <div class="k">의료비</div>
+            <div class="v" id="mini-med">0원</div>
+            <div class="d" id="mini-med-d">인정 의료비 0원</div>
+          </div>
+          <div class="mini">
+            <div class="k">교육비</div>
+            <div class="v" id="mini-edu">0원</div>
+            <div class="d" id="mini-edu-d">인정 교육비 0원</div>
+          </div>
+          <div class="mini">
+            <div class="k">기부금</div>
+            <div class="v" id="mini-don">0원</div>
+            <div class="d" id="mini-don-d">인정 기부금 0원</div>
+          </div>
+        </div>
+
+        <div class="gauges">
+          <div class="gauge">
+            <div class="g-top">
+              <span class="name">의료비 3% 문턱</span>
+              <span><b id="g-thr-pct">0%</b> · <span id="g-thr-txt">0 / 0원</span></span>
+            </div>
+            <div class="bar"><div class="bar-fill" id="bar-thr"></div></div>
+          </div>
+          <div class="gauge">
+            <div class="g-top">
+              <span class="name">일반 의료비 700만원 한도</span>
+              <span><b id="g-gen-pct">0%</b> · <span id="g-gen-txt">0 / 0원</span></span>
+            </div>
+            <div class="bar"><div class="bar-fill" id="bar-gen"></div></div>
+          </div>
+          <div class="gauge">
+            <div class="g-top">
+              <span class="name">자녀 교육비 한도 (300만·900만)</span>
+              <span><b id="g-edu-pct">0%</b> · <span id="g-edu-txt">0 / 0원</span></span>
+            </div>
+            <div class="bar"><div class="bar-fill gold" id="bar-edu"></div></div>
+          </div>
+          <div class="gauge">
+            <div class="g-top">
+              <span class="name">기부금 15%→30% 구간 (1,000만원)</span>
+              <span><b id="g-don-pct">0%</b> · <span id="g-don-txt">0 / 0원</span></span>
+            </div>
+            <div class="bar"><div class="bar-fill gold" id="bar-don"></div></div>
+          </div>
+        </div>
+
+        <div class="sect-label">공제 요건 점검</div>
+        <div class="checklist" id="checklist"></div>
+        <div id="med-alert"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ===== 공제 내역 ===== -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="ledger-title">
+    <h2 id="ledger-title">5. 공제 내역</h2>
+    <p class="sub">인정액은 문턱·실손·한도를 적용한 뒤의 금액입니다. 세액공제는 소득세에서 직접 빼는 금액이고, 지방소득세 10%를 더하면 실제로 줄어드는 세금이 됩니다.</p>
+    <div class="table-scroll">
+      <table class="ledger">
+        <thead>
+          <tr>
+            <th scope="col">구분</th>
+            <th scope="col" class="num">인정액</th>
+            <th scope="col" class="rate">공제율</th>
+            <th scope="col" class="num">세액공제</th>
+            <th scope="col" class="num">지방세 포함</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="group"><td colspan="5">의료비</td></tr>
+          <tr id="row-mg">
+            <td class="name">일반 부양가족 의료비<em>연 700만원 한도</em></td>
+            <td class="num" id="td-mg-base">0원</td>
+            <td class="rate">15%</td>
+            <td class="num" id="td-mg-cr">0원</td>
+            <td class="num" id="td-mg-sv">0원</td>
+          </tr>
+          <tr id="row-mf">
+            <td class="name">본인·65세 이상·장애인·6세 이하<em>한도 없음</em></td>
+            <td class="num" id="td-mf-base">0원</td>
+            <td class="rate">15%</td>
+            <td class="num" id="td-mf-cr">0원</td>
+            <td class="num" id="td-mf-sv">0원</td>
+          </tr>
+          <tr id="row-mi">
+            <td class="name">난임시술비<em>한도 없음</em></td>
+            <td class="num" id="td-mi-base">0원</td>
+            <td class="rate">30%</td>
+            <td class="num" id="td-mi-cr">0원</td>
+            <td class="num" id="td-mi-sv">0원</td>
+          </tr>
+          <tr id="row-mp">
+            <td class="name">미숙아·선천성이상아<em>한도 없음</em></td>
+            <td class="num" id="td-mp-base">0원</td>
+            <td class="rate">20%</td>
+            <td class="num" id="td-mp-cr">0원</td>
+            <td class="num" id="td-mp-sv">0원</td>
+          </tr>
+          <tr id="row-ms">
+            <td class="name">산후조리원<em>출산 1회당 200만원 한도</em></td>
+            <td class="num" id="td-ms-base">0원</td>
+            <td class="rate">15%</td>
+            <td class="num" id="td-ms-cr">0원</td>
+            <td class="num" id="td-ms-sv">0원</td>
+          </tr>
+          <tr class="group"><td colspan="5">교육비</td></tr>
+          <tr id="row-es">
+            <td class="name">본인·학자금대출·장애인 특수교육<em>한도 없음</em></td>
+            <td class="num" id="td-es-base">0원</td>
+            <td class="rate">15%</td>
+            <td class="num" id="td-es-cr">0원</td>
+            <td class="num" id="td-es-sv">0원</td>
+          </tr>
+          <tr id="row-ek">
+            <td class="name">취학 전·초중고<em>1명당 300만원 한도</em></td>
+            <td class="num" id="td-ek-base">0원</td>
+            <td class="rate">15%</td>
+            <td class="num" id="td-ek-cr">0원</td>
+            <td class="num" id="td-ek-sv">0원</td>
+          </tr>
+          <tr id="row-ec">
+            <td class="name">대학생<em>1명당 900만원 한도</em></td>
+            <td class="num" id="td-ec-base">0원</td>
+            <td class="rate">15%</td>
+            <td class="num" id="td-ec-cr">0원</td>
+            <td class="num" id="td-ec-sv">0원</td>
+          </tr>
+          <tr class="group"><td colspan="5">기부금</td></tr>
+          <tr id="row-dh">
+            <td class="name">고향사랑기부금<em>10만 100/110 · 40% · 15%</em></td>
+            <td class="num" id="td-dh-base">0원</td>
+            <td class="rate">구간별</td>
+            <td class="num" id="td-dh-cr">0원</td>
+            <td class="num" id="td-dh-sv">0원</td>
+          </tr>
+          <tr id="row-dp">
+            <td class="name">정치자금기부금<em>10만 100/110 · 15% · 25%</em></td>
+            <td class="num" id="td-dp-base">0원</td>
+            <td class="rate">구간별</td>
+            <td class="num" id="td-dp-cr">0원</td>
+            <td class="num" id="td-dp-sv">0원</td>
+          </tr>
+          <tr id="row-dg">
+            <td class="name">특례·일반기부금<em>1,000만원까지 15%, 초과 30%</em></td>
+            <td class="num" id="td-dg-base">0원</td>
+            <td class="rate">15%/30%</td>
+            <td class="num" id="td-dg-cr">0원</td>
+            <td class="num" id="td-dg-sv">0원</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ledger-foot">
+      <div class="ln"><span>의료비 세액공제 소계</span><b id="lg-med">0원</b></div>
+      <div class="ln"><span>교육비 세액공제 소계</span><b id="lg-edu">0원</b></div>
+      <div class="ln"><span>기부금 세액공제 소계 (고향사랑·정치자금 포함)</span><b id="lg-don">0원</b></div>
+      <div class="ln cut"><span>일반 의료비 700만원 초과</span><b id="lg-cut-med">0원</b></div>
+      <div class="ln cut"><span>자녀 교육비 한도 초과</span><b id="lg-cut-edu">0원</b></div>
+      <div class="ln cut"><span>기부금 한도 초과 (이월 가능)</span><b id="lg-cut-don">0원</b></div>
+      <div class="ln"><span>산출세액 여력 (추정)</span><b id="lg-room">0원</b></div>
+      <div class="ln"><span>여력 부족으로 반영되지 않은 공제</span><b id="lg-cut-tax">0원</b></div>
+      <div class="ln"><span>소득세 공제 합계</span><b id="lg-tax">0원</b></div>
+      <div class="ln total"><span>지방소득세 포함 예상 환급</span><b id="lg-total">0원</b></div>
+    </div>
+  </section>
+
+  <div class="grid two" style="margin-top:14px;">
+    <div class="col">
+      <section class="card" aria-labelledby="sim-title">
+        <h2 id="sim-title">6. 12월 막차 시뮬레이터</h2>
+        <p class="sub">2026년 귀속은 12월 31일까지 낸 금액으로 정해집니다. 남은 기간에 쓸 금액을 넣어 환급이 얼마나 늘어나는지 보세요.</p>
+
+        <div class="field">
+          <label for="sim-med">12월에 추가로 낼 의료비</label>
+          <div class="money">
+            <input id="sim-med" type="text" inputmode="numeric" value="" autocomplete="off" placeholder="예: 300,000">
+            <span class="unit">원</span>
+          </div>
+          <span class="hint">병원·약국·건강검진·안경(1명당 50만)은 대상, 미용·성형·건강기능식품은 제외입니다.</span>
+        </div>
+
+        <div class="field">
+          <label for="sim-donate">추가로 낼 고향사랑기부금</label>
+          <div class="money">
+            <input id="sim-donate" type="text" inputmode="numeric" value="" autocomplete="off" placeholder="예: 100,000">
+            <span class="unit">원</span>
+          </div>
+          <span class="hint">10만원까지는 지방세 포함 전액이 돌아오고 답례품 30%가 더해집니다.</span>
+        </div>
+
+        <div class="sim-result zero" id="sim-out">
+          <span class="small">추가 금액을 넣으면 환급 증가분을 계산합니다.</span>
+        </div>
+
+        <div class="alert neutral" id="sim-note" style="margin-top:10px;">
+          세금을 돌려받으려고 필요 없는 지출을 늘리면 손해입니다. 100만원을 더 쓰면 15만원을 돌려받는 구조(지방세 포함 16.5%)이니, 어차피 낼 돈인지 먼저 따져 보세요.
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="act-title">
+        <h2 id="act-title">7. 12월에 챙길 것</h2>
+        <p class="sub">입력한 내용에서 계산한 남은 여지와 놓치기 쉬운 지점입니다.</p>
+        <div id="action-list"></div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="card" aria-labelledby="diag-title">
+        <h2 id="diag-title">8. 요건·한도 점검</h2>
+        <p class="sub">입력한 내용과 어긋나는 부분, 한도에 걸린 금액을 모았습니다.</p>
+        <div id="diag-list"></div>
+        <div class="mini-grid" style="margin-top:12px;">
+          <div class="mini">
+            <div class="k">표준세액공제 13만원</div>
+            <div class="v" id="mini-std">비교 전</div>
+            <div class="d" id="mini-std-d">특례·일반 기부금 공제를 받으면 선택 불가</div>
+          </div>
+          <div class="mini">
+            <div class="k">소득세 공제 합계</div>
+            <div class="v" id="mini-tax">0원</div>
+            <div class="d" id="mini-tax-d">지방세 포함 0원</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>결과 저장</h2>
+        <p class="sub">요약을 복사해 연말정산 서류 준비에 쓰거나 PDF로 인쇄하세요.</p>
+        <div class="btn-row no-print">
+          <button class="btn" id="copy-btn" type="button">📋 결과 요약 복사</button>
+          <button class="btn secondary" id="print-btn" type="button">🖨️ 인쇄·PDF</button>
+        </div>
+        <div class="preview-box" id="preview" aria-label="복사할 결과 요약"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="grid two" style="margin-top:14px;">
+    <div class="col">
+      <section class="card" aria-labelledby="case-title">
+        <h2 id="case-title">9. 이럴 때 이렇게</h2>
+        <p class="sub">자주 걸리는 지점만 짚었습니다.</p>
+        <div id="case-list"></div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="card" aria-labelledby="rule-title">
+        <h2 id="rule-title">계산 기준 (2026년 귀속)</h2>
+        <div class="notes">
+          <ol>
+            <li><b>의료비</b>: 근로자가 기본공제대상자(나이·소득 제한 없음)를 위해 낸 의료비가 총급여의 3%를 넘으면, 넘는 금액의 15%(난임 30%, 미숙아·선천성이상아 20%)를 세액공제합니다. 일반 부양가족 의료비는 연 700만원, 본인·65세 이상·장애인·6세 이하·산정특례자는 한도가 없고, 산후조리원은 출산 1회당 200만원, 안경·콘택트렌즈는 1명당 50만원 한도입니다.</li>
+            <li><b>3% 문턱</b>: 한도가 있는 일반 의료비에서 먼저 빼고, 모자라면 한도 없는 의료비에서 뺍니다. 공제율이 높은 난임·미숙아 항목이 마지막에 차감되도록 계산했습니다.</li>
+            <li><b>실손보험금</b>: 보전받은 금액은 의료비에서 빼야 합니다. 이 계산기는 일반 → 본인 등 → 산후조리원 → 미숙아 → 난임 순으로 차감합니다.</li>
+            <li><b>교육비</b>: 지출액의 15%. 본인 교육비(대학원·직업능력개발 포함)와 학자금대출 원리금 상환액, 장애인 특수교육비는 한도가 없고, 취학 전·초중고는 1명당 300만원, 대학생은 1명당 900만원(대학원 제외)입니다. 직계존속 일반 교육비는 공제되지 않습니다.</li>
+            <li><b>기부금</b>: 특례·일반기부금을 합해 1,000만원까지 15%, 초과분 30%. 일반기부금 한도는 소득금액(근로소득금액 − 특례기부금)의 30%이고, 종교단체 기부가 있으면 10%에 종교 외 기부액(소득금액의 20% 한도)을 더합니다. 고향사랑은 10만원까지 100/110, 10만~20만원 40%, 20만원 초과 15%(특별재난지역 30%)에 연 2,000만원, 정치자금은 10만원까지 100/110, 초과분 15%(3,000만원 초과 25%)입니다.</li>
+            <li><b>지방소득세</b>: 위 세액공제액의 10%가 개인지방소득세에서도 줄어, 실제로 돌려받는 금액은 공제액의 110%입니다. 고향사랑 10만원이 전액 환급되는 이유입니다.</li>
+            <li><b>표준세액공제</b>: 보험료·의료비·교육비·기부금(특례·일반) 특별세액공제를 하나라도 받으면 표준세액공제 13만원을 선택할 수 없습니다. 고향사랑·정치자금 공제는 표준세액공제와 함께 받을 수 있습니다.</li>
+            <li><b>환급액 추정</b>: 총급여에서 근로소득공제·공적보험료(9.4%)·기본공제(150만원)를 빼 과세표준을 추정하고 기본세율로 산출세액을 구한 뒤 근로소득세액공제를 뺀 금액을 한도로 삼았습니다. 부양가족·연금저축·신용카드 소득공제 등 다른 항목은 반영하지 않았습니다.</li>
+          </ol>
+          <div class="src">
+            근거: 「소득세법」 제59조의4(특별세액공제)·제47조(근로소득공제)·제59조(근로소득세액공제), 같은 법 시행령 제118조의5~제118조의7, 「조세특례제한법」 제58조(고향사랑기부금)·제76조(정치자금기부금), 「지방세특례제한법」 제167조의2, 국세청 연말정산 안내·상담사례. 2026년 12월 15일 국가법령정보센터 현행 조문과 국세청 안내를 대조해 작성했습니다.<br>
+            이 페이지는 참고용 계산기이며 세무 자문이 아닙니다. 실제 공제·환급액은 홈택스 연말정산 미리보기, 회사 원천징수 내역, 국세상담센터(126)로 확인하세요.
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ===== FAQ ===== -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문</h2>
+
+    <details class="faq">
+      <summary>의료비 세액공제의 총급여 3% 문턱은 어떻게 계산하나요?</summary>
+      <p>연간 의료비 합계에서 <b>총급여의 3%</b>를 뺀 금액에만 공제율을 적용합니다. 총급여 5,000만원이면 문턱이 150만원이라, 의료비가 150만원을 넘어야 1원이라도 돌려받습니다. 문턱은 한도가 있는 일반 부양가족 의료비에서 먼저 차감하고, 일반 의료비가 문턱보다 적으면 모자란 만큼을 한도 없는 의료비(본인·65세 이상·장애인·6세 이하 등)에서 뺍니다. 그래서 한도 없는 의료비도 전액이 공제되지는 않습니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>실손의료보험금을 받은 의료비는 어떻게 입력하나요?</summary>
+      <p>보험금으로 <b>보전받은 금액은 의료비에서 빼야</b> 합니다. 빼지 않고 공제받으면 나중에 소득세를 추징당하고 가산세가 붙을 수 있습니다. 이 계산기는 실손 수령액을 일반 의료비부터 차감합니다. 보전받은 항목이 난임시술비나 미숙아 의료비라면 그 항목에서 직접 빼고 입력하세요. 국민건강보험공단의 본인부담금상한제 사후환급금도 빼야 합니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>자녀 대학원 등록금도 교육비 세액공제가 되나요?</summary>
+      <p>자녀(부양가족)의 대학원 등록금은 <b>공제 대상이 아닙니다</b>. 부양가족 교육비는 취학 전·초중고 1명당 연 300만원, 대학생 1명당 연 900만원까지이고 대학원생은 빠집니다. 반면 <b>근로자 본인</b>의 교육비는 대학원과 직업능력개발훈련 수강료까지 한도 없이 15% 공제됩니다. 자녀가 고등학생에서 대학생이 된 해에는 고등학교 교육비(300만원 한도 내)와 대학 교육비를 합쳐 대학생 한도 900만원을 적용합니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>학자금대출 원리금 상환액은 누가 공제받을 수 있나요?</summary>
+      <p><b>근로자 본인 명의</b>로 받은 학자금대출을 본인이 상환한 원리금만 교육비 세액공제 대상입니다. 자녀 명의 대출을 부모가 대신 갚은 금액은 공제되지 않고, 그 자녀가 취업해 본인이 상환할 때 공제받습니다. 연체이자, 감면·면제받은 금액, 지방자치단체 지원금으로 상환한 금액은 제외하며, 한국장학재단의 원리금 납입증명서를 회사에 내면 됩니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>고향사랑기부금 10만원은 정말 전액 돌려받나요?</summary>
+      <p>10만원까지는 기부액의 <b>110분의 100</b>을 소득세에서 공제하고, 지방소득세 10%까지 더해 10만원을 돌려받습니다. 여기에 기부액의 <b>30%</b> 범위에서 답례품을 받습니다. 2026년 1월 1일 이후 기부분부터 10만원 초과 20만원 이하 구간이 40%로 올라갔고, 20만원 초과분은 15%(특별재난지역 30%)입니다. 본인이 주민등록을 둔 지방자치단체에는 기부할 수 없고, 1인당 연 2,000만원까지입니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>기부금 세액공제를 받으면 표준세액공제 13만원을 못 받나요?</summary>
+      <p>특례기부금·일반기부금 세액공제를 받으면 표준세액공제 13만원을 선택할 수 없습니다. 두 공제의 합계가 13만원보다 작다면 <b>표준세액공제가 오히려 유리</b>합니다. 다만 고향사랑기부금과 정치자금기부금은 표준세액공제와 <b>함께</b> 받을 수 있습니다.</p>
+    </details>
+  </section>
+
+  <footer class="foot">
+    <span>© 실무·생활 무료 툴킷 · 입력값은 서버로 전송되지 않습니다.</span>
+    <span><a href="../../">다른 도구 보기</a> · <a href="https://www.nts.go.kr" target="_blank" rel="noopener">국세청</a> · <a href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스</a></span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">복사되었습니다</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var digits = function (v) { return Number(String(v == null ? '' : v).replace(/[^0-9]/g, '')) || 0; };
+  var comma = function (n) {
+    var s = String(Math.round(n));
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  };
+  var won = function (n) { return comma(n) + '원'; };
+  var pct = function (n) { return Math.round(n) + '%'; };
+  var pctOf = function (a, b) { return b > 0 ? Math.max(0, Math.min(100, (a / b) * 100)) : 0; };
+  var man = function (n) { return comma(Math.round(n / 10000)) + '만'; };
+
+  /* ---------- 입력 서식 (천 단위 콤마 + 커서 유지) ---------- */
+  function formatMoney(el) {
+    var before = el.value.slice(0, el.selectionStart == null ? 0 : el.selectionStart);
+    var caretDigits = before.replace(/[^0-9]/g, '').length;
+    var raw = el.value.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '').slice(0, 12);
+    var out = raw ? comma(Number(raw)) : '';
+    el.value = out;
+    if (document.activeElement === el) {
+      var pos = 0, seen = 0;
+      if (caretDigits > 0) {
+        for (var i = 0; i < out.length; i++) {
+          if (out.charCodeAt(i) >= 48 && out.charCodeAt(i) <= 57) {
+            seen++;
+            if (seen === caretDigits) { pos = i + 1; break; }
+          }
+        }
+        if (seen < caretDigits) pos = out.length;
+      }
+      try { el.setSelectionRange(pos, pos); } catch (e) { /* noop */ }
+    }
+  }
+
+  /* ---------- 2026년 기준 파라미터 ---------- */
+  var LOCAL_RATE = 0.10;          // 지방소득세 = 소득세의 10%
+  var MED_RATE = 0.15;
+  var INF_RATE = 0.30;            // 난임시술비
+  var PREM_RATE = 0.20;           // 미숙아·선천성이상아
+  var MED_GEN_CAP = 7000000;      // 일반 부양가족 의료비 한도
+  var GLASS_CAP_PER = 500000;     // 안경·콘택트렌즈 1명당
+  var POST_CAP_PER = 2000000;     // 산후조리원 출산 1회당
+  var K12_CAP_PER = 3000000;      // 취학전·초중고 1명당
+  var COLLEGE_CAP_PER = 9000000;  // 대학생 1명당
+  var DON_BOUNDARY = 10000000;    // 특례·일반기부금 15%→30% 경계
+  var HOMETOWN_CAP = 20000000;    // 고향사랑 연 한도
+  var STANDARD_CREDIT = 130000;   // 표준세액공제
+
+  /* 근로소득공제 (소득세법 제47조) */
+  function laborDeduction(g) {
+    if (g <= 5000000) return Math.min(g * 0.70, 3500000);
+    if (g <= 15000000) return 3500000 + (g - 5000000) * 0.40;
+    if (g <= 45000000) return 7500000 + (g - 15000000) * 0.15;
+    if (g <= 100000000) return 12000000 + (g - 45000000) * 0.05;
+    return Math.min(14750000 + (g - 100000000) * 0.02, 20000000);
+  }
+
+  /* 기본세율 (2026년 귀속) */
+  function progressiveTax(base) {
+    if (base <= 0) return 0;
+    if (base <= 14000000) return base * 0.06;
+    if (base <= 50000000) return base * 0.15 - 1260000;
+    if (base <= 88000000) return base * 0.24 - 5760000;
+    if (base <= 150000000) return base * 0.35 - 15440000;
+    if (base <= 300000000) return base * 0.38 - 19940000;
+    if (base <= 500000000) return base * 0.40 - 25940000;
+    if (base <= 1000000000) return base * 0.42 - 35940000;
+    return base * 0.45 - 65940000;
+  }
+
+  /* 근로소득세액공제 (소득세법 제59조) */
+  function laborTaxCredit(tax, gross) {
+    var c;
+    if (tax <= 1300000) c = tax * 0.55;
+    else c = 715000 + (tax - 1300000) * 0.30;
+    var cap = gross <= 33000000 ? 740000
+      : gross <= 70000000 ? 660000
+      : gross <= 120000000 ? 500000
+      : 200000;
+    return Math.min(c, cap);
+  }
+
+  /* 차감 순서대로 금액을 나눠 빼고 남은 차감액을 돌려준다 */
+  function allocate(items, order, amount) {
+    var left = amount;
+    for (var i = 0; i < order.length; i++) {
+      if (left <= 0) break;
+      var k = order[i];
+      var take = Math.min(items[k], left);
+      items[k] -= take;
+      left -= take;
+    }
+    return left;
+  }
+
+  /* ---------- 상태 ---------- */
+  var PRESETS = {
+    single: { gross: 40000000,
+      medGeneral: 300000, medFamily: 1200000, medInfer: 0, medPremature: 0, medPostpartum: 0, births: '1',
+      medGlasses: 250000, glassesCount: '1', medInsurance: 100000,
+      eduSelf: 0, eduLoan: 0, eduK12: 0, k12Count: '1', eduCollege: 0, collegeCount: '1', eduSpecial: 0,
+      donHometown: 100000, disaster: false, donPolitical: 0, donSpecial: 0, donReligious: 0, donNonreligious: 0 },
+    couple: { gross: 65000000,
+      medGeneral: 400000, medFamily: 2500000, medInfer: 4000000, medPremature: 0, medPostpartum: 1500000, births: '1',
+      medGlasses: 0, glassesCount: '1', medInsurance: 500000,
+      eduSelf: 0, eduLoan: 0, eduK12: 2400000, k12Count: '1', eduCollege: 0, collegeCount: '1', eduSpecial: 0,
+      donHometown: 0, disaster: false, donPolitical: 0, donSpecial: 0, donReligious: 0, donNonreligious: 0 },
+    family: { gross: 75000000,
+      medGeneral: 5000000, medFamily: 1000000, medInfer: 0, medPremature: 0, medPostpartum: 0, births: '1',
+      medGlasses: 700000, glassesCount: '2', medInsurance: 1000000,
+      eduSelf: 0, eduLoan: 0, eduK12: 6000000, k12Count: '2', eduCollege: 9500000, collegeCount: '1', eduSpecial: 0,
+      donHometown: 0, disaster: false, donPolitical: 0, donSpecial: 0, donReligious: 0, donNonreligious: 0 },
+    donor: { gross: 50000000,
+      medGeneral: 200000, medFamily: 500000, medInfer: 0, medPremature: 0, medPostpartum: 0, births: '1',
+      medGlasses: 0, glassesCount: '1', medInsurance: 0,
+      eduSelf: 0, eduLoan: 0, eduK12: 0, k12Count: '1', eduCollege: 0, collegeCount: '1', eduSpecial: 0,
+      donHometown: 500000, disaster: false, donPolitical: 100000, donSpecial: 0, donReligious: 2000000, donNonreligious: 1000000 }
+  };
+
+  var MONEY_IDS = ['gross', 'med-general', 'med-family', 'med-infer', 'med-premature', 'med-postpartum',
+    'med-glasses', 'med-insurance', 'edu-self', 'edu-loan', 'edu-k12', 'edu-college', 'edu-special',
+    'don-hometown', 'don-political', 'don-special', 'don-religious', 'don-nonreligious',
+    'sim-med', 'sim-donate'];
+
+  function readParams() {
+    return {
+      gross: digits($('gross').value),
+      medGeneral: digits($('med-general').value),
+      medFamily: digits($('med-family').value),
+      medInfer: digits($('med-infer').value),
+      medPremature: digits($('med-premature').value),
+      medPostpartum: digits($('med-postpartum').value),
+      births: Number($('birth-count').value) || 1,
+      medGlasses: digits($('med-glasses').value),
+      glassesCount: Number($('glasses-count').value) || 1,
+      medInsurance: digits($('med-insurance').value),
+      eduSelf: digits($('edu-self').value),
+      eduLoan: digits($('edu-loan').value),
+      eduK12: digits($('edu-k12').value),
+      k12Count: Number($('k12-count').value) || 1,
+      eduCollege: digits($('edu-college').value),
+      collegeCount: Number($('college-count').value) || 1,
+      eduSpecial: digits($('edu-special').value),
+      donHometown: digits($('don-hometown').value),
+      disaster: $('don-disaster').checked,
+      donPolitical: digits($('don-political').value),
+      donSpecial: digits($('don-special').value),
+      donReligious: digits($('don-religious').value),
+      donNonreligious: digits($('don-nonreligious').value)
+    };
+  }
+
+  /* ---------- 계산 엔진 ---------- */
+  function calc(p, sim) {
+    var simMed = sim && sim.med ? sim.med : 0;
+    var simDon = sim && sim.hometown ? sim.hometown : 0;
+
+    var gross = p.gross;
+    var hasIncome = gross > 0;
+    var threshold = gross * 0.03;
+    var laborIncome = hasIncome ? Math.max(0, gross - laborDeduction(gross)) : 0;
+
+    /* --- 의료비 --- */
+    var glassCap = GLASS_CAP_PER * p.glassesCount;
+    var glassUse = Math.min(p.medGlasses, glassCap);
+    var medGeneral = p.medGeneral + simMed;
+    var genRaw = medGeneral + glassUse;
+    var postCap = POST_CAP_PER * p.births;
+    var med = {
+      gen: genRaw,
+      fam: p.medFamily,
+      post: p.medPostpartum,
+      prem: p.medPremature,
+      inf: p.medInfer
+    };
+    var insOrder = ['gen', 'fam', 'post', 'prem', 'inf'];
+    var insLeft = allocate(med, insOrder, p.medInsurance);
+    var medNetTotal = med.gen + med.fam + med.post + med.prem + med.inf;
+    var thrLeft = allocate(med, insOrder, threshold);
+
+    var genBase = Math.min(med.gen, MED_GEN_CAP);
+    var famBase = med.fam;
+    var premBase = med.prem;
+    var infBase = med.inf;
+    var postBase = Math.min(med.post, postCap);
+
+    var medCredit = genBase * MED_RATE + famBase * MED_RATE + postBase * MED_RATE
+      + premBase * PREM_RATE + infBase * INF_RATE;
+    var medBaseTotal = genBase + famBase + postBase + premBase + infBase;
+    var medPaid = medGeneral + p.medFamily + p.medInfer + p.medPremature + p.medPostpartum + p.medGlasses;
+    var medGenCut = Math.max(0, med.gen - MED_GEN_CAP);
+    var thresholdMet = threshold > 0 && medNetTotal >= threshold;
+    var thresholdPct = threshold > 0 ? Math.min(100, (medNetTotal / threshold) * 100) : 0;
+    var thresholdGap = Math.max(0, threshold - medNetTotal);
+
+    /* --- 교육비 --- */
+    var k12Cap = K12_CAP_PER * p.k12Count;
+    var collegeCap = COLLEGE_CAP_PER * p.collegeCount;
+    var k12Use = Math.min(p.eduK12, k12Cap);
+    var collegeUse = Math.min(p.eduCollege, collegeCap);
+    var eduSelfBase = p.eduSelf + p.eduLoan + p.eduSpecial;
+    var eduBase = eduSelfBase + k12Use + collegeUse;
+    var eduCredit = eduBase * MED_RATE;
+    var eduPaid = p.eduSelf + p.eduLoan + p.eduSpecial + p.eduK12 + p.eduCollege;
+    var eduCut = Math.max(0, p.eduK12 - k12Cap) + Math.max(0, p.eduCollege - collegeCap);
+    var eduCapTotal = k12Cap + collegeCap;
+    var eduChildUse = k12Use + collegeUse;
+
+    /* --- 기부금 --- */
+    var hometownUse = Math.min(p.donHometown + simDon, HOMETOWN_CAP);
+    var h1 = Math.min(hometownUse, 100000);
+    var h2 = Math.min(Math.max(0, hometownUse - 100000), 100000);
+    var h3 = Math.max(0, hometownUse - 200000);
+    var hometownCredit = h1 * (100 / 110) + h2 * 0.40 + h3 * (p.disaster ? 0.30 : 0.15);
+
+    var polUse = laborIncome > 0 ? Math.min(p.donPolitical, laborIncome) : 0;
+    var p1 = Math.min(polUse, 100000);
+    var p2 = Math.min(Math.max(0, polUse - 100000), 29900000);
+    var p3 = Math.max(0, polUse - 30000000);
+    var politicalCredit = p1 * (100 / 110) + p2 * 0.15 + p3 * 0.25;
+
+    var specialRecog = Math.min(p.donSpecial, laborIncome);
+    var donBaseIncome = Math.max(0, laborIncome - specialRecog);
+    var generalLimit = p.donReligious > 0
+      ? donBaseIncome * 0.10 + Math.min(donBaseIncome * 0.20, p.donNonreligious)
+      : donBaseIncome * 0.30;
+    var generalPaid = p.donReligious + p.donNonreligious;
+    var generalRecog = Math.min(generalPaid, generalLimit);
+    var donCombo = specialRecog + generalRecog;
+    var donationCredit = donCombo <= DON_BOUNDARY
+      ? donCombo * 0.15
+      : DON_BOUNDARY * 0.15 + (donCombo - DON_BOUNDARY) * 0.30;
+    var donPaid = p.donSpecial + generalPaid;
+    var donCut = Math.max(0, donPaid - donCombo);
+
+    /* --- 산출세액 여력 --- */
+    var base0 = hasIncome ? Math.max(0, gross - laborDeduction(gross) - gross * 0.094 - 1500000) : 0;
+    var tax0 = progressiveTax(base0);
+    var laborCredit = hasIncome ? laborTaxCredit(tax0, gross) : 0;
+    var roomStart = Math.max(0, tax0 - laborCredit);
+    var room = roomStart;
+
+    function apply(amount) {
+      var used = Math.min(amount, room);
+      room -= used;
+      return used;
+    }
+    var medApplied = apply(medCredit);
+    var eduApplied = apply(eduCredit);
+    var donApplied = apply(donationCredit);
+    var homeApplied = apply(hometownCredit);
+    var polApplied = apply(politicalCredit);
+    var taxCreditTotal = medApplied + eduApplied + donApplied + homeApplied + polApplied;
+    var cutByTax = (medCredit + eduCredit + donationCredit + hometownCredit + politicalCredit) - taxCreditTotal;
+    var save = taxCreditTotal * (1 + LOCAL_RATE);
+
+    var donSave = (donApplied + homeApplied + polApplied) * (1 + LOCAL_RATE);
+
+    return {
+      gross: gross, hasIncome: hasIncome, threshold: threshold, laborIncome: laborIncome,
+      glassUse: glassUse, glassCap: glassCap, medGeneral: medGeneral, genRaw: genRaw,
+      insLeft: insLeft, medNetTotal: medNetTotal, thrLeft: thrLeft,
+      genBase: genBase, famBase: famBase, postBase: postBase, premBase: premBase, infBase: infBase,
+      postCap: postCap, medBaseTotal: medBaseTotal, medPaid: medPaid, medGenCut: medGenCut,
+      medCredit: medCredit, medApplied: medApplied, medSave: medApplied * (1 + LOCAL_RATE),
+      thresholdMet: thresholdMet, thresholdPct: thresholdPct, thresholdGap: thresholdGap,
+      k12Cap: k12Cap, collegeCap: collegeCap, k12Use: k12Use, collegeUse: collegeUse,
+      eduSelfBase: eduSelfBase, eduBase: eduBase, eduCredit: eduCredit, eduApplied: eduApplied,
+      eduPaid: eduPaid, eduCut: eduCut, eduCapTotal: eduCapTotal, eduChildUse: eduChildUse,
+      eduSave: eduApplied * (1 + LOCAL_RATE),
+      hometownUse: hometownUse, hometownCredit: hometownCredit, homeApplied: homeApplied,
+      politicalCredit: politicalCredit, polApplied: polApplied, polUse: polUse,
+      specialRecog: specialRecog, donBaseIncome: donBaseIncome, generalLimit: generalLimit,
+      generalRecog: generalRecog, donCombo: donCombo, donPaid: donPaid, donCut: donCut,
+      donationCredit: donationCredit, donApplied: donApplied, donSave: donSave,
+      base0: base0, tax0: tax0, laborCredit: laborCredit, roomStart: roomStart,
+      taxCreditTotal: taxCreditTotal, cutByTax: cutByTax, save: save,
+      medTotalCredit: medCredit + eduCredit + donationCredit + hometownCredit + politicalCredit
+    };
+  }
+
+  /* ---------- 렌더 ---------- */
+  function render() {
+    var p = readParams();
+    var r = calc(p);
+
+    $('auto-threshold').textContent = r.gross > 0 ? won(r.threshold) : '총급여 입력';
+    $('auto-labor').textContent = r.gross > 0 ? won(r.laborIncome) : '—';
+
+    /* 히어로 */
+    $('res-total').innerHTML = comma(r.save) + '<small>원</small>';
+    $('res-sub').textContent = '의료비 ' + won(r.medSave) + ' + 교육비 ' + won(r.eduSave) + ' + 기부금 ' + won(r.donSave);
+    $('bar-total').style.width = pctOf(r.save, 5000000) + '%';
+    $('res-base').textContent = won(r.medBaseTotal + r.eduBase + r.donCombo + r.hometownUse + r.polUse);
+
+    var hasAny = r.medPaid > 0 || r.eduPaid > 0 || r.donPaid > 0 || p.donHometown > 0 || p.donPolitical > 0;
+    var verdict = '입력 대기', vCls = 'verdict';
+    if (hasAny) {
+      if (!r.hasIncome) { verdict = '총급여를 입력하세요'; vCls = 'verdict warn'; }
+      else if (r.medNetTotal > 0 && !r.thresholdMet) { verdict = '의료비 3% 문턱 미달'; vCls = 'verdict warn'; }
+      else if (r.medGenCut > 0 || r.eduCut > 0 || r.donCut > 0) { verdict = '한도 초과분 있음'; vCls = 'verdict warn'; }
+      else if (r.cutByTax > 0) { verdict = '산출세액 여력 부족'; vCls = 'verdict warn'; }
+      else if (r.taxCreditTotal <= 0) { verdict = '공제액 0원 · 입력 확인'; vCls = 'verdict warn'; }
+      else { verdict = '세액공제 적용'; }
+    }
+    $('res-verdict').textContent = verdict;
+    $('res-verdict').className = vCls;
+
+    var notes = [];
+    if (r.medNetTotal > 0 && !r.thresholdMet) {
+      notes.push('의료비가 총급여 3% 문턱(' + won(r.threshold) + ')에 ' + won(r.thresholdGap) + ' 모자라 의료비 공제는 0원입니다.');
+    }
+    if (r.medGenCut > 0) notes.push('일반 의료비가 700만원 한도를 ' + won(r.medGenCut) + ' 넘었습니다.');
+    if (r.donCut > 0) notes.push('기부금 한도를 넘은 ' + won(r.donCut) + '은 다음 해부터 10년간 이월됩니다.');
+    if (r.cutByTax > 0) notes.push('산출세액 여력이 ' + won(r.roomStart) + '뿐이라 ' + won(r.cutByTax) + '은 반영되지 않았습니다.');
+    if (notes.length) {
+      $('res-note').textContent = notes.join(' ');
+      $('res-note').style.display = 'block';
+    } else {
+      $('res-note').textContent = '';
+      $('res-note').style.display = 'none';
+    }
+
+    /* 미니 카드 */
+    $('mini-med').textContent = won(r.medSave);
+    $('mini-med-d').textContent = r.medCredit > 0
+      ? '인정 의료비 ' + won(r.medBaseTotal) + ' · 공제 ' + won(r.medApplied)
+      : (r.medPaid > 0 ? '문턱 미달 또는 한도 밖' : '의료비 미입력');
+    $('mini-edu').textContent = won(r.eduSave);
+    $('mini-edu-d').textContent = r.eduCredit > 0
+      ? '인정 교육비 ' + won(r.eduBase) + ' · 공제 ' + won(r.eduApplied)
+      : (r.eduPaid > 0 ? '한도 밖' : '교육비 미입력');
+    $('mini-don').textContent = won(r.donSave);
+    $('mini-don-d').textContent = (r.donationCredit + r.hometownCredit + r.politicalCredit) > 0
+      ? '기부 ' + won(r.donPaid + r.hometownUse + r.polUse) + ' · 공제 ' + won(r.donApplied + r.homeApplied + r.polApplied)
+      : '기부금 미입력';
+
+    /* 게이지 */
+    $('g-thr-pct').textContent = pct(r.thresholdPct);
+    $('g-thr-txt').textContent = won(r.medNetTotal) + ' / ' + won(r.threshold);
+    $('bar-thr').style.width = r.thresholdPct + '%';
+    $('bar-thr').className = 'bar-fill' + (r.thresholdMet ? '' : ' warn');
+
+    $('g-gen-pct').textContent = pct(pctOf(r.genBase, MED_GEN_CAP));
+    $('g-gen-txt').textContent = won(r.genBase) + ' / ' + won(MED_GEN_CAP);
+    $('bar-gen').style.width = pctOf(r.genBase, MED_GEN_CAP) + '%';
+
+    $('g-edu-pct').textContent = pct(pctOf(r.eduChildUse, r.eduCapTotal));
+    $('g-edu-txt').textContent = won(r.eduChildUse) + ' / ' + won(r.eduCapTotal);
+    $('bar-edu').style.width = pctOf(r.eduChildUse, r.eduCapTotal) + '%';
+
+    $('g-don-pct').textContent = pct(pctOf(r.donCombo, DON_BOUNDARY));
+    $('g-don-txt').textContent = won(r.donCombo) + ' / ' + won(DON_BOUNDARY);
+    $('bar-don').style.width = pctOf(r.donCombo, DON_BOUNDARY) + '%';
+
+    /* 요건 체크리스트 */
+    var checks = [];
+    if (r.medPaid > 0) {
+      checks.push({
+        ok: r.thresholdMet,
+        t: '의료비 총급여 3% 문턱',
+        d: r.thresholdMet
+          ? won(r.medNetTotal) + ' ≥ 문턱 ' + won(r.threshold) + ' (초과분 ' + won(Math.max(0, r.medNetTotal - r.threshold)) + '에 공제율 적용)'
+          : '문턱 ' + won(r.threshold) + '까지 ' + won(r.thresholdGap) + ' 부족'
+      });
+      checks.push({
+        ok: r.medGenCut <= 0,
+        t: '일반 의료비 700만원 한도',
+        d: r.medGenCut > 0 ? won(r.medGenCut) + ' 초과 · 한도 밖' : '한도 안'
+      });
+      if (p.medInsurance > 0) {
+        checks.push({
+          ok: true,
+          t: '실손보험금 차감',
+          d: '수령 ' + won(p.medInsurance) + ' 반영' + (r.insLeft > 0 ? ' · 의료비보다 ' + won(r.insLeft) + ' 많아 남은 금액은 무시' : '')
+        });
+      }
+    }
+    if (r.eduPaid > 0) {
+      checks.push({
+        ok: r.eduCut <= 0,
+        t: '자녀 교육비 1명당 한도',
+        d: r.eduCut > 0
+          ? won(r.eduCut) + ' 초과 · 취학전·초중고 300만, 대학생 900만(대학원 제외)'
+          : '취학전·초중고 ' + won(r.k12Cap) + ' · 대학생 ' + won(r.collegeCap) + ' 한도 안'
+      });
+    }
+    if (r.donPaid > 0) {
+      checks.push({
+        ok: r.donCut <= 0,
+        t: '특례·일반기부금 한도',
+        d: r.donCut > 0
+          ? won(r.donCut) + ' 초과 · 10년 이월 가능'
+          : '한도 ' + won(r.specialRecog + r.generalLimit) + ' 중 ' + won(r.donCombo) + ' 인정'
+      });
+    }
+    if (r.hometownUse > 0) {
+      checks.push({
+        ok: r.hometownUse < HOMETOWN_CAP,
+        t: '고향사랑 연 2,000만원 한도',
+        d: won(r.hometownUse) + ' 기부 · 10만원까지 전액 환급'
+      });
+    }
+    if (r.taxCreditTotal > 0 || r.cutByTax > 0) {
+      checks.push({
+        ok: r.cutByTax <= 0,
+        t: '산출세액 여력',
+        d: r.cutByTax > 0
+          ? '여력 ' + won(r.roomStart) + ' · ' + won(r.cutByTax) + ' 미반영'
+          : '추정 여력 ' + won(r.roomStart) + ' 안에서 모두 반영'
+      });
+    }
+    if (checks.length === 0) {
+      checks.push({ ok: false, t: '아직 입력한 공제가 없습니다', d: '의료비·교육비·기부금 중 하나를 입력하면 요건을 점검합니다.' });
+    }
+    var chkHtml = '';
+    for (var c = 0; c < checks.length; c++) {
+      var item = checks[c];
+      chkHtml += '<div class="chk ' + (item.ok ? 'ok' : 'bad') + '"><span class="m">' + (item.ok ? '✓' : '✕') + '</span><span><span class="t">' + item.t + '</span><span class="d">' + item.d + '</span></span></div>';
+    }
+    $('checklist').innerHTML = chkHtml;
+
+    /* 의료비 안내 */
+    var medAlert;
+    if (r.medPaid <= 0) {
+      medAlert = '<div class="alert neutral">의료비를 입력하면 3% 문턱과 한도 적용 후 공제액을 계산합니다.</div>';
+    } else if (!r.thresholdMet) {
+      medAlert = '<div class="alert">의료비 ' + won(r.medNetTotal) + '이 문턱 ' + won(r.threshold) + '에 못 미쳐 공제가 0원입니다. 12월에 <b>' + won(r.thresholdGap) + '</b>을 더 쓰면 그때부터 15%(난임 30%)가 적용됩니다. 다만 어차피 낼 돈이어야 이득입니다.</div>';
+    } else if (r.medCredit <= 0) {
+      medAlert = '<div class="alert">문턱은 넘었지만 인정되는 의료비가 없습니다. 한도·실손 차감 내역을 확인하세요.</div>';
+    } else {
+      medAlert = '<div class="alert ok">의료비 문턱 초과분에서 <b>' + won(r.medBaseTotal) + '</b>이 인정되어 소득세 <b>' + won(r.medCredit) + '</b>(지방세 포함 ' + won(r.medCredit * 1.1) + ')이 줄어듭니다.' +
+        (r.medGenCut > 0 ? ' 일반 의료비 ' + won(r.medGenCut) + '은 700만원 한도 밖입니다.' : '') +
+        (r.insLeft > 0 ? ' 실손 수령액이 의료비보다 많습니다.' : '') + '</div>';
+    }
+    $('med-alert').innerHTML = medAlert;
+
+    /* 공제 내역 표 */
+    function setRow(prefix, base, credit, rate) {
+      $('td-' + prefix + '-base').textContent = won(base);
+      $('td-' + prefix + '-cr').textContent = won(credit);
+      $('td-' + prefix + '-sv').textContent = won(credit * 1.1);
+      $('row-' + prefix).classList.toggle('muted', base <= 0);
+    }
+    setRow('mg', r.genBase, r.genBase * MED_RATE);
+    setRow('mf', r.famBase, r.famBase * MED_RATE);
+    setRow('mi', r.infBase, r.infBase * INF_RATE);
+    setRow('mp', r.premBase, r.premBase * PREM_RATE);
+    setRow('ms', r.postBase, r.postBase * MED_RATE);
+    setRow('es', r.eduSelfBase, r.eduSelfBase * MED_RATE);
+    setRow('ek', r.k12Use, r.k12Use * MED_RATE);
+    setRow('ec', r.collegeUse, r.collegeUse * MED_RATE);
+    setRow('dh', r.hometownUse, r.hometownCredit);
+    setRow('dp', r.polUse, r.politicalCredit);
+    setRow('dg', r.donCombo, r.donationCredit);
+
+    $('lg-med').textContent = won(r.medCredit);
+    $('lg-edu').textContent = won(r.eduCredit);
+    $('lg-don').textContent = won(r.donationCredit + r.hometownCredit + r.politicalCredit);
+    $('lg-cut-med').textContent = r.medGenCut > 0 ? '−' + won(r.medGenCut) : '0원';
+    $('lg-cut-med').style.color = r.medGenCut > 0 ? 'var(--warn)' : 'var(--muted)';
+    $('lg-cut-edu').textContent = r.eduCut > 0 ? '−' + won(r.eduCut) : '0원';
+    $('lg-cut-edu').style.color = r.eduCut > 0 ? 'var(--warn)' : 'var(--muted)';
+    $('lg-cut-don').textContent = r.donCut > 0 ? '−' + won(r.donCut) : '0원';
+    $('lg-cut-don').style.color = r.donCut > 0 ? 'var(--warn)' : 'var(--muted)';
+    $('lg-room').textContent = won(r.roomStart);
+    $('lg-cut-tax').textContent = r.cutByTax > 0 ? '−' + won(r.cutByTax) : '0원';
+    $('lg-cut-tax').style.color = r.cutByTax > 0 ? 'var(--warn)' : 'var(--muted)';
+    $('lg-tax').textContent = won(r.taxCreditTotal);
+    $('lg-total').textContent = won(r.save);
+
+    $('stamp').textContent = (r.medGenCut > 0 || r.eduCut > 0 || r.donCut > 0 || r.cutByTax > 0)
+      ? '2026년 귀속 · 한도 적용' : '2026년 귀속';
+
+    /* 점검 카드 미니 */
+    var specialRaw = r.medCredit + r.eduCredit + r.donationCredit;
+    if (specialRaw <= 0) {
+      $('mini-std').textContent = '13만원 가능';
+      $('mini-std').style.color = 'var(--accent)';
+      $('mini-std-d').textContent = '보험료·의료비·교육비·특례·일반 기부금 공제가 0원이라 표준세액공제를 받을 수 있습니다.';
+    } else if (specialRaw < STANDARD_CREDIT) {
+      $('mini-std').textContent = '표준이 유리';
+      $('mini-std').style.color = 'var(--warn)';
+      $('mini-std-d').textContent = '특별세액공제 ' + won(specialRaw) + '이 13만원보다 작아 표준세액공제(13만원)가 ' + won(STANDARD_CREDIT - specialRaw) + ' 유리합니다.';
+    } else {
+      $('mini-std').textContent = '특별공제 선택';
+      $('mini-std').style.color = 'var(--accent)';
+      $('mini-std-d').textContent = '특례·일반 기부금 공제를 받으면 표준세액공제 13만원은 선택할 수 없습니다.';
+    }
+    $('mini-tax').textContent = won(r.taxCreditTotal);
+    $('mini-tax-d').textContent = '지방세 포함 ' + won(r.save);
+
+    renderSim(r, p);
+    renderActions(r, p);
+    renderDiag(r, p);
+    renderCases(r, p);
+    renderPreview(r, p);
+  }
+
+  function renderSim(r, p) {
+    var extraMed = digits($('sim-med').value);
+    var extraDon = digits($('sim-donate').value);
+    var out = $('sim-out');
+
+    if (extraMed <= 0 && extraDon <= 0) {
+      out.className = 'sim-result zero';
+      out.innerHTML = '<span class="small">추가 금액을 넣으면 환급 증가분을 계산합니다.</span>';
+      return;
+    }
+
+    var r2 = calc(p, { med: extraMed, hometown: extraDon });
+    var delta = r2.save - r.save;
+    var added = extraMed + extraDon;
+    out.className = 'sim-result';
+    if (delta <= 0) {
+      out.innerHTML = '추가 환급 <b>0원</b><span class="small">' + won(added) + '을 더 써도 늘어나는 환급이 없습니다. 문턱·한도가 이미 찼거나 지출이 공제 대상이 아닙니다.</span>';
+      return;
+    }
+    var rate = added > 0 ? (delta / added) * 100 : 0;
+    var detail = [];
+    if (r2.medCredit > r.medCredit) detail.push('의료비 +' + won(r2.medSave - r.medSave));
+    if (r2.hometownCredit > r.hometownCredit) detail.push('고향사랑 +' + won((r2.homeApplied - r.homeApplied) * 1.1));
+    out.innerHTML = '추가 환급 <b>+' + comma(delta) + '원</b><span class="small">' +
+      won(added) + ' 추가 지출 대비 환급률 ' + rate.toFixed(1) + '% · 총 예상 환급 ' + won(r2.save) +
+      (detail.length ? ' (' + detail.join(', ') + ')' : '') +
+      (r2.cutByTax > 0 ? ' · 산출세액 여력이 부족해 일부는 반영되지 않습니다' : '') +
+      '</span>';
+  }
+
+  function renderActions(r, p) {
+    var acts = [];
+
+    if (r.medPaid <= 0) {
+      acts.push({ cls: '', ico: '1', t: '의료비부터 확인하세요', d: '연말정산 간소화 자료의 의료비 총액을 넣으면 문턱과 한도 적용 후 환급액을 계산합니다. 간소화 자료에 없는 안경·콘택트렌즈(1명당 50만원)는 영수증을 챙기세요.' });
+    } else if (!r.thresholdMet) {
+      acts.push({ cls: 'warn', ico: '3%', t: '문턱까지 ' + won(r.thresholdGap) + ' 남았습니다', d: '12월 31일까지 병원·약국·건강검진·안경(1명당 50만원)으로 채우면 초과분의 15%(난임 30%)가 돌아옵니다. 미용·성형·건강기능식품·보약은 제외입니다.' });
+      acts.push({ cls: '', ico: '✓', t: '카드 소득공제와 중복됩니다', d: '의료비로 카드 결제한 금액은 신용카드 등 소득공제 사용액에도 그대로 잡힙니다(의료비는 카드 사용액에서 빼지 않음). 문턱을 채우려고 억지로 지출할 필요는 없습니다.' });
+    } else {
+      acts.push({ cls: '', ico: '✓', t: '의료비 문턱 통과', d: '문턱 초과분 ' + won(Math.max(0, r.medNetTotal - r.threshold)) + '에 공제율이 적용됩니다. 남은 12월 지출은 일반 700만원 한도가 남았는지 먼저 보세요.' });
+    }
+    if (r.medGenCut > 0) {
+      acts.push({ cls: 'gold', ico: '7', t: '일반 의료비 700만원 한도 소진', d: '본인·65세 이상·장애인·6세 이하·산정특례자·난임·미숙아 의료비는 한도가 없습니다. 연내 낼 병원비가 남았다면 그 항목으로 잡히는지 확인하세요.' });
+    }
+    if (p.medGlasses > 0) {
+      acts.push({ cls: '', ico: '👓', t: '안경은 1명당 50만원까지', d: '입력 ' + won(p.medGlasses) + ' 중 ' + won(r.glassUse) + '이 인정됩니다. 시력 교정용만 대상이고 선글라스·서비스용 렌즈는 빠집니다.' });
+    }
+    if (p.medInsurance > 0) {
+      acts.push({ cls: 'warn', ico: '!', t: '실손보험금은 반드시 차감', d: '보험금을 받고도 빼지 않으면 나중에 추징과 가산세가 붙습니다. 보전받은 항목이 난임·미숙아라면 그 칸에서 직접 빼는 편이 정확합니다.' });
+    }
+    if (r.eduCut > 0) {
+      acts.push({ cls: 'gold', ico: 'E', t: '교육비 한도 초과 ' + won(r.eduCut), d: '취학전·초중고는 1명당 300만원, 대학생은 1명당 900만원까지입니다. 교복(중·고 50만)·현장체험학습(30만)은 그 안의 별도 한도이고, 자녀 대학원 등록금은 빠집니다.' });
+    } else if (r.eduPaid > 0) {
+      acts.push({ cls: '', ico: 'E', t: '교육비 납부 시점이 기준', d: '등록금은 납부한 해에 공제됩니다. 2027년 2월 납부분은 2027년 귀속이니, 12월에 미리 낼 수 있는 항목이 있는지 학교에 확인하세요. 학자금대출 원리금은 본인 명의·본인 상환분만 됩니다.' });
+    }
+    if (r.hometownUse <= 0) {
+      acts.push({ cls: 'gold', ico: '🎁', t: '고향사랑 10만원은 전액 환급', d: '10만원을 기부하면 소득세 90,909원 + 지방소득세 9,091원이 줄어 실부담이 1원이고, 30% 범위의 답례품도 받습니다. 주민등록지 지자체는 안 되고, 12월 31일까지 기부해야 2026년 귀속입니다.' });
+    } else {
+      acts.push({ cls: '', ico: '🎁', t: '고향사랑 ' + won(r.hometownUse) + ' 기부', d: '소득세 ' + won(r.hometownCredit) + ' + 지방소득세 ' + won(r.hometownCredit * 0.1) + ' = ' + won(r.hometownCredit * 1.1) + ' 환급. 10만원 초과 20만원 이하 구간은 2026년부터 40%입니다.' });
+    }
+    if (r.donCut > 0) {
+      acts.push({ cls: 'warn', ico: '10', t: '한도 초과 기부금 ' + won(r.donCut), d: '특례·일반기부금은 소득금액의 30%(종교단체는 10% 구조)까지만 그해 공제되고, 넘은 금액은 다음 해부터 10년간 이월됩니다. 이월분은 회사에 이월명세서를 내야 반영됩니다.' });
+    }
+    if ((r.medCredit + r.eduCredit + r.donationCredit) > 0 && (r.medCredit + r.eduCredit + r.donationCredit) < STANDARD_CREDIT) {
+      acts.push({ cls: 'warn', ico: '13', t: '표준세액공제 13만원과 비교하세요', d: '특별세액공제 합계가 ' + won(r.medCredit + r.eduCredit + r.donationCredit) + '으로 13만원보다 작습니다. 표준세액공제를 선택하는 편이 ' + won(STANDARD_CREDIT - (r.medCredit + r.eduCredit + r.donationCredit)) + ' 유리할 수 있습니다(고향사랑·정치자금은 함께 가능).' });
+    }
+    acts.push({ cls: '', ico: '📅', t: '12월 31일이 마감선', d: '의료비·교육비·기부금 모두 2026년 12월 31일까지 실제로 지급한 금액이 2026년 귀속입니다. 카드 결제일이 아니라 승인일 기준으로 잡히니 연말 결제는 미리 하세요.' });
+
+    var html = '';
+    for (var i = 0; i < acts.length; i++) {
+      var a = acts[i];
+      html += '<div class="act ' + a.cls + '"><div class="ico">' + a.ico + '</div><div class="body"><p class="t">' + a.t + '</p><p class="d">' + a.d + '</p></div></div>';
+    }
+    $('action-list').innerHTML = html;
+  }
+
+  function renderDiag(r, p) {
+    var items = [];
+    if (p.gross <= 0) {
+      items.push({ cls: 'warn', t: '총급여를 입력하세요', d: '총급여가 있어야 의료비 3% 문턱과 근로소득금액(기부금 한도)을 계산할 수 있습니다.' });
+    }
+    if (r.medPaid > 0 && r.medNetTotal <= 0) {
+      items.push({ cls: 'warn', t: '의료비 공제 대상 0원', d: '실손보험금으로 지출이 모두 보전되어 남는 의료비가 없습니다. 보전받은 금액을 빼고 남은 본인 부담분만 공제 대상입니다.' });
+    } else if (r.medPaid > 0 && !r.thresholdMet) {
+      items.push({ cls: 'warn', t: '의료비 문턱 미달', d: '의료비 ' + won(r.medNetTotal) + '이 총급여의 3%(' + won(r.threshold) + ')를 넘지 못합니다. 병원·약국 지출이 더 있다면 12월 안에 반영하세요.' });
+    }
+    if (r.medGenCut > 0) {
+      items.push({ cls: 'warn', t: '일반 의료비 한도 초과 ' + won(r.medGenCut), d: '700만원을 넘는 일반 부양가족 의료비는 공제되지 않습니다. 한도 없는 대상(본인·65세 이상·장애인·6세 이하·난임·미숙아)으로 잡히는 지출인지 확인하세요.' });
+    }
+    if (p.medInsurance > 0 && r.insLeft > 0) {
+      items.push({ cls: 'gold', t: '실손 수령액이 의료비보다 많습니다', d: '차감하고 남은 ' + won(r.insLeft) + '은 반영되지 않았습니다. 다른 해 의료비와 섞이지 않았는지 확인하세요.' });
+    }
+    if (p.medInfer > 0) {
+      items.push({ cls: '', t: '난임시술비 30% 적용', d: won(r.infBase) + '에 30%를 적용해 ' + won(r.infBase * INF_RATE) + '이 공제됩니다. 한도가 없어 문턱만 넘으면 전액이 대상입니다.' });
+    }
+    if (r.eduCut > 0) {
+      items.push({ cls: 'warn', t: '교육비 한도 초과 ' + won(r.eduCut), d: '자녀 1명당 취학전·초중고 300만원, 대학생 900만원까지입니다. 대학원 등록금과 직계존속 일반 교육비는 대상이 아닙니다.' });
+    }
+    if (p.eduSelf > 0 || p.eduLoan > 0) {
+      items.push({ cls: '', t: '본인 교육비는 한도 없음', d: '본인 대학·대학원·직업능력개발 수강료와 본인 학자금대출 원리금은 한도 없이 15% 공제됩니다. 직장 비과세 학자금은 빼야 합니다.' });
+    }
+    if (r.donCut > 0) {
+      items.push({ cls: 'warn', t: '기부금 한도 초과 ' + won(r.donCut), d: '일반기부금 한도는 소득금액의 30%(종교단체 기부가 있으면 10%+20% 구조)입니다. 초과분은 10년 이월되니 이월명세서를 챙기세요.' });
+    }
+    if (p.donPolitical > 0) {
+      items.push({ cls: '', t: '정치자금은 100/110부터', d: '10만원까지는 낸 금액 전액이 돌아오고, 초과분은 15%(3,000만원 초과 25%)입니다. 본인이 낸 것만 공제되고 이월은 없습니다.' });
+    }
+    if (p.donHometown > 0) {
+      items.push({ cls: '', t: '고향사랑 구간별 공제', d: '10만원까지 100/110, 10만~20만원 40%, 20만원 초과 15%' + (p.disaster ? '(특별재난지역 30% 적용)' : '') + '입니다. 주민등록지 지자체 기부는 공제되지 않습니다.' });
+    }
+    if (r.cutByTax > 0) {
+      items.push({ cls: 'warn', t: '산출세액 여력 부족 ' + won(r.cutByTax), d: '세액공제는 산출세액 안에서만 됩니다. 추정 여력은 ' + won(r.roomStart) + '이며, 다른 세액공제(자녀·연금계좌·보험료)가 있으면 여력은 더 줄어듭니다.' });
+    }
+    if ((r.medCredit + r.eduCredit + r.donationCredit) > 0 && (r.medCredit + r.eduCredit + r.donationCredit) < STANDARD_CREDIT) {
+      items.push({ cls: 'warn', t: '표준세액공제가 더 유리할 수 있음', d: '특별세액공제 합계 ' + won(r.medCredit + r.eduCredit + r.donationCredit) + ' < 표준세액공제 13만원. 다만 고향사랑·정치자금 공제는 표준세액공제와 함께 받을 수 있습니다.' });
+    }
+    if (!items.length) {
+      items.push({ cls: '', t: '걸리는 요건이 없습니다', d: '입력한 범위에서는 문턱과 한도를 모두 충족합니다. 제출 서류는 회사 연말정산 안내와 국세청 간소화 자료로 확인하세요.' });
+    }
+
+    var html = '';
+    for (var i = 0; i < items.length; i++) {
+      var a = items[i];
+      html += '<div class="act ' + a.cls + '"><div class="ico">' + (a.cls === 'warn' ? '!' : (a.cls === 'gold' ? '₩' : '✓')) + '</div><div class="body"><p class="t">' + a.t + '</p><p class="d">' + a.d + '</p></div></div>';
+    }
+    $('diag-list').innerHTML = html;
+  }
+
+  function renderCases(r, p) {
+    var cases = [];
+    if (r.medNetTotal > 0 && !r.thresholdMet) {
+      cases.push({ cls: 'warn', t: '의료비가 문턱에 못 미칠 때', d: '연말정산 간소화 자료에 잡히지 않는 지출(안경·콘택트렌즈, 의사 처방 의료기기)을 영수증으로 챙기면 문턱을 넘길 수 있습니다. 반대로 문턱을 채우려고 필요 없는 시술을 하면 15%만 돌려받으니 손해입니다.' });
+    }
+    if (r.famBase > 0) {
+      cases.push({ cls: '', t: '부모님 의료비를 내가 냈다면', d: '의료비는 나이·소득 제한이 없어 65세 이상 부모님 의료비는 <b>한도 없이</b> 공제됩니다. 다만 부모님을 다른 형제가 부양가족으로 올렸다면 그 의료비는 올린 사람이 내야 공제됩니다.' });
+    }
+    if (p.medInfer > 0 || p.medPostpartum > 0) {
+      cases.push({ cls: 'gold', t: '난임·출산 지출은 공제율이 높습니다', d: '난임시술비는 30%, 미숙아·선천성이상아는 20%로 일반(15%)보다 높고 한도도 없습니다. 산후조리원은 출산 1회당 200만원까지 15%입니다. 문턱은 일반 의료비에서 먼저 빠지므로 고율 항목이 보호됩니다.' });
+    }
+    if (p.eduK12 > 0 || p.eduCollege > 0) {
+      cases.push({ cls: '', t: '자녀 교육비, 무엇이 빠지나', d: '급식비·교과서·방과후학교·현장체험학습(30만)·교복(중·고 50만)은 되고, 학교 밖 참고서·문제집, 어린이집 입소료·차량비, 자녀 대학원 등록금은 안 됩니다. 2026년부터 초1·2학년(9세 미만) 예능학원·체육시설 수강료도 대상입니다.' });
+    }
+    if (r.eduLoan > 0) {
+      cases.push({ cls: '', t: '학자금대출은 주체가 중요합니다', d: '본인 명의 대출을 본인이 갚은 원리금만 공제됩니다. 자녀 대출을 부모가 대신 갚았다면 공제되지 않고, 그 자녀가 나중에 본인이 상환할 때 공제받습니다.' });
+    }
+    if (r.donCombo > 0) {
+      cases.push({ cls: '', t: '기부금은 합산해서 1,000만원', d: '특례기부금과 일반기부금은 종류별로 따로 세지 않고 <b>합친 금액</b>으로 15%/30%를 적용합니다. 기부처가 여러 곳이면 합산 기준으로 계산해야 환급액이 맞습니다.' });
+    }
+    if (r.hometownUse > 0 || p.donPolitical > 0) {
+      cases.push({ cls: 'gold', t: '고향사랑·정치자금은 표준세액공제와 함께', d: '이 두 기부금의 세액공제는 표준세액공제 13만원과 중복해서 받을 수 있습니다. 반면 특례·일반기부금 공제를 받으면 표준세액공제는 선택할 수 없습니다.' });
+    }
+    cases.push({ cls: '', t: '서류는 회사에, 이월분은 명세서로', d: '의료비·교육비·기부금은 홈택스 간소화 자료로 대부분 자동 반영됩니다. 간소화에 없는 지출은 영수증을, 한도를 넘어 이월한 기부금은 이월명세서를 회사에 내야 다음 해에 반영됩니다.' });
+
+    var html = '';
+    for (var i = 0; i < cases.length; i++) {
+      var a = cases[i];
+      html += '<div class="act ' + a.cls + '"><div class="ico">' + (a.cls === 'warn' ? '!' : (a.cls === 'gold' ? '₩' : String(i + 1))) + '</div><div class="body"><p class="t">' + a.t + '</p><p class="d">' + a.d + '</p></div></div>';
+    }
+    $('case-list').innerHTML = html;
+  }
+
+  function buildSummary(r, p) {
+    var lines = [];
+    lines.push('[2026년 귀속 연말정산 · 의료비·교육비·기부금 세액공제 예상]');
+    lines.push('- 총급여 ' + won(r.gross) + ' / 의료비 문턱(3%) ' + won(r.threshold) + ' / 근로소득금액 ' + won(r.laborIncome));
+
+    if (r.medPaid > 0) {
+      lines.push('- 의료비 지출 ' + won(r.medPaid) + (p.medInsurance > 0 ? ' (실손 ' + won(p.medInsurance) + ' 차감)' : '') + ' → 인정 ' + won(r.medBaseTotal) + ' · 소득세 공제 ' + won(r.medCredit) + ' (지방세 포함 ' + won(r.medCredit * 1.1) + ')');
+      if (!r.thresholdMet) lines.push('  · 문턱 ' + won(r.thresholdGap) + ' 부족으로 공제 0원');
+      if (r.medGenCut > 0) lines.push('  · 일반 의료비 700만원 초과 ' + won(r.medGenCut));
+      if (r.infBase > 0) lines.push('  · 난임시술비 ' + won(r.infBase) + ' × 30%');
+      if (r.famBase > 0) lines.push('  · 본인·65세 이상·장애인·6세 이하 ' + won(r.famBase) + ' × 15%');
+      if (r.postBase > 0) lines.push('  · 산후조리원 ' + won(r.postBase) + ' × 15%');
+    }
+    if (r.eduPaid > 0) {
+      lines.push('- 교육비 지출 ' + won(r.eduPaid) + ' → 인정 ' + won(r.eduBase) + ' · 소득세 공제 ' + won(r.eduCredit) + ' (지방세 포함 ' + won(r.eduCredit * 1.1) + ')');
+      if (r.eduCut > 0) lines.push('  · 자녀 한도 초과 ' + won(r.eduCut));
+    }
+    if (r.donPaid > 0) {
+      lines.push('- 기부금(특례·일반) ' + won(r.donPaid) + ' → 인정 ' + won(r.donCombo) + ' · 소득세 공제 ' + won(r.donationCredit));
+      if (r.donCut > 0) lines.push('  · 한도 초과 ' + won(r.donCut) + ' (10년 이월)');
+    }
+    if (r.hometownUse > 0) lines.push('- 고향사랑기부금 ' + won(r.hometownUse) + ' → 소득세 공제 ' + won(r.hometownCredit) + ' + 지방세 ' + won(r.hometownCredit * 0.1));
+    if (r.polUse > 0) lines.push('- 정치자금기부금 ' + won(r.polUse) + ' → 소득세 공제 ' + won(r.politicalCredit));
+
+    lines.push('- 소득세 공제 합계 ' + won(r.taxCreditTotal) + ' / 산출세액 추정 여력 ' + won(r.roomStart) + (r.cutByTax > 0 ? ' (미반영 ' + won(r.cutByTax) + ')' : ''));
+    lines.push('- 합계 예상 환급: ' + won(r.save) + ' (지방소득세 포함)');
+    lines.push('- 의료비 3% 문턱 ' + (r.thresholdMet ? '통과' : '미달') + ' / 일반 의료비 700만 한도 ' + (r.medGenCut > 0 ? '초과' : '이내') + ' / 표준세액공제 13만원 ' + ((r.medCredit + r.eduCredit + r.donationCredit) > 0 ? '선택 불가' : '가능'));
+    lines.push('※ 총급여·근로소득공제·기본세율로 추정한 값입니다. 실제 공제·환급액은 홈택스 연말정산 미리보기와 회사 원천징수 내역으로 확인하세요.');
+    return lines.join('\n');
+  }
+
+  function renderPreview(r, p) {
+    var text = buildSummary(r, p);
+    $('preview').textContent = text;
+    $('preview').setAttribute('data-summary', text);
+  }
+
+  /* ---------- 이벤트 ---------- */
+  var i;
+  for (i = 0; i < MONEY_IDS.length; i++) {
+    (function (el) {
+      el.addEventListener('input', function () { formatMoney(el); render(); });
+      el.addEventListener('blur', function () { formatMoney(el); render(); });
+    })($(MONEY_IDS[i]));
+  }
+
+  var SELECT_IDS = ['birth-count', 'glasses-count', 'k12-count', 'college-count'];
+  for (i = 0; i < SELECT_IDS.length; i++) {
+    $(SELECT_IDS[i]).addEventListener('change', render);
+  }
+  $('don-disaster').addEventListener('change', render);
+
+  function setMoney(id, v) {
+    $(id).value = v ? comma(v) : '';
+  }
+
+  function applyPreset(key) {
+    var ps = PRESETS[key];
+    if (!ps) return;
+    setMoney('gross', ps.gross);
+    setMoney('med-general', ps.medGeneral);
+    setMoney('med-family', ps.medFamily);
+    setMoney('med-infer', ps.medInfer);
+    setMoney('med-premature', ps.medPremature);
+    setMoney('med-postpartum', ps.medPostpartum);
+    $('birth-count').value = ps.births;
+    setMoney('med-glasses', ps.medGlasses);
+    $('glasses-count').value = ps.glassesCount;
+    setMoney('med-insurance', ps.medInsurance);
+    setMoney('edu-self', ps.eduSelf);
+    setMoney('edu-loan', ps.eduLoan);
+    setMoney('edu-k12', ps.eduK12);
+    $('k12-count').value = ps.k12Count;
+    setMoney('edu-college', ps.eduCollege);
+    $('college-count').value = ps.collegeCount;
+    setMoney('edu-special', ps.eduSpecial);
+    setMoney('don-hometown', ps.donHometown);
+    $('don-disaster').checked = !!ps.disaster;
+    setMoney('don-political', ps.donPolitical);
+    setMoney('don-special', ps.donSpecial);
+    setMoney('don-religious', ps.donReligious);
+    setMoney('don-nonreligious', ps.donNonreligious);
+    setMoney('sim-med', 0);
+    setMoney('sim-donate', 0);
+  }
+
+  function resetAll() {
+    for (var k = 0; k < MONEY_IDS.length; k++) $(MONEY_IDS[k]).value = '';
+    $('birth-count').value = '1';
+    $('glasses-count').value = '1';
+    $('k12-count').value = '1';
+    $('college-count').value = '1';
+    $('don-disaster').checked = false;
+  }
+
+  document.querySelectorAll('.chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var key = chip.getAttribute('data-preset');
+      document.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('active'); });
+      if (key === 'reset') {
+        resetAll();
+      } else {
+        chip.classList.add('active');
+        applyPreset(key);
+      }
+      render();
+    });
+  });
+
+  /* 복사 (iPhone 대응: execCommand + 선택 fallback) */
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove('show'); }, 2000);
+  }
+
+  $('copy-btn').addEventListener('click', function () {
+    var box = $('preview');
+    var text = box.getAttribute('data-summary') || box.textContent;
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+
+    if (ok) {
+      toast('결과 요약을 복사했습니다');
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast('결과 요약을 복사했습니다');
+      }).catch(function () {
+        selectPreview();
+      });
+    } else {
+      selectPreview();
+    }
+  });
+
+  function selectPreview() {
+    var box = $('preview');
+    var range = document.createRange();
+    range.selectNodeContents(box);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    toast('요약이 선택되었습니다. 길게 눌러 복사하세요');
+  }
+
+  $('print-btn').addEventListener('click', function () { window.print(); });
+
+  render();
+})();
+</script>
+</body>
+</html>
