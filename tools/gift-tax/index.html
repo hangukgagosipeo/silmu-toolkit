@@ -1,0 +1,1986 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2026 증여세 계산기 | 배우자 6억·자녀 5천만 공제·10년 합산·혼인출산 1억·세율 10~50%</title>
+<meta name="description" content="2026년 현행 상속세 및 증여세법 기준으로 증여세를 계산합니다. 증여재산 가액과 증여자 관계(배우자 6억, 성년 자녀 5천만, 미성년 2천만, 직계비속→직계존속 5천만, 기타 친족 1천만), 10년 이내 기존 증여 합산, 혼인·출산 증여재산공제 1억원을 반영해 증여재산공제·과세표준·세율(10~50% 누진)·세대생략 할증·신고세액공제 3%·총 납부세액·신고기한(증여일이 속한 달의 말일부터 3개월)·분납·연부연납을 계산합니다. 입력값은 서버로 전송되지 않습니다.">
+<meta name="keywords" content="증여세 계산기, 2026 증여세, 증여세 계산, 증여재산공제, 배우자 증여 6억, 자녀 증여 5천만, 미성년 자녀 2천만, 10년 합산 증여세, 재차증여 합산, 10년 합산 1천만원, 혼인 공제 1억, 출산 공제 1억, 혼인출산 증여재산공제, 증여세율 10% 20% 30% 40% 50%, 누진공제, 신고세액공제 3%, 세대생략 할증 30%, 증여세 신고기한 3개월, 증여세 분납, 연부연납, 증여세 지방소득세, 증여 취득세, 부담부증여, 증여세 절세, 연말 증여">
+<meta name="author" content="hangukgagosipeo">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hangukgagosipeo.github.io/silmu-toolkit/tools/gift-tax/">
+<meta property="og:title" content="2026 증여세 계산기 — 배우자 6억·자녀 5천만 공제·10년 합산·혼인출산 1억·세율 10~50%">
+<meta property="og:description" content="증여재산 가액과 관계·증여일을 넣으면 2026년 현행 상속세 및 증여세법 기준으로 증여재산공제(배우자 6억·성년 자녀 5천만·미성년 2천만), 10년 합산 과세, 혼인·출산 공제 1억원, 세율 10~50% 누진, 신고세액공제 3%, 신고기한과 분납·연부연납까지 계산합니다. 증여세에 지방소득세는 없습니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hangukgagosipeo.github.io/silmu-toolkit/tools/gift-tax/">
+<meta property="og:site_name" content="실무·생활 무료 툴킷">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2026 증여세 계산기 — 배우자 6억·자녀 5천만 공제·10년 합산·혼인출산 1억·세율 10~50%">
+<meta name="twitter:description" content="증여재산공제·10년 합산 과세·혼인출산 공제 1억·세대생략 할증·신고세액공제 3%까지 반영한 2026 증여세와 신고기한을 계산합니다. 입력값은 서버로 전송되지 않습니다.">
+<meta name="theme-color" content="#0E6B4E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026 증여세 계산기 (증여재산공제·10년 합산·혼인출산 공제·세율)",
+  "url": "https://hangukgagosipeo.github.io/silmu-toolkit/tools/gift-tax/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "description": "2026년 현행 상속세 및 증여세법 기준으로 증여세를 계산합니다. 증여재산 가액과 증여자와의 관계(배우자 6억원, 직계존속→성년 직계비속 5천만원, 미성년 직계비속 2천만원, 직계비속→직계존속 5천만원, 기타 친족 1천만원, 타인 없음), 10년 이내 기존 증여 합산(1천만원 이상), 혼인·출산 증여재산공제 1억원(혼인신고일 전후 2년, 출생·입양일부터 2년 이내), 세대생략 할증(30%·미성년 20억원 초과 40%), 세율 10~50% 누진, 신고세액공제 3%, 총 납부세액, 신고·납부기한(증여일이 속한 달의 말일부터 3개월), 분납·연부연납을 계산합니다. 증여세는 국세로 지방소득세가 부과되지 않습니다. 입력값은 서버로 전송되지 않습니다."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2026년 증여재산공제 한도는 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "거주자인 수증자(받는 사람) 기준으로 관계 그룹별 10년 누계 한도입니다(상속세 및 증여세법 제53조). 배우자 6억원, 직계존속(부모·조부모, 혼인 중인 계부·계모 포함) 5천만원 — 다만 수증자가 미성년자(만 19세 미만)이면 2천만원, 직계비속(자녀·손자녀 등) 5천만원, 그 밖의 4촌 이내 혈족·3촌 이내 인척 1천만원이고, 타인에게서 받으면 공제가 없습니다. 한도는 증여자 개인별이 아니라 관계 그룹별이어서 아버지·어머니·조부모에게서 받은 금액을 합쳐 직계존속 한도 5천만원 하나를 나눠 씁니다. 시부모·장인·장모가 며느리·사위에게 직접 주면 기타 친족(1천만원)입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "증여세 세율과 신고세액공제 3%, 지방소득세는 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "증여세 세율은 과세표준 1억원 이하 10%, 1억원 초과 5억원 이하 20%(누진공제 1,000만원), 5억원 초과 10억원 이하 30%(6,000만원), 10억원 초과 30억원 이하 40%(1억 6,000만원), 30억원 초과 50%(4억 6,000만원)의 5단계 초과누진세율입니다(제56조·제26조). 신고기한 이내에 신고하면 산출세액(세대생략 할증 포함)에서 납부세액공제 등을 뺀 금액의 3%를 신고세액공제로 뺍니다(제69조 제2항). 증여세는 국세여서 지방소득세는 붙지 않습니다(지방세법 제86조 — 지방자치단체는 상속세·증여세의 부가세를 부과할 수 없음). 부동산을 받으면 취득세(일반 증여 3.8%~4.0%, 조정대상지역 3억원 이상 13.4%)는 별도로 냅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "혼인·출산 증여재산공제 1억원은 어떻게 받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "거주자가 직계존속으로부터 혼인일(혼인관계증명서상 신고일) 전후 2년 이내 또는 자녀의 출생일(출생신고서상)·입양일부터 2년 이내에 증여받으면 기본공제와 별개로 1억원을 더 공제합니다(제53조의2, 2024년 1월 1일 이후 증여분부터 적용, 일몰 규정 없음). 성년 자녀라면 기본공제 5천만원과 합쳐 최대 1억 5천만원까지 공제됩니다. 혼인과 출산을 합쳐 수증자 1명당 평생 1억원 한도여서 혼인 때 1억원을 다 쓰면 출산 때 추가 공제는 없습니다. 부모·조부모 등 직계존속에게서 받은 증여만 대상이고, 시부모·장인·장모가 며느리·사위에게 직접 준 경우는 해당하지 않습니다. 이 공제액은 기본공제 10년 한도 계산에서 제외됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "10년 이내에 다시 증여받으면 증여세는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이번 증여일 전 10년 이내에 같은 증여자(증여자가 직계존속이면 그 배우자 포함 — 부모는 한 사람)에게서 받은 증여재산가액 합계가 1천만원 이상이면 이번 과세가액에 더해 누진세율을 다시 적용합니다(제47조 제2항). 증여재산공제는 합산한 과세가액에 10년 한도를 한 번 적용하므로 기존 증여로 이미 쓴 공제는 다시 받지 못합니다. 가산한 종전 증여의 증여 당시 산출세액은 납부세액공제로 빼 주고(제58조, 합산 산출세액 × 종전 과세표준 ÷ 합산 과세표준을 한도), 신고세액공제는 (합산 산출세액 − 납부세액공제) × 3%로 계산합니다. 예를 들어 아버지에게서 1억원(산출세액 500만원)을 받은 성년 자녀가 어머니에게서 3억원을 더 받으면 합산 과세표준 3억 5,000만원·산출세액 6,000만원 → 500만원 납부세액공제 → 165만원 신고세액공제 → 5,335만원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "증여세 신고기한과 분납·연부연납은 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "증여받은 날이 속하는 달의 말일부터 3개월 이내에 수증자의 납세지 관할 세무서에 신고·납부합니다(제68조·제70조. 예: 2026년 12월 증여 → 2027년 3월 31일). 기한이 주말·공휴일이면 다음 날로 넘어갑니다(국세기본법 제5조). 납부할 세액이 1천만원 초과 2천만원 이하이면 1천만원을 초과하는 금액을, 2천만원 초과이면 50% 이하를 납부기한이 지난 날부터 2개월 이내에 분납할 수 있고(제70조 제2항), 납부할 세액이 2천만원 초과이면 담보를 제공하고 허가를 받아 5년 동안 연부연납할 수 있습니다(제71조, 가산금 이자율 적용)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "세대생략 할증과 부담부 증여는 어떻게 과세되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "조부모가 손자녀 등 증여자의 자녀가 아닌 직계비속에게 증여하면 산출세액에 30% 할증이 붙습니다. 수증자가 미성년자이면서 증여재산가액(합산한 과거 증여 포함)이 20억원을 초과하면 40%입니다(제57조). 증여자의 자녀(중간 세대)가 사망해 그 최근친 직계비속이 받는 대습 증여는 제외됩니다. 한편 대출·전세보증금 같은 채무를 함께 넘기는 부담부 증여는 수증자가 인수한 채무를 증여가액에서 뺄 수 있지만, 배우자·직계존비속 간에는 객관적으로 확인되는 채무만 인정됩니다(제47조 제3항). 채무 인수 부분은 증여자의 양도로 보아 양도소득세가, 부동산을 받으면 취득세가 별도로 과세됩니다."
+      }
+    }
+  ]
+}
+</script>
+<style>
+
+
+
+  :root {
+    --bg: #F6F4EF;
+    --surface: #FFFFFF;
+    --surface-2: #EFECE4;
+    --ink: #17191C;
+    --muted: #646870;
+    --line: #E2DED4;
+    --accent: #0E6B4E;
+    --accent-soft: #E5F3EE;
+    --accent-ink: #FFFFFF;
+    --gold: #9A7B33;
+    --gold-soft: #F7EFDC;
+    --warn: #B85D19;
+    --warn-soft: #FDF1E6;
+    --shadow: 0 1px 3px rgba(20, 24, 28, 0.06);
+    --shadow-lg: 0 12px 32px -18px rgba(20, 46, 38, 0.55);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121417;
+      --surface: #1B1E23;
+      --surface-2: #242830;
+      --ink: #F2F4F7;
+      --muted: #9BA1AB;
+      --line: #2C313A;
+      --accent: #2CC896;
+      --accent-soft: #132F26;
+      --accent-ink: #0B1914;
+      --gold: #D6B36A;
+      --gold-soft: #2B2417;
+      --warn: #F29D52;
+      --warn-soft: #2E2115;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 12px 32px -18px rgba(0, 0, 0, 0.8);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+  }
+  body { padding: 14px 14px calc(34px + env(safe-area-inset-bottom)); }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  [hidden] { display: none !important; }
+
+  .topnav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 7px 12px;
+    border-radius: 999px;
+  }
+  .back:hover { color: var(--accent); border-color: var(--accent); }
+  .topnav .site {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  header.hero-head {
+    padding: 2px 2px 18px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+  .kicker {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  h1 {
+    margin: 6px 0 8px;
+    font-size: clamp(21px, 5.4vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+  .lede {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    max-width: 68ch;
+  }
+  .head-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+  .tag.gold { color: var(--gold); background: var(--gold-soft); }
+
+  .modetabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .modetab {
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 10px 8px;
+    border-radius: 13px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    transition: all .15s ease;
+  }
+  .modetab .mt-s { font-size: 10.5px; font-weight: 700; opacity: .85; }
+  .modetab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: var(--shadow);
+  }
+  .modetab:hover:not(.active) { border-color: var(--accent); color: var(--accent); }
+
+  .presets {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 0 4px;
+    margin-bottom: 16px;
+  }
+  .presets::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .15s ease;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 900px) {
+    .grid.two { grid-template-columns: 0.94fr 1.06fr; align-items: start; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .card + .card { margin-top: 14px; }
+  .grid.two > .col > .card + .card { margin-top: 14px; }
+  .card h2 {
+    margin: 0 0 3px;
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .card .sub { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); }
+  .sect-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 18px 0 8px;
+  }
+  .sect-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  .field { margin-bottom: 12px; }
+  .field:last-child { margin-bottom: 0; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .hint {
+    display: block;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.45;
+    font-weight: 400;
+  }
+  .hint b { color: var(--ink); }
+  input[type="text"], input[type="date"], select {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 12px;
+    border-radius: 11px;
+    outline: none;
+    font-variant-numeric: tabular-nums;
+    -moz-appearance: textfield;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  select { font-size: 13.5px; }
+  input[type="text"] { text-align: right; }
+  input:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .money { position: relative; }
+  .money .unit {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .money input { padding-right: 32px; }
+  .money.big input { font-size: 18px; font-weight: 800; }
+
+  .limit-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 14px;
+  }
+  .limit-inline:last-child { margin-bottom: 0; }
+  .limit-inline span {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 8px;
+  }
+  .limit-inline b { color: var(--accent); }
+  .limit-inline .gold b { color: var(--gold); }
+
+  .result { box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--accent) 22%, var(--line)); }
+  .res-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .stamp {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    border-radius: 999px;
+    padding: 3px 9px;
+    white-space: nowrap;
+  }
+  .hero {
+    background: linear-gradient(155deg, var(--accent-soft) 0%, var(--surface) 78%);
+    border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--line));
+    border-radius: 15px;
+    padding: 16px;
+  }
+  .hero .k {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+  }
+  .hero .v {
+    font-size: clamp(28px, 8vw, 38px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .hero .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .verdict {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 9px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    border-radius: 999px;
+    padding: 5px 11px;
+  }
+  .verdict.warn { color: var(--warn); background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 25%, transparent); }
+
+  .kv {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 13.5px;
+  }
+  .kv:last-child { border-bottom: 0; }
+  .kv .k { color: var(--muted); }
+  .kv .v { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+  .kv .v.accent { color: var(--accent); }
+  .kv .v.gold { color: var(--gold); }
+  .kv .v.warn { color: var(--warn); }
+
+  .checklist { display: grid; gap: 7px; }
+  .chk {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .chk .m {
+    flex: 0 0 18px;
+    height: 18px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+  .chk.ok .m { background: var(--accent-soft); color: var(--accent); }
+  .chk.bad .m { background: var(--warn-soft); color: var(--warn); }
+  .chk .t { font-weight: 700; }
+  .chk .d { display: block; font-size: 11px; font-weight: 400; color: var(--muted); margin-top: 1px; }
+
+  .table-scroll { overflow-x: auto; margin: 0 -2px; }
+  table.ledger {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    min-width: 420px;
+  }
+  table.ledger th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+    padding: 0 6px 7px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  table.ledger td {
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--line);
+    font-variant-numeric: tabular-nums;
+    vertical-align: middle;
+  }
+  table.ledger tr:last-child td { border-bottom: 0; }
+  table.ledger .num { text-align: right; white-space: nowrap; }
+  table.ledger .rate { text-align: center; color: var(--muted); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  table.ledger td.name { font-weight: 700; }
+  table.ledger td.name em {
+    display: block;
+    font-style: normal;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: normal;
+  }
+  table.ledger tr.muted td { color: var(--muted); }
+  table.ledger tr.sub td { font-weight: 700; background: var(--surface-2); }
+  table.ledger tr.sub td.name { padding-left: 10px; }
+  table.ledger tr.cur td { background: var(--accent-soft); font-weight: 800; color: var(--accent); }
+  table.ledger tr.cur td.name em { color: var(--accent); }
+  .ledger-foot { margin-top: 12px; border-top: 2px solid var(--ink); padding-top: 2px; }
+  .ledger-foot .ln {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 0;
+    font-size: 13px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .ledger-foot .ln span { color: var(--muted); }
+  .ledger-foot .ln b { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .ledger-foot .ln.total { border-bottom: 0; padding-top: 9px; font-size: 15px; }
+  .ledger-foot .ln.total span { color: var(--ink); font-weight: 800; }
+  .ledger-foot .ln.total b { font-weight: 800; color: var(--accent); }
+
+  .bar {
+    display: flex;
+    height: 16px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--surface-2);
+    margin: 4px 0 10px;
+  }
+  .bar .s { height: 100%; transition: width .2s ease; }
+  .bar .net { background: var(--accent); }
+  .bar .ins { background: var(--gold); }
+  .bar .tax { background: var(--warn); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; }
+  .legend i.net { background: var(--accent); }
+  .legend i.ins { background: var(--gold); }
+  .legend i.tax { background: var(--warn); }
+  .legend b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .act {
+    display: flex;
+    gap: 11px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--bg);
+  }
+  .act + .act { margin-top: 9px; }
+  .act .ico {
+    flex: 0 0 26px;
+    height: 26px;
+    border-radius: 9px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .act.gold .ico { background: var(--gold-soft); color: var(--gold); }
+  .act.warn .ico { background: var(--warn-soft); color: var(--warn); }
+  .act .body { min-width: 0; }
+  .act .t { font-size: 13px; font-weight: 800; margin: 0 0 2px; }
+  .act .d { font-size: 12.5px; color: var(--muted); margin: 0; }
+  .act .d b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .mini-grid.three { grid-template-columns: repeat(3, 1fr); }
+  .mini {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 11px 12px;
+  }
+  .mini .k { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .mini .v {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+    letter-spacing: -0.02em;
+  }
+  .mini .d { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+
+  .alert {
+    border: 1px solid color-mix(in srgb, var(--warn) 25%, transparent);
+    background: var(--warn-soft);
+    color: var(--warn);
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+  .alert b { color: inherit; font-variant-numeric: tabular-nums; }
+  .alert.ok {
+    border-color: color-mix(in srgb, var(--accent) 25%, transparent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .alert.neutral {
+    border-color: var(--line);
+    background: var(--bg);
+    color: var(--muted);
+  }
+
+  .btn {
+    width: 100%;
+    border: 0;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 12px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn.secondary {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn-row .btn { margin-top: 12px; }
+
+  .preview-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 13px;
+    white-space: pre-wrap;
+    line-height: 1.65;
+    user-select: text;
+    -webkit-user-select: text;
+    font-variant-numeric: tabular-nums;
+    margin-top: 12px;
+  }
+  .preview-box:empty { display: none; }
+
+  .notes { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+  .notes ol, .notes ul { margin: 6px 0 0; padding-left: 18px; }
+  .notes li { margin-bottom: 5px; }
+  .notes b { color: var(--ink); font-weight: 700; }
+  .src {
+    margin-top: 12px;
+    font-size: 11.5px;
+    color: var(--muted);
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+    line-height: 1.6;
+  }
+  .src a { color: var(--muted); }
+
+  details.adv {
+    margin-top: 14px;
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+  }
+  details.adv summary {
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  details.adv summary::-webkit-details-marker { display: none; }
+  details.adv summary::after { content: "＋"; color: var(--accent); font-weight: 800; }
+  details.adv[open] summary::after { content: "−"; }
+
+  details.faq { border-bottom: 1px solid var(--line); padding: 11px 0; }
+  details.faq:last-of-type { border-bottom: 0; }
+  details.faq summary {
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 700;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after {
+    content: "+";
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 16px;
+    line-height: 1;
+    flex: 0 0 auto;
+  }
+  details.faq[open] summary::after { content: "−"; }
+  details.faq p { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+  details.faq p b { color: var(--ink); }
+
+  footer.foot {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 11.5px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    justify-content: space-between;
+  }
+  footer.foot a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--line); }
+  footer.foot a:hover { color: var(--accent); }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: var(--surface);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all .2s ease;
+    z-index: 99;
+    max-width: 88vw;
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 560px) {
+    .mini-grid.three { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 420px) {
+    .card { padding: 15px; }
+    .row-2 { grid-template-columns: 1fr; }
+    .btn-row { grid-template-columns: 1fr; }
+    .btn-row .btn + .btn { margin-top: 0; }
+    .mini-grid { grid-template-columns: 1fr; }
+    .modetab { font-size: 12.5px; padding: 9px 6px; }
+    .modetab .mt-s { font-size: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .topnav, .presets, .modetabs, .no-print, .btn, footer.foot .print-hide { display: none !important; }
+    .card { box-shadow: none; border-color: #bbb; break-inside: avoid; }
+    .grid.two { grid-template-columns: 1fr; }
+    .hero { background: #f4f6f5; }
+  }
+  /* ===== 9호(대출 이자·중도상환수수료) 추가 ===== */
+  .lbl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+  .lbl-row label { margin-bottom: 0; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--bg); flex: 0 0 auto; }
+  .seg button { font-family: inherit; border: 0; background: transparent; color: var(--muted); font-size: 11px; font-weight: 800; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+  .seg button.active { background: var(--accent); color: var(--accent-ink); }
+  .seg.full { display: flex; width: 100%; border-radius: 11px; margin-bottom: 10px; }
+  .seg.full button { flex: 1; padding: 8px 6px; font-size: 12px; }
+  .qbtns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .qbtn { font-family: inherit; font-size: 11px; font-weight: 700; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; cursor: pointer; }
+  .qbtn:hover { border-color: var(--accent); color: var(--accent); }
+  .methods { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 760px) { .methods { grid-template-columns: repeat(3, 1fr); } }
+  .method { font-family: inherit; text-align: left; background: var(--bg); border: 1px solid var(--line); border-radius: 13px; padding: 12px; color: var(--ink); cursor: pointer; transition: all .15s ease; width: 100%; }
+  .method:hover { border-color: var(--accent); }
+  .method.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: var(--shadow); }
+  .method .m-name { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12.5px; font-weight: 800; }
+  .method .m-tag { font-size: 10px; font-weight: 800; color: var(--accent); white-space: nowrap; }
+  .method .m-big { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 7px; font-variant-numeric: tabular-nums; }
+  .method .m-big small { font-size: 10.5px; font-weight: 700; color: var(--muted); letter-spacing: 0; }
+  .method .m-line { display: flex; justify-content: space-between; gap: 6px; font-size: 11.5px; color: var(--muted); padding: 4px 0; border-bottom: 1px dashed var(--line); }
+  .method .m-line:last-child { border-bottom: 0; }
+  .method .m-line b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .method .m-line.wide { flex-direction: column; gap: 1px; }
+  .method .m-line.wide b { color: var(--accent); }
+  .sched-wrap { max-height: 430px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; margin-top: 10px; }
+  .sched-wrap table.ledger { min-width: 430px; }
+  .sched-wrap table.ledger th { position: sticky; top: 0; background: var(--surface); padding-top: 8px; z-index: 1; }
+  .sched-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
+  .sched-note { font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.55; }
+  @media print {
+    .sched-wrap { max-height: none; overflow: visible; }
+    .method { break-inside: avoid; }
+  }
+
+  /* ===== 10호(전월세 전환·중개보수) 추가 ===== */
+  .chkbox { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink); margin-top: 10px; cursor: pointer; line-height: 1.45; }
+  .chkbox input[type="checkbox"] { flex: 0 0 auto; width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--accent); }
+  .chkbox > span { font-weight: 700; }
+  .chkbox > span span { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .kv .v small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+  table.ledger th.center, table.ledger td.center { text-align: center; white-space: nowrap; }
+  table.ledger td.center { color: var(--accent); font-weight: 800; font-size: 11px; }
+  @media (max-width: 420px) {
+    .seg.full button { font-size: 11px; padding: 8px 3px; }
+  }
+
+  /* ===== 11호(부동산 취득세) 추가 ===== */
+  .mini-grid.three .mini .v { font-size: 16.5px; }
+  .subblock { border: 1px dashed var(--line); border-radius: 12px; padding: 11px 12px; margin-top: 10px; background: var(--bg); }
+  .subblock .sb-t { font-size: 11.5px; font-weight: 800; color: var(--muted); margin: 0 0 6px; letter-spacing: 0.02em; }
+  .kv .v .neg { color: var(--accent); }
+  .type-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 800; color: var(--gold); background: var(--gold-soft); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  @media (max-width: 420px) {
+    .modetab { font-size: 12px; }
+    .modetab .mt-s { font-size: 9.5px; }
+  }
+
+  /* ===== 12호(실업급여·조기재취업수당) 추가 ===== */
+  table.daytable th.num, table.daytable td.num { text-align: center; }
+  table.daytable td.cur { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+  table.daytable tr.cur td { background: transparent; color: inherit; font-weight: inherit; }
+  table.daytable tr.cur td.cur { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+  @media (max-width: 420px) {
+    table.daytable { min-width: 360px; font-size: 12px; }
+  }
+
+
+  /* ===== 13호(양도소득세) 추가 ===== */
+  .date-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .period-line { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 2px; }
+  .period-line span { font-size: 11px; font-weight: 700; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; }
+  .period-line b { color: var(--accent); }
+  .period-line .gold b { color: var(--gold); }
+  .period-line .warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 30%, var(--line)); }
+  .period-line .warn b { color: var(--warn); }
+  table.ledger td.stage { white-space: nowrap; color: var(--muted); font-size: 11px; font-weight: 800; }
+  table.ledger tr.sub td { font-weight: 800; background: var(--surface-2); }
+  table.ledger tr.total td { font-weight: 800; border-top: 2px solid var(--ink); font-size: 13.5px; }
+  table.ledger tr.total td.num { color: var(--accent); }
+  table.ledger tr.cur td { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+  table.ledger tr.cur td.name em { color: var(--accent); }
+  table.ledger th.center, table.ledger td.center { text-align: center; white-space: nowrap; }
+  table.ledger td.center.cur { color: var(--accent); font-weight: 800; }
+  .badge-soft { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 800; color: var(--gold); background: var(--gold-soft); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  @media (max-width: 420px) {
+    .date-row { grid-template-columns: 1fr; }
+    table.ledger.lthd { min-width: 400px; font-size: 11.5px; }
+    table.ledger.rates { min-width: 380px; font-size: 12px; }
+  }
+
+
+  /* ===== 14호(주택 재산세) 추가 ===== */
+  select:disabled { opacity: .55; cursor: not-allowed; }
+  .chkbox { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink); margin-top: 4px; cursor: pointer; line-height: 1.45; }
+  .chkbox input[type="checkbox"] { flex: 0 0 auto; width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--accent); }
+  .chkbox > span { font-weight: 700; }
+  .chkbox > span span { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .kv .v small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+  table.ledger.cmp { min-width: 560px; }
+  table.ledger.cmp td, table.ledger.cmp th { white-space: nowrap; }
+  table.ledger.rates { min-width: 430px; }
+  table.ledger.rates td.cur, table.ledger.rates tr.cur td.special { color: var(--accent); }
+  .subblock { border: 1px dashed var(--line); border-radius: 12px; padding: 11px 12px; margin-top: 10px; background: var(--bg); }
+  .subblock .sb-t { font-size: 11.5px; font-weight: 800; color: var(--muted); margin: 0 0 6px; letter-spacing: 0.02em; }
+  @media (max-width: 420px) {
+    table.ledger.cmp { min-width: 520px; font-size: 11.5px; }
+    table.ledger.rates { min-width: 390px; font-size: 12px; }
+  }
+
+  /* ===== 15호(증여세) 추가 ===== */
+  .kv .v .warn { color: var(--warn); }
+  table.ledger.rates td.cur, table.ledger.rates tr.cur td.num { color: var(--accent); }
+  table.ledger.cmp { min-width: 520px; }
+  @media (max-width: 420px) {
+    table.ledger.cmp { min-width: 480px; font-size: 11.5px; }
+    table.ledger.rates { min-width: 390px; font-size: 12px; }
+  }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav" aria-label="상위 메뉴">
+    <a class="back" href="../../">← 실무·생활 툴킷</a>
+    <span class="site">silmu-toolkit</span>
+  </nav>
+
+  <header class="hero-head">
+    <div class="kicker">2026 현행 상속세 및 증여세법 · 증여세</div>
+    <h1>2026 증여세 계산기<br>배우자 6억 · 자녀 5천만 공제 · 10년 합산 · 혼인·출산 1억 · 세율 10~50%</h1>
+    <p class="lede">증여재산 가액과 증여자와의 관계, 증여일, 10년 이내 기존 증여 누계를 넣으면 2026년 현행 상속세 및 증여세법 기준으로 증여재산공제(배우자 6억원 · 성년 직계비속 5천만원 · 미성년 2천만원 · 직계비속→직계존속 5천만원 · 기타 친족 1천만원, 10년 합산), 혼인·출산 증여재산공제 1억원(직계존속, 혼인신고일 전후 2년 · 출생·입양일부터 2년 이내), 10년 합산 과세와 누진세율(10~50%), 세대생략 할증, 신고세액공제 3%, 총 납부세액, 신고·납부 기한(증여일이 속한 달의 말일부터 3개월), 분납·연부연납을 계산합니다. 모든 계산은 브라우저 안에서만 처리됩니다.</p>
+    <div class="head-tags">
+      <span class="tag">배우자 6억 · 성년 자녀 5천만 · 미성년 2천만</span>
+      <span class="tag">10년 합산 과세 · 누진세율 10~50%</span>
+      <span class="tag gold">혼인·출산 공제 1억원 (기본공제와 별도)</span>
+      <span class="tag gold">신고세액공제 3% · 지방소득세 0원(국세)</span>
+    </div>
+  </header>
+
+  <div class="presets" role="group" aria-label="상황별 예시 불러오기">
+    <button class="chip" type="button" data-preset="p-spouse">배우자 6억 공제 이내</button>
+    <button class="chip active" type="button" data-preset="p-adult">성년 자녀 1억 1천만</button>
+    <button class="chip" type="button" data-preset="p-minor">미성년 자녀 5천만</button>
+    <button class="chip" type="button" data-preset="p-marriage">혼인·출산 공제 포함</button>
+    <button class="chip" type="button" data-preset="reset">초기화</button>
+  </div>
+
+  <div class="grid two">
+
+    <div class="col">
+
+      <section class="card" aria-labelledby="c-base-title">
+        <h2 id="c-base-title">1. 증여재산 · 관계 · 증여일</h2>
+        <p class="sub">증여세 과세가액 = 증여일 현재 시가 기준 증여재산가액 + 10년 이내 동일인 증여재산가액 − 수증자가 인수한 담보채무(상속세 및 증여세법 제47조).</p>
+
+        <div class="field">
+          <label for="c-amount">증여재산 가액 (시가 기준)</label>
+          <div class="money big">
+            <input id="c-amount" type="text" inputmode="numeric" value="110,000,000" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+          <span class="hint">현금은 건넨 금액 그대로, 부동산·주식은 증여일 현재 시가로 평가한 금액입니다. <b>부담부 증여</b>(채무를 함께 넘김)는 이 계산기에 반영하지 않았으니 아래 안내를 확인하세요.</span>
+        </div>
+
+        <div class="field">
+          <label for="c-rel">증여자와의 관계 (공제 한도는 받는 사람 기준 · 관계 그룹별 10년 누계)</label>
+          <select id="c-rel">
+            <option value="spouse">배우자 → 배우자 — 공제 6억원</option>
+            <option value="childAdult" selected>직계존속 → 성년 직계비속 (부모·조부모 → 만 19세 이상 자녀·손자녀) — 공제 5천만원</option>
+            <option value="childMinor">직계존속 → 미성년 직계비속 (만 19세 미만 자녀·손자녀) — 공제 2천만원</option>
+            <option value="parent">직계비속 → 직계존속 (자녀·손자녀 → 부모·조부모) — 공제 5천만원</option>
+            <option value="relative">기타 친족 (4촌 이내 혈족 · 3촌 이내 인척) — 공제 1천만원</option>
+            <option value="other">타인 (혈족 · 인척 외) — 공제 없음</option>
+          </select>
+          <span class="hint">직계존속에는 수증자와 혼인 중인 배우자(법률혼 계부·계모 등)가 포함되고, 직계비속에는 수증자와 혼인 중인 배우자의 직계비속이 포함됩니다(제53조). 아버지·어머니, 부모·조부모처럼 <b>직계존속 전체가 5천만원 한도 하나</b>를 나눠 씁니다. 시부모·장인·장모가 며느리·사위에게 직접 주면 직계존속이 아니라 <b>기타 친족(1천만원)</b>입니다. 사실혼 배우자는 배우자 공제 대상이 아닙니다.</span>
+        </div>
+
+        <div class="field">
+          <label for="c-date">증여일</label>
+          <input id="c-date" type="date" value="2026-12-18">
+          <span class="hint">재산 종류별 증여일(시행령 제24조): 부동산 등 등기·등록이 필요한 재산은 <b>등기·등록 접수일</b>, 현금·예금은 <b>건네받은 날(입금일)</b>, 주식은 인도 사실이 확인되는 날(불분명하면 명의개서일)입니다. 10년 합산 기산점이자 신고기한의 기준일입니다.</span>
+        </div>
+
+        <label class="chkbox" for="c-genskip">
+          <input id="c-genskip" type="checkbox" disabled>
+          <span>세대생략 증여 — 증여자의 자녀가 아닌 직계비속(조부모 → 손자녀)에게 증여
+            <span>산출세액에 <b>30% 할증</b>(수증자가 미성년자이고 증여재산가액[합산 과거 증여 포함]이 <b>20억원 초과</b>이면 40%)을 가산합니다(제57조, 시행령 제46조의3). 증여자의 자녀(중간 세대)가 사망해 그 최근친 직계비속이 받는 대습 증여는 제외됩니다. 직계존속 → 직계비속 관계를 고르면 선택할 수 있습니다.</span>
+          </span>
+        </label>
+      </section>
+
+      <section class="card" aria-labelledby="c-prior-title">
+        <h2 id="c-prior-title">2. 10년 이내 기존 증여 (합산 과세 · 공제 한도) — 선택 입력</h2>
+        <p class="sub">같은 증여자(직계존속이면 그 배우자 포함)에게서 10년 이내에 이미 받은 증여재산가액 누계입니다.</p>
+
+        <div class="field">
+          <label for="c-prior">10년 이내 기존 증여재산가액 누계 (증여 당시 가액)</label>
+          <div class="money">
+            <input id="c-prior" type="text" inputmode="numeric" value="" placeholder="예: 100,000,000" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+          <span class="hint">이번 증여일 전 10년 이내 <b>동일인</b>(증여자가 직계존속이면 그 배우자 포함 — 아버지·어머니는 한 사람)에게서 받은 증여재산가액 합계가 <b>1천만원 이상</b>이면 이번 증여세 과세가액에 더해 누진세율을 다시 적용합니다(제47조 제2항). 1천만원 미만이면 과세가액에 더하지 않습니다. <b>증여재산공제 한도는 10년 누계</b>라서 기존 증여로 이미 공제받은 금액(누계와 한도 중 작은 금액)만큼 이번 공제 한도가 줄어듭니다(기존 증여는 기한 내 신고해 공제받은 것으로 가정). 가산한 종전 증여의 산출세액은 납부세액공제(제58조, 한도 있음)로 빼 줍니다.</span>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="c-marry-title">
+        <h2 id="c-marry-title">3. 혼인·출산 증여재산공제 (직계존속 → 성년·미성년 직계비속)</h2>
+        <p class="sub">혼인·출산 공제는 기본공제와 <b>별개로 1억원</b>을 더 공제합니다(제53조의2, 2024.1.1 이후 증여분 · 일몰 규정 없음).</p>
+
+        <div class="field">
+          <label for="c-marry">해당 사유</label>
+          <select id="c-marry">
+            <option value="none" selected>해당 없음</option>
+            <option value="marriage">혼인 — 혼인신고일 전후 2년 이내에 증여받은 경우</option>
+            <option value="birth">출산·입양 — 자녀의 출생일(입양일)부터 2년 이내에 증여받은 경우</option>
+          </select>
+          <span class="hint">직계존속(부모·조부모, 혼인 중인 계부·계모 포함)에게서 받은 증여만 대상입니다. 시부모·장인·장모가 며느리·사위에게 직접 준 증여는 해당하지 않습니다. 혼인과 출산을 합쳐 <b>수증자 평생 1억원</b> 한도입니다(혼인 때 1억을 다 쓰면 출산 때 추가 없음). 제53조의2 공제액은 기본공제 10년 한도 계산에서 제외됩니다.</span>
+        </div>
+
+        <div id="grp-marry" class="subblock" hidden>
+          <p class="sb-t" id="c-mdate-label">기준일</p>
+          <div class="field">
+            <label for="c-mdate" id="c-mdate-lbl">혼인신고일</label>
+            <input id="c-mdate" type="date" value="">
+            <span class="hint">혼인은 결혼식 날이 아니라 <b>혼인관계증명서상 신고일</b>이 기준이며 그 날 <b>전후 2년</b>입니다. 출산은 <b>출생신고서상 출생일</b>(입양은 입양신고일)부터 <b>2년 이내</b>이며 출생 전 증여는 해당하지 않습니다.</span>
+          </div>
+          <div class="field">
+            <label for="c-mused">이미 공제받은 혼인·출산 공제액 (선택)</label>
+            <div class="money">
+              <input id="c-mused" type="text" inputmode="numeric" value="" placeholder="예: 30,000,000" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint">예전에 혼인·출산 공제를 받은 적이 있으면 그 금액만큼 1억원 한도가 줄어듭니다(평생 한도).</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card no-print" aria-labelledby="save-title">
+        <h2 id="save-title">결과 저장</h2>
+        <p class="sub">요약을 복사해 메일·메신저에 붙이거나 인쇄·PDF로 남길 수 있습니다.</p>
+        <div class="btn-row">
+          <button class="btn" id="copy-btn" type="button">📋 결과 요약 복사</button>
+          <button class="btn secondary" id="print-btn" type="button">🖨 인쇄 / PDF</button>
+        </div>
+        <div class="preview-box" id="preview-main"></div>
+      </section>
+
+    </div>
+
+    <div class="col">
+
+      <section class="card result" aria-labelledby="res-title">
+        <div class="res-head">
+          <h2 id="res-title">증여세 요약</h2>
+          <span class="stamp">2026 현행 기준</span>
+        </div>
+
+        <div class="hero">
+          <div class="k" id="res-k">총 납부세액 (증여세 + 지방소득세)</div>
+          <div class="v" id="res-v">—</div>
+          <div class="sub" id="res-sub">—</div>
+          <div class="verdict" id="res-verdict">—</div>
+        </div>
+
+        <div class="alert neutral" id="res-alert">증여재산 가액을 입력하면 2026년 현행 상속세 및 증여세법 기준으로 증여세가 계산됩니다.</div>
+
+        <div id="kv-main" style="margin-top:10px;"></div>
+
+        <div class="mini-grid three" style="margin-top:12px;">
+          <div class="mini">
+            <div class="k">과세표준</div>
+            <div class="v" id="mini-base">—</div>
+            <div class="d">과세가액 − 증여재산공제</div>
+          </div>
+          <div class="mini">
+            <div class="k">산출세액</div>
+            <div class="v" id="mini-tax">—</div>
+            <div class="d" id="mini-tax-d">세율 적용 · 할증 포함</div>
+          </div>
+          <div class="mini">
+            <div class="k">실효세율</div>
+            <div class="v" id="mini-eff">—</div>
+            <div class="d">총 납부세액 ÷ 증여재산가액</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="calc-title">
+        <h2 id="calc-title">계산 과정</h2>
+        <p class="sub">단계별 산출 근거를 그대로 보여 줍니다.</p>
+        <div class="table-scroll">
+          <table class="ledger">
+            <thead>
+              <tr><th>단계</th><th>항목</th><th class="num">금액 · 비율</th></tr>
+            </thead>
+            <tbody id="calc-body">
+              <tr><td class="stage">—</td><td class="name">증여재산 가액을 입력하세요</td><td class="num">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="cmp-title">
+        <h2 id="cmp-title">10년 합산 과세 비교</h2>
+        <p class="sub">기존 증여가 1천만원 이상이면 합산 과세가 원칙입니다. 합산 과세와 이번 증여만 별도로 계산했을 때를 나란히 비교합니다.</p>
+        <div class="table-scroll">
+          <table class="ledger cmp">
+            <thead>
+              <tr><th>구분</th><th class="num">합산 과세 (적용)</th><th class="num">이번 증여만 별도 계산 (참고)</th></tr>
+            </thead>
+            <tbody id="cmp-body">
+              <tr><td class="name">증여재산 가액을 입력하세요</td><td class="num">—</td><td class="num">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sched-note" id="cmp-note">기존 증여액을 입력하면 합산 과세와 별도 계산의 납부세액 차이를 보여 줍니다.</p>
+      </section>
+
+      <section class="card" aria-labelledby="rel-title">
+        <h2 id="rel-title">관계별 증여재산공제 한도 (10년 누계)</h2>
+        <p class="sub">수증자(받는 사람) 기준 · 관계 그룹별 10년 누계 한도 (제53조)</p>
+        <div class="table-scroll">
+          <table class="ledger rates">
+            <thead>
+              <tr><th>증여자 → 수증자</th><th class="num">10년 공제 한도</th><th>비고</th></tr>
+            </thead>
+            <tbody>
+              <tr id="rel-spouse"><td class="name">배우자 → 배우자</td><td class="num">6억원</td><td>법률혼 배우자만(사실혼 제외)</td></tr>
+              <tr id="rel-childAdult"><td class="name">직계존속 → 성년 직계비속</td><td class="num">5,000만원</td><td>부모·조부모·혼인 중 계부모 포함</td></tr>
+              <tr id="rel-childMinor"><td class="name">직계존속 → 미성년 직계비속</td><td class="num">2,000만원</td><td>수증자가 만 19세 미만</td></tr>
+              <tr id="rel-parent"><td class="name">직계비속 → 직계존속</td><td class="num">5,000만원</td><td>자녀·손자녀 → 부모·조부모</td></tr>
+              <tr id="rel-relative"><td class="name">기타 친족</td><td class="num">1,000만원</td><td>4촌 이내 혈족 · 3촌 이내 인척</td></tr>
+              <tr id="rel-other"><td class="name">타인</td><td class="num">없음</td><td>혈족·인척 외 — 공제 없음</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sched-note" id="rel-note">관계를 선택하면 현재 관계 행이 강조됩니다. 직계존속(성년·미성년) 수증자에게는 위 기본공제와 별도로 혼인·출산 증여재산공제 1억원이 추가로 적용될 수 있습니다(제53조의2).</p>
+      </section>
+
+      <section class="card" aria-labelledby="rate-title">
+        <h2 id="rate-title">증여세 세율표 (2026)</h2>
+        <p class="sub">상속세 및 증여세법 제56조 · 제26조 — 과세표준에 따른 5단계 초과누진세율</p>
+        <div class="table-scroll">
+          <table class="ledger rates">
+            <thead>
+              <tr><th>과세표준</th><th class="num">세율</th><th class="num">누진공제액</th><th class="num">산출세액</th></tr>
+            </thead>
+            <tbody>
+              <tr id="rate-0"><td class="name">1억원 이하</td><td class="num">10%</td><td class="num">없음</td><td class="num">과세표준 × 10%</td></tr>
+              <tr id="rate-1"><td class="name">1억원 초과 ~ 5억원 이하</td><td class="num">20%</td><td class="num">1,000만원</td><td class="num">과세표준 × 20% − 1,000만원</td></tr>
+              <tr id="rate-2"><td class="name">5억원 초과 ~ 10억원 이하</td><td class="num">30%</td><td class="num">6,000만원</td><td class="num">과세표준 × 30% − 6,000만원</td></tr>
+              <tr id="rate-3"><td class="name">10억원 초과 ~ 30억원 이하</td><td class="num">40%</td><td class="num">1억 6,000만원</td><td class="num">과세표준 × 40% − 1억 6,000만원</td></tr>
+              <tr id="rate-4"><td class="name">30억원 초과</td><td class="num">50%</td><td class="num">4억 6,000만원</td><td class="num">과세표준 × 50% − 4억 6,000만원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sched-note" id="rate-note">과세표준이 계산되면 현재 적용 구간 행이 강조됩니다. 과세표준이 50만원 미만이면 증여세를 부과하지 않습니다(제55조 제2항).</p>
+      </section>
+
+      <section class="card" aria-labelledby="tips-title">
+        <h2 id="tips-title">요건·점검</h2>
+        <div class="checklist" id="checklist"></div>
+
+        <div class="sect-label">이럴 때 이렇게</div>
+
+        <div class="act">
+          <div class="ico">1</div>
+          <div class="body">
+            <p class="t">배우자 6억 vs 성년 자녀 5천만 — 관계가 세금을 가릅니다</p>
+            <p class="d">배우자에게 6억원 증여는 공제 한도 이내로 증여세 <b>0원</b>입니다. 같은 6억원을 성년 자녀에게 주면 공제 5,000만원을 뺀 과세표준 5억 5,000만원 × 30% − 6,000만원 = 산출세액 1억 500만원, 신고세액공제 3%(315만원)를 빼고 <b>1억 185만원</b>을 냅니다. 성년 자녀가 혼인신고 전후 2년 이내라면 혼인·출산 공제 1억원이 추가됩니다.</p>
+          </div>
+        </div>
+        <div class="act gold">
+          <div class="ico">2</div>
+          <div class="body">
+            <p class="t">10년 안에 또 받으면 합산 — 아버지 1억 + 어머니 3억</p>
+            <p class="d">성년 자녀가 2020년 아버지에게서 1억원(공제 5,000만 → 산출세액 500만원)을 받고 2026년 어머니에게서 3억원을 받으면, 부모는 동일인으로 합산해 과세가액 4억원 → 공제 5,000만원 → 과세표준 3억 5,000만원 → 산출세액 6,000만원. 종전 산출세액 500만원은 납부세액공제로, (6,000만 − 500만) × 3% = 165만원은 신고세액공제로 빼면 <b>5,335만원</b>입니다. 합산하지 않았다면 4,850만원으로 <b>485만원</b> 더 냅니다.</p>
+          </div>
+        </div>
+        <div class="act warn">
+          <div class="ico">3</div>
+          <div class="body">
+            <p class="t">혼인·출산 공제 1억 — 기본공제와 따로 더해집니다</p>
+            <p class="d">성년 자녀가 2026년 6월 15일 혼인신고하고 2026년 12월 18일 부모에게서 2억원을 받으면(혼인신고일 전후 2년 이내) 기본공제 5,000만원 + 혼인 공제 1억원 = <b>1억 5,000만원</b>이 공제되어 과세표준 5,000만원, 산출세액 500만원 → 신고세액공제 15만원을 빼고 <b>485만원</b>입니다. 혼인과 출산을 합쳐 평생 1억원 한도이며, 출산 공제는 자녀 출생일부터 2년 이내 증여만 해당하고 출생 전 증여는 해당하지 않습니다.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ================= 계산 기준 ================= -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="rule-title">
+    <h2 id="rule-title">계산 기준 (2026년 현행)</h2>
+    <div class="notes">
+      <ol>
+        <li><b>증여세 과세가액</b>: 「상속세 및 증여세법」 제47조 제1항. 증여일 현재의 시가 기준 증여재산가액을 합친 금액에서 그 증여재산에 담보된 채무로서 수증자가 인수한 금액을 뺀 금액입니다. 배우자 또는 직계존비속 간에는 수증자가 채무를 인수해도 인수하지 않은 것으로 추정하고, 금융기관 채무 등 객관적으로 인정되는 채무만 예외입니다(같은 조 제3항).</li>
+        <li><b>10년 합산 과세</b>: 제47조 제2항. 이번 증여일 전 10년 이내에 <b>동일인</b>(증여자가 직계존속인 경우 그 직계존속의 배우자 포함 — 아버지·어머니는 한 사람, 할아버지·할머니는 별개)에게서 받은 증여재산가액 합계가 <b>1천만원 이상</b>이면 그 가액을 이번 과세가액에 가산합니다. 각 증여일 현재의 가액(재평가 안 함)으로 더하며, 합산배제증여재산(명의신탁 증여의제·취득자금 증여추정 등)은 가산하지 않습니다.</li>
+        <li><b>증여재산공제</b>: 제53조. 수증자가 다음 사람에게서 증여받은 경우의 10년간 누계 한도입니다 — 배우자 <b>6억원</b>, 직계존속 <b>5천만원</b>(수증자가 미성년자인 경우 <b>2천만원</b>), 직계비속 <b>5천만원</b>, 그 밖의 4촌 이내 혈족·3촌 이내 인척 <b>1천만원</b>, 타인 없음. 한도는 증여자 개인별이 아니라 <b>관계 그룹별</b>이며 수증자 기준입니다(아버지·어머니·조부모는 직계존속 한도 하나를 공유). 10년 이내에 공제받은 금액(혼인·출산 공제 제외)과 합쳐 한도를 넘으면 초과분은 공제하지 않습니다. 직계존속에는 수증자와 혼인 중인 배우자(법률혼 계부·계모 등), 직계비속에는 수증자와 혼인 중인 배우자의 직계비속이 포함됩니다. 비거주 수증자에게는 적용되지 않습니다.</li>
+        <li><b>혼인·출산 증여재산공제</b>: 제53조의2(2023.12.31 신설, 2024년 1월 1일 이후 증여분부터 적용, 일몰 규정 없음). 거주자가 직계존속으로부터 ① 혼인일(혼인관계증명서상 신고일) <b>전후 2년 이내</b> 또는 ② 자녀의 출생일(출생신고서상) 또는 입양일부터 <b>2년 이내</b>에 증여받으면 기본공제와 <b>별개로 1억원</b>을 공제합니다. 혼인과 출산 공제를 합쳐 수증자 1억원 한도이며(제3항), 이미 공제받은 금액만큼 줄어듭니다. 제53조의 10년 누계 한도 계산에서는 제외됩니다. 신탁이익·저가양수·채무면제 등 제4조 제1항 제4호·제5호 및 제2항의 증여재산에는 적용되지 않습니다.</li>
+        <li><b>과세표준 · 부과 제외</b>: 제55조. 증여세 과세표준 = 증여세 과세가액 − 증여재산공제 − 혼인·출산 공제. 과세표준이 <b>50만원 미만</b>이면 증여세를 부과하지 않습니다(제55조 제2항).</li>
+        <li><b>세율</b>: 제56조(제26조 준용). 과세표준 1억원 이하 10%, 1억원 초과 5억원 이하 <b>20% − 1,000만원</b>, 5억원 초과 10억원 이하 <b>30% − 6,000만원</b>, 10억원 초과 30억원 이하 <b>40% − 1억 6,000만원</b>, 30억원 초과 <b>50% − 4억 6,000만원</b>. 세액은 10원 미만을 절사합니다.</li>
+        <li><b>세대생략 할증</b>: 제57조, 시행령 제46조의3. 수증자가 증여자의 자녀가 아닌 직계비속(손자녀 등)이면 산출세액에 <b>30%</b>를 가산합니다. 수증자가 미성년자이면서 증여재산가액(제47조 제2항에 따라 가산하는 과거 증여 포함)이 <b>20억원 초과</b>이면 <b>40%</b>입니다. 증여자의 최근친 직계비속이 사망해 그 최근친 직계비속이 받는 경우는 제외됩니다. 기존 증여의 종전 할증세액 차감은 이 계산기에서 단순화했습니다.</li>
+        <li><b>납부세액공제 · 신고세액공제</b>: 제58조(종전 증여 산출세액 공제 — 합산 산출세액 × 가산한 증여재산의 과세표준 ÷ 합산 과세표준을 한도로, 실제 납부액이 아닌 <b>증여 당시 산출세액</b> 기준). 제69조 제2항 — 신고기한 이내에 신고하면 <b>(산출세액[할증 포함] − 납부세액공제 등) × 3%</b>를 신고세액공제로 뺍니다. 기한을 넘기면 신고세액공제를 받지 못하고 무신고·납부지연 가산세가 붙습니다.</li>
+        <li><b>지방소득세 없음</b>: 증여세는 상속세 및 증여세법에 따른 <b>국세</b>이며, 「지방세법」 제86조는 지방자치단체가 상속세 또는 증여세의 부가세를 부과할 수 없도록 정하고 있습니다. 지방소득세는 소득세·법인세 납세의무자에게만 부과되므로(지방세법 제86조·제87조) <b>증여세에 지방소득세 10%는 붙지 않습니다</b>. 다만 부동산·차량 등을 받으면 취득세는 별도로 냅니다.</li>
+        <li><b>신고·납부기한</b>: 제68조·제70조. 증여받은 날이 속하는 달의 <b>말일부터 3개월 이내</b>에 수증자의 납세지 관할 세무서에 신고·납부합니다(예: 2026년 12월 증여 → 2027년 3월 31일). 기한이 토요일·일요일이나 공휴일이면 다음 날로 넘어갑니다(국세기본법 제5조). 이 계산기는 주말과 고정 공휴일(1.1·3.1·5.5·6.6·8.15·10.3·10.9·12.25)만 보정하고 설·추석 연휴와 임시공휴일은 반영하지 않았습니다.</li>
+        <li><b>분납 · 연부연납</b>: 분납(제70조 제2항, 시행령 제70조) — 납부할 세액이 <b>1천만원 초과 2천만원 이하</b>이면 1천만원을 초과하는 금액을, <b>2천만원 초과</b>이면 50% 이하를 납부기한이 지난 날부터 <b>2개월 이내</b>에 분할납부할 수 있습니다(납부기한까지 신청). 연부연납(제71조) — 납부할 세액이 <b>2천만원 초과</b>이면 납세담보를 제공하고 허가를 받아 <b>5년</b> 동안 연간 균등분할로 나누어 낼 수 있습니다(연부연납 가산금 이자율 적용, 연부연납 허가 시 분납 불가).</li>
+        <li><b>부담부 증여 간단 안내</b>: 채무(근저당·전세보증금 등)를 함께 넘기는 부담부 증여는 수증자가 인수한 채무를 증여가액에서 뺍니다. 다만 배우자·직계존비속 간에는 채무 인수가 추정되지 않아 객관적으로 확인되는 채무만 인정됩니다(제47조 제3항). 채무 인수 부분은 증여자가 양도한 것으로 보아 <b>양도소득세</b>(소득세법 제88조)가, 부동산을 받으면 <b>취득세</b>가 별도로 과세됩니다(가족 간 부동산 부담부증여는 원칙적으로 전부 증여로 보아 취득세 과세 — 지방세법 제7조 제11항·제12항). 이 계산기는 채무 인수를 반영하지 않으므로 실제 부담부증여는 세무 전문가 확인이 필요합니다.</li>
+        <li><b>부동산 증여 시 취득세 별도</b>: 증여로 부동산을 취득하면 수증자가 취득세를 냅니다. 일반 증여 3.5% + 지방교육세 0.3% + 농어촌특별세 0.2%(전용 85㎡ 초과 등) = 약 3.8%~4.0%, 조정대상지역 시가표준액 3억원 이상 증여는 12% + 지방교육세 0.4% + 농특세 1.0% = 13.4%입니다. <a href="../real-estate-acquisition-tax/">부동산 취득세 계산기</a>에서 확인하세요.</li>
+        <li><b>한계</b>: 거주자(국내 거주 수증자)의 일반 증여를 가정합니다. 재해손실공제, 감정평가수수료 공제, 과세가액 불산입·비과세(사회통념상 인정되는 생활비·교육비 등), 각종 과세특례(창업자금·가업승계 등), 감면·가산세, 물납 불가, 주식·부동산 평가(시가), 기존 증여가 세대생략 할증 대상이었던 경우의 종전 할증세액 차감, 여러 차례 기존 증여의 세부 계산은 반영하지 않았습니다. 참고용 추정이며 법률·세무 자문이 아닙니다. 실제 신고는 홈택스 또는 세무대리인의 확인을 받으세요.</li>
+      </ol>
+      <div class="src">
+        근거: 「상속세 및 증여세법」(법률 제21219호, 2025.12.23 일부개정, 2026.1.1 시행) 제26조·제47조·제53조·제53조의2·제55조·제56조·제57조·제58조·제68조·제69조·제70조·제71조, 같은 법 시행령 제24조·제46조·제46조의3·제70조, 「지방세법」 제7조·제86조·제87조, 「국세기본법」 제5조, 국세청 상속·증여세 신고 안내(증여재산공제·혼인출산공제·세율·신고납부 일정), 법제처 국가법령정보센터.<br>
+        이 페이지는 참고용 계산기이며 법률·세무 자문이 아닙니다. 실제 세액은 홈택스 신고서 또는 세무 전문가의 확인을 받으세요.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문</h2>
+
+    <details class="faq">
+      <summary>2026년 증여재산공제 한도는 얼마인가요?</summary>
+      <p>거주자인 수증자(받는 사람) 기준으로 관계 그룹별 <b>10년 누계</b> 한도입니다(상속세 및 증여세법 제53조). 배우자 <b>6억원</b>, 직계존속(부모·조부모, 혼인 중인 계부·계모 포함) <b>5천만원</b> — 다만 수증자가 미성년자(만 19세 미만)이면 <b>2천만원</b>, 직계비속(자녀·손자녀 등) <b>5천만원</b>, 그 밖의 4촌 이내 혈족·3촌 이내 인척 <b>1천만원</b>이고, 타인에게서 받으면 공제가 없습니다. 한도는 증여자 개인별이 아니라 관계 그룹별이어서 아버지·어머니·조부모에게서 받은 금액을 합쳐 직계존속 한도 5천만원 하나를 나눠 씁니다. 시부모·장인·장모가 며느리·사위에게 직접 주면 기타 친족(1천만원)입니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>증여세 세율과 신고세액공제 3%, 지방소득세는 어떻게 되나요?</summary>
+      <p>증여세 세율은 과세표준 <b>1억원 이하 10%</b>, 1억원 초과 5억원 이하 <b>20%(누진공제 1,000만원)</b>, 5억원 초과 10억원 이하 <b>30%(6,000만원)</b>, 10억원 초과 30억원 이하 <b>40%(1억 6,000만원)</b>, 30억원 초과 <b>50%(4억 6,000만원)</b>의 5단계 초과누진세율입니다(제56조·제26조). 신고기한 이내에 신고하면 산출세액(세대생략 할증 포함)에서 납부세액공제 등을 뺀 금액의 <b>3%</b>를 신고세액공제로 뺍니다(제69조 제2항). 증여세는 국세여서 <b>지방소득세는 붙지 않습니다</b>(지방세법 제86조 — 지방자치단체는 상속세·증여세의 부가세를 부과할 수 없음). 부동산을 받으면 취득세(일반 증여 3.8%~4.0%, 조정대상지역 3억원 이상 13.4%)는 별도로 냅니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>혼인·출산 증여재산공제 1억원은 어떻게 받나요?</summary>
+      <p>거주자가 직계존속으로부터 혼인일(혼인관계증명서상 신고일) <b>전후 2년 이내</b> 또는 자녀의 출생일(출생신고서상)·입양일부터 <b>2년 이내</b>에 증여받으면 기본공제와 <b>별개로 1억원</b>을 더 공제합니다(제53조의2, 2024년 1월 1일 이후 증여분부터 적용, 일몰 규정 없음). 성년 자녀라면 기본공제 5천만원과 합쳐 최대 1억 5천만원까지 공제됩니다. 혼인과 출산을 합쳐 수증자 1명당 <b>평생 1억원</b> 한도여서 혼인 때 1억원을 다 쓰면 출산 때 추가 공제는 없습니다. 부모·조부모 등 직계존속에게서 받은 증여만 대상이고, 시부모·장인·장모가 며느리·사위에게 직접 준 경우는 해당하지 않습니다. 이 공제액은 기본공제 10년 한도 계산에서 제외됩니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>10년 이내에 다시 증여받으면 증여세는 어떻게 계산하나요?</summary>
+      <p>이번 증여일 전 10년 이내에 같은 증여자(증여자가 직계존속이면 그 배우자 포함 — 부모는 한 사람)에게서 받은 증여재산가액 합계가 <b>1천만원 이상</b>이면 이번 과세가액에 더해 누진세율을 다시 적용합니다(제47조 제2항). 증여재산공제는 합산한 과세가액에 10년 한도를 한 번 적용하므로 기존 증여로 이미 쓴 공제는 다시 받지 못합니다. 가산한 종전 증여의 <b>증여 당시 산출세액</b>은 납부세액공제로 빼 주고(제58조, 합산 산출세액 × 종전 과세표준 ÷ 합산 과세표준을 한도), 신고세액공제는 (합산 산출세액 − 납부세액공제) × 3%로 계산합니다. 예를 들어 아버지에게서 1억원(산출세액 500만원)을 받은 성년 자녀가 어머니에게서 3억원을 더 받으면 합산 과세표준 3억 5,000만원·산출세액 6,000만원 → 500만원 납부세액공제 → 165만원 신고세액공제 → <b>5,335만원</b>입니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>증여세 신고기한과 분납·연부연납은 어떻게 되나요?</summary>
+      <p>증여받은 날이 속하는 달의 <b>말일부터 3개월 이내</b>에 수증자의 납세지 관할 세무서에 신고·납부합니다(제68조·제70조. 예: 2026년 12월 증여 → 2027년 3월 31일). 기한이 주말·공휴일이면 다음 날로 넘어갑니다(국세기본법 제5조). 납부할 세액이 <b>1천만원 초과 2천만원 이하</b>이면 1천만원을 초과하는 금액을, <b>2천만원 초과</b>이면 50% 이하를 납부기한이 지난 날부터 <b>2개월 이내</b>에 분납할 수 있고(제70조 제2항), 납부할 세액이 <b>2천만원 초과</b>이면 담보를 제공하고 허가를 받아 <b>5년</b> 동안 연부연납할 수 있습니다(제71조, 가산금 이자율 적용).</p>
+    </details>
+
+    <details class="faq">
+      <summary>세대생략 할증과 부담부 증여는 어떻게 과세되나요?</summary>
+      <p>조부모가 손자녀 등 <b>증여자의 자녀가 아닌 직계비속</b>에게 증여하면 산출세액에 <b>30% 할증</b>이 붙습니다. 수증자가 미성년자이면서 증여재산가액(합산한 과거 증여 포함)이 <b>20억원을 초과</b>하면 <b>40%</b>입니다(제57조). 증여자의 자녀(중간 세대)가 사망해 그 최근친 직계비속이 받는 대습 증여는 제외됩니다. 한편 대출·전세보증금 같은 채무를 함께 넘기는 <b>부담부 증여</b>는 수증자가 인수한 채무를 증여가액에서 뺄 수 있지만, 배우자·직계존비속 간에는 객관적으로 확인되는 채무만 인정됩니다(제47조 제3항). 채무 인수 부분은 증여자의 양도로 보아 <b>양도소득세</b>가, 부동산을 받으면 <b>취득세</b>가 별도로 과세됩니다.</p>
+    </details>
+  </section>
+
+  <footer class="foot">
+    <span>© 실무·생활 무료 툴킷 · 입력값은 서버로 전송되지 않습니다.</span>
+    <span class="print-hide"><a href="../../">다른 도구 보기</a> · <a href="../real-estate-acquisition-tax/">부동산 취득세 계산기</a> · <a href="../capital-gains-tax/">양도소득세 계산기</a> · <a href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스</a> · <a href="../../about/">사이트 소개</a> · <a href="../../terms/">이용약관</a> · <a href="../../privacy/">개인정보처리방침</a></span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">복사되었습니다</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var digits = function (v) { return Number(String(v == null ? '' : v).replace(/[^0-9]/g, '')) || 0; };
+  var comma = function (n) {
+    var neg = n < 0;
+    var s = String(Math.round(Math.abs(n)));
+    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + s;
+  };
+  var won = function (n) { return comma(n) + '원'; };
+  var pct = function (v) {
+    var s = (Math.round(v * 100) / 100).toFixed(2);
+    s = s.replace(/0+$/, '').replace(/\.$/, '');
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  };
+  var pct3 = function (v) {
+    var s = (Math.round(v * 1000) / 1000).toFixed(3);
+    s = s.replace(/0+$/, '').replace(/\.$/, '');
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  };
+  var floor10 = function (n) { return Math.floor((n + 1e-6) / 10) * 10; };
+  var eok = function (n) {
+    /* 금액을 '억/만원' 읽기 좋은 표기 (안내문용) */
+    if (n >= 100000000) {
+      var e = n / 100000000;
+      var es = (Math.round(e * 100) / 100).toString();
+      return es + '억원';
+    }
+    if (n >= 10000) return comma(Math.round(n / 10000)) + '만원';
+    return comma(n) + '원';
+  };
+
+  /* ---------- 입력 서식 (천 단위 콤마 + 커서 유지) ---------- */
+  function formatMoney(el) {
+    var before = el.value.slice(0, el.selectionStart == null ? 0 : el.selectionStart);
+    var caretDigits = before.replace(/[^0-9]/g, '').length;
+    var raw = el.value.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '').slice(0, 14);
+    var out = raw ? comma(Number(raw)) : '';
+    el.value = out;
+    if (document.activeElement === el) {
+      var pos = 0, seen = 0;
+      if (caretDigits > 0) {
+        for (var i = 0; i < out.length; i++) {
+          if (out.charCodeAt(i) >= 48 && out.charCodeAt(i) <= 57) {
+            seen++;
+            if (seen === caretDigits) { pos = i + 1; break; }
+          }
+        }
+        if (seen < caretDigits) pos = out.length;
+      }
+      try { el.setSelectionRange(pos, pos); } catch (e) { /* noop */ }
+    }
+  }
+
+  /* ---------- 상수 (2026 현행 상속세 및 증여세법) ---------- */
+  var RELS = {
+    spouse:     { label: '배우자', limit: 600000000, short: '배우자 → 배우자' },
+    childAdult: { label: '직계존속 → 성년 직계비속', limit: 50000000, short: '직계존속 → 성년 직계비속' },
+    childMinor: { label: '직계존속 → 미성년 직계비속', limit: 20000000, short: '직계존속 → 미성년 직계비속' },
+    parent:     { label: '직계비속 → 직계존속', limit: 50000000, short: '직계비속 → 직계존속' },
+    relative:   { label: '기타 친족', limit: 10000000, short: '기타 친족(4촌 이내 혈족·3촌 이내 인척)' },
+    other:      { label: '타인', limit: 0, short: '타인(혈족·인척 외)' }
+  };
+  var RATES = [                                  /* §56 · §26 */
+    { up: 100000000,   rate: 0.10, ded: 0,         label: '1억원 이하 · 10%' },
+    { up: 500000000,   rate: 0.20, ded: 10000000,  label: '1억원 초과 ~ 5억원 이하 · 20%' },
+    { up: 1000000000,  rate: 0.30, ded: 60000000,  label: '5억원 초과 ~ 10억원 이하 · 30%' },
+    { up: 3000000000,  rate: 0.40, ded: 160000000, label: '10억원 초과 ~ 30억원 이하 · 40%' },
+    { up: Infinity,    rate: 0.50, ded: 460000000, label: '30억원 초과 · 50%' }
+  ];
+  var AGG_MIN = 10000000;            /* 합산 가산 기준: 10년 내 동일인 증여 1천만원 이상 (§47②) */
+  var BASE_MIN = 500000;             /* 과세표준 50만원 미만 부과 제외 (§55②) */
+  var MARRIAGE_LIMIT = 100000000;    /* 혼인·출산 공제 1억원, 평생 합산 (§53의2③) */
+  var MARRIAGE_FROM = '2024-01-01';  /* 2024.1.1 이후 증여분부터 적용 (부칙) */
+  var FILING_CREDIT_RATE = 0.03;     /* 신고세액공제 3% (§69②) */
+  var GENSKIP_RATE = 0.30;           /* 세대생략 할증 30% (§57) */
+  var GENSKIP_MINOR_RATE = 0.40;     /* 미성년 + 증여재산가액 20억 초과 40% */
+  var GENSKIP_MINOR_LIMIT = 2000000000;
+  var INSTALLMENT_LOW = 10000000;    /* 분납: 1천만원 초과 2천만원 이하 → 1천만원 초과분 (§70②) */
+  var INSTALLMENT_HIGH = 20000000;   /* 2천만원 초과 → 50% 이하, 납부기한 후 2개월 이내 */
+  var ANNUITY_MIN = 20000000;        /* 연부연납: 2천만원 초과 (§71) */
+  var FIXED_HOLIDAYS = { '01-01': 1, '03-01': 1, '05-05': 1, '06-06': 1, '08-15': 1, '10-03': 1, '10-09': 1, '12-25': 1 };
+
+  /* ---------- 날짜 ---------- */
+  function parseDate(s) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(s || ''))) return null;
+    var p = String(s).split('-');
+    var t = Date.UTC(+p[0], +p[1] - 1, +p[2]);
+    var d = new Date(t);
+    if (d.getUTCFullYear() !== +p[0] || d.getUTCMonth() !== +p[1] - 1 || d.getUTCDate() !== +p[2]) return null;
+    return t;
+  }
+  function addYears(t, n) {
+    var d = new Date(t);
+    var y = d.getUTCFullYear() + n, m = d.getUTCMonth(), day = d.getUTCDate();
+    var last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    if (day > last) day = last;
+    return Date.UTC(y, m, day);
+  }
+  function isoDate(t) {
+    var d = new Date(t);
+    var mm = d.getUTCMonth() + 1, dd = d.getUTCDate();
+    return d.getUTCFullYear() + '-' + (mm < 10 ? '0' : '') + mm + '-' + (dd < 10 ? '0' : '') + dd;
+  }
+  function korDate(t) {
+    var d = new Date(t);
+    return d.getUTCFullYear() + '년 ' + (d.getUTCMonth() + 1) + '월 ' + d.getUTCDate() + '일';
+  }
+  /* 신고기한: 증여일이 속한 달의 말일부터 3개월, 주말·고정 공휴일이면 다음 날 (§68, 국세기본법 §5) */
+  function filingDeadline(giftDateStr) {
+    var t = parseDate(giftDateStr);
+    if (t == null) return null;
+    var d = new Date(t);
+    var y = d.getUTCFullYear(), mo = d.getUTCMonth() + 1;   /* 1-based */
+    var due = Date.UTC(y, mo + 3, 0);                       /* 달 말일 + 3개월 */
+    for (var i = 0; i < 15; i++) {
+      var dd = new Date(due);
+      var dow = dd.getUTCDay();
+      var mmdd = (dd.getUTCMonth() + 1 < 10 ? '0' : '') + (dd.getUTCMonth() + 1) + '-' + (dd.getUTCDate() < 10 ? '0' : '') + dd.getUTCDate();
+      if (dow === 0 || dow === 6 || FIXED_HOLIDAYS[mmdd]) { due += 86400000; continue; }
+      break;
+    }
+    return due;
+  }
+
+  /* ---------- 세율 ---------- */
+  function bracketOf(base) {
+    for (var i = 0; i < RATES.length; i++) {
+      if (base <= RATES[i].up) return i;
+    }
+    return RATES.length - 1;
+  }
+  function taxOfBase(base) {
+    if (!(base >= BASE_MIN)) return 0;
+    var b = RATES[bracketOf(base)];
+    return Math.max(0, floor10(Math.floor(base * b.rate - b.ded + 1e-6)));
+  }
+
+  /* ---------- 혼인·출산 공제 요건 (§53의2) ---------- */
+  function checkMarriage(o) {
+    var marry = o.marry || 'none';
+    var res = { selected: marry !== 'none', eligible: false, status: marry, reason: '', window: '', dedMax: 0 };
+    if (marry === 'none') { res.reason = '선택 안 함'; return res; }
+    var isChild = (o.rel === 'childAdult' || o.rel === 'childMinor');
+    if (!isChild) {
+      res.reason = '직계존속(부모·조부모 등)에게서 받은 증여만 해당합니다';
+      return res;
+    }
+    var g = parseDate(o.giftDate);
+    if (g == null) { res.reason = '증여일을 입력하세요'; return res; }
+    if (g < parseDate(MARRIAGE_FROM)) {
+      res.reason = '2024년 1월 1일 이후 증여분부터 적용됩니다';
+      return res;
+    }
+    var m = parseDate(o.mdate);
+    if (m == null) { res.reason = (marry === 'marriage' ? '혼인신고일' : '자녀 출생일(입양일)') + '을 입력하세요'; return res; }
+    var lo, hi;
+    if (marry === 'marriage') { lo = addYears(m, -2); hi = addYears(m, 2); }
+    else { lo = m; hi = addYears(m, 2); }
+    res.window = korDate(lo) + ' ~ ' + korDate(hi);
+    if (g < lo || g > hi) {
+      res.reason = '증여일(' + korDate(g) + ')이 기간(' + res.window + ') 밖입니다';
+      return res;
+    }
+    res.eligible = true;
+    res.reason = (marry === 'marriage' ? '혼인신고일 전후 2년 이내' : '출생·입양일부터 2년 이내') + ' (' + res.window + ')';
+    return res;
+  }
+
+  /* ---------- 계산 엔진 (순수 함수) ---------- */
+  function computeGiftTax(o) {
+    var amount = o.amount || 0;
+    var relKey = RELS[o.rel] ? o.rel : 'childAdult';
+    var rel = RELS[relKey];
+    var limit = rel.limit;
+    var prior = o.prior || 0;
+    var hasInput = amount > 0;
+    var isChild = (relKey === 'childAdult' || relKey === 'childMinor');
+    var giftDate = o.giftDate || '';
+    var giftT = parseDate(giftDate);
+
+    /* 공제: 기존 증여로 이미 사용한 공제(누계와 한도 중 작은 금액) 차감 */
+    var priorDeductUsed = Math.min(prior, limit);
+    var remainLimit = Math.max(0, limit - priorDeductUsed);
+
+    /* 10년 합산 (§47②): 1천만원 이상일 때 과세가액에 가산 */
+    var aggApplied = hasInput && prior >= AGG_MIN;
+    var taxBaseAmount = hasInput ? (amount + (aggApplied ? prior : 0)) : 0;
+
+    /* 기본공제 (합산 과세가액 전체에 10년 한도 한 번) */
+    var basicDed = hasInput ? Math.min(taxBaseAmount, limit) : 0;
+    var basicDedThis = hasInput ? Math.max(0, basicDed - priorDeductUsed) : 0;
+
+    /* 혼인·출산 공제 */
+    var mcheck = checkMarriage({ marry: o.marry, mdate: o.mdate, giftDate: giftDate, rel: relKey });
+    var mused = o.mused || 0;
+    var marriageRemain = Math.max(0, MARRIAGE_LIMIT - mused);
+    var marriageDed = 0;
+    if (hasInput && mcheck.eligible && marriageRemain > 0) {
+      marriageDed = Math.min(marriageRemain, Math.max(0, taxBaseAmount - basicDed));
+    }
+    mcheck.dedMax = mcheck.eligible ? marriageRemain : 0;
+
+    /* 과세표준 (§55) */
+    var base = hasInput ? Math.max(0, taxBaseAmount - basicDed - marriageDed) : 0;
+    var belowMin = hasInput && base < BASE_MIN;     /* 50만원 미만 → 부과 제외 */
+    var rateIdx = (hasInput && base >= BASE_MIN) ? bracketOf(base) : -1;
+    var rateRec = rateIdx >= 0 ? RATES[rateIdx] : null;
+    var calcTax = hasInput ? taxOfBase(base) : 0;   /* 부과 제외 포함 처리 */
+
+    /* 세대생략 할증 (§57) */
+    var genskipChecked = !!o.genskip && isChild;
+    var genskipRate = 0;
+    if (genskipChecked) {
+      genskipRate = (relKey === 'childMinor' && taxBaseAmount > GENSKIP_MINOR_LIMIT) ? GENSKIP_MINOR_RATE : GENSKIP_RATE;
+    }
+    var surcharge = genskipChecked ? Math.max(0, floor10(Math.floor(calcTax * genskipRate + 1e-6))) : 0;
+    var taxWithSurcharge = calcTax + surcharge;
+
+    /* 납부세액공제 (§58): 가산한 종전 증여의 산출세액 (한도 있음) */
+    var priorTaxBase = aggApplied ? Math.max(0, prior - priorDeductUsed) : 0;
+    var priorCalcTax = aggApplied ? taxOfBase(priorTaxBase) : 0;
+    var paidCreditCap = (aggApplied && base > 0) ? Math.floor(taxWithSurcharge * priorTaxBase / base) : 0;
+    var paidCredit = aggApplied ? Math.min(priorCalcTax, paidCreditCap) : 0;
+
+    /* 신고세액공제 3% (§69②): (산출세액+할증 − 납부세액공제) × 3% */
+    var creditBase = Math.max(0, taxWithSurcharge - paidCredit);
+    var filingCredit = hasInput ? Math.min(creditBase, floor10(Math.floor(creditBase * FILING_CREDIT_RATE + 1e-6))) : 0;
+    var payable = hasInput ? Math.max(0, floor10(taxWithSurcharge - paidCredit - filingCredit)) : 0;
+    var localTax = 0;                                /* 증여세는 국세 — 지방소득세 없음 (지방법 §86) */
+    var total = payable + localTax;
+    var effRate = (hasInput && amount > 0) ? payable / amount * 100 : 0;
+
+    /* 별도 계산 비교 (참고): 이번 증여만, 잔여 공제만 적용, 합산·납부세액공제 없음 */
+    var sepBasic = hasInput ? Math.min(amount, remainLimit) : 0;
+    var sepMarriage = (hasInput && mcheck.eligible && marriageRemain > 0)
+      ? Math.min(marriageRemain, Math.max(0, amount - sepBasic)) : 0;
+    var sepBase = hasInput ? Math.max(0, amount - sepBasic - sepMarriage) : 0;
+    var sepCalcTax = hasInput ? taxOfBase(sepBase) : 0;
+    var sepGenRate = 0;
+    if (genskipChecked) sepGenRate = (relKey === 'childMinor' && amount > GENSKIP_MINOR_LIMIT) ? GENSKIP_MINOR_RATE : GENSKIP_RATE;
+    var sepSurcharge = genskipChecked ? Math.max(0, floor10(Math.floor(sepCalcTax * sepGenRate + 1e-6))) : 0;
+    var sepCreditBase = sepCalcTax + sepSurcharge;
+    var sepFiling = hasInput ? Math.min(sepCreditBase, floor10(Math.floor(sepCreditBase * FILING_CREDIT_RATE + 1e-6))) : 0;
+    var sepPayable = hasInput ? Math.max(0, floor10(sepCreditBase - sepFiling)) : 0;
+    var aggIncrease = aggApplied ? (payable - sepPayable) : 0;
+
+    /* 신고기한 */
+    var deadline = filingDeadline(giftDate);
+
+    /* 분납 (§70②) · 연부연납 (§71) */
+    var installmentMax = 0;
+    if (payable > INSTALLMENT_LOW) {
+      installmentMax = floor10(payable <= INSTALLMENT_HIGH ? (payable - INSTALLMENT_LOW) : Math.floor(payable * 0.5));
+    }
+    var annuityAvailable = payable > ANNUITY_MIN;
+
+    return {
+      hasInput: hasInput, amount: amount, rel: relKey, relInfo: rel, limit: limit,
+      prior: prior, priorDeductUsed: priorDeductUsed, remainLimit: remainLimit,
+      aggApplied: aggApplied, taxBaseAmount: taxBaseAmount,
+      basicDed: basicDed, basicDedThis: basicDedThis,
+      marriage: mcheck, mused: mused, marriageRemain: marriageRemain, marriageDed: marriageDed,
+      base: base, belowMin: belowMin, rateIdx: rateIdx, rateRec: rateRec, calcTax: calcTax,
+      genskipChecked: genskipChecked, genskipRate: genskipRate, surcharge: surcharge, taxWithSurcharge: taxWithSurcharge,
+      priorTaxBase: priorTaxBase, priorCalcTax: priorCalcTax, paidCreditCap: paidCreditCap, paidCredit: paidCredit,
+      creditBase: creditBase, filingCredit: filingCredit, payable: payable, localTax: localTax,
+      total: total, effRate: effRate,
+      sep: { basic: sepBasic, marriage: sepMarriage, base: sepBase, calcTax: sepCalcTax, surcharge: sepSurcharge, filingCredit: sepFiling, payable: sepPayable, total: sepCreditBase },
+      aggIncrease: aggIncrease,
+      giftDate: giftDate, deadline: deadline, deadlineIso: deadline != null ? isoDate(deadline) : '',
+      installmentMax: installmentMax, annuityAvailable: annuityAvailable
+    };
+  }
+
+  function kvRow(k, v, cls) {
+    return '<div class="kv"><span class="k">' + k + '</span><span class="v' + (cls ? ' ' + cls : '') + '">' + v + '</span></div>';
+  }
+  function addChk(arr, kind, mark, title, desc) {
+    arr.push('<div class="chk' + (kind ? ' ' + kind : '') + '"><span class="m">' + mark + '</span><span class="t">' + title + (desc ? '<span class="d">' + desc + '</span>' : '') + '</span></div>');
+  }
+
+  var last = null;
+
+  function syncRel() {
+    var rel = $('c-rel').value;
+    var isChild = (rel === 'childAdult' || rel === 'childMinor');
+    var gs = $('c-genskip');
+    if (!isChild) { gs.checked = false; gs.disabled = true; }
+    else { gs.disabled = false; }
+    var marry = $('c-marry');
+    /* 직계존속→직계비속이 아니면 혼인·출산 공제 선택은 해제 */
+    if (!isChild && marry.value !== 'none') {
+      marry.value = 'none';
+    }
+    marry.disabled = !isChild;
+  }
+  function syncMarry() {
+    var v = $('c-marry').value;
+    $('grp-marry').hidden = (v === 'none');
+    $('c-mdate-lbl').textContent = v === 'birth' ? '자녀 출생일 (입양일)' : '혼인신고일';
+  }
+
+  function readInputs() {
+    return {
+      amount: digits($('c-amount').value),
+      rel: $('c-rel').value,
+      giftDate: $('c-date').value,
+      prior: digits($('c-prior').value),
+      genskip: $('c-genskip').checked,
+      marry: $('c-marry').value,
+      mdate: $('c-mdate').value,
+      mused: digits($('c-mused').value)
+    };
+  }
+
+  function renderCalc(r) {
+    var h = '';
+    function tr(cls, stage, name, desc, amt) {
+      h += '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td class="stage">' + stage + '</td><td class="name">' + name + (desc ? '<em>' + desc + '</em>' : '') + '</td><td class="num">' + amt + '</td></tr>';
+    }
+    if (!r.hasInput) {
+      $('calc-body').innerHTML = '<tr><td class="stage">—</td><td class="name">증여재산 가액을 입력하세요<em>증여일 현재 시가 기준</em></td><td class="num">—</td></tr>';
+      return;
+    }
+    tr('', '①', '증여재산 가액 (이번 증여)', r.relInfo.short, won(r.amount));
+    if (r.aggApplied) {
+      tr('', '+', '10년 이내 동일인 증여재산가액 가산', '제47조 제2항 — 합계 ' + won(r.prior) + ' (1천만원 이상)', won(r.prior));
+      tr('sub', '=', '증여세 과세가액 (합산)', '이번 증여 + 종전 증여', won(r.taxBaseAmount));
+    } else if (r.prior > 0) {
+      tr('muted', '+', '10년 이내 기존 증여', '합계 ' + won(r.prior) + ' — 1천만원 미만이라 과세가액에 가산하지 않음(공제 한도만 차감)', '0원');
+      tr('sub', '=', '증여세 과세가액', '이번 증여재산가액', won(r.taxBaseAmount));
+    } else {
+      tr('sub', '=', '증여세 과세가액', '증여재산가액 − 수증자 인수 채무(0)', won(r.taxBaseAmount));
+    }
+    tr('', '−', '증여재산공제 (' + r.relInfo.label + ')', '10년 한도 ' + won(r.limit) +
+      (r.priorDeductUsed > 0 ? ' · 기존 증여로 사용 ' + won(r.priorDeductUsed) + ' · 잔여 한도 ' + won(r.remainLimit) : ' · 잔여 한도 전액') +
+      (r.basicDed < (r.limit) ? ' · 공제액은 과세가액 한도' : ''),
+      '−' + won(r.basicDed));
+    if (r.marriageDed > 0) {
+      tr('', '−', '혼인·출산 증여재산공제', '제53조의2 — ' + r.marriage.reason + ' · 1억원 한도(기사용 ' + won(r.mused) + ')', '−' + won(r.marriageDed));
+    }
+    tr('sub', '=', '과세표준', '과세가액 − 증여재산공제' + (r.marriageDed > 0 ? ' − 혼인·출산 공제' : ''), won(r.base));
+    if (r.belowMin) {
+      tr('sub', '면제', '과세표준 50만원 미만 — 부과 제외', '제55조 제2항', '0원');
+    }
+    if (r.rateRec) {
+      tr('', '×', '적용 세율', r.rateRec.label + ' · 누진공제 ' + (r.rateRec.ded > 0 ? won(r.rateRec.ded) : '없음'), won(r.calcTax));
+    }
+    tr('', '=', '산출세액', '과세표준 × 세율 − 누진공제 (10원 미만 절사)', won(r.calcTax));
+    if (r.genskipChecked) {
+      tr('', '+', '세대생략 할증 (' + Math.round(r.genskipRate * 100) + '%)', '제57조 — 증여자의 자녀가 아닌 직계비속' + (r.genskipRate === GENSKIP_MINOR_RATE ? ' · 미성년·증여재산가액 20억원 초과 40%' : ''), '+' + won(r.surcharge));
+    }
+    if (r.paidCredit > 0 || (r.aggApplied && r.priorCalcTax > 0)) {
+      tr('', '−', '납부세액공제', '제58조 — 종전 증여 산출세액 ' + won(r.priorCalcTax) + ' (한도 ' + won(r.paidCreditCap) + ')', '−' + won(r.paidCredit));
+    }
+    tr('', '−', '신고세액공제 (3%)', '제69조 제2항 — 기한 내 신고 · (산출세액' + (r.genskipChecked ? ' + 할증' : '') + (r.paidCredit > 0 ? ' − 납부세액공제' : '') + ') × 3%', '−' + won(r.filingCredit));
+    tr('sub', '=', '납부할 증여세', '산출세액' + (r.genskipChecked ? ' + 할증' : '') + ' − 공제', won(r.payable));
+    tr('muted', '+', '지방소득세', '증여세는 국세 — 지방소득세 미부과 (지방세법 제86조)', '0원');
+    tr('total', '=', '총 납부세액', '증여세 + 지방소득세', won(r.total));
+    tr('muted', '%', '실효세율', '총 납부세액 ÷ 증여재산가액', pct3(r.effRate) + '%');
+    if (r.deadline != null) {
+      tr('muted', '기한', '신고·납부기한', '증여일이 속한 달의 말일부터 3개월 (제68조) · 주말·고정 공휴일 보정', r.deadlineIso + ' (' + korDate(r.deadline) + ')');
+    }
+    $('calc-body').innerHTML = h;
+  }
+
+  function renderCompare(inp, r) {
+    var h = '';
+    var curCls = 'cur';
+    function row(label, a, b, cls) {
+      h += '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td class="name">' + label + '</td><td class="num">' + a + '</td><td class="num">' + b + '</td></tr>';
+    }
+    if (!r.hasInput) {
+      $('cmp-body').innerHTML = '<tr><td class="name">증여재산 가액을 입력하세요</td><td class="num">—</td><td class="num">—</td></tr>';
+      $('cmp-note').textContent = '기존 증여액을 입력하면 합산 과세와 별도 계산의 납부세액 차이를 보여 줍니다.';
+      return;
+    }
+    row('증여세 과세가액', comma(r.taxBaseAmount), comma(r.amount), '');
+    row('증여재산공제', '−' + comma(r.basicDed) + (r.marriageDed > 0 ? ' / 혼인 ' + comma(r.marriageDed) : ''), '−' + comma(r.sep.basic + r.sep.marriage), '');
+    row('과세표준', comma(r.base), comma(r.sep.base), '');
+    row('산출세액 (할증 포함)', comma(r.calcTax + r.surcharge), comma(r.sep.calcTax + r.sep.surcharge), '');
+    row('납부세액공제 (§58)', r.paidCredit > 0 ? '−' + comma(r.paidCredit) : '—', '—', '');
+    row('신고세액공제 (3%)', '−' + comma(r.filingCredit), '−' + comma(r.sep.filingCredit), '');
+    row('납부할 세액', '<b>' + comma(r.payable) + '원</b>', comma(r.sep.payable) + '원', curCls);
+    $('cmp-body').innerHTML = h;
+    var note;
+    if (r.aggApplied) {
+      note = '기존 증여 ' + won(r.prior) + '이(가) 1천만원 이상이므로 10년 합산 과세가 <b>원칙</b>입니다. 합산해 납부할 세액은 ' + won(r.payable) + ', 별도 계산(참고) ' + won(r.sep.payable) +
+        (r.aggIncrease >= 0 ? '보다 <b>' + won(r.aggIncrease) + ' 더 많습니다</b>' : '보다 ' + won(-r.aggIncrease) + ' 적습니다') +
+        '. 차이는 종전 증여가 더 높은 누진세율 구간에 들어가기 때문입니다.';
+    } else if (r.prior > 0) {
+      note = '기존 증여 ' + won(r.prior) + '은(는) 1천만원 미만이라 이번 과세가액에 가산하지 않습니다. 다만 증여재산공제 한도는 10년 누계이므로 ' + won(r.priorDeductUsed) + '만큼 이번 한도에서 차감했습니다.';
+    } else {
+      note = '10년 이내 기존 증여가 없으면 합산 과세와 별도 계산의 세액이 같습니다. 기존 증여액을 입력하면 합산으로 늘어나는 세액을 비교합니다.';
+    }
+    $('cmp-note').innerHTML = note;
+  }
+
+  function renderRelation(r) {
+    ['spouse', 'childAdult', 'childMinor', 'parent', 'relative', 'other'].forEach(function (k) {
+      var el = $('rel-' + k);
+      if (el) el.classList.toggle('cur', r.hasInput && r.rel === k);
+    });
+    var el2 = $('rel-note');
+    if (el2) {
+      el2.textContent = '현재 관계: ' + r.relInfo.label + ' · 10년 공제 한도 ' + (r.limit > 0 ? won(r.limit) : '없음') +
+        (r.hasInput && r.priorDeductUsed > 0 ? ' (기존 증여로 ' + won(r.priorDeductUsed) + ' 사용 → 잔여 ' + won(r.remainLimit) + ')' : '') +
+        '. 직계존속(성년·미성년) 수증자에게는 위 기본공제와 별도로 혼인·출산 증여재산공제 1억원이 추가로 적용될 수 있습니다(제53조의2).';
+    }
+  }
+
+  function renderRate(r) {
+    for (var i = 0; i < 5; i++) {
+      var el = $('rate-' + i);
+      if (el) el.classList.toggle('cur', r.hasInput && r.rateIdx === i);
+    }
+    $('rate-note').textContent = r.hasInput
+      ? (r.rateRec ? ('현재 적용: ' + r.rateRec.label + ' (과세표준 ' + won(r.base) + ' 기준). ') : (r.belowMin ? '과세표준이 50만원 미만이라 증여세를 부과하지 않습니다(제55조 제2항). ' : '')) + '과세표준이 50만원 미만이면 증여세를 부과하지 않습니다(제55조 제2항).'
+      : '과세표준이 계산되면 현재 적용 구간 행이 강조됩니다. 과세표준이 50만원 미만이면 증여세를 부과하지 않습니다(제55조 제2항).';
+  }
+
+  function renderChecklist(inp, r) {
+    var ck = [];
+    if (!r.hasInput) {
+      addChk(ck, '', 'i', '증여재산 가액을 입력하면 점검 결과가 표시됩니다', '증여재산 가액, 관계, 증여일을 넣으면 2026년 현행 상속세 및 증여세법 기준으로 계산합니다.');
+      $('checklist').innerHTML = ck.join('');
+      return;
+    }
+    /* 공제 한도 */
+    if (r.limit === 0) {
+      addChk(ck, 'bad', '!', '타인에게서 받은 증여 — 증여재산공제 없음', '혈족·인척 외의 자에게서 받으면 증여재산공제가 없습니다(제53조).');
+    } else if (r.base === 0) {
+      addChk(ck, 'ok', '✓', '공제 한도 이내 — 과세표준 0원, 증여세 0원', r.relInfo.label + ' 10년 공제 한도 ' + won(r.limit) + (r.priorDeductUsed > 0 ? ' 중 기존 증여 사용 ' + won(r.priorDeductUsed) + '을 빼고 잔여 ' + won(r.remainLimit) + '을 적용했습니다.' : '을 전액 적용했습니다.') + (r.marriageDed > 0 ? ' 혼인·출산 공제 ' + won(r.marriageDed) + '도 반영했습니다.' : ''));
+    } else if (r.remainLimit === 0 && r.priorDeductUsed > 0) {
+      addChk(ck, 'bad', '!', '공제 한도 소진 — 기존 증여로 10년 한도를 모두 사용', r.relInfo.label + ' 한도 ' + won(r.limit) + '을 10년 이내 기존 증여(' + won(r.prior) + ')에서 이미 사용해 이번 증여는 기본공제가 없습니다.');
+    } else {
+      addChk(ck, 'ok', '✓', '증여재산공제 ' + won(r.basicDed) + ' 적용 (한도 ' + won(r.limit) + ')', r.relInfo.label + ' 기준 10년 누계 한도입니다. 한도는 증여자 개인별이 아니라 관계 그룹별이며 수증자 기준입니다(제53조).');
+    }
+    /* 50만원 미만 */
+    if (r.belowMin) addChk(ck, 'ok', '✓', '과세표준 50만원 미만 — 증여세 부과 제외', '과세표준 ' + won(r.base) + '은 50만원 미만이라 증여세를 부과하지 않습니다(제55조 제2항). 다만 신고·기록은 해 두는 것이 안전합니다.');
+    /* 합산 */
+    if (r.aggApplied) {
+      addChk(ck, 'bad', '!', '10년 합산 과세 적용 — 기존 증여 ' + won(r.prior) + ' 가산', '이번 증여일 전 10년 이내 동일인(직계존속이면 그 배우자 포함)에게서 받은 증여재산가액 합계가 1천만원 이상이라 과세가액에 가산했습니다(제47조 제2항). 합산 산출세액에서 종전 증여 산출세액 ' + won(r.priorCalcTax) + '(납부세액공제 한도 ' + won(r.paidCreditCap) + ')을 뺐고, 별도 계산보다 ' + (r.aggIncrease >= 0 ? won(r.aggIncrease) + ' 더 많습니다.' : won(-r.aggIncrease) + ' 적습니다.'));
+    } else if (r.prior > 0) {
+      addChk(ck, '', 'i', '기존 증여 ' + won(r.prior) + ' — 1천만원 미만이라 합산 가산 없음', '10년 이내 동일인 증여재산가액 합계가 1천만원 미만이면 과세가액에 가산하지 않습니다(제47조 제2항). 다만 증여재산공제 10년 한도에서는 ' + won(r.priorDeductUsed) + '만큼 차감했습니다.');
+    } else {
+      addChk(ck, '', 'i', '10년 이내 기존 증여 없음', '10년 이내 같은 증여자(직계존속이면 배우자 포함)에게서 받은 증여가 있으면 기존 증여액을 입력하세요. 1천만원 이상이면 합산 과세됩니다.');
+    }
+    /* 혼인·출산 */
+    if (r.marriage.selected) {
+      if (r.marriage.eligible) {
+        if (r.marriageDed > 0) addChk(ck, 'ok', '✓', '혼인·출산 공제 ' + won(r.marriageDed) + ' 적용', r.marriage.reason + ' · 평생 1억원 한도(기사용 ' + won(r.mused) + (r.mused > 0 ? ', 잔여 ' + won(r.marriageRemain) : '') + '). 기본공제와 별개이며 10년 기본공제 한도 계산에서는 제외됩니다(제53조의2).');
+        else addChk(ck, 'bad', '!', '혼인·출산 공제 한도 소진 — 추가 공제 없음', '이미 공제받은 금액(' + won(r.mused) + ')이 1억원 한도에 도달했습니다. 혼인과 출산을 합쳐 수증자 평생 1억원까지만 공제합니다(제53조의2 제3항).');
+      } else {
+        addChk(ck, 'bad', '!', '혼인·출산 공제 미적용 — ' + r.marriage.reason, (r.rel !== 'childAdult' && r.rel !== 'childMinor' ? '혼인·출산 공제는 직계존속(부모·조부모, 혼인 중인 계부·계모 포함)에게서 받은 증여만 해당합니다. ' : '') + '혼인은 혼인신고일 전후 2년, 출산·입양은 출생일(입양일)부터 2년 이내 증여만 해당하며 증여일은 2024년 1월 1일 이후여야 합니다(제53조의2).');
+      }
+    } else if (r.rel === 'childAdult' || r.rel === 'childMinor') {
+      addChk(ck, '', 'i', '혼인·출산 공제 해당 여부를 확인하세요', '직계존속에게서 혼인신고일 전후 2년 이내 또는 자녀 출생·입양일부터 2년 이내에 받았다면 기본공제와 별도로 1억원을 더 공제받을 수 있습니다(제53조의2).');
+    }
+    /* 세대생략 */
+    if (r.genskipChecked && r.surcharge > 0) {
+      addChk(ck, 'bad', '!', '세대생략 할증 ' + Math.round(r.genskipRate * 100) + '% 적용 — ' + won(r.surcharge) + ' 가산', '수증자가 증여자의 자녀가 아닌 직계비속(손자녀 등)이라 산출세액에 할증을 가산했습니다(제57조). ' + (r.genskipRate === GENSKIP_MINOR_RATE ? '미성년자이고 증여재산가액(합산 과거 증여 포함)이 20억원을 초과해 40%를 적용했습니다.' : '미성년자·증여재산가액 20억원 초과이면 40%가 적용됩니다.'));
+    } else if (r.rel === 'childAdult' || r.rel === 'childMinor') {
+      addChk(ck, '', 'i', '세대생략(조부모 → 손자녀)이면 할증 30%', '증여자의 자녀가 아닌 직계비속에게 증여하면 산출세액의 30%(미성년·증여재산가액 20억원 초과 40%)를 가산합니다(제57조). 부모가 이미 사망한 경우 등은 세무 전문가에게 확인하세요.');
+    }
+    /* 지방소득세 */
+    addChk(ck, 'ok', '✓', '지방소득세 0원 — 증여세에는 지방소득세가 붙지 않습니다', '증여세는 상속세 및 증여세법에 따른 국세이고, 지방세법 제86조에 따라 지방자치단체는 상속세·증여세의 부가세를 부과할 수 없습니다. 양도소득세·소득세와 달리 10% 지방소득세가 없습니다.');
+    /* 기한 */
+    if (r.deadline != null) {
+      var days = Math.ceil((r.deadline - parseDate(inp.giftDate)) / 86400000);
+      addChk(ck, 'ok', '✓', '신고·납부기한 ' + r.deadlineIso + ' (' + korDate(r.deadline) + ')', '증여일(' + korDate(parseDate(inp.giftDate)) + ')이 속한 달의 말일부터 3개월 이내(제68조). 기한 내 신고 시 신고세액공제 3%를 받습니다. 기한을 넘기면 무신고가산세와 납부지연가산세가 붙습니다. 주말·고정 공휴일만 보정했으며 설·추석 연휴는 별도 확인하세요.');
+    } else {
+      addChk(ck, '', 'i', '증여일을 입력하면 신고·납부기한을 알려 드립니다', '증여일이 속한 달의 말일부터 3개월 이내가 신고·납부기한입니다(제68조).');
+    }
+    /* 분납·연부연납 */
+    if (r.installmentMax > 0) addChk(ck, 'ok', '✓', '분납 가능 — 최대 ' + won(r.installmentMax) + ' (납부기한 후 2개월 이내)', '납부할 세액이 1천만원 초과 2천만원 이하이면 1천만원 초과분, 2천만원 초과이면 50% 이하를 납부기한까지 신청해 납부기한이 지난 날부터 2개월 이내에 분납할 수 있습니다(제70조 제2항).');
+    else addChk(ck, '', 'i', '분납은 납부할 세액 1천만원 초과부터', '납부할 세액이 1천만원을 넘으면 납부기한까지 신청해 분납할 수 있습니다(1천만원 초과 2천만원 이하: 1천만원 초과분, 2천만원 초과: 50% 이하, 납부기한 후 2개월 이내).');
+    if (r.annuityAvailable) addChk(ck, 'ok', '✓', '연부연납 검토 가능 — 납부할 세액 2천만원 초과', '납세담보를 제공하고 허가를 받아 5년 동안 연간 균등분할로 납부할 수 있습니다(제71조, 연부연납 가산금 이자율 적용). 연부연납을 허가받으면 분납은 할 수 없습니다.');
+    /* 부담부 증여 · 취득세 */
+    addChk(ck, '', 'i', '부담부 증여 — 채무 인수는 별도 계산', '채무를 함께 넘기면 수증자가 인수한 채무를 증여가액에서 뺄 수 있으나, 배우자·직계존비속 간에는 객관적으로 확인되는 채무만 인정됩니다(제47조 제3항). 채무 부분은 양도소득세, 부동산은 취득세가 별도로 과세됩니다. 이 계산기는 채무를 반영하지 않았습니다.');
+    addChk(ck, '', 'i', '부동산 증여 시 취득세 별도 (3.8%~13.4%)', '증여로 부동산을 취득하면 취득세 3.5% + 지방교육세 0.3% + 농어촌특별세 0.2%(전용 85㎡ 초과 등)가 별도로 부과됩니다. 조정대상지역 시가표준액 3억원 이상 증여는 12% + 0.4% + 1.0% = 13.4%입니다.');
+    $('checklist').innerHTML = ck.join('');
+  }
+
+  function renderPreview(inp, r) {
+    var lines = [];
+    lines.push('【2026 증여세 계산 — 2026 현행 상속세 및 증여세법 기준】');
+    if (!r.hasInput) {
+      lines.push('• 증여재산 가액을 입력하면 계산 요약이 표시됩니다.');
+    } else {
+      lines.push('• 증여재산 ' + won(r.amount) + ' · ' + r.relInfo.short + ' · 증여일 ' + r.giftDate);
+      if (r.aggApplied) lines.push('• 10년 합산: 기존 증여 ' + won(r.prior) + ' 가산 → 증여세 과세가액 ' + won(r.taxBaseAmount));
+      else if (r.prior > 0) lines.push('• 기존 증여 ' + won(r.prior) + ' — 1천만원 미만이라 가산 없음(공제 한도만 차감)');
+      lines.push('• 증여재산공제 ' + won(r.basicDed) + (r.marriageDed > 0 ? ' + 혼인·출산 공제 ' + won(r.marriageDed) : '') + ' → 과세표준 ' + won(r.base));
+      if (r.belowMin) lines.push('• 과세표준 50만원 미만 — 증여세 부과 제외');
+      else if (r.rateRec) lines.push('• 세율 ' + r.rateRec.label + ' → 산출세액 ' + won(r.calcTax) + (r.surcharge > 0 ? ' + 세대생략 할증 ' + Math.round(r.genskipRate * 100) + '% ' + won(r.surcharge) : ''));
+      if (r.paidCredit > 0) lines.push('• 납부세액공제(종전 증여 산출세액) −' + won(r.paidCredit));
+      lines.push('• 신고세액공제 3% −' + won(r.filingCredit) + ' → 납부할 증여세 ' + won(r.payable) + ' + 지방소득세 0원 = 총 납부세액 ' + won(r.total) + ' · 실효세율 ' + pct3(r.effRate) + '%');
+      if (r.paidCredit === 0 && r.aggApplied) lines.push('• 합산 과세 기준 · 별도 계산(참고)은 ' + won(r.sep.payable) + '으로 차이 ' + won(r.aggIncrease));
+      if (r.deadline != null) lines.push('• 신고·납부기한: ' + r.deadlineIso + ' (증여일 속한 달 말일부터 3개월)');
+      if (r.installmentMax > 0) lines.push('• 분납: 최대 ' + won(r.installmentMax) + ' (납부기한 후 2개월 이내)');
+      lines.push('• 참고: 증여세는 국세로 지방소득세가 없습니다. 부동산 증여 시 취득세(3.8%~13.4%)는 별도입니다.');
+    }
+    lines.push('※ 참고용 추정 — 실제 세액은 홈택스 신고서·세무대리인 확인.');
+    var summary = lines.join('\n');
+    $('preview-main').textContent = summary;
+    $('preview-main').setAttribute('data-summary', summary);
+  }
+
+  function render() {
+    syncRel();
+    syncMarry();
+    var inp = readInputs();
+    var r = computeGiftTax({
+      amount: inp.amount, rel: inp.rel, giftDate: inp.giftDate, prior: inp.prior,
+      genskip: inp.genskip, marry: inp.marry, mdate: inp.mdate, mused: inp.mused
+    });
+    last = { inp: inp, r: r };
+
+    var v = $('res-v'), sub = $('res-sub'), verdict = $('res-verdict'), alertEl = $('res-alert');
+    if (!r.hasInput) {
+      v.textContent = '—';
+      sub.textContent = '증여재산 가액을 입력하세요';
+      verdict.className = 'verdict';
+      verdict.textContent = '금액 입력 대기';
+      alertEl.className = 'alert neutral';
+      alertEl.textContent = '증여재산 가액을 입력하면 2026년 현행 상속세 및 증여세법 기준으로 증여세가 계산됩니다.';
+    } else {
+      v.textContent = won(r.total);
+      sub.textContent = '증여세 ' + won(r.payable) + ' + 지방소득세 0원' + (r.base > 0 ? ' · 실효세율 ' + pct3(r.effRate) + '%' : '');
+      if (r.belowMin) {
+        verdict.className = 'verdict warn';
+        verdict.textContent = '과세표준 50만원 미만 — 부과 제외';
+      } else if (r.base === 0) {
+        verdict.className = 'verdict';
+        verdict.textContent = '공제 한도 이내 — 증여세 0원';
+      } else {
+        verdict.className = 'verdict';
+        var vTxt = r.rateRec.label;
+        if (r.aggApplied) vTxt += ' · 10년 합산';
+        if (r.genskipChecked && r.surcharge > 0) vTxt += ' · 세대생략 ' + Math.round(r.genskipRate * 100) + '% 할증';
+        if (r.marriageDed > 0) vTxt += ' · 혼인·출산 공제';
+        verdict.textContent = vTxt;
+      }
+
+      var parts = [];
+      parts.push('증여재산 ' + won(r.amount) + ' · ' + r.relInfo.short + '.');
+      if (r.aggApplied) parts.push('10년 이내 동일인 증여 ' + won(r.prior) + '을(를) 과세가액에 가산해 합산 과세가액 <b>' + won(r.taxBaseAmount) + '</b>을(를) 적용했습니다(제47조 제2항).');
+      else if (r.prior > 0) parts.push('기존 증여 ' + won(r.prior) + '은(는) 1천만원 미만이라 가산하지 않았고, 공제 한도에서만 ' + won(r.priorDeductUsed) + '을(를) 차감했습니다.');
+      parts.push('증여재산공제 ' + won(r.basicDed) + (r.marriageDed > 0 ? ' + 혼인·출산 공제 ' + won(r.marriageDed) + ' (' + r.marriage.reason + ')' : '') + ' → 과세표준 <b>' + won(r.base) + '</b>.');
+      if (r.belowMin) parts.push('과세표준이 50만원 미만이라 증여세를 부과하지 않습니다(제55조 제2항).');
+      else if (r.rateRec) parts.push('세율 ' + r.rateRec.label + (r.rateRec.ded > 0 ? ' (누진공제 ' + won(r.rateRec.ded) + ')' : '') + ' → 산출세액 <b>' + won(r.calcTax) + '</b>.');
+      if (r.surcharge > 0) parts.push('세대생략 할증 ' + Math.round(r.genskipRate * 100) + '% = ' + won(r.surcharge) + '을(를) 가산했습니다(제57조).');
+      if (r.paidCredit > 0) parts.push('종전 증여 산출세액 ' + won(r.priorCalcTax) + ' 중 납부세액공제 ' + won(r.paidCredit) + '을(를) 뺐습니다(한도 ' + won(r.paidCreditCap) + ', 제58조).');
+      parts.push('신고세액공제 3% = ' + won(r.filingCredit) + '을(를) 빼면 납부할 증여세는 <b>' + won(r.payable) + '</b>입니다(제69조 제2항).');
+      parts.push('증여세는 국세여서 지방소득세는 0원입니다(지방세법 제86조). 총 납부세액 <b>' + won(r.total) + '</b>.');
+      if (r.marriage.selected && !r.marriage.eligible) parts.push('혼인·출산 공제는 적용되지 않았습니다 — ' + r.marriage.reason + '.');
+      if (r.deadline != null) parts.push('신고·납부기한은 ' + r.deadlineIso + ' (' + korDate(r.deadline) + ')입니다.');
+      if (r.installmentMax > 0) parts.push('납부할 세액이 1천만원을 넘어 최대 ' + won(r.installmentMax) + '을 납부기한 후 2개월 이내에 분납할 수 있습니다.');
+      if (r.annuityAvailable) parts.push('납부할 세액이 2천만원을 넘어 담보 제공·허가 시 5년 연부연납을 신청할 수 있습니다.');
+      alertEl.className = 'alert ' + (r.belowMin || (r.marriage.selected && !r.marriage.eligible) ? 'neutral' : 'ok');
+      alertEl.innerHTML = parts.join(' ');
+    }
+
+    var kv = '';
+    if (r.hasInput) {
+      kv += kvRow('증여재산 가액', won(r.amount) + '<small>' + r.relInfo.short + ' · 증여일 ' + r.giftDate + '</small>');
+      if (r.aggApplied) {
+        kv += kvRow('10년 이내 기존 증여 (가산)', won(r.prior) + '<small>동일인(직계존속이면 배우자 포함) · 1천만원 이상 → 합산 과세</small>', 'gold');
+        kv += kvRow('증여세 과세가액', '<b>' + won(r.taxBaseAmount) + '</b><small>이번 증여 + 기존 증여</small>', 'accent');
+      } else if (r.prior > 0) {
+        kv += kvRow('10년 이내 기존 증여', won(r.prior) + '<small>1천만원 미만 — 가산 없음 · 공제 한도만 ' + won(r.priorDeductUsed) + ' 차감</small>', 'gold');
+      }
+      kv += kvRow('증여재산공제 (' + r.relInfo.label + ')', '−' + won(r.basicDed) + '<small>10년 한도 ' + won(r.limit) + (r.priorDeductUsed > 0 ? ' · 기존 증여 사용 ' + won(r.priorDeductUsed) + ' · 잔여 ' + won(r.remainLimit) : '') + '</small>');
+      if (r.marriageDed > 0) kv += kvRow('혼인·출산 증여재산공제', '−' + won(r.marriageDed) + '<small>' + r.marriage.reason + ' · 1억원 한도(기사용 ' + won(r.mused) + ')</small>', 'gold');
+      kv += kvRow('과세표준', '<b>' + won(r.base) + '</b><small>과세가액 − 공제</small>', 'accent');
+      if (r.belowMin) kv += kvRow('부과 제외', '과세표준 50만원 미만<small>제55조 제2항 — 증여세 미부과</small>', 'gold');
+      if (r.rateRec) kv += kvRow('적용 세율', r.rateRec.label + '<small>누진공제 ' + (r.rateRec.ded > 0 ? won(r.rateRec.ded) : '없음') + '</small>');
+      kv += kvRow('산출세액', won(r.calcTax));
+      if (r.genskipChecked && r.surcharge > 0) {
+        kv += kvRow('세대생략 할증 (' + Math.round(r.genskipRate * 100) + '%)', '+' + won(r.surcharge) + '<small>증여자의 자녀가 아닌 직계비속 — 제57조</small>', 'gold');
+      }
+      if (r.paidCredit > 0) kv += kvRow('납부세액공제 (종전 증여)', '−' + won(r.paidCredit) + '<small>종전 산출세액 ' + won(r.priorCalcTax) + ' · 한도 ' + won(r.paidCreditCap) + '</small>');
+      kv += kvRow('신고세액공제 (3%)', '−' + won(r.filingCredit) + '<small>기한 내 신고 · 제69조 제2항</small>');
+      kv += kvRow('납부할 증여세', '<b>' + won(r.payable) + '</b>', 'accent');
+      kv += kvRow('지방소득세', '0원<small>증여세는 국세 — 지방세법 제86조</small>');
+      kv += kvRow('총 납부세액', '<b>' + won(r.total) + '</b>', 'accent');
+      kv += kvRow('실효세율', pct3(r.effRate) + '%<small>총 납부세액 ÷ 증여재산가액</small>');
+      if (r.marriage.selected) {
+        kv += kvRow('혼인·출산 공제 판정', r.marriage.eligible
+          ? ('<span class="neg">적용</span><small>' + r.marriage.reason + '</small>')
+          : ('<span class="warn">미적용</span><small>' + r.marriage.reason + '</small>'));
+      } else if (r.rel === 'childAdult' || r.rel === 'childMinor') {
+        kv += kvRow('혼인·출산 공제', '선택 안 함<small>직계존속 · 혼인신고일 전후 2년 또는 출생·입양일부터 2년 이내이면 1억원 추가</small>');
+      }
+      if (r.deadline != null) kv += kvRow('신고·납부기한', r.deadlineIso + '<small>' + korDate(r.deadline) + ' · 증여일 속한 달 말일부터 3개월</small>');
+      if (r.installmentMax > 0) kv += kvRow('분납 (1천만원 초과)', '최대 ' + won(r.installmentMax) + '<small>납부기한까지 신청 · 납부기한 후 2개월 이내</small>');
+      if (r.annuityAvailable) kv += kvRow('연부연납 검토', '가능<small>납부할 세액 2천만원 초과 · 담보 제공·허가 · 5년</small>');
+    }
+    $('kv-main').innerHTML = kv;
+
+    $('mini-base').textContent = r.hasInput ? won(r.base) : '—';
+    $('mini-tax').textContent = r.hasInput ? won(r.taxWithSurcharge) : '—';
+    $('mini-tax-d').textContent = r.hasInput
+      ? ('산출 ' + won(r.calcTax) + (r.surcharge > 0 ? ' + 할증 ' + won(r.surcharge) : ''))
+      : '세율 적용 · 할증 포함';
+    $('mini-eff').textContent = r.hasInput ? (pct3(r.effRate) + '%') : '—';
+
+    renderCalc(r);
+    renderCompare(inp, r);
+    renderRelation(r);
+    renderRate(r);
+    renderChecklist(inp, r);
+    renderPreview(inp, r);
+  }
+
+  /* ---------- 프리셋 ---------- */
+  var PRESETS = {
+    'p-spouse': { amount: 600000000, rel: 'spouse', prior: '', genskip: false, marry: 'none', mdate: '', mused: '' },
+    'p-adult': { amount: 110000000, rel: 'childAdult', prior: '', genskip: false, marry: 'none', mdate: '', mused: '' },
+    'p-minor': { amount: 50000000, rel: 'childMinor', prior: '', genskip: false, marry: 'none', mdate: '', mused: '' },
+    'p-marriage': { amount: 200000000, rel: 'childAdult', prior: '', genskip: false, marry: 'marriage', mdate: '2026-06-15', mused: '' }
+  };
+  function applyPreset(key) {
+    var c = PRESETS[key];
+    if (!c) return;
+    $('c-amount').value = comma(c.amount);
+    $('c-rel').value = c.rel;
+    $('c-date').value = '2026-12-18';
+    $('c-prior').value = c.prior ? comma(Number(c.prior)) : '';
+    $('c-genskip').checked = !!c.genskip;
+    $('c-marry').value = c.marry;
+    $('c-mdate').value = c.mdate;
+    $('c-mused').value = c.mused ? comma(Number(c.mused)) : '';
+    syncRel();
+    syncMarry();
+    render();
+  }
+  function resetAll() {
+    $('c-amount').value = '';
+    $('c-rel').value = 'childAdult';
+    $('c-date').value = '2026-12-18';
+    $('c-prior').value = '';
+    $('c-genskip').checked = false;
+    $('c-marry').value = 'none';
+    $('c-mdate').value = '';
+    $('c-mused').value = '';
+    syncRel();
+    syncMarry();
+    render();
+  }
+
+  /* ---------- 이벤트 ---------- */
+  ['c-amount', 'c-prior', 'c-mused'].forEach(function (id) {
+    $(id).addEventListener('input', function () { formatMoney(this); render(); });
+  });
+  ['c-rel', 'c-genskip', 'c-marry'].forEach(function (id) {
+    $(id).addEventListener('change', function () { syncRel(); syncMarry(); render(); });
+  });
+  ['c-date', 'c-mdate'].forEach(function (id) {
+    $(id).addEventListener('input', function () { render(); });
+    $(id).addEventListener('change', function () { render(); });
+  });
+  document.querySelectorAll('.chip[data-preset]').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var key = chip.getAttribute('data-preset');
+      document.querySelectorAll('.chip[data-preset]').forEach(function (c) { c.classList.remove('active'); });
+      if (key === 'reset') resetAll();
+      else { chip.classList.add('active'); applyPreset(key); }
+    });
+  });
+
+  /* ---------- 복사·인쇄 ---------- */
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove('show'); }, 2000);
+  }
+  function selectPreview(box) {
+    var range = document.createRange();
+    range.selectNodeContents(box);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    toast('요약이 선택되었습니다. 길게 눌러 복사하세요');
+  }
+  function copyFromBox(boxId) {
+    var box = $(boxId);
+    var text = box.getAttribute('data-summary') || box.textContent;
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (ok) {
+      toast('결과 요약을 복사했습니다');
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast('결과 요약을 복사했습니다');
+      }).catch(function () { selectPreview(box); });
+    } else {
+      selectPreview(box);
+    }
+  }
+  $('copy-btn').addEventListener('click', function () { copyFromBox('preview-main'); });
+  $('print-btn').addEventListener('click', function () { window.print(); });
+
+  /* ---------- 초기화 ---------- */
+  render();
+
+  /* 테스트·검증용 훅 */
+  if (typeof window !== 'undefined') {
+    window.__gtx = {
+      computeGiftTax: computeGiftTax,
+      checkMarriage: checkMarriage,
+      taxOfBase: taxOfBase,
+      bracketOf: bracketOf,
+      filingDeadline: filingDeadline,
+      parseDate: parseDate,
+      isoDate: isoDate,
+      korDate: korDate,
+      RELS: RELS,
+      RATES: RATES,
+      readInputs: readInputs,
+      render: render,
+      applyPreset: applyPreset,
+      resetAll: resetAll,
+      get last() { return last; }
+    };
+  }
+})();
+</script>
+
+</body>
+</html>
