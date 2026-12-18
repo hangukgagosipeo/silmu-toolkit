@@ -1931,8 +1931,8 @@
     else if (r.verdict === 'border') addChk(ck, 'bad', '!', '한도 90% 이상 사용 — 경계 (자격은 유지)', r.borderItems.join(' / ') + '. 소득·재산이 조금만 늘어도 탈락할 수 있습니다.');
     else addChk(ck, 'bad', '✕', '탈락 — 지역가입자 전환', '사유: ' + r.reasons.join(' / '));
 
-    if (r.incomeBaseOk) addChk(ck, 'ok', '✓', '연 소득 합계 ' + shortWon(r.incomeTotal) + ' ≤ 기준 ' + shortWon(r.appliedIncomeLimit), '한도까지 ' + shortWon(Math.max(0, r.appliedIncomeLimit - r.incomeTotal)) + ' 여유. 피부양자 판정에서는 근로소득·공적연금을 100% 반영합니다(지역가입자 보험료의 50%와 다름 — 법제처 법령해석 19-0263).');
-    else addChk(ck, 'bad', '✕', '연 소득 합계 ' + shortWon(r.incomeTotal) + ' — 기준 ' + shortWon(r.appliedIncomeLimit) + ' 초과', '소득 합계에서 ' + shortWon(r.incomeTotal - r.appliedIncomeLimit) + '을 줄여야 합니다. 공적연금은 전액 반영되므로 연금액·개시 시점, 근로·사업소득을 조절하세요.');
+    if (r.incomeTotal <= r.appliedIncomeLimit) addChk(ck, 'ok', '✓', '연 소득 합계 ' + shortWon(r.incomeTotal) + ' ≤ 기준 ' + shortWon(r.appliedIncomeLimit), '한도까지 ' + shortWon(Math.max(0, r.appliedIncomeLimit - r.incomeTotal)) + ' 여유. 피부양자 판정에서는 근로소득·공적연금을 100% 반영합니다(지역가입자 보험료의 50%와 다름 — 법제처 법령해석 19-0263).');
+    else addChk(ck, 'bad', '✕', '연 소득 합계 ' + shortWon(r.incomeTotal) + ' — 기준 ' + shortWon(r.appliedIncomeLimit) + ' 초과', '소득 합계에서 ' + shortWon(r.incomeTotal - r.appliedIncomeLimit) + '을 줄여야 합니다' + (r.propGate.band === 'high' ? ' (재산 과표 5.4억원 초과 구간이라 소득 기준이 1,000만원으로 내려갔습니다)' : '') + '. 공적연금은 전액 반영되므로 연금액·개시 시점, 근로·사업소득을 조절하세요.');
 
     if (r.fin > 0) {
       if (r.finIncluded) addChk(ck, 'bad', '!', '이자·배당 ' + shortWon(r.fin) + ' — 1,000만원 초과로 전액 합산', '합계가 1,000만원을 1원이라도 넘으면 전액이 소득 합계에 들어갑니다(시행규칙 제44조 제1항 단서). 비과세 종합저축·ISA 등 비과세·과세이연 상품 활용은 세무 전문가에게 확인하세요.');
@@ -1947,7 +1947,9 @@
     else addChk(ck, 'ok', '✓', '사업소득 요건 충족', r.bizCheck.reason + '. 사업자등록이 있으면 사업소득이 1원이라도 있으면 안 됩니다.');
 
     if (r.propGate.ok) addChk(ck, 'ok', '✓', '재산세 과표 ' + shortWon(r.prop) + ' ≤ 기준 ' + shortWon(r.propLimit), r.propBandLabel + '. 재산이 기준을 넘으면 소득 기준이 1,000만원으로 내려가거나(5.4억 초과 구간) 탈락(9억 초과)합니다. 재산 관리는 증여·양도 시점으로 조절하되 증여세·취득세가 별도로 붙으니 세무 전문가와 상의하세요.');
-    else addChk(ck, 'bad', '✕', '재산세 과표 ' + shortWon(r.prop) + ' — 기준 ' + shortWon(r.propLimit) + ' 초과', r.propBandLabel + '. 재산을 줄이거나(증여·양도 — 증여세·취득세 별도) 소득을 기준 이내로 낮춰야 합니다.');
+    else if (r.propGate.band === 'high') addChk(ck, 'bad', '✕', '재산세 과표 ' + shortWon(r.prop) + ' — 5.4억원 초과 구간은 소득 1,000만원 이하여야 함', '재산세 과표가 5억 4,000만원을 넘어 소득 기준이 연 1,000만원으로 내려갔는데, 현재 연 소득 합계 ' + won(r.incomeTotal) + '으로 ' + shortWon(r.incomeTotal - FB_INCOME_LIMIT_HIGH) + ' 초과했습니다. 재산 과표를 5.4억원 이하로 줄이거나(증여·양도 — 증여세·취득세 별도) 소득을 1,000만원 이하로 낮춰야 합니다.');
+    else if (r.propGate.band === 'over') addChk(ck, 'bad', '✕', '재산세 과표 ' + shortWon(r.prop) + ' — 9억원 초과로 재산요건 미충족', '재산세 과표가 9억원을 넘으면 소득과 관계없이 피부양자가 될 수 없습니다(별표 1의2 제2호 가목 1)).');
+    else addChk(ck, 'bad', '✕', '재산세 과표 ' + shortWon(r.prop) + ' — 형제자매 기준 1억 8,000만원 초과', '형제자매는 재산세 과표 1억 8,000만원 이하여야 합니다(별표 1의2 제2호 나목).');
 
     if (r.married) {
       if (r.spouse.ok) addChk(ck, 'ok', '✓', '기혼자 — 배우자 소득요건 충족', r.spouse.detail + '. 기혼자는 부부 모두 소득요건을 충족해야 합니다(별표 1의2 제1호 라목).');
@@ -1967,7 +1969,7 @@
     var lines = [];
     lines.push('【2026 피부양자 자격 판정 — 2026 현행 국민건강보험법 기준】');
     lines.push('• 관계·부양요건: ' + r.support.name + ' — ' + (r.support.ok ? '충족' : '미충족') + ' (' + r.support.detail + ')');
-    lines.push('• 연 소득 합계 ' + won(r.incomeTotal) + ' (기준 ' + won(r.appliedIncomeLimit) + ' 이하)' + (r.finIncluded ? ' — 이자·배당 ' + won(r.fin) + ' 전액 포함' : ''));
+    lines.push('• 연 소득 합계 ' + won(r.incomeTotal) + ' (기준 ' + won(r.appliedIncomeLimit) + ' 이하' + (r.incomeTotal > r.appliedIncomeLimit ? ' — 초과' : '') + ')' + (r.finIncluded ? ' — 이자·배당 ' + won(r.fin) + ' 전액 포함' : ''));
     lines.push('• 사업소득 요건: ' + (r.bizCheck.ok ? '충족' : '미충족') + ' — ' + r.bizCheck.reason);
     lines.push('• 재산세 과세표준 ' + won(r.prop) + ' — ' + r.propBandLabel);
     if (r.married) lines.push('• 기혼자 배우자 소득요건: ' + (r.spouse.ok ? '충족' : '미충족') + ' — ' + r.spouse.detail);
