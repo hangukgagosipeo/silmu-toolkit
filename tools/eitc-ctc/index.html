@@ -1819,13 +1819,13 @@
     srow('④ 재산 50% 감액',
       r.assetBand === 'cut' ? '재산 ' + won(r.assets) + ' → 1억 7천만원 이상 2억 4천만원 미만 · 산정액 × 50%'
         : (r.assetBand === 'over' ? '재산 ' + won(r.assets) + ' → 2억 4천만원 이상 · 지급 제외' : '재산 ' + won(r.assets) + ' → 1억 7천만원 미만 · 감액 없음'),
-      '근로 −' + won(cutE) + '<br>자녀 −' + won(cutC));
+      '근로 ' + (cutE > 0 ? '−' + won(cutE) : '0원') + '<br>자녀 ' + (cutC > 0 ? '−' + won(cutC) : '0원'));
 
     var lateE = r.eitcAfterAsset - r.eitcAfterLate;
     var lateC = r.ctcAfterAsset - r.ctcAfterLate;
     srow('⑤ 기한 후 신청 감액 (5%)',
       r.late ? '기한 후 신청(2027.6.1~11.30) → 산정액 × 95%' : (r.apply === 'normal' ? '정기신청(2027.5.1~5.31) → 감액 없음' : '반기 신청 → 기한 후 감액 없음'),
-      '근로 −' + won(lateE) + '<br>자녀 −' + won(lateC));
+      '근로 ' + (lateE > 0 ? '−' + won(lateE) : '0원') + '<br>자녀 ' + (lateC > 0 ? '−' + won(lateC) : '0원'));
 
     var minText = '보정 없음';
     if (r.eitcMin === 'min100') minText = '점증구간 10만원 미만 → 10만원 보정';
