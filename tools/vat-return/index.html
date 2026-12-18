@@ -1560,7 +1560,7 @@
     return s + '%';
   };
   var rate2 = function (v) {
-    var s = (Math.round(v * 10000) / 100).toFixed(2);
+    var s = (Math.round(v * 100) / 100).toFixed(2);
     s = s.replace(/\.?0+$/, '');
     return s === '' || s === '-' ? '0' : s;
   };
