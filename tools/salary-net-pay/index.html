@@ -1458,7 +1458,7 @@
         '<td class="num">' + pct1(res.rate) + '</td></tr>';
     });
     $('cmp-body').innerHTML = html;
-    $('cmp-sub').textContent = '현재 부양가족 ' + s.family + '명 · 자녀 ' + s.children + '명 · 비과세 월 ' + won(s.nonTaxable) + ' 조건(퇴직금 별도)으로 계산한 연봉별 실수령액입니다.';
+    $('cmp-sub').textContent = '현재 부양가족 ' + s.family + '명 · 자녀 ' + s.children + '명 · 비과세 월 ' + won(s.nonTaxable) + ' 조건으로 계산한 연봉별 실수령액입니다.' + (s.includeSeverance ? ' ◀ 현재 줄은 퇴직금 포함 급여(월급 기준 환산), 나머지 줄은 퇴직금 별도 연봉 기준입니다.' : ' (퇴직금 별도 기준)');
 
     /* 복사용 요약 */
     var lines = [];
