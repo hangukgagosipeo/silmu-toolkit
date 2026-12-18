@@ -1645,7 +1645,7 @@
       if (r.resYears >= 2) addChk(ck, 'ok', '✓', '취득 당시 조정대상지역 → 거주 ' + r.resYears + '년 — 2년 이상 충족', '2017.8.3 이후 취득한 조정대상지역 주택은 보유기간 중 2년 이상 거주해야 비과세됩니다.');
       else addChk(ck, 'bad', '!', '취득 당시 조정대상지역 → 거주 ' + r.resYears + '년 — 2년 미만', '거주 2년을 채우지 못하면 비과세 요건 미충족으로 양도차익 전액이 과세되고, 장기보유특별공제도 표1(최대 30%)만 적용됩니다.');
     } else {
-      addChk(ck, 'ok', '✓', '취득 당시 비조정대상지역 — 거주요건 없음', '보유 2년만 채우면 비과세입니다. 다만 표2 장기보유특별공제(최대 80%)는 거주 2년 이상이어야 합니다' + (r.resYears < 2 ? ' — 현재 거주 ' + r.resYears + '년으로 표2 미적용.' : ' — 현재 거주 ' + r.resYears + '년으로 충족.') + '.');
+      addChk(ck, 'ok', '✓', '취득 당시 비조정대상지역 — 거주요건 없음', '보유 2년만 채우면 비과세입니다. 다만 표2 장기보유특별공제(최대 80%)는 거주 2년 이상이어야 합니다' + (r.resYears < 2 ? ' — 현재 거주 ' + r.resYears + '년으로 표2 미적용' : ' — 현재 거주 ' + r.resYears + '년으로 충족') + '.');
     }
     if (r.exemptEligible) {
       if (r.fullyExempt) addChk(ck, 'ok', '✓', '양도가액 ' + won(r.sale) + ' — 12억원 이하 전액 비과세', '양도차익 ' + won(r.gain) + ' 전액 비과세, 양도소득세·지방소득세 0원.');
@@ -1665,7 +1665,11 @@
       addChk(ck, '', '·', '1세대 1주택 — 다주택 중과 미적용', '중과는 1세대 2주택 이상이 조정대상지역 주택을 양도할 때 적용됩니다.');
     }
     if (!r.surchargeApplies && r.hasGain) {
-      if (r.lthdAmt > 0) addChk(ck, 'ok', '✓', '장기보유특별공제 ' + (r.lthdTable === 't2' ? '표2' : '표1') + ' — ' + r.lthdPct + '% · ' + won(r.lthdAmt), r.lthdTable === 't2' ? ('보유 ' + r.years + '년 → ' + r.holdRate + '% + 거주 ' + r.resYears + '년 → ' + r.resRate + '% = ' + r.lthdPct + '%' + (r.highPrice ? ' (12억 초과분 비율 ' + pct(r.ratio * 100) + '%도 곱함)' : '') + '.') : ('표1 보유 ' + r.years + '년 → ' + r.holdRate + '% (최대 30%). 거주 2년 이상 1세대 1주택이면 표2로 최대 80%까지 가능합니다.'));
+      if (r.fullyExempt) {
+        var exHold = r.years >= 3 ? Math.min(40, 4 * Math.min(r.years, 10)) : 0;
+        var exRes = r.resYears >= 2 ? Math.min(40, 4 * Math.min(r.resYears, 10)) : 0;
+        addChk(ck, '', '·', '장기보유특별공제 — 12억원 이하 비과세로 세액 계산 불필요', '참고: 현재 보유 ' + r.years + '년·거주 ' + r.resYears + '년이면 표2 기준 보유 ' + exHold + '% + 거주 ' + exRes + '% = ' + Math.min(80, exHold + exRes) + '%. 양도가액이 12억원을 넘으면 초과분 비율만큼 이 공제가 적용됩니다.');
+      } else if (r.lthdAmt > 0) addChk(ck, 'ok', '✓', '장기보유특별공제 ' + (r.lthdTable === 't2' ? '표2' : '표1') + ' — ' + r.lthdPct + '% · ' + won(r.lthdAmt), r.lthdTable === 't2' ? ('보유 ' + r.years + '년 → ' + r.holdRate + '% + 거주 ' + r.resYears + '년 → ' + r.resRate + '% = ' + r.lthdPct + '%' + (r.highPrice ? ' (12억 초과분 비율 ' + pct(r.ratio * 100) + '%도 곱함)' : '') + '.') : ('표1 보유 ' + r.years + '년 → ' + r.holdRate + '% (최대 30%). 거주 2년 이상 1세대 1주택이면 표2로 최대 80%까지 가능합니다.'));
       else addChk(ck, '', '·', '장기보유특별공제 없음', r.years < 3 ? '보유 3년 이상부터 적용됩니다.' : '적용 가능한 공제율이 없습니다.');
     }
     if (r.lthdForcedBad) addChk(ck, 'bad', '!', '장기보유특별공제 방식을 강제로 선택했지만 요건 미충족', '표2는 1세대 1주택·보유 3년 이상·거주 2년 이상, 표1은 보유 3년 이상이어야 하며 중과 대상은 배제됩니다. 요건을 충족하지 않아 공제액이 0원으로 계산될 수 있습니다.');
