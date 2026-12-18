@@ -1,0 +1,2128 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>전월세 전환율·중개보수 계산기 | 2026 법정 전환율 5.25% · 복비 상한 자동 계산</title>
+<meta name="description" content="전세 보증금을 월세로 바꿀 때 적용되는 2026년 법정 전월세전환율(기준금리 3.25% + 2% = 연 5.25%, 상가 연 12%)로 월세 상한을 계산하고 월세→전세 환산·실효 전환율 역산까지 확인합니다. 매매·전세·월세 부동산 중개보수(복비)는 주택 상한요율표·한도액·월세 환산보증금(×100/×70)·부가세·공동중개까지 자동 계산합니다. 입력값은 서버로 전송되지 않습니다.">
+<meta name="keywords" content="전월세 전환율, 전월세 전환율 계산기, 전세 월세 전환, 보증금 월세 전환, 반전세 계산기, 전월세전환율 5.25, 기준금리 3.25, 상가 전월세 전환율, 월세 전세 환산, 중개보수 계산기, 복비 계산기, 부동산 중개수수료 계산기, 중개보수 요율표, 주택 중개보수 상한, 월세 환산보증금, 중개보수 부가세, 공동중개, 상가 중개보수 0.9%, 오피스텔 중개보수, 아파트 9억 복비, 5% 상한제, 갱신요구권">
+<meta name="author" content="hangukgagosipeo">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://silmu-toolkit.netlify.app/tools/rent-and-brokerage/">
+<meta property="og:title" content="전월세 전환율·부동산 중개보수 계산기">
+<meta property="og:description" content="2026년 법정 전월세전환율 5.25%(기준금리 3.25% + 2%)·상가 12%로 월세 상한 계산, 월세→전세 환산, 실효 전환율 역산, 주택 중개보수 상한요율·한도액·부가세·공동중개까지 한 화면에서.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://silmu-toolkit.netlify.app/tools/rent-and-brokerage/">
+<meta property="og:site_name" content="실무·생활 무료 툴킷">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="전월세 전환율·부동산 중개보수 계산기">
+<meta name="twitter:description" content="전세→월세 전환 월세 상한(법정 5.25%·상가 12%), 월세→전세 환산, 실효 전환율 역산과 매매·전세·월세 중개보수(복비) 상한 계산. 입력값은 서버로 전송되지 않습니다.">
+<meta name="theme-color" content="#0E6B4E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "전월세 전환율·부동산 중개보수 계산기",
+  "url": "https://silmu-toolkit.netlify.app/tools/rent-and-brokerage/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "2026년 현행 기준으로 전세 보증금을 월세로 바꿀 때 적용되는 법정 전월세전환율 상한(주택: 연 10%와 기준금리+2% 중 낮은 비율, 2026.11.26 기준금리 3.25% → 연 5.25% · 상가: 연 12%와 기준금리×4.5배 중 낮은 비율 → 연 12%)으로 월세 상한을 계산하고, 월세→전세 환산과 실효 전환율 역산, 갱신요구권 5% 상한을 함께 보여 줍니다. 매매·교환·전세·월세 거래의 주택·주거용 오피스텔·상가 중개보수를 공인중개사법 시행규칙 상한요율표와 한도액으로 계산하며, 월세 거래금액(보증금 + 월세×100, 5천만원 미만이면 ×70), 부가세(일반과세자 10%, 간이과세자 약 4%, 납부면제 0%), 1인당·공동중개 부담을 요약합니다. 입력값은 서버로 전송되지 않습니다."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2026년 법정 전월세전환율 상한은 몇 %인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "주택은 「주택임대차보호법」 제7조의2와 같은 법 시행령 제9조에 따라 연 10%와 한국은행 기준금리 + 연 2% 중 낮은 비율이 상한입니다. 한국은행이 2026년 11월 26일 기준금리를 연 3.00%에서 3.25%로 인상하면서 2026년 12월 현재 법정 전환율 상한은 연 5.25%(3.25% + 2%)입니다. 예를 들어 전세 보증금 3억원 중 2억원을 월세로 전환하면 월세 상한은 2억원 × 5.25% ÷ 12 = 875,000원입니다. 상가는 「상가건물 임대차보호법」 제12조에 따라 연 12%와 기준금리 × 4.5배 중 낮은 비율이 상한이며, 현재는 연 12%(기준금리 × 4.5배 = 14.625%)입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "월세를 전세로 바꿀 때도 법정 전환율이 적용되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 법정 전환율은 존속 중인 임대차에서 보증금의 전부 또는 일부를 월세로 전환할 때 적용되는 상한입니다. 반대로 월세를 전세로 환산하거나(보증금 + 월세 × 12 ÷ 전환율) 이미 정해진 계약의 실효 전환율을 역산하는 것은 참고용 계산이며 법정 상한이 강제되지 않습니다. 또한 신규 계약의 보증금·월세 수준 자체를 규제하는 조항도 아니므로 신규 계약에서는 주변 시세와 전세대출 금리 등을 함께 비교해야 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "중개보수(복비) 요율표는 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "주택은 「공인중개사법 시행규칙」 별표 1(2021.10.19 시행)에 따라 매매·교환은 5천만원 미만 0.6%(한도 25만원), 5천만~2억원 미만 0.5%(한도 80만원), 2억~9억원 미만 0.4%, 9억~12억원 미만 0.5%, 12억~15억원 미만 0.6%, 15억원 이상 0.7%이고, 전세·월세 등 임대차는 5천만원 미만 0.5%(한도 20만원), 5천만~1억원 미만 0.4%(한도 30만원), 1억~6억원 미만 0.3%, 6억~12억원 미만 0.4%, 12억~15억원 미만 0.5%, 15억원 이상 0.6%입니다. 중개보수는 매도인·매수인(임대인·임차인) 쌍방으로부터 각각 받으며, 표의 요율은 정액이 아니라 상한으로 그 안에서 협의해 정합니다. 상가·토지·기타는 0.9% 이내 협의이고, 전용면적 85㎡ 이하 등 요건을 갖춘 주거용 오피스텔은 매매 0.5%·임대차 0.4% 이내 협의입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "월세 계약의 중개보수에서 '월세 × 70'과 '월세 × 100'은 어떻게 갈리나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "월세가 있는 임대차의 거래금액은 원칙적으로 보증금 + (월세 × 100)입니다. 다만 이렇게 계산한 금액이 5천만원 미만이면 보증금 + (월세 × 70)으로 다시 계산합니다(공인중개사법 시행규칙 제20조 제5항). 먼저 ×100으로 계산한 뒤 5천만원 미만일 때만 ×70을 적용하며, ×70 결과가 다시 5천만원 미만인지는 따지지 않습니다. 예를 들어 보증금 0원·월세 49만원이면 ×100 = 4,900만원으로 5천만원 미만이므로 ×70 = 3,430만원이 거래금액이 됩니다. 보증금 1,000만원·월세 65만원이면 1,000만 + 6,500만 = 7,500만원으로 5천만원 이상이어서 주택 임대차 0.4% 구간(한도 30만원)이 적용되어 300,000원입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "중개보수에 부가세는 얼마나 붙나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "요율표의 상한은 부가세를 뺀 금액입니다. 일반과세자 사무소는 중개보수에 부가세 10%를 별도로 청구하고 세금계산서를 발급합니다. 간이과세자는 부동산 관련 서비스업 부가가치율 40%와 세율 10%를 곱한 약 4%가 실제 부담이며, 직전 연도 공급대가가 4,800만원 미만이면 부가세 납부 의무가 면제됩니다. 국토교통부는 2026년 4월 유권해석에서 간이과세 중개사가 일반과세율인 10%를 징수하면 초과보수 금지 위반이라고 밝혔습니다. 부가세를 뺀 중개보수가 법정 한도 이내라면 부가세 상당액을 별도로 받는 것은 허용됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "갱신요구권 5% 상한은 전월세 전환과 어떻게 함께 적용되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "임차인이 계약갱신을 요구하면 갱신 계약의 차임·보증금 증액은 5% 이내로 제한됩니다(주택임대차보호법 제7조, 상가건물 임대차보호법 제11조·시행령 제4조). 전세를 월세로 바꿀 때는 보증금과 월세를 합친 환산보증금(보증금 + 월세 × 12 ÷ 전환율)의 증가율로 5% 한도를 판단합니다. 법정 전환율(주택 5.25%) 그대로 전환하면 환산보증금이 그대로라 증액은 0%이고, 임대인이 더 높은 시장 전환율을 적용해 월세를 요구하면 5% 상한을 넘을 수 있습니다. 이 계산기는 5% 상한 적용 시 최대 월세와 제안 월세의 증액률을 함께 보여 줍니다." }
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --bg: #F6F4EF;
+    --surface: #FFFFFF;
+    --surface-2: #EFECE4;
+    --ink: #17191C;
+    --muted: #646870;
+    --line: #E2DED4;
+    --accent: #0E6B4E;
+    --accent-soft: #E5F3EE;
+    --accent-ink: #FFFFFF;
+    --gold: #9A7B33;
+    --gold-soft: #F7EFDC;
+    --warn: #B85D19;
+    --warn-soft: #FDF1E6;
+    --shadow: 0 1px 3px rgba(20, 24, 28, 0.06);
+    --shadow-lg: 0 12px 32px -18px rgba(20, 46, 38, 0.55);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121417;
+      --surface: #1B1E23;
+      --surface-2: #242830;
+      --ink: #F2F4F7;
+      --muted: #9BA1AB;
+      --line: #2C313A;
+      --accent: #2CC896;
+      --accent-soft: #132F26;
+      --accent-ink: #0B1914;
+      --gold: #D6B36A;
+      --gold-soft: #2B2417;
+      --warn: #F29D52;
+      --warn-soft: #2E2115;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 12px 32px -18px rgba(0, 0, 0, 0.8);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+  }
+  body { padding: 14px 14px calc(34px + env(safe-area-inset-bottom)); }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  [hidden] { display: none !important; }
+
+  .topnav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 7px 12px;
+    border-radius: 999px;
+  }
+  .back:hover { color: var(--accent); border-color: var(--accent); }
+  .topnav .site {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  header.hero-head {
+    padding: 2px 2px 18px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+  .kicker {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  h1 {
+    margin: 6px 0 8px;
+    font-size: clamp(21px, 5.4vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+  .lede {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    max-width: 68ch;
+  }
+  .head-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+  .tag.gold { color: var(--gold); background: var(--gold-soft); }
+
+  .modetabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .modetab {
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 10px 8px;
+    border-radius: 13px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    transition: all .15s ease;
+  }
+  .modetab .mt-s { font-size: 10.5px; font-weight: 700; opacity: .85; }
+  .modetab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: var(--shadow);
+  }
+  .modetab:hover:not(.active) { border-color: var(--accent); color: var(--accent); }
+
+  .presets {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 0 4px;
+    margin-bottom: 16px;
+  }
+  .presets::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .15s ease;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 900px) {
+    .grid.two { grid-template-columns: 0.94fr 1.06fr; align-items: start; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .card + .card { margin-top: 14px; }
+  .grid.two > .col > .card + .card { margin-top: 14px; }
+  .card h2 {
+    margin: 0 0 3px;
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .card .sub { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); }
+  .sect-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 18px 0 8px;
+  }
+  .sect-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  .field { margin-bottom: 12px; }
+  .field:last-child { margin-bottom: 0; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .hint {
+    display: block;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.45;
+    font-weight: 400;
+  }
+  .hint b { color: var(--ink); }
+  input[type="text"], input[type="date"], select {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 12px;
+    border-radius: 11px;
+    outline: none;
+    font-variant-numeric: tabular-nums;
+    -moz-appearance: textfield;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  select { font-size: 13.5px; }
+  input[type="text"] { text-align: right; }
+  input:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .money { position: relative; }
+  .money .unit {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .money input { padding-right: 32px; }
+  .money.big input { font-size: 18px; font-weight: 800; }
+
+  .limit-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 14px;
+  }
+  .limit-inline:last-child { margin-bottom: 0; }
+  .limit-inline span {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 8px;
+  }
+  .limit-inline b { color: var(--accent); }
+  .limit-inline .gold b { color: var(--gold); }
+
+  .result { box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--accent) 22%, var(--line)); }
+  .res-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .stamp {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    border-radius: 999px;
+    padding: 3px 9px;
+    white-space: nowrap;
+  }
+  .hero {
+    background: linear-gradient(155deg, var(--accent-soft) 0%, var(--surface) 78%);
+    border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--line));
+    border-radius: 15px;
+    padding: 16px;
+  }
+  .hero .k {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+  }
+  .hero .v {
+    font-size: clamp(28px, 8vw, 38px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .hero .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .verdict {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 9px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    border-radius: 999px;
+    padding: 5px 11px;
+  }
+  .verdict.warn { color: var(--warn); background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 25%, transparent); }
+
+  .kv {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 13.5px;
+  }
+  .kv:last-child { border-bottom: 0; }
+  .kv .k { color: var(--muted); }
+  .kv .v { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+  .kv .v.accent { color: var(--accent); }
+  .kv .v.gold { color: var(--gold); }
+  .kv .v.warn { color: var(--warn); }
+
+  .checklist { display: grid; gap: 7px; }
+  .chk {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .chk .m {
+    flex: 0 0 18px;
+    height: 18px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+  .chk.ok .m { background: var(--accent-soft); color: var(--accent); }
+  .chk.bad .m { background: var(--warn-soft); color: var(--warn); }
+  .chk .t { font-weight: 700; }
+  .chk .d { display: block; font-size: 11px; font-weight: 400; color: var(--muted); margin-top: 1px; }
+
+  .table-scroll { overflow-x: auto; margin: 0 -2px; }
+  table.ledger {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    min-width: 420px;
+  }
+  table.ledger th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+    padding: 0 6px 7px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  table.ledger td {
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--line);
+    font-variant-numeric: tabular-nums;
+    vertical-align: middle;
+  }
+  table.ledger tr:last-child td { border-bottom: 0; }
+  table.ledger .num { text-align: right; white-space: nowrap; }
+  table.ledger .rate { text-align: center; color: var(--muted); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  table.ledger td.name { font-weight: 700; }
+  table.ledger td.name em {
+    display: block;
+    font-style: normal;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: normal;
+  }
+  table.ledger tr.muted td { color: var(--muted); }
+  table.ledger tr.sub td { font-weight: 700; background: var(--surface-2); }
+  table.ledger tr.sub td.name { padding-left: 10px; }
+  table.ledger tr.cur td { background: var(--accent-soft); font-weight: 800; color: var(--accent); }
+  table.ledger tr.cur td.name em { color: var(--accent); }
+  .ledger-foot { margin-top: 12px; border-top: 2px solid var(--ink); padding-top: 2px; }
+  .ledger-foot .ln {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 0;
+    font-size: 13px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .ledger-foot .ln span { color: var(--muted); }
+  .ledger-foot .ln b { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .ledger-foot .ln.total { border-bottom: 0; padding-top: 9px; font-size: 15px; }
+  .ledger-foot .ln.total span { color: var(--ink); font-weight: 800; }
+  .ledger-foot .ln.total b { font-weight: 800; color: var(--accent); }
+
+  .bar {
+    display: flex;
+    height: 16px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--surface-2);
+    margin: 4px 0 10px;
+  }
+  .bar .s { height: 100%; transition: width .2s ease; }
+  .bar .net { background: var(--accent); }
+  .bar .ins { background: var(--gold); }
+  .bar .tax { background: var(--warn); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; }
+  .legend i.net { background: var(--accent); }
+  .legend i.ins { background: var(--gold); }
+  .legend i.tax { background: var(--warn); }
+  .legend b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .act {
+    display: flex;
+    gap: 11px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--bg);
+  }
+  .act + .act { margin-top: 9px; }
+  .act .ico {
+    flex: 0 0 26px;
+    height: 26px;
+    border-radius: 9px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .act.gold .ico { background: var(--gold-soft); color: var(--gold); }
+  .act.warn .ico { background: var(--warn-soft); color: var(--warn); }
+  .act .body { min-width: 0; }
+  .act .t { font-size: 13px; font-weight: 800; margin: 0 0 2px; }
+  .act .d { font-size: 12.5px; color: var(--muted); margin: 0; }
+  .act .d b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .mini-grid.three { grid-template-columns: repeat(3, 1fr); }
+  .mini {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 11px 12px;
+  }
+  .mini .k { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .mini .v {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+    letter-spacing: -0.02em;
+  }
+  .mini .d { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+
+  .alert {
+    border: 1px solid color-mix(in srgb, var(--warn) 25%, transparent);
+    background: var(--warn-soft);
+    color: var(--warn);
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+  .alert b { color: inherit; font-variant-numeric: tabular-nums; }
+  .alert.ok {
+    border-color: color-mix(in srgb, var(--accent) 25%, transparent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .alert.neutral {
+    border-color: var(--line);
+    background: var(--bg);
+    color: var(--muted);
+  }
+
+  .btn {
+    width: 100%;
+    border: 0;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 12px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn.secondary {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn-row .btn { margin-top: 12px; }
+
+  .preview-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 13px;
+    white-space: pre-wrap;
+    line-height: 1.65;
+    user-select: text;
+    -webkit-user-select: text;
+    font-variant-numeric: tabular-nums;
+    margin-top: 12px;
+  }
+  .preview-box:empty { display: none; }
+
+  .notes { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+  .notes ol, .notes ul { margin: 6px 0 0; padding-left: 18px; }
+  .notes li { margin-bottom: 5px; }
+  .notes b { color: var(--ink); font-weight: 700; }
+  .src {
+    margin-top: 12px;
+    font-size: 11.5px;
+    color: var(--muted);
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+    line-height: 1.6;
+  }
+  .src a { color: var(--muted); }
+
+  details.adv {
+    margin-top: 14px;
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+  }
+  details.adv summary {
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  details.adv summary::-webkit-details-marker { display: none; }
+  details.adv summary::after { content: "＋"; color: var(--accent); font-weight: 800; }
+  details.adv[open] summary::after { content: "−"; }
+
+  details.faq { border-bottom: 1px solid var(--line); padding: 11px 0; }
+  details.faq:last-of-type { border-bottom: 0; }
+  details.faq summary {
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 700;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after {
+    content: "+";
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 16px;
+    line-height: 1;
+    flex: 0 0 auto;
+  }
+  details.faq[open] summary::after { content: "−"; }
+  details.faq p { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+  details.faq p b { color: var(--ink); }
+
+  footer.foot {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 11.5px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    justify-content: space-between;
+  }
+  footer.foot a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--line); }
+  footer.foot a:hover { color: var(--accent); }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: var(--surface);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all .2s ease;
+    z-index: 99;
+    max-width: 88vw;
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 560px) {
+    .mini-grid.three { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 420px) {
+    .card { padding: 15px; }
+    .row-2 { grid-template-columns: 1fr; }
+    .btn-row { grid-template-columns: 1fr; }
+    .btn-row .btn + .btn { margin-top: 0; }
+    .mini-grid { grid-template-columns: 1fr; }
+    .modetab { font-size: 12.5px; padding: 9px 6px; }
+    .modetab .mt-s { font-size: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .topnav, .presets, .modetabs, .no-print, .btn, footer.foot .print-hide { display: none !important; }
+    .card { box-shadow: none; border-color: #bbb; break-inside: avoid; }
+    .grid.two { grid-template-columns: 1fr; }
+    .hero { background: #f4f6f5; }
+  }
+  /* ===== 9호(대출 이자·중도상환수수료) 추가 ===== */
+  .lbl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+  .lbl-row label { margin-bottom: 0; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--bg); flex: 0 0 auto; }
+  .seg button { font-family: inherit; border: 0; background: transparent; color: var(--muted); font-size: 11px; font-weight: 800; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+  .seg button.active { background: var(--accent); color: var(--accent-ink); }
+  .seg.full { display: flex; width: 100%; border-radius: 11px; margin-bottom: 10px; }
+  .seg.full button { flex: 1; padding: 8px 6px; font-size: 12px; }
+  .qbtns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .qbtn { font-family: inherit; font-size: 11px; font-weight: 700; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; cursor: pointer; }
+  .qbtn:hover { border-color: var(--accent); color: var(--accent); }
+  .methods { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 760px) { .methods { grid-template-columns: repeat(3, 1fr); } }
+  .method { font-family: inherit; text-align: left; background: var(--bg); border: 1px solid var(--line); border-radius: 13px; padding: 12px; color: var(--ink); cursor: pointer; transition: all .15s ease; width: 100%; }
+  .method:hover { border-color: var(--accent); }
+  .method.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: var(--shadow); }
+  .method .m-name { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12.5px; font-weight: 800; }
+  .method .m-tag { font-size: 10px; font-weight: 800; color: var(--accent); white-space: nowrap; }
+  .method .m-big { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 7px; font-variant-numeric: tabular-nums; }
+  .method .m-big small { font-size: 10.5px; font-weight: 700; color: var(--muted); letter-spacing: 0; }
+  .method .m-line { display: flex; justify-content: space-between; gap: 6px; font-size: 11.5px; color: var(--muted); padding: 4px 0; border-bottom: 1px dashed var(--line); }
+  .method .m-line:last-child { border-bottom: 0; }
+  .method .m-line b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .method .m-line.wide { flex-direction: column; gap: 1px; }
+  .method .m-line.wide b { color: var(--accent); }
+  .sched-wrap { max-height: 430px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; margin-top: 10px; }
+  .sched-wrap table.ledger { min-width: 430px; }
+  .sched-wrap table.ledger th { position: sticky; top: 0; background: var(--surface); padding-top: 8px; z-index: 1; }
+  .sched-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
+  .sched-note { font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.55; }
+  @media print {
+    .sched-wrap { max-height: none; overflow: visible; }
+    .method { break-inside: avoid; }
+  }
+
+  /* ===== 10호(전월세 전환·중개보수) 추가 ===== */
+  .chkbox { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink); margin-top: 10px; cursor: pointer; line-height: 1.45; }
+  .chkbox input[type="checkbox"] { flex: 0 0 auto; width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--accent); }
+  .chkbox > span { font-weight: 700; }
+  .chkbox > span span { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .kv .v small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+  table.ledger th.center, table.ledger td.center { text-align: center; white-space: nowrap; }
+  table.ledger td.center { color: var(--accent); font-weight: 800; font-size: 11px; }
+  @media (max-width: 420px) {
+    .seg.full button { font-size: 11px; padding: 8px 3px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="topnav" aria-label="상위 메뉴">
+    <a class="back" href="../../">← 실무·생활 툴킷</a>
+    <span class="site">silmu-toolkit</span>
+  </nav>
+
+  <header class="hero-head">
+    <div class="kicker">2026 현행 기준 · 전월세·중개보수 필수</div>
+    <h1>전월세 전환율 · 부동산 중개보수<br>계산기</h1>
+    <p class="lede">전세 보증금을 월세로 바꿀 때 적용되는 2026년 법정 전월세전환율(기준금리 3.25% + 2% = 연 5.25%, 상가 연 12%)로 월세 상한을 계산하고, 월세→전세 환산과 실효 전환율 역산까지 한 화면에서 확인하세요. 매매·전세·월세 부동산 중개보수(복비)는 주택 상한요율표·한도액·월세 환산보증금(×100/×70)·부가세·공동중개까지 자동으로 계산합니다. 모든 계산은 브라우저 안에서만 처리됩니다.</p>
+    <div class="head-tags">
+      <span class="tag">법정 전환율 주택 5.25% · 상가 12%</span>
+      <span class="tag">전세↔월세 3가지 모드</span>
+      <span class="tag">중개보수 상한요율·한도액 자동</span>
+      <span class="tag gold">갱신 5% 상한 · 공동중개 비교</span>
+    </div>
+  </header>
+
+  <div class="presets" role="group" aria-label="상황별 예시 불러오기">
+    <button class="chip active" type="button" data-preset="jeonse">전세 3억→반전세 1억</button>
+    <button class="chip" type="button" data-preset="monthlyfee">월세 1,000·65 복비</button>
+    <button class="chip" type="button" data-preset="sale9">아파트 9억 매매 복비</button>
+    <button class="chip" type="button" data-preset="commercial">상가 5,000·월 250 복비</button>
+    <button class="chip" type="button" data-preset="reset">초기화</button>
+  </div>
+
+  <div class="modetabs" role="tablist" aria-label="계산 종류">
+    <button class="modetab active" type="button" role="tab" data-tab="convert" aria-selected="true">
+      <span>1. 전월세 전환율 계산</span>
+      <span class="mt-s">전세↔월세 3가지 모드 · 법정 상한</span>
+    </button>
+    <button class="modetab" type="button" role="tab" data-tab="fee" aria-selected="false">
+      <span>2. 중개보수(복비) 계산</span>
+      <span class="mt-s">매매·전세·월세 · 요율표·부가세</span>
+    </button>
+  </div>
+
+  <!-- ================= TAB 1 : 전월세 전환율 ================= -->
+  <div id="panel-convert">
+  <div class="grid two">
+
+    <div class="col">
+
+      <section class="card" aria-labelledby="conv-cond-title">
+        <h2 id="conv-cond-title">1. 임대차 유형 · 기준 전환율</h2>
+        <p class="sub">물건 유형과 기준금리를 확인하면 현행 법정 전환율 상한을 자동으로 계산합니다.</p>
+
+        <div class="field">
+          <label>물건 유형</label>
+          <div class="seg full" role="group" aria-label="물건 유형">
+            <button type="button" class="active" data-asset="house">주택 (주거용 오피스텔 포함)</button>
+            <button type="button" data-asset="commercial">상가·사업용 (업무용 오피스텔)</button>
+          </div>
+          <span class="hint">실제 주거용·전입신고한 오피스텔은 <b>주택</b>, 업무용 오피스텔은 <b>상가·사업용</b> 기준이 적용됩니다.</span>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="conv-base">한국은행 기준금리</label>
+            <div class="money">
+              <input id="conv-base" type="text" inputmode="decimal" value="3.25" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="conv-rate">적용 전환율</label>
+            <div class="money">
+              <input id="conv-rate" type="text" inputmode="decimal" value="5.25" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+          </div>
+        </div>
+        <span class="hint">기준금리는 <b>2026.11.26 금융통화위원회 3.25% 인상</b>(3.00% → 3.25%)을 반영했습니다. 적용 전환율은 직접 수정할 수 있으며, 법정 상한을 넘기면 경고합니다.</span>
+
+        <div class="limit-inline" aria-label="자동 계산된 전환율">
+          <span>법정 상한 <b id="conv-cap">5.25%</b></span>
+          <span>적용 전환율 <b id="conv-used">5.25%</b></span>
+          <span>상가 기준 <b>12% vs 기준금리×4.5</b></span>
+        </div>
+        <div class="qbtns">
+          <button class="qbtn" type="button" id="conv-cap-apply">법정 상한 값 적용</button>
+        </div>
+        <span class="hint" style="margin-top:8px;">주택은 「주택임대차보호법」 제7조의2에 따라 <b>연 10%</b>와 <b>기준금리 + 2%</b> 중 낮은 비율, 상가는 「상가건물 임대차보호법」 제12조에 따라 <b>연 12%</b>와 <b>기준금리 × 4.5배</b> 중 낮은 비율이 상한입니다.</span>
+      </section>
+
+      <section class="card" aria-labelledby="conv-calc-title">
+        <h2 id="conv-calc-title">2. 전환 계산</h2>
+        <p class="sub">모드를 선택하고 보증금·월세를 입력하세요.</p>
+
+        <div class="seg full" role="group" aria-label="전환 모드">
+          <button type="button" class="active" data-cmode="toMonthly">전세 → 월세</button>
+          <button type="button" data-cmode="toJeonse">월세 → 전세</button>
+          <button type="button" data-cmode="rate">전환율 역산</button>
+        </div>
+
+        <div id="grp-toMonthly">
+          <div class="field">
+            <label for="a-jeonse">전세 보증금 (전환 전)</label>
+            <div class="money big">
+              <input id="a-jeonse" type="text" inputmode="numeric" value="300,000,000" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="a-deposit">전환 후 남길 보증금</label>
+            <div class="money big">
+              <input id="a-deposit" type="text" inputmode="numeric" value="100,000,000" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint">보증금 중 월세로 바꾸지 않고 남겨 둘 금액입니다.</span>
+          </div>
+          <div class="limit-inline">
+            <span>월세로 전환되는 보증금 <b id="a-conv-base">200,000,000원</b></span>
+          </div>
+          <div class="field" style="margin-top:12px;">
+            <label for="a-offer">임대인이 제안한 월세 (선택)</label>
+            <div class="money">
+              <input id="a-offer" type="text" inputmode="numeric" value="" placeholder="예: 900,000" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint">입력하면 법정 상한과 비교해 초과 여부·초과분·실효 전환율을 알려 드립니다.</span>
+          </div>
+          <label class="chkbox" for="a-chk5">
+            <input type="checkbox" id="a-chk5" checked>
+            <span>갱신요구권 5% 상한 함께 계산<br><span>갱신 시 차임·보증금 증액은 5% 이내 — 제안 월세의 환산보증금 증액률을 점검합니다.</span></span>
+          </label>
+        </div>
+
+        <div id="grp-toJeonse" hidden>
+          <div class="row-2">
+            <div class="field">
+              <label for="b-deposit">보증금</label>
+              <div class="money">
+                <input id="b-deposit" type="text" inputmode="numeric" value="" autocomplete="off">
+                <span class="unit">원</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="b-rent">월세</label>
+              <div class="money">
+                <input id="b-rent" type="text" inputmode="numeric" value="" autocomplete="off">
+                <span class="unit">원</span>
+              </div>
+            </div>
+          </div>
+          <span class="hint">보증금과 월세를 입력하면 적용 전환율로 전세 보증금을 환산합니다. 월세→전세 환산에는 법정 상한이 강제되지 않아 참고용입니다.</span>
+        </div>
+
+        <div id="grp-rate" hidden>
+          <div class="field">
+            <label for="c-base">전환 전(기준) 보증금 — 전세금 또는 기준 보증금</label>
+            <div class="money big">
+              <input id="c-base" type="text" inputmode="numeric" value="" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="c-deposit">현재 보증금</label>
+              <div class="money">
+                <input id="c-deposit" type="text" inputmode="numeric" value="" autocomplete="off">
+                <span class="unit">원</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="c-rent">현재 월세</label>
+              <div class="money">
+                <input id="c-rent" type="text" inputmode="numeric" value="" autocomplete="off">
+                <span class="unit">원</span>
+              </div>
+            </div>
+          </div>
+          <div class="limit-inline">
+            <span>월세로 전환된 보증금 <b id="c-conv-base">—</b></span>
+          </div>
+          <span class="hint">기준 보증금(예: 전세 3억원)에서 현재 보증금을 뺀 금액이 월세로 전환된 보증금입니다. 실효 전환율 = 월세 × 12 ÷ 전환된 보증금 × 100.</span>
+        </div>
+      </section>
+
+      <section class="card no-print" aria-labelledby="save-conv-title">
+        <h2 id="save-conv-title">결과 저장</h2>
+        <p class="sub">요약을 복사해 메일·메신저에 붙이거나 인쇄·PDF로 남길 수 있습니다.</p>
+        <div class="btn-row">
+          <button class="btn" id="copy-btn-convert" type="button">📋 결과 요약 복사</button>
+          <button class="btn secondary" id="print-btn-convert" type="button">🖨 인쇄 / PDF</button>
+        </div>
+        <div class="preview-box" id="preview-convert"></div>
+      </section>
+
+    </div>
+
+    <div class="col">
+
+      <section class="card result" aria-labelledby="res-conv-title">
+        <div class="res-head">
+          <h2 id="res-conv-title">전환 결과 요약</h2>
+          <span class="stamp">2026 현행 기준</span>
+        </div>
+
+        <div class="hero">
+          <div class="k" id="res-conv-k">전세 → 월세 · 법정 전환율 기준 월세 상한</div>
+          <div class="v" id="res-conv-v">—</div>
+          <div class="sub" id="res-conv-sub">—</div>
+          <div class="verdict" id="res-conv-verdict">—</div>
+        </div>
+
+        <div class="alert neutral" id="res-conv-alert">전세 보증금과 전환 후 남길 보증금을 입력하면 월세 상한이 계산됩니다.</div>
+
+        <div id="kv-conv" style="margin-top:10px;"></div>
+      </section>
+
+      <section class="card" aria-labelledby="rate-table-title">
+        <h2 id="rate-table-title">전환율 상한 기준표 (기준금리별)</h2>
+        <p class="sub">기준금리가 바뀌면 시행령 개정 없이 상한도 같은 폭으로 움직입니다.</p>
+        <div class="table-scroll">
+          <table class="ledger">
+            <thead>
+              <tr><th>기준금리</th><th class="num">주택 상한 (기준금리+2%)</th><th class="num">상가 상한</th><th class="center">비고</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="name">2.50%</td><td class="num">4.50%</td><td class="num">11.25%</td><td class="rate">2025.5.29~2026.7.15</td></tr>
+              <tr><td class="name">2.75%</td><td class="num">4.75%</td><td class="num">12.00%</td><td class="rate">2026.7.16~8.26</td></tr>
+              <tr><td class="name">3.00%</td><td class="num">5.00%</td><td class="num">12.00%</td><td class="rate">2026.8.27~11.25</td></tr>
+              <tr class="cur"><td class="name">3.25%</td><td class="num">5.25%</td><td class="num">12.00%</td><td class="rate">2026.11.26~ 현재</td></tr>
+              <tr><td class="name">3.50%</td><td class="num">5.50%</td><td class="num">12.00%</td><td class="rate">예시</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sched-note">상가 상한은 연 12%와 기준금리 × 4.5배 중 낮은 값입니다. 기준금리가 연 2.67%(12 ÷ 4.5) 아래로 내려가면 기준금리 × 4.5배 쪽이 상한이 됩니다. 주택 상한은 연 10%를 넘지 않습니다.</p>
+      </section>
+
+      <section class="card" aria-labelledby="conv-tips-title">
+        <h2 id="conv-tips-title">요건·점검</h2>
+        <div class="checklist" id="checklist-convert"></div>
+
+        <div class="sect-label">이럴 때 이렇게</div>
+
+        <div class="act">
+          <div class="ico">1</div>
+          <div class="body">
+            <p class="t">임대인이 전세를 월세로 바꾸자고 할 때 — 동의 없이는 변경 불가</p>
+            <p class="d">갱신 시 조건 변경은 임차인 동의가 필요하고, 동의해 전환하더라도 법정 전환율(주택 <b>5.25%</b>) 상한이 적용됩니다. 상한을 넘긴 약정은 임차인에게 불리한 부분이 무효이며, 초과 지급한 차임은 반환을 청구할 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="act gold">
+          <div class="ico">2</div>
+          <div class="body">
+            <p class="t">제안받은 월세가 비싼지 따져볼 때 — '제안 월세' 입력</p>
+            <p class="d">임대인이 부른 월세를 입력하면 실효 전환율과 법정 상한 초과분(월·연), 갱신요구권 5% 상한(환산보증금 증액률)까지 한 번에 확인할 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="act warn">
+          <div class="ico">3</div>
+          <div class="body">
+            <p class="t">복비(중개보수)가 궁금하다면 — 2번 탭</p>
+            <p class="d">매매·전세·월세 거래의 상한요율과 한도액, 월세 환산보증금(×100/×70), 부가세, 공동중개 부담을 위의 <b>2. 중개보수(복비) 계산</b> 탭에서 계산합니다.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+  </div>
+
+  <!-- ================= TAB 2 : 중개보수 ================= -->
+  <div id="panel-fee" hidden>
+  <div class="grid two">
+
+    <div class="col">
+
+      <section class="card" aria-labelledby="fee-cond-title">
+        <h2 id="fee-cond-title">1. 거래 정보</h2>
+        <p class="sub">거래 유형과 물건 유형을 고르고 금액을 입력하세요.</p>
+
+        <div class="field">
+          <label>거래 유형</label>
+          <div class="seg full" role="group" aria-label="거래 유형">
+            <button type="button" class="active" data-deal="sale">매매·교환</button>
+            <button type="button" data-deal="jeonse">전세</button>
+            <button type="button" data-deal="monthly">월세</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>물건 유형</label>
+          <div class="seg full" role="group" aria-label="물건 유형">
+            <button type="button" class="active" data-atype="house">주택</button>
+            <button type="button" data-atype="officetel">주거용 오피스텔</button>
+            <button type="button" data-atype="commercial">상가·토지·기타</button>
+          </div>
+          <span class="hint">주거용 오피스텔 요율은 <b>전용면적 85㎡ 이하</b>이면서 입식 부엌·전용 수세식 화장실·목욕시설을 갖춘 경우에만 적용됩니다. 그 외 오피스텔은 <b>상가·토지·기타(0.9%)</b>입니다.</span>
+        </div>
+
+        <div id="grp-f-sale">
+          <div class="field">
+            <label for="f-price">매매가격 (교환은 큰 쪽 가액)</label>
+            <div class="money big">
+              <input id="f-price" type="text" inputmode="numeric" value="" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint">교환 계약은 교환대상 중 거래금액이 큰 중개대상물의 가액을 거래금액으로 합니다.</span>
+          </div>
+        </div>
+
+        <div id="grp-f-jeonse" hidden>
+          <div class="field">
+            <label for="f-jeonse">전세 보증금</label>
+            <div class="money big">
+              <input id="f-jeonse" type="text" inputmode="numeric" value="" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="grp-f-monthly" hidden>
+          <div class="row-2">
+            <div class="field">
+              <label for="f-deposit">보증금</label>
+              <div class="money">
+                <input id="f-deposit" type="text" inputmode="numeric" value="" autocomplete="off">
+                <span class="unit">원</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-rent">월세</label>
+              <div class="money">
+                <input id="f-rent" type="text" inputmode="numeric" value="" autocomplete="off">
+                <span class="unit">원</span>
+              </div>
+            </div>
+          </div>
+          <div class="limit-inline">
+            <span>환산보증금 <b id="f-conv">—</b></span>
+            <span>적용 배수 <b id="f-mult">×100</b></span>
+          </div>
+          <span class="hint">월세는 <b>보증금 + 월세 × 100</b>으로 거래금액을 계산하고, 이 금액이 <b>5,000만원 미만</b>이면 <b>보증금 + 월세 × 70</b>으로 다시 계산합니다(공인중개사법 시행규칙 제20조⑤).</span>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="fee-vat-title">
+        <h2 id="fee-vat-title">2. 부가세 유형</h2>
+        <p class="sub">중개사 사무소의 과세 유형을 고르세요. 요율표 상한은 부가세 별도 금액입니다.</p>
+        <div class="seg full" role="group" aria-label="부가세 유형">
+          <button type="button" class="active" data-vat="general">일반 10%</button>
+          <button type="button" data-vat="simple">간이 4%</button>
+          <button type="button" data-vat="exempt">면제 0%</button>
+          <button type="button" data-vat="none">미청구</button>
+        </div>
+        <span class="hint">일반과세자 10% · 간이과세자(부동산 관련 서비스업 부가가치율 40%×10%) 약 4% · 직전 연도 공급대가 4,800만원 미만 간이과세자는 납부 의무 면제. 간이과세자에게 10%를 청구하면 초과보수 위반입니다(국토교통부 2026년 4월 유권해석).</span>
+      </section>
+
+      <section class="card no-print" aria-labelledby="save-fee-title">
+        <h2 id="save-fee-title">결과 저장</h2>
+        <p class="sub">요약을 복사해 메일·메신저에 붙이거나 인쇄·PDF로 남길 수 있습니다.</p>
+        <div class="btn-row">
+          <button class="btn" id="copy-btn-fee" type="button">📋 결과 요약 복사</button>
+          <button class="btn secondary" id="print-btn-fee" type="button">🖨 인쇄 / PDF</button>
+        </div>
+        <div class="preview-box" id="preview-fee"></div>
+      </section>
+
+    </div>
+
+    <div class="col">
+
+      <section class="card result" aria-labelledby="res-fee-title">
+        <div class="res-head">
+          <h2 id="res-fee-title">중개보수 요약</h2>
+          <span class="stamp">2026 현행 기준</span>
+        </div>
+
+        <div class="hero">
+          <div class="k" id="res-fee-k">1인당 상한 중개보수 (부가세 별도)</div>
+          <div class="v" id="res-fee-v">—</div>
+          <div class="sub" id="res-fee-sub">—</div>
+          <div class="verdict" id="res-fee-verdict">—</div>
+        </div>
+
+        <div class="alert neutral" id="res-fee-alert">거래 유형과 금액을 입력하면 상한 중개보수가 계산됩니다.</div>
+
+        <div id="kv-fee" style="margin-top:10px;"></div>
+
+        <div class="mini-grid three" style="margin-top:12px;">
+          <div class="mini">
+            <div class="k">1인당 총액 (부가세 포함)</div>
+            <div class="v" id="mini-per">—</div>
+            <div class="d">의뢰인 1명이 부담하는 상한</div>
+          </div>
+          <div class="mini">
+            <div class="k">쌍방 합계 (공급가액)</div>
+            <div class="v" id="mini-both">—</div>
+            <div class="d">매도·매수 (임대·임차) 각각</div>
+          </div>
+          <div class="mini">
+            <div class="k">쌍방 합계 (부가세 포함)</div>
+            <div class="v" id="mini-both-total">—</div>
+            <div class="d">두 의뢰인 부담 합계</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="joint-title">
+        <h2 id="joint-title">1인당 · 공동중개 비교 요약</h2>
+        <p class="sub">중개보수는 중개의뢰인 쌍방으로부터 각각 받습니다. 아래는 한 의뢰인이 부담하는 상한입니다.</p>
+        <div id="kv-joint"></div>
+        <p class="sched-note">공동중개(두 개업공인중개사가 함께 중개)여도 한 의뢰인이 여러 중개사에 나눠 내는 금액의 <b>합계</b>가 1인당 상한을 넘을 수 없습니다. 중개보수 지급 시기는 약정이 없으면 거래대금 지급이 완료된 날이며, 10만원 이상 중개보수는 현금영수증 의무발행 대상입니다.</p>
+      </section>
+
+      <section class="card" aria-labelledby="fee-table-title">
+        <h2 id="fee-table-title">중개보수 상한요율표</h2>
+        <p class="sub" id="fee-table-sub">—</p>
+        <div class="table-scroll">
+          <table class="ledger">
+            <thead>
+              <tr><th>거래금액</th><th class="num">상한요율</th><th class="num">한도액</th><th class="center">현재</th></tr>
+            </thead>
+            <tbody id="fee-table-body"></tbody>
+          </table>
+        </div>
+        <p class="sched-note" id="fee-table-note">쌍방으로부터 각각 받는 1인당 한도이며 부가세 별도입니다. 요율표는 상한이므로 이 안에서 협의해 정합니다.</p>
+      </section>
+
+      <section class="card" aria-labelledby="fee-tips-title">
+        <h2 id="fee-tips-title">요건·점검</h2>
+        <div class="checklist" id="checklist-fee"></div>
+
+        <div class="sect-label">이럴 때 이렇게</div>
+
+        <div class="act">
+          <div class="ico">1</div>
+          <div class="body">
+            <p class="t">복비가 상한을 넘는다면 — 초과 수수 금지</p>
+            <p class="d">공인중개사법 제33조 제1항 제3호는 사례·증여 등 어떤 명목으로도 법정 한도를 넘는 보수를 금지합니다. '초과'의 기준은 당사자 약정액이 아니라 <b>법정 한도</b>입니다(법제처 해석례).</p>
+          </div>
+        </div>
+        <div class="act gold">
+          <div class="ico">2</div>
+          <div class="body">
+            <p class="t">월세 복비의 경계 — ×70과 ×100</p>
+            <p class="d">먼저 <b>보증금 + 월세 × 100</b>을 계산해 5,000만원 미만일 때만 ×70을 씁니다. 예: 보증금 0·월세 49만 → 4,900만(미만) → ×70 = 3,430만 → 0.5% = 171,500원. 월세 50만 → 5,000만(미만 아님) → 0.4% = 200,000원.</p>
+          </div>
+        </div>
+        <div class="act warn">
+          <div class="ico">3</div>
+          <div class="body">
+            <p class="t">전월세 전환율이 궁금하다면 — 1번 탭</p>
+            <p class="d">전세→월세 월세 상한, 월세→전세 환산, 실효 전환율 역산은 위의 <b>1. 전월세 전환율 계산</b> 탭에서 계산합니다.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+  </div>
+
+  <!-- ================= 계산 기준 ================= -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="rule-title">
+    <h2 id="rule-title">계산 기준 (2026년 현행)</h2>
+    <div class="notes">
+      <ol>
+        <li><b>전월세 전환율 — 주택</b>: 「주택임대차보호법」 제7조의2, 같은 법 시행령 제9조(연 1할·연 2%). 상한 = <b>min(연 10%, 한국은행 기준금리 + 연 2%)</b>. 2026년 11월 26일 금융통화위원회가 기준금리를 3.00% → 3.25%로 인상해 상한은 <b>연 5.25%</b>입니다. 월세 상한 = (전세보증금 − 남길 보증금) × 전환율 ÷ 12.</li>
+        <li><b>전월세 전환율 — 상가</b>: 「상가건물 임대차보호법」 제12조, 시행령 제5조(연 12%·기준금리 4.5배). 상한 = <b>min(연 12%, 기준금리 × 4.5)</b> → 현재 12%(3.25% × 4.5 = 14.625%). 업무용 오피스텔도 상가 기준, 실제 주거용·전입신고한 오피스텔은 주택 기준입니다.</li>
+        <li><b>적용 범위</b>: 법정 전환율은 존속 중인 임대차에서 보증금의 전부 또는 일부를 월세로 전환할 때(갱신 포함, 임차인 동의 필요) 강행규정으로 적용되는 상한입니다. 신규 계약의 임대료 수준을 규제하는 조항이 아니며, 월세→전세 환산·실효 전환율 역산은 참고용입니다.</li>
+        <li><b>갱신요구권 5% 상한</b>: 「주택임대차보호법」 제7조 제1항·제2항 및 제6조의3에 따라 갱신 시 차임·보증금 증액은 5% 이내(갱신요구권 행사 시 초과 부분 무효, 제10조·제10조의2에 따라 초과 지급분 반환 청구). 상가도 「상가건물 임대차보호법」 제11조·시행령 제4조로 5% 이내(환산보증금 기준 이하 상가). 전환 시에는 환산보증금(보증금 + 월세 × 12 ÷ 전환율)의 증가율로 판단합니다.</li>
+        <li><b>중개보수 — 주택</b>: 「공인중개사법」 제32조, 시행규칙 제20조 제1항 및 별표 1(2021.10.19 시행). 매매·교환 0.6~0.7%(6구간, 한도 25만·80만원), 임대차 0.3~0.6%(6구간, 한도 20만·30만원). 중개의뢰인 <b>쌍방으로부터 각각</b> 받되 1인당 상한 이내에서 협의해 정합니다. 거래금액이 9억원이면 '9억원 이상' 구간(0.5%)이 적용됩니다.</li>
+        <li><b>중개보수 — 주거용 오피스텔·상가</b>: 시행규칙 제20조 제4항(2026.8.11 개정, 8.28 시행). 전용면적 85㎡ 이하이면서 상·하수도가 갖춘 전용입식 부엌, 전용수세식 화장실·목욕시설을 갖춘 주거용 오피스텔은 매매·교환 <b>0.5%</b>, 임대차 <b>0.4%</b> 이내 협의(별표 2). 그 외 오피스텔·상가·토지·기타는 매매·임대차 모두 <b>0.9% 이내</b> 협의(제20조 제4항 제2호).</li>
+        <li><b>월세 거래금액(환산보증금)</b>: 시행규칙 제20조 제5항 제1호. 보증금 + 월세 × 100을 먼저 계산하고, 그 금액이 <b>5,000만원 미만</b>일 때만 보증금 + 월세 × 70으로 다시 계산합니다. ×70 결과가 다시 5,000만원 미만인지는 따지지 않습니다. 교환은 큰 쪽 가액(제2호), 같은 기회의 매매+임대차는 매매 거래금액만(제3호).</li>
+        <li><b>부가세</b>: 요율표 상한은 부가세 별도. 일반과세자 10%(세금계산서), 간이과세자 약 4%(부동산 관련 서비스업 부가가치율 40% × 10%), 직전 연도 공급대가 4,800만원 미만 간이과세자는 납부 면제. 국토교통부 2026년 4월 유권해석 — 부가세를 뺀 중개보수가 법정 한도 이하이면 부가세 상당액을 별도로 받을 수 있으나, 간이과세자에게 일반과세율 10%를 징수하면 초과보수 금지 위반입니다.</li>
+        <li><b>공동중개</b>: 중개보수는 중개의뢰인 쌍방이 각각 부담하며, 한 의뢰인이 여러 개업공인중개사에게 나눠 내더라도 합계가 1인당 상한을 넘을 수 없습니다.</li>
+        <li><b>가정</b>: 원 미만 반올림, 월세 상한은 전환금액 × 전환율 ÷ 12, 2026년 12월 18일 현행 법령·기준금리(2026.11.26)로 대조해 작성했습니다. 실제 계약 조건·시·도 조례·개별 사안에 따라 달라질 수 있습니다.</li>
+      </ol>
+      <div class="src">
+        근거: 「주택임대차보호법」 제7조·제7조의2·제10조·제10조의2 및 같은 법 시행령 제9조, 「상가건물 임대차보호법」 제11조·제12조 및 같은 법 시행령 제4조·제5조, 「공인중개사법」 제32조·제33조 및 같은 법 시행규칙 제20조·별표 1·별표 2(2026.8.28 시행), 한국은행 기준금리(2026.11.26 3.25%), 국토교통부 유권해석(2026.4), 법제처 국가법령정보센터.<br>
+        이 페이지는 참고용 계산기이며 법률·세무 자문이 아닙니다. 실제 계약 전에는 계약서·중개대상물 확인·설명서와 관할 지자체·세무서 안내를 확인하세요.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문</h2>
+
+    <details class="faq">
+      <summary>2026년 법정 전월세전환율 상한은 몇 %인가요?</summary>
+      <p>주택은 「주택임대차보호법」 제7조의2와 같은 법 시행령 제9조에 따라 <b>연 10%와 한국은행 기준금리 + 연 2% 중 낮은 비율</b>이 상한입니다. 한국은행이 2026년 11월 26일 기준금리를 연 3.00%에서 3.25%로 인상하면서 2026년 12월 현재 법정 전환율 상한은 <b>연 5.25%</b>(3.25% + 2%)입니다. 예를 들어 전세 보증금 3억원 중 2억원을 월세로 전환하면 월세 상한은 2억원 × 5.25% ÷ 12 = <b>875,000원</b>입니다. 상가는 「상가건물 임대차보호법」 제12조에 따라 연 12%와 기준금리 × 4.5배 중 낮은 비율이 상한이며, 현재는 <b>연 12%</b>(기준금리 × 4.5배 = 14.625%)입니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>월세를 전세로 바꿀 때도 법정 전환율이 적용되나요?</summary>
+      <p>아니요. 법정 전환율은 존속 중인 임대차에서 보증금의 전부 또는 일부를 월세로 전환할 때 적용되는 상한입니다. 반대로 월세를 전세로 환산하거나(보증금 + 월세 × 12 ÷ 전환율) 이미 정해진 계약의 실효 전환율을 역산하는 것은 참고용 계산이며 법정 상한이 강제되지 않습니다. 또한 신규 계약의 보증금·월세 수준 자체를 규제하는 조항도 아니므로 신규 계약에서는 주변 시세와 전세대출 금리 등을 함께 비교해야 합니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>중개보수(복비) 요율표는 어떻게 되나요?</summary>
+      <p>주택은 「공인중개사법 시행규칙」 별표 1(2021.10.19 시행)에 따라 매매·교환은 5천만원 미만 0.6%(한도 25만원), 5천만~2억원 미만 0.5%(한도 80만원), 2억~9억원 미만 0.4%, 9억~12억원 미만 0.5%, 12억~15억원 미만 0.6%, 15억원 이상 0.7%이고, 전세·월세 등 임대차는 5천만원 미만 0.5%(한도 20만원), 5천만~1억원 미만 0.4%(한도 30만원), 1억~6억원 미만 0.3%, 6억~12억원 미만 0.4%, 12억~15억원 미만 0.5%, 15억원 이상 0.6%입니다. 중개보수는 매도인·매수인(임대인·임차인) <b>쌍방으로부터 각각</b> 받으며, 표의 요율은 정액이 아니라 상한으로 그 안에서 협의해 정합니다. 상가·토지·기타는 0.9% 이내 협의이고, 전용면적 85㎡ 이하 등 요건을 갖춘 주거용 오피스텔은 매매 0.5%·임대차 0.4% 이내 협의입니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>월세 계약의 중개보수에서 '월세 × 70'과 '월세 × 100'은 어떻게 갈리나요?</summary>
+      <p>월세가 있는 임대차의 거래금액은 원칙적으로 <b>보증금 + (월세 × 100)</b>입니다. 다만 이렇게 계산한 금액이 5천만원 미만이면 <b>보증금 + (월세 × 70)</b>으로 다시 계산합니다(공인중개사법 시행규칙 제20조 제5항). 먼저 ×100으로 계산한 뒤 5천만원 미만일 때만 ×70을 적용하며, ×70 결과가 다시 5천만원 미만인지는 따지지 않습니다. 예를 들어 보증금 0원·월세 49만원이면 ×100 = 4,900만원으로 5천만원 미만이므로 ×70 = 3,430만원이 거래금액이 됩니다. 보증금 1,000만원·월세 65만원이면 1,000만 + 6,500만 = 7,500만원으로 5천만원 이상이어서 주택 임대차 0.4% 구간(한도 30만원)이 적용되어 <b>300,000원</b>입니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>중개보수에 부가세는 얼마나 붙나요?</summary>
+      <p>요율표의 상한은 부가세를 뺀 금액입니다. 일반과세자 사무소는 중개보수에 <b>부가세 10%</b>를 별도로 청구하고 세금계산서를 발급합니다. 간이과세자는 부동산 관련 서비스업 부가가치율 40%와 세율 10%를 곱한 <b>약 4%</b>가 실제 부담이며, 직전 연도 공급대가가 4,800만원 미만이면 부가세 납부 의무가 면제됩니다. 국토교통부는 2026년 4월 유권해석에서 간이과세 중개사가 일반과세율인 10%를 징수하면 초과보수 금지 위반이라고 밝혔습니다. 부가세를 뺀 중개보수가 법정 한도 이내라면 부가세 상당액을 별도로 받는 것은 허용됩니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>갱신요구권 5% 상한은 전월세 전환과 어떻게 함께 적용되나요?</summary>
+      <p>임차인이 계약갱신을 요구하면 갱신 계약의 차임·보증금 증액은 <b>5% 이내</b>로 제한됩니다(주택임대차보호법 제7조, 상가건물 임대차보호법 제11조·시행령 제4조). 전세를 월세로 바꿀 때는 보증금과 월세를 합친 환산보증금(보증금 + 월세 × 12 ÷ 전환율)의 증가율로 5% 한도를 판단합니다. 법정 전환율(주택 5.25%) 그대로 전환하면 환산보증금이 그대로라 증액은 0%이고, 임대인이 더 높은 시장 전환율을 적용해 월세를 요구하면 5% 상한을 넘을 수 있습니다. 이 계산기는 5% 상한 적용 시 최대 월세와 제안 월세의 증액률을 함께 보여 줍니다.</p>
+    </details>
+  </section>
+
+  <footer class="foot">
+    <span>© 실무·생활 무료 툴킷 · 입력값은 서버로 전송되지 않습니다.</span>
+    <span class="print-hide"><a href="../../">다른 도구 보기</a> · <a href="../loan-repayment/">대출 이자·중도상환수수료 계산기</a> · <a href="../salary-net-pay/">연봉 실수령액 계산기</a> · <a href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터</a> · <a href="https://www.bok.or.kr" target="_blank" rel="noopener">한국은행</a></span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">복사되었습니다</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var digits = function (v) { return Number(String(v == null ? '' : v).replace(/[^0-9]/g, '')) || 0; };
+  var comma = function (n) {
+    var s = String(Math.round(n));
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  };
+  var won = function (n) { return comma(n) + '원'; };
+  var pct2 = function (n) { return (Math.round(n * 100) / 100).toFixed(2) + '%'; };
+  var pctSigned = function (n) { return (n > 0 ? '+' : '') + (Math.round(n * 100) / 100).toFixed(2) + '%'; };
+  var fmtRate = function (n) { return String(Math.round(n * 1000) / 1000); };
+  var numVal = function (v) {
+    var s = String(v == null ? '' : v).replace(/,/g, '').replace(/[^0-9.]/g, '');
+    var p = parseFloat(s);
+    return isFinite(p) ? p : 0;
+  };
+  var cleanDecimal = function (el, maxDec) {
+    var raw = String(el.value).replace(/[^0-9.]/g, '');
+    var parts = raw.split('.');
+    var out = parts[0].slice(0, 4);
+    if (parts.length > 1) out += '.' + parts.slice(1).join('').slice(0, maxDec);
+    if (out.charAt(0) === '.') out = '0' + out;
+    if (el.value !== out) el.value = out;
+    return out;
+  };
+
+  /* ---------- 입력 서식 (천 단위 콤마 + 커서 유지) ---------- */
+  function formatMoney(el) {
+    var before = el.value.slice(0, el.selectionStart == null ? 0 : el.selectionStart);
+    var caretDigits = before.replace(/[^0-9]/g, '').length;
+    var raw = el.value.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '').slice(0, 12);
+    var out = raw ? comma(Number(raw)) : '';
+    el.value = out;
+    if (document.activeElement === el) {
+      var pos = 0, seen = 0;
+      if (caretDigits > 0) {
+        for (var i = 0; i < out.length; i++) {
+          if (out.charCodeAt(i) >= 48 && out.charCodeAt(i) <= 57) {
+            seen++;
+            if (seen === caretDigits) { pos = i + 1; break; }
+          }
+        }
+        if (seen < caretDigits) pos = out.length;
+      }
+      try { el.setSelectionRange(pos, pos); } catch (e) { /* noop */ }
+    }
+  }
+
+  /* ---------- 상수 ---------- */
+  var HOUSE_ADD = 2.0, HOUSE_ABS = 10;
+  var COMM_MULT = 4.5, COMM_ABS = 12;
+  var VAT = { general: 0.10, simple: 0.04, exempt: 0, none: 0 };
+  var VAT_LABEL = { general: '일반과세자 10%', simple: '간이과세자 약 4%', exempt: '간이과세 납부면제 0%', none: '부가세 미청구' };
+  var DEAL_LABEL = { sale: '매매·교환', jeonse: '전세', monthly: '월세' };
+  var ATYPE_LABEL = { house: '주택', officetel: '주거용 오피스텔', commercial: '상가·토지·기타' };
+
+  /* 공인중개사법 시행규칙 제20조·별표 1·별표 2 (2026.8.28 시행) */
+  var FEE_TABLE = {
+    house: {
+      sale: [
+        { label: '5천만원 미만', upTo: 50000000, rate: 0.6, cap: 250000 },
+        { label: '5천만원 이상 ~ 2억원 미만', upTo: 200000000, rate: 0.5, cap: 800000 },
+        { label: '2억원 이상 ~ 9억원 미만', upTo: 900000000, rate: 0.4, cap: null },
+        { label: '9억원 이상 ~ 12억원 미만', upTo: 1200000000, rate: 0.5, cap: null },
+        { label: '12억원 이상 ~ 15억원 미만', upTo: 1500000000, rate: 0.6, cap: null },
+        { label: '15억원 이상', upTo: Infinity, rate: 0.7, cap: null }
+      ],
+      lease: [
+        { label: '5천만원 미만', upTo: 50000000, rate: 0.5, cap: 200000 },
+        { label: '5천만원 이상 ~ 1억원 미만', upTo: 100000000, rate: 0.4, cap: 300000 },
+        { label: '1억원 이상 ~ 6억원 미만', upTo: 600000000, rate: 0.3, cap: null },
+        { label: '6억원 이상 ~ 12억원 미만', upTo: 1200000000, rate: 0.4, cap: null },
+        { label: '12억원 이상 ~ 15억원 미만', upTo: 1500000000, rate: 0.5, cap: null },
+        { label: '15억원 이상', upTo: Infinity, rate: 0.6, cap: null }
+      ]
+    },
+    officetel: {
+      sale: [{ label: '전체 거래금액', upTo: Infinity, rate: 0.5, cap: null }],
+      lease: [{ label: '전체 거래금액', upTo: Infinity, rate: 0.4, cap: null }]
+    },
+    commercial: {
+      sale: [{ label: '전체 거래금액', upTo: Infinity, rate: 0.9, cap: null }],
+      lease: [{ label: '전체 거래금액', upTo: Infinity, rate: 0.9, cap: null }]
+    }
+  };
+
+  /* ---------- 상태 ---------- */
+  var activeTab = 'convert';
+  var convAsset = 'house';
+  var convMode = 'toMonthly';
+  var convRateManual = false;
+  var deal = 'sale';
+  var atype = 'house';
+  var vatType = 'general';
+
+  function kvRow(k, v, cls) {
+    return '<div class="kv"><span class="k">' + k + '</span><span class="v' + (cls ? ' ' + cls : '') + '">' + v + '</span></div>';
+  }
+  function addChk(arr, kind, mark, title, desc) {
+    arr.push('<div class="chk ' + kind + '"><span class="m">' + mark + '</span><span class="t">' + title + (desc ? '<span class="d">' + desc + '</span>' : '') + '</span></div>');
+  }
+
+  /* ================= TAB 1 : 전월세 전환율 ================= */
+  function legalCapFor(asset, baseRate) {
+    if (asset === 'house') return Math.min(HOUSE_ABS, baseRate + HOUSE_ADD);
+    return Math.min(COMM_ABS, baseRate * COMM_MULT);
+  }
+  function syncRateFromCap() {
+    var baseRate = Math.max(0, numVal($('conv-base').value));
+    $('conv-rate').value = fmtRate(legalCapFor(convAsset, baseRate));
+    convRateManual = false;
+  }
+
+  function renderConvert() {
+    var baseRate = Math.max(0, numVal($('conv-base').value));
+    var cap = legalCapFor(convAsset, baseRate);
+    var rate = Math.max(0, numVal($('conv-rate').value));
+    var rateOver = rate > cap + 1e-9;
+    var rateZero = rate <= 0;
+    var capTxt = fmtRate(cap) + '%';
+    var assetCapNote = convAsset === 'house'
+      ? '기준금리 ' + fmtRate(baseRate) + '% + 2%, 연 10% 한도'
+      : '연 12% vs 기준금리×4.5 ' + fmtRate(baseRate * COMM_MULT) + '%';
+    $('conv-cap').textContent = capTxt;
+    $('conv-used').textContent = fmtRate(rate) + '%';
+
+    var heroK = '전환 결과', heroV = '—', heroSub = '—', verdict = '—', verdictCls = 'verdict';
+    var alertCls = 'alert neutral', alertHtml = '';
+    var kv = [], lines = ['[전월세 전환 계산 결과]'], chk = [];
+    var empty = false;
+
+    if (convMode === 'toMonthly') {
+      var jeonse = digits($('a-jeonse').value);
+      var dep = digits($('a-deposit').value);
+      var offer = digits($('a-offer').value);
+      var base = Math.max(0, jeonse - dep);
+      var chk5 = !!$('a-chk5').checked;
+      $('a-conv-base').textContent = jeonse > 0 ? won(base) : '—';
+      heroK = '전세 → 월세 · ' + (rateOver ? '입력 전환율' : '법정 전환율') + ' 기준 월세 상한';
+
+      if (jeonse <= 0) {
+        empty = true;
+        heroV = '—'; heroSub = '전세 보증금을 입력하세요.';
+        verdict = '입력 대기'; verdictCls = 'verdict warn';
+        alertCls = 'alert neutral';
+        alertHtml = '전세 보증금과 전환 후 남길 보증금을 입력하면 법정 전환율 기준 월세 상한이 계산됩니다.';
+        lines.push('• 입력값이 없어 계산하지 않았습니다.');
+      } else if (dep > jeonse) {
+        empty = true;
+        heroV = '—'; heroSub = '남길 보증금이 전세 보증금보다 큽니다.';
+        verdict = '입력 확인'; verdictCls = 'verdict warn';
+        alertCls = 'alert';
+        alertHtml = '전환 후 남길 보증금(<b>' + won(dep) + '</b>)이 전세 보증금(<b>' + won(jeonse) + '</b>)보다 큽니다. 남길 보증금은 전세 보증금 이하여야 합니다.';
+        lines.push('• 남길 보증금이 전세 보증금보다 커 계산하지 않았습니다.');
+      } else if (rateZero) {
+        empty = true;
+        heroV = '—'; heroSub = '적용 전환율을 입력하세요.';
+        verdict = '입력 확인'; verdictCls = 'verdict warn';
+        alertCls = 'alert';
+        alertHtml = '적용 전환율이 <b>0%</b>입니다. 기준금리와 적용 전환율을 확인하세요.';
+        lines.push('• 적용 전환율이 0%여서 계산하지 않았습니다.');
+      } else if (base <= 0) {
+        heroV = '0원'; heroSub = '전환금액 0원 — 전세 보증금 전액을 그대로 두는 경우입니다.';
+        verdict = '전환 없음'; verdictCls = 'verdict';
+        alertCls = 'alert neutral';
+        alertHtml = '남길 보증금이 전세 보증금과 같아 월세로 전환되는 금액이 없습니다.';
+        kv.push(kvRow('전환금액 (월세로 돌린 보증금)', won(0)));
+        kv.push(kvRow('적용 전환율', fmtRate(rate) + '%'));
+        kv.push(kvRow('법정 전환율 상한', capTxt + ' <small>' + assetCapNote + '</small>'));
+        lines.push('• 전환금액 0원 — 월세로 전환되는 보증금이 없습니다.');
+      } else {
+        var monthly = Math.round(base * rate / 100 / 12);
+        var annual = Math.round(base * rate / 100);
+        var capMonthly = Math.round(base * cap / 100 / 12);
+        var effOffer = offer > 0 ? offer * 12 / base * 100 : 0;
+        var overOffer = offer > 0 && offer > monthly;
+        var excess = overOffer ? offer - monthly : 0;
+        var fiveMaxJeonse = Math.round(jeonse * 1.05);
+        var fiveMaxMonthly = Math.max(0, Math.round((jeonse * 1.05 - dep) * rate / 100 / 12));
+        var offerHwan = offer > 0 ? dep + offer * 1200 / rate : 0;
+        var growth = offer > 0 && jeonse > 0 ? (offerHwan / jeonse - 1) * 100 : 0;
+        var fiveOver = chk5 && offer > 0 && growth > 5 + 1e-9;
+        var hwanAfter = dep + monthly * 1200 / rate;
+
+        heroV = won(monthly);
+        heroSub = '연 ' + won(annual) + ' · 전환금액 ' + won(base) + ' × ' + fmtRate(rate) + '% ÷ 12';
+        if (offer > 0) {
+          if (overOffer) {
+            verdict = '제안 월세가 상한보다 월 ' + won(excess) + ' 초과 · 실효 ' + pct2(effOffer);
+            verdictCls = 'verdict warn';
+          } else {
+            verdict = '제안 월세는 상한 이내 · 실효 ' + pct2(effOffer);
+            verdictCls = 'verdict';
+          }
+          if (fiveOver) { verdict += ' · 5% 상한 초과'; verdictCls = 'verdict warn'; }
+        } else if (rateOver) {
+          verdict = '법정 상한 ' + capTxt + ' 초과 — 약정 효력 확인';
+          verdictCls = 'verdict warn';
+        } else {
+          verdict = '법정 상한 ' + capTxt + ' ' + (rate < cap - 1e-9 ? '이내' : '적용');
+          verdictCls = 'verdict';
+        }
+
+        kv.push(kvRow('전환금액 (월세로 돌린 보증금)', won(base)));
+        kv.push(kvRow('적용 전환율', fmtRate(rate) + '% <small>' + (rateOver ? '법정 상한 초과' : (rate < cap - 1e-9 ? '법정 상한 이내' : '법정 상한과 같음')) + '</small>', rateOver ? 'warn' : 'accent'));
+        kv.push(kvRow('법정 전환율 상한', capTxt + ' <small>' + assetCapNote + '</small>'));
+        kv.push(kvRow('연간 월세 상한', won(annual)));
+        kv.push(kvRow('전환 후 환산보증금', won(Math.round(hwanAfter)) + ' <small>전세 대비 ' + pctSigned(jeonse > 0 ? (hwanAfter / jeonse - 1) * 100 : 0) + '</small>'));
+        if (offer > 0) {
+          kv.push(kvRow('제안 월세', won(offer)));
+          kv.push(kvRow('제안 월세의 실효 전환율', pct2(effOffer) + ' <small>' + (effOffer > cap + 1e-9 ? '법정 상한 초과' : '법정 상한 이내') + '</small>', effOffer > cap + 1e-9 ? 'warn' : 'accent'));
+          kv.push(kvRow('상한 초과분', overOffer ? ('월 ' + won(excess) + ' <small>연 ' + won(excess * 12) + '</small>') : '없음', overOffer ? 'warn' : ''));
+        }
+        if (chk5) {
+          kv.push(kvRow('갱신요구권 5% 상한 — 최대 환산보증금', won(fiveMaxJeonse) + ' <small>전세 보증금의 105%</small>'));
+          kv.push(kvRow('5% 상한 적용 시 월세 상한', won(fiveMaxMonthly)));
+          if (offer > 0) {
+            kv.push(kvRow('제안 월세의 환산보증금 증액률', pctSigned(growth) + ' <small>' + (growth > 5 + 1e-9 ? '5% 상한 초과' : '5% 상한 이내') + '</small>', growth > 5 + 1e-9 ? 'warn' : 'accent'));
+          }
+        }
+
+        if (rateOver) {
+          alertCls = 'alert';
+          alertHtml = '적용 전환율 <b>' + fmtRate(rate) + '%</b>가 법정 상한 <b>' + capTxt + '</b>를 넘습니다. 「' + (convAsset === 'house' ? '주택임대차보호법' : '상가건물 임대차보호법') + '」을 위반한 약정은 임차인에게 불리한 부분이 효력이 없고, 초과 지급한 차임은 반환을 청구할 수 있습니다(주택임대차보호법 제10조·제10조의2).';
+        } else if (offer > 0 && overOffer) {
+          alertCls = 'alert';
+          alertHtml = '제안 월세 <b>' + won(offer) + '</b>는 법정 상한 월세 <b>' + won(monthly) + '</b>보다 월 <b>' + won(excess) + '</b> 많습니다(연 ' + won(excess * 12) + '). 실효 전환율 <b>' + pct2(effOffer) + '</b>입니다.' +
+            (fiveOver ? ' 환산보증금 증액률도 <b>' + pct2(growth) + '</b>로 갱신요구권 5% 상한을 넘습니다(5% 상한 적용 시 월세 ' + won(fiveMaxMonthly) + ').' : '');
+        } else if (fiveOver) {
+          alertCls = 'alert';
+          alertHtml = '제안 월세의 환산보증금 증액률이 <b>' + pct2(growth) + '</b>로 갱신요구권 5% 상한(최대 환산보증금 ' + won(fiveMaxJeonse) + ')을 넘습니다. 5% 상한 적용 시 월세는 <b>' + won(fiveMaxMonthly) + '</b>까지입니다.';
+        } else {
+          alertCls = 'alert ok';
+          alertHtml = (convAsset === 'house'
+            ? '2026년 11월 26일 기준금리 ' + fmtRate(baseRate) + '% 반영 — 법정 전환율 상한 <b>' + capTxt + '</b>로 계산했습니다.'
+            : '상가 법정 전환율 상한 <b>' + capTxt + '</b>(연 12% vs 기준금리×4.5)로 계산했습니다.') +
+            (offer > 0 ? ' 제안 월세는 상한 이내입니다.' : ' 원 미만은 반올림합니다.') +
+            (chk5 ? ' 5% 상한 적용 시 월세는 ' + won(fiveMaxMonthly) + '로 법정 전환율 상한보다 높아, 법정 전환율이 먼저 적용됩니다.' : '');
+        }
+
+        /* 점검 */
+        if (rateOver) addChk(chk, 'bad', '!', '적용 전환율 ' + fmtRate(rate) + '% — 법정 상한 초과', '법정 상한 ' + capTxt + ' (' + assetCapNote + '). 초과 약정은 초과 부분이 무효이고 반환을 청구할 수 있습니다.');
+        else if (rate < cap - 1e-9) addChk(chk, 'ok', '✓', '법정 전환율 상한 이내 (적용 ' + fmtRate(rate) + '%)', '법정 상한 ' + capTxt + ' (' + assetCapNote + ').');
+        else addChk(chk, 'ok', '✓', '법정 전환율 상한 ' + capTxt + ' 적용', assetCapNote + '.');
+        addChk(chk, 'ok', '✓', '기준금리 ' + fmtRate(baseRate) + '% 반영 (2026.11.26~)', '한국은행 기준금리가 바뀌면 상한도 자동으로 바뀝니다. 지금 주택 ' + fmtRate(legalCapFor('house', baseRate)) + '% · 상가 ' + fmtRate(legalCapFor('commercial', baseRate)) + '%.');
+        if (chk5) {
+          if (fiveOver) addChk(chk, 'bad', '!', '환산보증금 증액률 ' + pct2(growth) + ' — 5% 상한 초과', '최대 환산보증금 ' + won(fiveMaxJeonse) + ' · 5% 상한 적용 시 월세 ' + won(fiveMaxMonthly) + '.');
+          else addChk(chk, 'ok', '✓', '갱신요구권 5% 상한 이내' + (offer > 0 ? ' (증액률 ' + pct2(growth) + ')' : ''), offer > 0 ? '환산보증금 증액률 ' + pct2(growth) + ' — 5% 이내.' : '갱신요구권 행사 시 증액은 5% 이내 — 5% 상한 적용 시 월세 ' + won(fiveMaxMonthly) + '.');
+        }
+        if (offer > 0 && overOffer) addChk(chk, 'bad', '!', '제안 월세가 법정 상한 초과 (월 ' + won(excess) + ')', '법정 상한 월세 ' + won(monthly) + ' · 제안 ' + won(offer) + ' · 실효 전환율 ' + pct2(effOffer) + '.');
+
+        lines.push('• 구분: ' + (convAsset === 'house' ? '주택' : '상가·사업용') + ' · 전세→월세 · 기준금리 ' + fmtRate(baseRate) + '% · 적용 전환율 ' + fmtRate(rate) + '% (법정 상한 ' + capTxt + ')');
+        lines.push('• 전세 보증금 ' + won(jeonse) + ' → 남길 보증금 ' + won(dep) + ' (전환금액 ' + won(base) + ')');
+        lines.push('• 월세 상한: ' + won(monthly) + ' (연 ' + won(annual) + ')');
+        if (offer > 0) lines.push('• 제안 월세 ' + won(offer) + ' → 실효 전환율 ' + pct2(effOffer) + (overOffer ? ' · 상한 초과 월 ' + won(excess) + ' (연 ' + won(excess * 12) + ')' : ' · 상한 이내'));
+        if (chk5) lines.push('• 갱신요구권 5% 상한: 최대 환산보증금 ' + won(fiveMaxJeonse) + ' · 월세 상한 ' + won(fiveMaxMonthly) + (offer > 0 ? ' · 제안 증액률 ' + pctSigned(growth) : ''));
+      }
+    } else if (convMode === 'toJeonse') {
+      var bdep = digits($('b-deposit').value);
+      var brent = digits($('b-rent').value);
+      heroK = '월세 → 전세 · 환산 전세보증금';
+      if (bdep <= 0 && brent <= 0) {
+        empty = true;
+        heroV = '—'; heroSub = '보증금과 월세를 입력하세요.';
+        verdict = '입력 대기'; verdictCls = 'verdict warn';
+        alertCls = 'alert neutral';
+        alertHtml = '보증금과 월세를 입력하면 적용 전환율로 전세 보증금을 환산합니다.';
+        lines.push('• 입력값이 없어 계산하지 않았습니다.');
+      } else if (rateZero) {
+        empty = true;
+        heroV = '—'; heroSub = '적용 전환율을 입력하세요.';
+        verdict = '입력 확인'; verdictCls = 'verdict warn';
+        alertCls = 'alert';
+        alertHtml = '적용 전환율이 <b>0%</b>이면 월세를 전세로 환산할 수 없습니다.';
+        lines.push('• 적용 전환율이 0%여서 계산하지 않았습니다.');
+      } else if (brent <= 0) {
+        heroV = won(bdep); heroSub = '월세 0원 — 보증금 그대로 전세 보증금입니다.';
+        verdict = '월세 없음'; verdictCls = 'verdict';
+        alertCls = 'alert neutral';
+        alertHtml = '월세가 0원이면 환산할 금액이 없습니다.';
+        lines.push('• 월세 0원 — 환산 전세보증금 ' + won(bdep));
+      } else {
+        var hwan = brent * 1200 / rate;
+        var jeonseEq = bdep + hwan;
+        heroV = won(jeonseEq);
+        heroSub = '보증금 ' + won(bdep) + ' + 월세 ' + won(brent) + ' × 12 ÷ ' + fmtRate(rate) + '%';
+        verdict = rateOver ? '입력 전환율 ' + fmtRate(rate) + '%는 법정 상한 초과 — 참고용 환산' : '법정 상한 전환율 ' + fmtRate(rate) + '% 기준 환산';
+        verdictCls = rateOver ? 'verdict warn' : 'verdict';
+        alertCls = rateOver ? 'alert' : 'alert neutral';
+        alertHtml = (rateOver ? '입력 전환율 <b>' + fmtRate(rate) + '%</b>가 법정 상한 <b>' + capTxt + '</b>를 넘습니다. ' : '') +
+          '월세→전세 환산에는 법정 전환율이 강제되지 않습니다(법이 정한 방향은 보증금→월세 전환). 임대인과 협의하거나 시장 전환율·은행 전세대출 심사 기준과 비교하세요.';
+        kv.push(kvRow('보증금', won(bdep)));
+        kv.push(kvRow('월세', won(brent) + ' <small>연 ' + won(brent * 12) + '</small>'));
+        kv.push(kvRow('월세 환산액 (월세 × 12 ÷ 전환율)', won(hwan)));
+        kv.push(kvRow('적용 전환율', fmtRate(rate) + '% <small>' + (rateOver ? '법정 상한 초과' : '법정 상한 이내') + '</small>', rateOver ? 'warn' : 'accent'));
+        kv.push(kvRow('법정 전환율 상한', capTxt + ' <small>' + assetCapNote + '</small>'));
+        kv.push(kvRow('환산 전세보증금', won(jeonseEq), 'accent'));
+
+        if (rateOver) addChk(chk, 'bad', '!', '입력 전환율 ' + fmtRate(rate) + '% — 법정 상한 초과', '법정 상한 ' + capTxt + ' (' + assetCapNote + '). 참고용 환산입니다.');
+        else addChk(chk, 'ok', '✓', '법정 전환율 상한 이내 (적용 ' + fmtRate(rate) + '%)', '법정 상한 ' + capTxt + ' (' + assetCapNote + ').');
+        addChk(chk, '', '·', '월세→전세 환산은 참고용', '법정 전환율은 존속 중인 임대차의 보증금→월세 전환에만 강제됩니다. 전세보증금 = 보증금 + 월세 × 12 ÷ 전환율.');
+
+        lines.push('• 구분: ' + (convAsset === 'house' ? '주택' : '상가·사업용') + ' · 월세→전세 · 적용 전환율 ' + fmtRate(rate) + '% (법정 상한 ' + capTxt + ')');
+        lines.push('• 보증금 ' + won(bdep) + ' + 월세 ' + won(brent) + ' → 환산 전세보증금 ' + won(jeonseEq) + ' (월세 환산액 ' + won(hwan) + ')');
+        lines.push('• 참고: 월세→전세 환산에는 법정 상한이 강제되지 않습니다.');
+      }
+    } else {
+      var cbase = digits($('c-base').value);
+      var cdep = digits($('c-deposit').value);
+      var crent = digits($('c-rent').value);
+      var cconv = cbase - cdep;
+      heroK = '전환율 역산 · 현재 월세의 실효 전환율';
+      $('c-conv-base').textContent = cconv > 0 ? won(cconv) : '—';
+      if (cbase <= 0 || crent <= 0) {
+        empty = true;
+        heroV = '—'; heroSub = '기준 보증금과 현재 월세를 입력하세요.';
+        verdict = '입력 대기'; verdictCls = 'verdict warn';
+        alertCls = 'alert neutral';
+        alertHtml = '전환 전(기준) 보증금과 현재 보증금·월세를 입력하면 실효 전환율을 계산합니다.';
+        lines.push('• 입력값이 없어 계산하지 않았습니다.');
+      } else if (cdep >= cbase) {
+        empty = true;
+        heroV = '—'; heroSub = '현재 보증금이 기준 보증금보다 크거나 같습니다.';
+        verdict = '입력 확인'; verdictCls = 'verdict warn';
+        alertCls = 'alert';
+        alertHtml = '현재 보증금(<b>' + won(cdep) + '</b>)이 기준 보증금(<b>' + won(cbase) + '</b>)보다 크거나 같아 월세로 전환된 보증금이 없습니다.';
+        lines.push('• 현재 보증금이 기준 보증금 이상이라 계산하지 않았습니다.');
+      } else if (rateZero) {
+        empty = true;
+        heroV = '—'; heroSub = '적용 전환율을 입력하세요.';
+        verdict = '입력 확인'; verdictCls = 'verdict warn';
+        alertCls = 'alert';
+        alertHtml = '적용 전환율이 <b>0%</b>입니다. 기준금리와 적용 전환율을 확인하세요.';
+        lines.push('• 적용 전환율이 0%여서 계산하지 않았습니다.');
+      } else {
+        var eff = crent * 12 / cconv * 100;
+        var capMonthlyC = Math.round(cconv * cap / 100 / 12);
+        var overC = crent > cconv * cap / 100 / 12 + 1e-9;
+        var excessC = overC ? crent - capMonthlyC : 0;
+        var hwanC = cdep + crent * 1200 / cap;
+        var growthC = (hwanC / cbase - 1) * 100;
+
+        heroV = pct2(eff);
+        heroSub = '월세 ' + won(crent) + ' × 12 ÷ 전환금액 ' + won(cconv);
+        verdict = overC ? ('법정 상한 ' + capTxt + ' 초과 · 월 ' + won(excessC) + ' 초과') : ('법정 상한 ' + capTxt + ' 이내');
+        verdictCls = overC ? 'verdict warn' : 'verdict';
+
+        kv.push(kvRow('기준(전세) 보증금', won(cbase)));
+        kv.push(kvRow('현재 보증금', won(cdep)));
+        kv.push(kvRow('현재 월세', won(crent) + ' <small>연 ' + won(crent * 12) + '</small>'));
+        kv.push(kvRow('월세로 전환된 보증금', won(cconv)));
+        kv.push(kvRow('실효 전환율', pct2(eff) + ' <small>' + (overC ? '법정 상한 초과' : '법정 상한 이내') + '</small>', overC ? 'warn' : 'accent'));
+        kv.push(kvRow('법정 전환율 상한', capTxt + ' <small>' + assetCapNote + '</small>'));
+        kv.push(kvRow('상한 기준 월세 상한', won(capMonthlyC)));
+        if (overC) kv.push(kvRow('초과 월세 · 연간 초과액', '월 ' + won(excessC) + ' <small>연 ' + won(excessC * 12) + '</small>', 'warn'));
+        kv.push(kvRow('현재 계약 환산보증금', won(Math.round(hwanC)) + ' <small>기준 대비 ' + pctSigned(growthC) + '</small>', growthC > 5 + 1e-9 ? 'warn' : ''));
+
+        if (overC) {
+          alertCls = 'alert';
+          alertHtml = '실효 전환율 <b>' + pct2(eff) + '</b>가 법정 상한 <b>' + capTxt + '</b>를 넘습니다. 상한 기준 월세는 <b>' + won(capMonthlyC) + '</b>이며 초과분은 월 <b>' + won(excessC) + '</b>(연 ' + won(excessC * 12) + ')입니다. 초과 부분은 효력이 없고 반환을 청구할 수 있습니다(주택임대차보호법 제10조·제10조의2).' +
+            (growthC > 5 + 1e-9 ? ' 환산보증금 증액률도 <b>' + pct2(growthC) + '</b>로 갱신요구권 5% 상한을 넘습니다.' : '');
+        } else if (growthC > 5 + 1e-9) {
+          alertCls = 'alert';
+          alertHtml = '법정 전환율 상한 이내이지만, 환산보증금 증액률이 <b>' + pct2(growthC) + '</b>로 갱신요구권 5% 상한을 넘습니다. 최대 환산보증금은 ' + won(Math.round(cbase * 1.05)) + '입니다.';
+        } else {
+          alertCls = 'alert ok';
+          alertHtml = '실효 전환율 <b>' + pct2(eff) + '</b>는 법정 상한 <b>' + capTxt + '</b> ' + (overC ? '' : '이내') + '이고, 환산보증금 증액률도 ' + pct2(growthC) + '로 5% 상한 이내입니다.';
+        }
+
+        if (overC) addChk(chk, 'bad', '!', '실효 전환율 ' + pct2(eff) + ' — 법정 상한 초과', '법정 상한 ' + capTxt + ' · 월 초과분 ' + won(excessC) + ' (연 ' + won(excessC * 12) + ').');
+        else addChk(chk, 'ok', '✓', '실효 전환율 ' + pct2(eff) + ' — 법정 상한 이내', '법정 상한 ' + capTxt + ' (' + assetCapNote + ').');
+        if (growthC > 5 + 1e-9) addChk(chk, 'bad', '!', '환산보증금 증액률 ' + pct2(growthC) + ' — 5% 상한 초과', '최대 환산보증금 ' + won(Math.round(cbase * 1.05)) + ' (기준 보증금의 105%).');
+        else addChk(chk, 'ok', '✓', '환산보증금 증액률 ' + pct2(growthC) + ' — 5% 상한 이내', '갱신요구권 5% 상한(최대 ' + won(Math.round(cbase * 1.05)) + ') 이내입니다.');
+
+        lines.push('• 구분: ' + (convAsset === 'house' ? '주택' : '상가·사업용') + ' · 전환율 역산 · 법정 상한 ' + capTxt);
+        lines.push('• 기준 보증금 ' + won(cbase) + ' → 현재 보증금 ' + won(cdep) + '·월세 ' + won(crent) + ' (전환금액 ' + won(cconv) + ')');
+        lines.push('• 실효 전환율 ' + pct2(eff) + (overC ? ' — 법정 상한 초과, 월 초과분 ' + won(excessC) + ' (연 ' + won(excessC * 12) + ')' : ' — 법정 상한 이내, 상한 기준 월세 ' + won(capMonthlyC)));
+        lines.push('• 환산보증금 ' + won(Math.round(hwanC)) + ' · 기준 대비 증액률 ' + pctSigned(growthC) + (growthC > 5 + 1e-9 ? ' (5% 상한 초과)' : ' (5% 상한 이내)'));
+      }
+    }
+
+    if (!empty) {
+      addChk(chk, '', '·', '신규 계약에는 법정 전환율이 강제되지 않음', '법정 전환율은 존속 중인 임대차의 보증금→월세 전환(갱신 포함, 임차인 동의 필요)에 적용됩니다.');
+      if (convAsset === 'commercial') addChk(chk, '', '·', '상가·사업용은 상가건물 임대차보호법 적용', '연 12%와 기준금리×4.5배 중 낮은 비율 — 현재 ' + fmtRate(legalCapFor('commercial', baseRate)) + '%. 업무용 오피스텔도 같습니다.');
+      else addChk(chk, '', '·', '주거용 오피스텔은 주택 기준', '실제 주거용·전입신고한 오피스텔은 주택임대차보호법(기준금리+2%)이 적용됩니다.');
+    }
+    if (!chk.length) addChk(chk, '', '·', '입력 대기', '금액을 입력하면 법정 전환율 상한과 갱신요구권 5% 상한을 함께 점검해 드립니다.');
+
+    $('res-conv-k').textContent = heroK;
+    $('res-conv-v').textContent = heroV;
+    $('res-conv-sub').textContent = heroSub;
+    $('res-conv-verdict').textContent = verdict;
+    $('res-conv-verdict').className = verdictCls;
+    $('res-conv-alert').className = alertCls;
+    $('res-conv-alert').innerHTML = alertHtml;
+    $('kv-conv').innerHTML = kv.join('');
+    $('checklist-convert').innerHTML = chk.join('');
+    lines.push('※ 2026.11.26 기준금리 반영 · 2026년 현행 법령 기준, 원 미만 반올림, 참고용.');
+    var summary = lines.join('\n');
+    $('preview-convert').textContent = summary;
+    $('preview-convert').setAttribute('data-summary', summary);
+  }
+
+  /* ================= TAB 2 : 중개보수 ================= */
+  function findFeeRow(rows, g) {
+    for (var i = 0; i < rows.length; i++) { if (g < rows[i].upTo) return i; }
+    return rows.length - 1;
+  }
+
+  function renderFeeTable(idx) {
+    var cat = deal === 'sale' ? 'sale' : 'lease';
+    var rows = FEE_TABLE[atype][cat];
+    var title, sub, note;
+    if (atype === 'house') {
+      title = cat === 'sale' ? '주택 매매·교환 중개보수 상한요율표' : '주택 임대차(전세·월세) 중개보수 상한요율표';
+      sub = '공인중개사법 시행규칙 별표 1 (2021.10.19 시행) · 쌍방 각각 1인당 한도, 부가세 별도';
+      note = '거래금액이 9억원이면 "9억원 이상" 구간(0.5%)이 적용되는 것처럼 경계값은 다음 구간에 속합니다. 요율표는 상한이며 이 안에서 협의해 정합니다.';
+    } else if (atype === 'officetel') {
+      title = '주거용 오피스텔 중개보수 상한요율';
+      sub = '공인중개사법 시행규칙 제20조④1호·별표 2 — 전용 85㎡ 이하 + 입식 부엌·전용 수세식 화장실·목욕시설 요건';
+      note = '요건을 갖춘 주거용 오피스텔은 상한요율 이내에서 협의해 정합니다(2026.8.28 시행 개정). 요건을 갖추지 못하면 상가·토지·기타(0.9% 이내)가 적용됩니다.';
+    } else {
+      title = '주택 외(상가·토지·기타) 중개보수';
+      sub = '공인중개사법 시행규칙 제20조④2호 — 매매·교환·임대차 모두 거래금액의 0.9% 이내 협의';
+      note = '0.9%는 정액이 아니라 상한입니다. 개업공인중개사는 사무소에 게시한 상한요율을 넘겨 받을 수 없습니다.';
+    }
+    $('fee-table-title').textContent = title;
+    $('fee-table-sub').textContent = sub;
+    $('fee-table-note').textContent = note;
+    var body = '';
+    rows.forEach(function (r, i) {
+      var cur = i === idx;
+      body += '<tr' + (cur ? ' class="cur"' : '') + '><td class="name">' + r.label + '</td><td class="num">' + fmtRate(r.rate) + '%' + (atype === 'house' ? '' : ' 이내') + '</td><td class="num">' + (r.cap != null ? won(r.cap) : '없음') + '</td><td class="center">' + (cur ? '현재' : '') + '</td></tr>';
+    });
+    $('fee-table-body').innerHTML = body;
+  }
+
+  function renderFee() {
+    var price = digits($('f-price').value);
+    var jeonse = digits($('f-jeonse').value);
+    var dep = digits($('f-deposit').value);
+    var rent = digits($('f-rent').value);
+    var cat = deal === 'sale' ? 'sale' : 'lease';
+    var g = 0, mult = 100, raw100 = 0, used70 = false;
+    if (deal === 'sale') g = price;
+    else if (deal === 'jeonse') g = jeonse;
+    else {
+      raw100 = dep + rent * 100;
+      if (dep > 0 || rent > 0) {
+        if (rent > 0 && raw100 < 50000000) { used70 = true; mult = 70; g = dep + rent * 70; }
+        else { g = raw100; }
+      }
+    }
+    $('f-conv').textContent = (deal === 'monthly' && (dep > 0 || rent > 0)) ? won(g) : '—';
+    $('f-mult').textContent = '×' + mult;
+
+    var rows = FEE_TABLE[atype][cat];
+    var idx = g > 0 ? findFeeRow(rows, g) : -1;
+    var row = idx >= 0 ? rows[idx] : null;
+    renderFeeTable(idx);
+
+    var vatRate = VAT[vatType];
+    var supply = 0, supplyRaw = 0, vat = 0, perTotal = 0, capApplied = false;
+    if (row) {
+      supplyRaw = g * row.rate / 100;
+      supply = row.cap != null ? Math.min(supplyRaw, row.cap) : supplyRaw;
+      supply = Math.round(supply);
+      capApplied = row.cap != null && supplyRaw > row.cap + 1e-6;
+      vat = Math.round(supply * vatRate);
+      perTotal = supply + vat;
+    }
+
+    var kv = [], chk = [], lines = ['[부동산 중개보수 계산 결과]'];
+
+    if (!row) {
+      $('res-fee-k').textContent = '1인당 상한 중개보수 (부가세 별도)';
+      $('res-fee-v').textContent = '—';
+      $('res-fee-sub').textContent = '거래금액을 입력하세요';
+      $('res-fee-verdict').textContent = '입력 대기';
+      $('res-fee-verdict').className = 'verdict warn';
+      $('res-fee-alert').className = 'alert neutral';
+      $('res-fee-alert').textContent = '거래 유형과 금액을 입력하면 상한 중개보수가 계산됩니다.';
+      $('kv-fee').innerHTML = '';
+      $('mini-per').textContent = '—';
+      $('mini-both').textContent = '—';
+      $('mini-both-total').textContent = '—';
+      var jointEmpty = [];
+      jointEmpty.push(kvRow('일반 중개 — 의뢰인 1인 부담 상한 (부가세 포함)', '—'));
+      jointEmpty.push(kvRow('공동중개 — 의뢰인 1인이 여러 중개사에 내는 합계 상한 (부가세 포함)', '—'));
+      jointEmpty.push(kvRow('거래 쌍방 합계 (매도인+매수인, 부가세 포함)', '—'));
+      jointEmpty.push(kvRow('중개보수 지급 시기', '약정 없으면 거래대금 지급 완료일'));
+      jointEmpty.push(kvRow('현금영수증', '10만원 이상 의무발행'));
+      $('kv-joint').innerHTML = jointEmpty.join('');
+      addChk(chk, '', '·', '입력 대기', '거래 유형과 금액을 입력하면 상한요율·한도액 적용과 부가세를 점검해 드립니다.');
+      $('checklist-fee').innerHTML = chk.join('');
+      lines.push('• 거래금액이 입력되지 않았습니다.');
+      lines.push('※ 2026년 현행 공인중개사법 시행규칙 요율표 기준, 원 미만 반올림, 참고용.');
+      var s0 = lines.join('\n');
+      $('preview-fee').textContent = s0;
+      $('preview-fee').setAttribute('data-summary', s0);
+      return;
+    }
+
+    /* hero */
+    $('res-fee-k').textContent = '1인당 상한 중개보수 (부가세 별도)';
+    $('res-fee-v').textContent = won(supply);
+    $('res-fee-sub').textContent = '부가세 포함 ' + won(perTotal) + ' · 쌍방 합계(공급가액) ' + won(supply * 2);
+    $('res-fee-verdict').textContent = capApplied
+      ? ('한도액 적용 · 상한요율 ' + fmtRate(row.rate) + '%')
+      : ('상한요율 ' + fmtRate(row.rate) + '%' + (atype === 'house' ? '' : ' 이내 협의') + ' 기준');
+    $('res-fee-verdict').className = 'verdict';
+
+    /* alert */
+    var alertCls = 'alert ok', alertHtml = '';
+    if (atype === 'commercial') {
+      alertCls = 'alert ok';
+      alertHtml = '상가·토지·기타(그 외 오피스텔)는 거래금액의 <b>0.9% 이내</b>에서 의뢰인과 개업공인중개사가 협의해 정합니다(매매·임대차 동일).';
+    } else if (atype === 'officetel') {
+      alertCls = 'alert ok';
+      alertHtml = '주거용 오피스텔은 <b>매매·교환 0.5% · 임대차 0.4% 이내</b>에서 협의해 정합니다(전용 85㎡ 이하·시설 요건 충족 시).';
+    } else if (deal === 'monthly' && used70) {
+      alertCls = 'alert neutral';
+      alertHtml = '환산보증금(보증금 + 월세×100 = ' + won(raw100) + ')이 5,000만원 미만이라 <b>월세 × 70</b>을 적용했습니다 — 거래금액 ' + won(g) + '.';
+    } else if (capApplied) {
+      alertCls = 'alert ok';
+      alertHtml = '한도액 적용: 거래금액 × 상한요율 = ' + won(supplyRaw) + '이나 한도액 <b>' + won(row.cap) + '</b>을 넘을 수 없어 ' + won(row.cap) + '으로 계산했습니다.';
+    } else {
+      alertCls = 'alert ok';
+      alertHtml = '2026년 현행 요율표 기준 상한 중개보수입니다. 요율표는 상한이므로 이 안에서 협의해 정합니다.';
+    }
+    $('res-fee-alert').className = alertCls;
+    $('res-fee-alert').innerHTML = alertHtml;
+
+    /* kv */
+    kv.push(kvRow('거래금액', won(g) + (deal === 'monthly' ? ' <small>보증금 ' + won(dep) + ' + 월세 ' + won(rent) + '×' + mult + '</small>' : '')));
+    kv.push(kvRow('적용 구간', row.label + (atype === 'house' ? '' : ' · ' + ATYPE_LABEL[atype])));
+    kv.push(kvRow('상한요율', fmtRate(row.rate) + '%' + (atype === 'house' ? '' : ' 이내 협의'), 'accent'));
+    kv.push(kvRow('한도액', row.cap != null ? won(row.cap) : '없음'));
+    kv.push(kvRow('1인당 상한 중개보수 (공급가액)', won(supply), 'accent'));
+    kv.push(kvRow('부가세 (' + VAT_LABEL[vatType] + ')', won(vat)));
+    kv.push(kvRow('1인당 총액 (부가세 포함)', won(perTotal)));
+    kv.push(kvRow('쌍방 합계 (공급가액)', won(supply * 2)));
+    kv.push(kvRow('쌍방 합계 (부가세 포함)', won(perTotal * 2)));
+    $('kv-fee').innerHTML = kv.join('');
+
+    $('mini-per').textContent = won(perTotal);
+    $('mini-both').textContent = won(supply * 2);
+    $('mini-both-total').textContent = won(perTotal * 2);
+
+    /* 공동중개 비교 */
+    var joint = [];
+    joint.push(kvRow('일반 중개 — 의뢰인 1인 부담 상한 (부가세 포함)', won(perTotal)));
+    joint.push(kvRow('공동중개 — 의뢰인 1인이 여러 중개사에 내는 합계 상한 (부가세 포함)', won(perTotal) + ' <small>중개사 수만큼 늘어나지 않음</small>'));
+    joint.push(kvRow('거래 쌍방 합계 (매도인+매수인, 부가세 포함)', won(perTotal * 2)));
+    joint.push(kvRow('중개보수 지급 시기', '약정 없으면 거래대금 지급 완료일'));
+    joint.push(kvRow('현금영수증', '10만원 이상 의무발행'));
+    $('kv-joint').innerHTML = joint.join('');
+
+    /* 점검 */
+    addChk(chk, 'ok', '✓', (atype === 'house' ? (DEAL_LABEL[deal] + ' · ' + row.label) : ATYPE_LABEL[atype] + ' · ' + DEAL_LABEL[deal]) + ' — 상한요율 ' + fmtRate(row.rate) + '%' + (atype === 'house' ? '' : ' 이내 협의'),
+      '거래금액 ' + won(g) + (capApplied ? ' · 한도액 ' + won(row.cap) + ' 적용 (요율 계산 ' + won(Math.round(supplyRaw)) + ')' : ' · 1인당 상한 ' + won(supply)));
+    if (vatType === 'general') addChk(chk, 'ok', '✓', '일반과세자 — 부가세 10% 별도', '공급가액 ' + won(supply) + ' + 부가세 ' + won(vat) + ' = ' + won(perTotal) + ' (1인당). 세금계산서 발급 대상.');
+    else if (vatType === 'simple') addChk(chk, 'ok', '✓', '간이과세자 — 부가세 약 4%', '부동산 관련 서비스업 부가가치율 40%×10% ≈ 4%. 일반과세율 10%를 청구하면 초과보수 위반(국토부 2026.4 유권해석).');
+    else if (vatType === 'exempt') addChk(chk, 'ok', '✓', '간이과세 납부면제 — 부가세 없음', '직전 연도 공급대가 4,800만원 미만이면 납부 의무 면제·세금계산서 발급 불가. 신고 의무는 남습니다.');
+    else addChk(chk, '', '·', '부가세 미청구로 계산', '부가세를 별도로 받지 않는 경우입니다. 부가세를 뺀 중개보수가 법정 한도 이내여야 합니다.');
+    if (deal === 'monthly') {
+      if (used70) addChk(chk, 'ok', '✓', '월세 환산보증금 ×70 적용', '보증금 + 월세×100 = ' + won(raw100) + '(5,000만원 미만) → 보증금 + 월세×70 = ' + won(g) + '.');
+      else addChk(chk, 'ok', '✓', '월세 환산보증금 ×100 적용', '보증금 + 월세×100 = ' + won(raw100) + (raw100 >= 50000000 ? ' (5,000만원 이상)' : '') + '.');
+    }
+    if (atype === 'commercial') addChk(chk, '', '·', '상가·토지·기타 0.9%는 상한', '협의로 정하되 사무소에 게시한 상한요율을 넘을 수 없습니다.');
+    if (atype === 'officetel') addChk(chk, '', '·', '오피스텔 요건 확인', '전용면적 85㎡ 이하 + 입식 부엌·전용 수세식 화장실·목욕시설을 모두 갖춰야 0.5%/0.4%가 적용됩니다.');
+    addChk(chk, '', '·', '계약 전에 중개보수 확정', '중개대상물 확인·설명서의 중개보수란에 금액·산출내역을 협의해 서명합니다.');
+    addChk(chk, '', '·', '현금영수증 의무발행 (10만원 이상)', '부동산 중개업은 현금영수증 의무발행업종 — 계좌이체도 현금 거래로 봅니다.');
+    $('checklist-fee').innerHTML = chk.join('');
+
+    /* 복사용 요약 */
+    lines.push('• ' + ATYPE_LABEL[atype] + ' · ' + DEAL_LABEL[deal] + (deal === 'monthly' ? ' (보증금 ' + won(dep) + ' + 월세 ' + won(rent) + '×' + mult + ')' : '') + ' · 거래금액 ' + won(g));
+    lines.push('• 적용 상한요율 ' + fmtRate(row.rate) + '%' + (atype === 'house' ? '' : ' 이내 협의') + (row.cap != null ? ' · 한도액 ' + won(row.cap) : '') + (capApplied ? ' (한도액 적용)' : ''));
+    lines.push('• 1인당 상한 중개보수: ' + won(supply) + ' (부가세 별도) · 부가세 ' + VAT_LABEL[vatType] + ' ' + won(vat) + ' · 부가세 포함 ' + won(perTotal));
+    lines.push('• 쌍방 합계: 공급가액 ' + won(supply * 2) + ' · 부가세 포함 ' + won(perTotal * 2) + ' (공동중개여도 한 의뢰인 합계는 ' + won(perTotal) + ' 이내)');
+    lines.push('※ 2026년 현행 공인중개사법 시행규칙 요율표 기준, 원 미만 반올림, 참고용.');
+    var summary = lines.join('\n');
+    $('preview-fee').textContent = summary;
+    $('preview-fee').setAttribute('data-summary', summary);
+  }
+
+  /* ================= 탭 전환 ================= */
+  function renderActive() {
+    if (activeTab === 'convert') renderConvert(); else renderFee();
+  }
+  function setTab(tab) {
+    activeTab = tab;
+    document.querySelectorAll('.modetab[data-tab]').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === tab;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $('panel-convert').hidden = tab !== 'convert';
+    $('panel-fee').hidden = tab !== 'fee';
+    renderActive();
+  }
+  document.querySelectorAll('.modetab[data-tab]').forEach(function (b) {
+    b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
+  });
+
+  /* ================= TAB 1 이벤트 ================= */
+  function setAsset(asset) {
+    convAsset = asset === 'commercial' ? 'commercial' : 'house';
+    document.querySelectorAll('.seg button[data-asset]').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-asset') === convAsset);
+    });
+    if (!convRateManual) syncRateFromCap();
+    renderConvert();
+  }
+  function setConvMode(mode) {
+    convMode = (mode === 'toJeonse' || mode === 'rate') ? mode : 'toMonthly';
+    document.querySelectorAll('.seg button[data-cmode]').forEach(function (b) {
+      var on = b.getAttribute('data-cmode') === convMode;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $('grp-toMonthly').hidden = convMode !== 'toMonthly';
+    $('grp-toJeonse').hidden = convMode !== 'toJeonse';
+    $('grp-rate').hidden = convMode !== 'rate';
+    renderConvert();
+  }
+
+  $('conv-base').addEventListener('input', function () {
+    cleanDecimal(this, 3);
+    if (!convRateManual) syncRateFromCap();
+    renderConvert();
+  });
+  $('conv-rate').addEventListener('input', function () {
+    cleanDecimal(this, 3);
+    convRateManual = true;
+    renderConvert();
+  });
+  $('conv-cap-apply').addEventListener('click', function () {
+    syncRateFromCap();
+    renderConvert();
+  });
+  document.querySelectorAll('.seg button[data-asset]').forEach(function (b) {
+    b.addEventListener('click', function () { setAsset(b.getAttribute('data-asset')); });
+  });
+  document.querySelectorAll('.seg button[data-cmode]').forEach(function (b) {
+    b.addEventListener('click', function () { setConvMode(b.getAttribute('data-cmode')); });
+  });
+  ['a-jeonse', 'a-deposit', 'a-offer', 'b-deposit', 'b-rent', 'c-base', 'c-deposit', 'c-rent'].forEach(function (id) {
+    $(id).addEventListener('input', function () { formatMoney(this); renderConvert(); });
+  });
+  $('a-chk5').addEventListener('change', renderConvert);
+
+  /* ================= TAB 2 이벤트 ================= */
+  function setDeal(d) {
+    deal = (d === 'jeonse' || d === 'monthly') ? d : 'sale';
+    document.querySelectorAll('.seg button[data-deal]').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-deal') === deal);
+    });
+    $('grp-f-sale').hidden = deal !== 'sale';
+    $('grp-f-jeonse').hidden = deal !== 'jeonse';
+    $('grp-f-monthly').hidden = deal !== 'monthly';
+    renderFee();
+  }
+  function setAtype(a) {
+    atype = (a === 'officetel' || a === 'commercial') ? a : 'house';
+    document.querySelectorAll('.seg button[data-atype]').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-atype') === atype);
+    });
+    renderFee();
+  }
+  function setVat(v) {
+    vatType = (v === 'simple' || v === 'exempt' || v === 'none') ? v : 'general';
+    document.querySelectorAll('.seg button[data-vat]').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-vat') === vatType);
+    });
+    renderFee();
+  }
+  document.querySelectorAll('.seg button[data-deal]').forEach(function (b) {
+    b.addEventListener('click', function () { setDeal(b.getAttribute('data-deal')); });
+  });
+  document.querySelectorAll('.seg button[data-atype]').forEach(function (b) {
+    b.addEventListener('click', function () { setAtype(b.getAttribute('data-atype')); });
+  });
+  document.querySelectorAll('.seg button[data-vat]').forEach(function (b) {
+    b.addEventListener('click', function () { setVat(b.getAttribute('data-vat')); });
+  });
+  ['f-price', 'f-jeonse', 'f-deposit', 'f-rent'].forEach(function (id) {
+    $(id).addEventListener('input', function () { formatMoney(this); renderFee(); });
+  });
+
+  /* ================= 프리셋 ================= */
+  var PRESETS = {
+    jeonse: { tab: 'convert', mode: 'toMonthly', asset: 'house', base: 3.25, jeonse: 300000000, deposit: 100000000, offer: 0, chk5: true },
+    monthlyfee: { tab: 'fee', deal: 'monthly', atype: 'house', vat: 'general', deposit: 10000000, rent: 650000 },
+    sale9: { tab: 'fee', deal: 'sale', atype: 'house', vat: 'general', price: 900000000 },
+    commercial: { tab: 'fee', deal: 'monthly', atype: 'commercial', vat: 'general', deposit: 50000000, rent: 2500000 }
+  };
+  function applyPreset(key) {
+    var ps = PRESETS[key];
+    if (!ps) return;
+    if (ps.tab === 'convert') {
+      convAsset = ps.asset;
+      document.querySelectorAll('.seg button[data-asset]').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-asset') === convAsset);
+      });
+      $('conv-base').value = String(ps.base);
+      convRateManual = false;
+      syncRateFromCap();
+      $('a-jeonse').value = comma(ps.jeonse);
+      $('a-deposit').value = comma(ps.deposit);
+      $('a-offer').value = ps.offer ? comma(ps.offer) : '';
+      $('a-chk5').checked = !!ps.chk5;
+      setTab('convert');
+      setConvMode(ps.mode);
+    } else {
+      if (ps.deal === 'sale') $('f-price').value = comma(ps.price);
+      if (ps.deal === 'monthly') { $('f-deposit').value = comma(ps.deposit); $('f-rent').value = comma(ps.rent); }
+      setTab('fee');
+      setDeal(ps.deal); setAtype(ps.atype); setVat(ps.vat);
+    }
+    renderActive();
+  }
+
+  function resetAll() {
+    $('conv-base').value = '3.25';
+    convRateManual = false;
+    syncRateFromCap();
+    $('a-jeonse').value = ''; $('a-deposit').value = ''; $('a-offer').value = '';
+    $('a-chk5').checked = true;
+    $('b-deposit').value = ''; $('b-rent').value = '';
+    $('c-base').value = ''; $('c-deposit').value = ''; $('c-rent').value = '';
+    setDeal('sale'); setAtype('house'); setVat('general');
+    $('f-price').value = ''; $('f-jeonse').value = ''; $('f-deposit').value = ''; $('f-rent').value = '';
+    renderActive();
+  }
+
+  document.querySelectorAll('.chip[data-preset]').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var key = chip.getAttribute('data-preset');
+      document.querySelectorAll('.chip[data-preset]').forEach(function (c) { c.classList.remove('active'); });
+      if (key === 'reset') resetAll();
+      else { chip.classList.add('active'); applyPreset(key); }
+    });
+  });
+
+  /* ================= 복사·인쇄 ================= */
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove('show'); }, 2000);
+  }
+
+  function selectPreview(box) {
+    var range = document.createRange();
+    range.selectNodeContents(box);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    toast('요약이 선택되었습니다. 길게 눌러 복사하세요');
+  }
+
+  function copyFromBox(boxId) {
+    var box = $(boxId);
+    var text = box.getAttribute('data-summary') || box.textContent;
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+
+    if (ok) {
+      toast('결과 요약을 복사했습니다');
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast('결과 요약을 복사했습니다');
+      }).catch(function () { selectPreview(box); });
+    } else {
+      selectPreview(box);
+    }
+  }
+
+  $('copy-btn-convert').addEventListener('click', function () { copyFromBox('preview-convert'); });
+  $('copy-btn-fee').addEventListener('click', function () { copyFromBox('preview-fee'); });
+  $('print-btn-convert').addEventListener('click', function () { window.print(); });
+  $('print-btn-fee').addEventListener('click', function () { window.print(); });
+
+  /* ================= 초기화 ================= */
+  setConvMode('toMonthly');
+  renderActive();
+})();
+</script>
+
+</body>
+</html>
