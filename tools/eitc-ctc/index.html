@@ -984,10 +984,11 @@
   }
 
   /* ===== 28호(근로장려금·자녀장려금) 추가 ===== */
-  table.ledger.housecmp { min-width: 600px; font-size: 12px; }
+  table.ledger.housecmp { min-width: 480px; font-size: 11.5px; }
   table.ledger.housecmp td, table.ledger.housecmp th { white-space: normal; vertical-align: top; }
   table.ledger.housecmp td.num, table.ledger.housecmp th.num { white-space: nowrap; }
-  table.ledger.housecmp td.name { min-width: 82px; }
+  table.ledger.housecmp td.name { min-width: 78px; }
+  table.ledger.housecmp th, table.ledger.housecmp td { padding-left: 5px; padding-right: 5px; }
   table.ledger.housecmp tr.cur td { color: var(--accent); }
   table.ledger.housecmp tr.cur td.name { font-weight: 800; }
   table.ledger.eitcstep { min-width: 560px; font-size: 11.5px; }
@@ -1003,7 +1004,7 @@
   table.ledger.schedtable td { white-space: normal; vertical-align: top; }
   table.ledger.schedtable td.name { min-width: 132px; }
   @media (max-width: 420px) {
-    table.ledger.housecmp { min-width: 560px; font-size: 11.5px; }
+    table.ledger.housecmp { min-width: 460px; font-size: 11px; }
     table.ledger.eitcstep { min-width: 540px; font-size: 11.5px; }
     table.ledger.formulas { min-width: 540px; font-size: 11.5px; }
     table.ledger.schedtable { min-width: 500px; font-size: 11.5px; }
@@ -1194,11 +1195,11 @@
         <p class="sub">2026년 귀속(2027년 신청) 현행 기준입니다. 현재 선택한 가구 행을 강조하며, 2027년 귀속 개정 예정은 참고 열입니다.</p>
         <div class="table-scroll">
           <table class="ledger housecmp">
-            <thead><tr><th>가구유형</th><th class="num">근로장려금<br>총소득 기준</th><th class="num">최대<br>지급액</th><th>평탄구간<br>(최대 지급)</th><th class="num">2027년 귀속 개정 예정<br>기준 · 최대</th><th>자녀장려금</th></tr></thead>
+            <thead><tr><th>가구유형</th><th class="num">총소득 기준<br>(근로장려금)</th><th class="num">최대<br>지급액</th><th>평탄구간</th><th>자녀장려금</th></tr></thead>
             <tbody id="cmp-body"></tbody>
           </table>
         </div>
-        <p class="sched-note">총소득 기준금액 <b>미만</b>이어야 신청할 수 있습니다. 2027년 귀속분은 2026.12.2 국회 본회의 통과 개정안(공포 전) 기준이며 실제 공포 법령과 다를 수 있습니다. 자녀장려금은 홑벌이·맞벌이만 대상이고 총소득 7,000만원 미만·부양자녀 1명당 최대 100만원(최소 506,000원)입니다.</p>
+        <p class="sched-note">총소득 기준금액 <b>미만</b>이어야 신청할 수 있습니다. <b>2027년 귀속(개정 예정)</b>부터는 단독 2,600만원·180만원, 홑벌이 3,700만원·310만원, 맞벌이 5,200만원·360만원(평탄구간 800만~1,800만원)으로 오릅니다(2026.12.2 국회 본회의 통과, 공포 전 — 2026년 귀속에는 현행 기준 적용). 자녀장려금은 홑벌이·맞벌이만 대상이고 총소득 7,000만원 미만·부양자녀 1명당 최대 100만원(최소 506,000원)입니다.</p>
       </section>
 
       <!-- ================= 계산 과정 ================= -->
@@ -1782,8 +1783,7 @@
         '<td class="num">' + man(H.limit) + ' 미만</td>' +
         '<td class="num">' + won(H.max) + '</td>' +
         '<td>' + man(H.phaseEnd) + '~' + man(H.flatEnd) + '</td>' +
-        '<td class="num">' + man(H.nextLimit) + ' · ' + won(H.nextMax) + '</td>' +
-        '<td>' + (k === 'single' ? '해당 없음' : '총소득 7,000만원 미만 · 1명당 100만원') + '</td>' +
+        '<td>' + (k === 'single' ? '해당 없음' : '7,000만원 미만 · 1명당 100만원') + '</td>' +
         '</tr>';
     });
     $('cmp-body').innerHTML = html;
