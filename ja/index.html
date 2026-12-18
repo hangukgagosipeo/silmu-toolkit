@@ -390,6 +390,13 @@
     font-size: 12px;
     color: var(--muted);
   }
+  footer.foot {
+    margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line);
+    font-size: 11.5px; color: var(--muted);
+    display: flex; flex-wrap: wrap; gap: 8px 14px; justify-content: space-between;
+  }
+  footer.foot a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--line); }
+  footer.foot a:hover { color: var(--accent); }
 </style>
 </head>
 <body>
@@ -635,6 +642,10 @@
   <div class="ad-slot">
     📢 公開時の広告枠（Google AdSense 等）· サーバー維持費は0円
   </div>
+  <footer class="foot">
+    <span>© 2026 無料ツールキット · 入力内容はサーバーに送信されません。</span>
+    <span><a href="../about/">サイトについて (사이트 소개)</a> · <a href="../terms/">利用規約 (이용약관)</a> · <a href="../privacy/">プライバシーポリシー (개인정보처리방침)</a></span>
+  </footer>
 </div>
 
 <div class="toast" id="toast">コピーしました</div>

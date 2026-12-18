@@ -57,12 +57,15 @@ tools/salary-net-pay/index.html  연봉 실수령액·4대보험·근로소득�
 tools/annual-leave-pay/index.html  연차수당·주휴수당 계산기 (한국어 단독 페이지)
 tools/severance-pay/index.html  퇴직금·퇴직소득세 실수령액 계산기 (한국어 단독 페이지)
 prompts/index.html    프롬프트·템플릿 팩 Vol.1 쇼케이스 (샘플 3종 체험)
+about/index.html      사이트 소개 및 문의 (제공 도구 10종 안내)
+terms/index.html      이용약관 및 면책 고지
+privacy/index.html    개인정보처리방침 (Google AdSense 쿠키 고지 포함)
 en/index.html         English (USD)
 id/index.html         Bahasa Indonesia (IDR)
 ja/index.html         日本語 (JPY)
 zh/index.html         简体中文 (CNY)
 robots.txt            검색엔진 수집 + 사이트맵 위치
-sitemap.xml           5개 언어 URL + 연말정산·퇴직금·연차수당·연봉·대출·전월세전환·중개보수·프롬프트 쇼케이스 URL
+sitemap.xml           5개 언어 URL + 도구 페이지 + about·terms·privacy + 프롬프트 쇼케이스 URL
 netlify.toml          Netlify 배포 설정 (publish = ".")
 .nojekyll             GitHub Pages에서 Jekyll 처리 없이 그대로 서빙
 ```

@@ -456,6 +456,13 @@
   }
   .feature.gold .f-k,
   .feature.gold .f-go { color: var(--gold); }
+  footer.foot {
+    margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line);
+    font-size: 11.5px; color: var(--muted);
+    display: flex; flex-wrap: wrap; gap: 8px 14px; justify-content: space-between;
+  }
+  footer.foot a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--line); }
+  footer.foot a:hover { color: var(--accent); }
 </style>
 </head>
 <body>
@@ -787,6 +794,10 @@
   <div class="ad-slot">
     📢 웹 배포 시 광고(구글 애드센스 · 카카오 애드핏) 배너가 들어갈 자리 · 서버 유지비 0원
   </div>
+  <footer class="foot">
+    <span>© 2026 실무·생활 무료 툴킷 · 입력값은 서버로 전송되지 않습니다.</span>
+    <span><a href="about/">사이트 소개</a> · <a href="terms/">이용약관</a> · <a href="privacy/">개인정보처리방침</a></span>
+  </footer>
 </div>
 
 <div class="toast" id="toast">복사되었습니다</div>

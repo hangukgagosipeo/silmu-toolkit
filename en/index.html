@@ -390,6 +390,13 @@
     font-size: 12px;
     color: var(--muted);
   }
+  footer.foot {
+    margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line);
+    font-size: 11.5px; color: var(--muted);
+    display: flex; flex-wrap: wrap; gap: 8px 14px; justify-content: space-between;
+  }
+  footer.foot a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--line); }
+  footer.foot a:hover { color: var(--accent); }
 </style>
 </head>
 <body>
@@ -623,6 +630,10 @@
   <div class="ad-slot">
     📢 Ad slot for deployment (Google AdSense / media.net) · server cost stays at zero
   </div>
+  <footer class="foot">
+    <span>© 2026 Free Toolkit · Inputs are never sent to a server.</span>
+    <span><a href="../about/">About (사이트 소개)</a> · <a href="../terms/">Terms (이용약관)</a> · <a href="../privacy/">Privacy (개인정보처리방침)</a></span>
+  </footer>
 </div>
 
 <div class="toast" id="toast">Copied</div>
