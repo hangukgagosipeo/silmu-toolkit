@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2026 사업주 인건비·4대보험 부담 계산기 | 직원 1명 채용 시 회사 총비용</title>
+<meta name="description" content="2026년 현행 요율(국민연금 4.75%, 건강보험 3.595%, 장기요양 13.14%, 고용보험 0.9%+고용안정 0.25%, 산재보험 업종별+출퇴근재해 0.06%)과 퇴직급여 충당 8.33%로 직원 월 급여별 사업주 부담 4대보험·회사 총 인건비(급여+사업주 부담)를 계산합니다. 상시 5인 미만/5인 이상 차이, 고용안정 요율 4구간, 2026 산재보험 업종별 요율, 두루누리 지원금, 비과세 식대까지 한 화면에서. 입력값은 서버로 전송되지 않습니다.">
+<meta name="keywords" content="사업주 인건비 계산기, 2026 인건비 계산기, 4대보험 사업주 부담 계산기, 사업주 4대보험 계산기, 회사 인건비 계산, 직원 채용 비용 계산기, 총 인건비, 퇴직급여 충당 8.33%, 퇴직금 충당, 국민연금 4.75%, 건강보험 3.595%, 장기요양 13.14%, 고용보험 사업주 0.9%, 고용안정 직업능력개발 0.25%, 산재보험료율 2026, 산재보험 업종별 요율, 출퇴근재해 0.06%, 5인 미만 5인 이상 차이, 5인 미만 연차 주휴수당, 두루누리 사회보험료 지원, 두루누리 270만원, 87,400원, 21,160원, 비과세 식대 20만원, 최저임금 10320, 월 300만원 인건비, 직원 1명 채용 비용, 인건비 부담률, 사업주 부담률, 고용보험료율 150인 미만, 우선지원대상기업 0.45%, 2026 최저임금, 근로자 부담 4대보험, 급여명세서 공제, 직원 1명 회사 비용, 인건비 계산">
+<meta name="author" content="hangukgagosipeo">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hangukgagosipeo.github.io/silmu-toolkit/tools/employer-labor-cost/">
+<meta property="og:title" content="2026 사업주 인건비·4대보험 부담 계산기 — 직원 1명 채용 시 회사 총비용">
+<meta property="og:description" content="월 급여·상시 인원·산재 업종·비과세액으로 2026년 사업주 4대보험(국민연금 4.75%·건강보험 3.595%·장기요양 13.14%·고용보험 0.9%+고용안정 0.25%·산재보험 업종별)과 퇴직급여 충당 8.33%를 계산합니다. 회사 총 인건비·부담률·두루누리 지원까지.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hangukgagosipeo.github.io/silmu-toolkit/tools/employer-labor-cost/">
+<meta property="og:site_name" content="실무·생활 무료 툴킷">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2026 사업주 인건비·4대보험 부담 계산기 — 직원 1명 채용 시 회사 총비용">
+<meta name="twitter:description" content="월 급여 300만원 직원의 회사 총 인건비는? 사업주 4대보험·퇴직급여 충당 8.33%·산재 업종별 요율·5인 미만/5인 이상·두루누리까지 한 번에.">
+<meta name="theme-color" content="#0E6B4E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026 사업주 인건비·4대보험 부담 계산기 (직원 1명 채용 시 회사 총비용)",
+  "url": "https://hangukgagosipeo.github.io/silmu-toolkit/tools/employer-labor-cost/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "description": "2026년 현행 4대보험 요율로 직원의 세전 월 급여·월 비과세액·상시 근로자 수·산재보험 업종을 넣어 사업주 부담 4대보험(국민연금 4.75%, 건강보험 3.595%, 장기요양 건강보험료의 13.14%, 고용보험 실업급여 0.9%+고용안정·직업능력개발사업 0.25~0.85%, 산재보험 2026년 사업종류별 요율+출퇴근재해 0.06%)과 퇴직급여 충당 8.33%(월급여×1/12)를 계산해 회사 총 인건비(월·연), 사업주 부담률, 항목별 내역, 근로자 부담 참고, 요율표, 5인 미만/5인 이상 차이, 두루누리 지원금을 보여 줍니다. 입력값은 서버로 전송되지 않습니다."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2026년 직원 월급이 300만원이면 회사가 실제로 부담하는 인건비는 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "세전 월급 300만원, 상시 150인 미만, 비과세 없음, 전문·보건·교육·여가관련 서비스업(산재 0.66%) 기준이면 사업주 4대보험은 318,820원입니다(국민연금 142,500원, 건강보험 107,850원, 장기요양 14,170원, 고용보험 34,500원, 산재보험 19,800원). 여기에 퇴직급여 충당 250,000원(월급여 × 1/12)을 더하면 회사 총 인건비는 월 3,568,820원, 연 42,825,840원입니다. 급여의 119.0% 수준으로, 사업주 4대보험 부담률은 급여의 10.63%입니다. 산재 업종·상시 인원·비과세에 따라 금액이 달라집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2026년 사업주 4대보험 요율은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "국민연금은 총 9.5% 중 사업주 4.75%(기준소득월액 하한 41만원·상한 659만원, 2026.7.1~2027.6.30), 건강보험은 총 7.19% 중 사업주 3.595%, 장기요양보험은 건강보험료의 13.14%(소득 대비 0.9448%)입니다. 고용보험은 실업급여 1.8% 중 사업주 0.9%에 고용안정·직업능력개발사업 0.25%(150명 미만), 0.45%(150명 이상 우선지원대상기업), 0.65%(150명 이상 1,000명 미만 대규모), 0.85%(1,000명 이상·국가·지방자치단체)를 사업주가 더 부담합니다. 산재보험은 2026년 사업종류별 요율에 출퇴근재해 0.06%를 더해 업종별 0.56~18.56%이고 사업주가 전액 부담합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "5인 미만 사업장도 퇴직금·주휴수당·4대보험을 줘야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 다만 항목마다 다릅니다. 연차유급휴가(근로기준법 제60조), 연장·야간·휴일 가산수당(제56조), 부당해고 제한(제23조)·노동위원회 구제신청(제28조)은 상시 5인 이상 사업장에만 적용됩니다. 반면 주휴일·주휴수당(제55조 제1항), 해고예고(제26조), 최저임금, 근로계약서·휴게·금품청산(제36조)은 5인 미만에도 적용되고, 퇴직급여(근로자퇴직급여 보장법 제3조·제8조)는 2010년 12월 1일부터 5인 미만 사업장에도 적용되어 1년 이상 계속근로하고 4주 평균 주 15시간 이상 일한 근로자에게 퇴직금을 지급해야 합니다. 국민연금·건강보험·고용보험·산재보험도 근로자를 1명 이상 고용하면 가입 대상입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "퇴직급여 충당 8.33%는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "근로자퇴직급여 보장법상 퇴직금은 1년 이상 계속근로한 근로자에게 30일분 이상의 평균임금을 지급하며, 1년간 쌓이는 퇴직금은 대략 1개월분의 임금이므로 매월 급여의 1/12, 즉 8.33%를 충당으로 잡습니다(월급 300만원 → 250,000원). 퇴직연금 DC형은 사용자가 매년 임금총액의 1/12 이상을 납입합니다. 1년 미만 근속이거나 4주 평균 주 15시간 미만이면 퇴직금 지급 대상은 아니지만, 퇴직연금 가입 여부는 제도 규약을 확인하세요. 퇴직금은 지급 사유가 생긴 날부터 14일 이내에 지급해야 합니다(합의 시 연장 가능)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "두루누리 사회보험료 지원은 얼마나 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "고용보험·국민연금 가입 근로자가 10명 미만인 사업장에서 월평균보수 270만원 미만인 근로자가 지원신청일 직전 1년간 국민연금·고용보험 취득 이력이 없는 신규가입자이면 국민연금·고용보험료의 80%를 최대 36개월 지원합니다. 2026년 지원 한도는 국민연금 근로자·사업주 각 월 최대 87,400원(2026년 9.5% 인상 반영), 고용보험 근로자 월 최대 16,560원·사업주 월 최대 21,160원입니다. 전년도 재산 과세표준 합계 6억원 이상 또는 종합소득 4,300만원 이상이면 제외되고 사업주 본인·법인의 대표이사 보험료는 지원하지 않습니다. 신청은 4대보험 정보연계센터 또는 국민연금공단·근로복지공단 지사에서 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "비과세 식대 20만원과 산재보험 업종 요율은 어떻게 반영되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "식대(월 20만원, 식사를 따로 제공하지 않는 경우)·자가운전보조금(월 20만원)·출산·보육수당(월 20만원) 같은 비과세 근로소득은 소득세뿐 아니라 4대보험 보수에서도 빠집니다(고용산재보험료징수법 시행령 제2조의2). 월 급여 500만원 중 식대 비과세가 20만원이면 보수월액은 480만원으로 줄어 사업주 보험료도 함께 내려갑니다. 산재보험료는 2026년 고용노동부고시 제2025-91호 사업종류별 요율에 출퇴근재해 요율 0.06%를 더해 적용하며(전문·보건·교육·여가 서비스업 0.66%, 도소매·음식·숙박업 0.86%, 건설업 3.56%, 석탄·채석광업 18.56%), 2026년 전체 평균은 1.47%입니다. 사업종류는 근로복지공단의 사업종류 예시표로 최종 확인하세요."
+      }
+    }
+  ]
+}
+</script>
+<style>
+
+
+
+  :root {
+    --bg: #F6F4EF;
+    --surface: #FFFFFF;
+    --surface-2: #EFECE4;
+    --ink: #17191C;
+    --muted: #646870;
+    --line: #E2DED4;
+    --accent: #0E6B4E;
+    --accent-soft: #E5F3EE;
+    --accent-ink: #FFFFFF;
+    --gold: #9A7B33;
+    --gold-soft: #F7EFDC;
+    --warn: #B85D19;
+    --warn-soft: #FDF1E6;
+    --shadow: 0 1px 3px rgba(20, 24, 28, 0.06);
+    --shadow-lg: 0 12px 32px -18px rgba(20, 46, 38, 0.55);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121417;
+      --surface: #1B1E23;
+      --surface-2: #242830;
+      --ink: #F2F4F7;
+      --muted: #9BA1AB;
+      --line: #2C313A;
+      --accent: #2CC896;
+      --accent-soft: #132F26;
+      --accent-ink: #0B1914;
+      --gold: #D6B36A;
+      --gold-soft: #2B2417;
+      --warn: #F29D52;
+      --warn-soft: #2E2115;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 12px 32px -18px rgba(0, 0, 0, 0.8);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+  }
+  body { padding: 14px 14px calc(34px + env(safe-area-inset-bottom)); }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  [hidden] { display: none !important; }
+
+  .topnav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 7px 12px;
+    border-radius: 999px;
+  }
+  .back:hover { color: var(--accent); border-color: var(--accent); }
+  .topnav .site {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  header.hero-head {
+    padding: 2px 2px 18px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+  .kicker {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  h1 {
+    margin: 6px 0 8px;
+    font-size: clamp(21px, 5.4vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+  .lede {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    max-width: 68ch;
+  }
+  .head-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+  .tag.gold { color: var(--gold); background: var(--gold-soft); }
+
+  .modetabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .modetab {
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 10px 8px;
+    border-radius: 13px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    transition: all .15s ease;
+  }
+  .modetab .mt-s { font-size: 10.5px; font-weight: 700; opacity: .85; }
+  .modetab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: var(--shadow);
+  }
+  .modetab:hover:not(.active) { border-color: var(--accent); color: var(--accent); }
+
+  .presets {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 0 4px;
+    margin-bottom: 16px;
+  }
+  .presets::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .15s ease;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 900px) {
+    .grid.two { grid-template-columns: 0.94fr 1.06fr; align-items: start; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .card + .card { margin-top: 14px; }
+  .grid.two > .col > .card + .card { margin-top: 14px; }
+  .card h2 {
+    margin: 0 0 3px;
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .card .sub { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); }
+  .sect-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 18px 0 8px;
+  }
+  .sect-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  .field { margin-bottom: 12px; }
+  .field:last-child { margin-bottom: 0; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .hint {
+    display: block;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.45;
+    font-weight: 400;
+  }
+  .hint b { color: var(--ink); }
+  input[type="text"], input[type="date"], select {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 12px;
+    border-radius: 11px;
+    outline: none;
+    font-variant-numeric: tabular-nums;
+    -moz-appearance: textfield;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  select { font-size: 13.5px; }
+  input[type="text"] { text-align: right; }
+  input:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .money { position: relative; }
+  .money .unit {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .money input { padding-right: 32px; }
+  .money.big input { font-size: 18px; font-weight: 800; }
+
+  .limit-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 14px;
+  }
+  .limit-inline:last-child { margin-bottom: 0; }
+  .limit-inline span {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 8px;
+  }
+  .limit-inline b { color: var(--accent); }
+  .limit-inline .gold b { color: var(--gold); }
+
+  .result { box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--accent) 22%, var(--line)); }
+  .res-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .stamp {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    border-radius: 999px;
+    padding: 3px 9px;
+    white-space: nowrap;
+  }
+  .hero {
+    background: linear-gradient(155deg, var(--accent-soft) 0%, var(--surface) 78%);
+    border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--line));
+    border-radius: 15px;
+    padding: 16px;
+  }
+  .hero .k {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+  }
+  .hero .v {
+    font-size: clamp(28px, 8vw, 38px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .hero .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .verdict {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 9px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    border-radius: 999px;
+    padding: 5px 11px;
+  }
+  .verdict.warn { color: var(--warn); background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 25%, transparent); }
+
+  .kv {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 13.5px;
+  }
+  .kv:last-child { border-bottom: 0; }
+  .kv .k { color: var(--muted); }
+  .kv .v { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+  .kv .v.accent { color: var(--accent); }
+  .kv .v.gold { color: var(--gold); }
+  .kv .v.warn { color: var(--warn); }
+
+  .checklist { display: grid; gap: 7px; }
+  .chk {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .chk .m {
+    flex: 0 0 18px;
+    height: 18px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+  .chk.ok .m { background: var(--accent-soft); color: var(--accent); }
+  .chk.bad .m { background: var(--warn-soft); color: var(--warn); }
+  .chk .t { font-weight: 700; }
+  .chk .d { display: block; font-size: 11px; font-weight: 400; color: var(--muted); margin-top: 1px; }
+
+  .table-scroll { overflow-x: auto; margin: 0 -2px; }
+  table.ledger {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    min-width: 420px;
+  }
+  table.ledger th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+    padding: 0 6px 7px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  table.ledger td {
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--line);
+    font-variant-numeric: tabular-nums;
+    vertical-align: middle;
+  }
+  table.ledger tr:last-child td { border-bottom: 0; }
+  table.ledger .num { text-align: right; white-space: nowrap; }
+  table.ledger .rate { text-align: center; color: var(--muted); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  table.ledger td.name { font-weight: 700; }
+  table.ledger td.name em {
+    display: block;
+    font-style: normal;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: normal;
+  }
+  table.ledger tr.muted td { color: var(--muted); }
+  table.ledger tr.sub td { font-weight: 700; background: var(--surface-2); }
+  table.ledger tr.sub td.name { padding-left: 10px; }
+  table.ledger tr.cur td { background: var(--accent-soft); font-weight: 800; color: var(--accent); }
+  table.ledger tr.cur td.name em { color: var(--accent); }
+  .ledger-foot { margin-top: 12px; border-top: 2px solid var(--ink); padding-top: 2px; }
+  .ledger-foot .ln {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 0;
+    font-size: 13px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .ledger-foot .ln span { color: var(--muted); }
+  .ledger-foot .ln b { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .ledger-foot .ln.total { border-bottom: 0; padding-top: 9px; font-size: 15px; }
+  .ledger-foot .ln.total span { color: var(--ink); font-weight: 800; }
+  .ledger-foot .ln.total b { font-weight: 800; color: var(--accent); }
+
+  .bar {
+    display: flex;
+    height: 16px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--surface-2);
+    margin: 4px 0 10px;
+  }
+  .bar .s { height: 100%; transition: width .2s ease; }
+  .bar .net { background: var(--accent); }
+  .bar .ins { background: var(--gold); }
+  .bar .tax { background: var(--warn); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; }
+  .legend i.net { background: var(--accent); }
+  .legend i.ins { background: var(--gold); }
+  .legend i.tax { background: var(--warn); }
+  .legend b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .act {
+    display: flex;
+    gap: 11px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--bg);
+  }
+  .act + .act { margin-top: 9px; }
+  .act .ico {
+    flex: 0 0 26px;
+    height: 26px;
+    border-radius: 9px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .act.gold .ico { background: var(--gold-soft); color: var(--gold); }
+  .act.warn .ico { background: var(--warn-soft); color: var(--warn); }
+  .act .body { min-width: 0; }
+  .act .t { font-size: 13px; font-weight: 800; margin: 0 0 2px; }
+  .act .d { font-size: 12.5px; color: var(--muted); margin: 0; }
+  .act .d b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .mini-grid.three { grid-template-columns: repeat(3, 1fr); }
+  .mini {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 11px 12px;
+  }
+  .mini .k { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .mini .v {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+    letter-spacing: -0.02em;
+  }
+  .mini .d { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+
+  .alert {
+    border: 1px solid color-mix(in srgb, var(--warn) 25%, transparent);
+    background: var(--warn-soft);
+    color: var(--warn);
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+  .alert b { color: inherit; font-variant-numeric: tabular-nums; }
+  .alert.ok {
+    border-color: color-mix(in srgb, var(--accent) 25%, transparent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .alert.neutral {
+    border-color: var(--line);
+    background: var(--bg);
+    color: var(--muted);
+  }
+
+  .btn {
+    width: 100%;
+    border: 0;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 12px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn.secondary {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn-row .btn { margin-top: 12px; }
+
+  .preview-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 13px;
+    white-space: pre-wrap;
+    line-height: 1.65;
+    user-select: text;
+    -webkit-user-select: text;
+    font-variant-numeric: tabular-nums;
+    margin-top: 12px;
+  }
+  .preview-box:empty { display: none; }
+
+  .notes { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+  .notes ol, .notes ul { margin: 6px 0 0; padding-left: 18px; }
+  .notes li { margin-bottom: 5px; }
+  .notes b { color: var(--ink); font-weight: 700; }
+  .src {
+    margin-top: 12px;
+    font-size: 11.5px;
+    color: var(--muted);
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+    line-height: 1.6;
+  }
+  .src a { color: var(--muted); }
+
+  details.adv {
+    margin-top: 14px;
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+  }
+  details.adv summary {
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  details.adv summary::-webkit-details-marker { display: none; }
+  details.adv summary::after { content: "＋"; color: var(--accent); font-weight: 800; }
+  details.adv[open] summary::after { content: "−"; }
+
+  details.faq { border-bottom: 1px solid var(--line); padding: 11px 0; }
+  details.faq:last-of-type { border-bottom: 0; }
+  details.faq summary {
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 700;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after {
+    content: "+";
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 16px;
+    line-height: 1;
+    flex: 0 0 auto;
+  }
+  details.faq[open] summary::after { content: "−"; }
+  details.faq p { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+  details.faq p b { color: var(--ink); }
+
+  footer.foot {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 11.5px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    justify-content: space-between;
+  }
+  footer.foot a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--line); }
+  footer.foot a:hover { color: var(--accent); }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: var(--surface);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all .2s ease;
+    z-index: 99;
+    max-width: 88vw;
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 560px) {
+    .mini-grid.three { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 420px) {
+    .card { padding: 15px; }
+    .row-2 { grid-template-columns: 1fr; }
+    .btn-row { grid-template-columns: 1fr; }
+    .btn-row .btn + .btn { margin-top: 0; }
+    .mini-grid { grid-template-columns: 1fr; }
+    .modetab { font-size: 12.5px; padding: 9px 6px; }
+    .modetab .mt-s { font-size: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .topnav, .presets, .modetabs, .no-print, .btn, footer.foot .print-hide { display: none !important; }
+    .card { box-shadow: none; border-color: #bbb; break-inside: avoid; }
+    .grid.two { grid-template-columns: 1fr; }
+    .hero { background: #f4f6f5; }
+  }
+  /* ===== 9호(대출 이자·중도상환수수료) 추가 ===== */
+  .lbl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+  .lbl-row label { margin-bottom: 0; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--bg); flex: 0 0 auto; }
+  .seg button { font-family: inherit; border: 0; background: transparent; color: var(--muted); font-size: 11px; font-weight: 800; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+  .seg button.active { background: var(--accent); color: var(--accent-ink); }
+  .seg.full { display: flex; width: 100%; border-radius: 11px; margin-bottom: 10px; }
+  .seg.full button { flex: 1; padding: 8px 6px; font-size: 12px; }
+  .qbtns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .qbtn { font-family: inherit; font-size: 11px; font-weight: 700; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; cursor: pointer; }
+  .qbtn:hover { border-color: var(--accent); color: var(--accent); }
+  .methods { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 760px) { .methods { grid-template-columns: repeat(3, 1fr); } }
+  .method { font-family: inherit; text-align: left; background: var(--bg); border: 1px solid var(--line); border-radius: 13px; padding: 12px; color: var(--ink); cursor: pointer; transition: all .15s ease; width: 100%; }
+  .method:hover { border-color: var(--accent); }
+  .method.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: var(--shadow); }
+  .method .m-name { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12.5px; font-weight: 800; }
+  .method .m-tag { font-size: 10px; font-weight: 800; color: var(--accent); white-space: nowrap; }
+  .method .m-big { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 7px; font-variant-numeric: tabular-nums; }
+  .method .m-big small { font-size: 10.5px; font-weight: 700; color: var(--muted); letter-spacing: 0; }
+  .method .m-line { display: flex; justify-content: space-between; gap: 6px; font-size: 11.5px; color: var(--muted); padding: 4px 0; border-bottom: 1px dashed var(--line); }
+  .method .m-line:last-child { border-bottom: 0; }
+  .method .m-line b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .method .m-line.wide { flex-direction: column; gap: 1px; }
+  .method .m-line.wide b { color: var(--accent); }
+  .sched-wrap { max-height: 430px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; margin-top: 10px; }
+  .sched-wrap table.ledger { min-width: 430px; }
+  .sched-wrap table.ledger th { position: sticky; top: 0; background: var(--surface); padding-top: 8px; z-index: 1; }
+  .sched-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
+  .sched-note { font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.55; }
+  @media print {
+    .sched-wrap { max-height: none; overflow: visible; }
+    .method { break-inside: avoid; }
+  }
+
+  /* ===== 10호(전월세 전환·중개보수) 추가 ===== */
+  .chkbox { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink); margin-top: 10px; cursor: pointer; line-height: 1.45; }
+  .chkbox input[type="checkbox"] { flex: 0 0 auto; width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--accent); }
+  .chkbox > span { font-weight: 700; }
+  .chkbox > span span { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .kv .v small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+  table.ledger th.center, table.ledger td.center { text-align: center; white-space: nowrap; }
+  table.ledger td.center { color: var(--accent); font-weight: 800; font-size: 11px; }
+  @media (max-width: 420px) {
+    .seg.full button { font-size: 11px; padding: 8px 3px; }
+  }
+
+  /* ===== 11호(부동산 취득세) 추가 ===== */
+  .mini-grid.three .mini .v { font-size: 16.5px; }
+  .subblock { border: 1px dashed var(--line); border-radius: 12px; padding: 11px 12px; margin-top: 10px; background: var(--bg); }
+  .subblock .sb-t { font-size: 11.5px; font-weight: 800; color: var(--muted); margin: 0 0 6px; letter-spacing: 0.02em; }
+  .kv .v .neg { color: var(--accent); }
+  .type-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 800; color: var(--gold); background: var(--gold-soft); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  @media (max-width: 420px) {
+    .modetab { font-size: 12px; }
+    .modetab .mt-s { font-size: 9.5px; }
+  }
+
+  /* ===== 12호(실업급여·조기재취업수당) 추가 ===== */
+  table.daytable th.num, table.daytable td.num { text-align: center; }
+  table.daytable td.cur { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+  table.daytable tr.cur td { background: transparent; color: inherit; font-weight: inherit; }
+  table.daytable tr.cur td.cur { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+  @media (max-width: 420px) {
+    table.daytable { min-width: 360px; font-size: 12px; }
+  }
+
+
+  /* ===== 13호(양도소득세) 추가 ===== */
+  .date-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .period-line { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 2px; }
+  .period-line span { font-size: 11px; font-weight: 700; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; }
+  .period-line b { color: var(--accent); }
+  .period-line .gold b { color: var(--gold); }
+  .period-line .warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 30%, var(--line)); }
+  .period-line .warn b { color: var(--warn); }
+  table.ledger td.stage { white-space: nowrap; color: var(--muted); font-size: 11px; font-weight: 800; }
+  table.ledger tr.sub td { font-weight: 800; background: var(--surface-2); }
+  table.ledger tr.total td { font-weight: 800; border-top: 2px solid var(--ink); font-size: 13.5px; }
+  table.ledger tr.total td.num { color: var(--accent); }
+  table.ledger tr.cur td { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+  table.ledger tr.cur td.name em { color: var(--accent); }
+  table.ledger th.center, table.ledger td.center { text-align: center; white-space: nowrap; }
+  table.ledger td.center.cur { color: var(--accent); font-weight: 800; }
+  .badge-soft { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 800; color: var(--gold); background: var(--gold-soft); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  @media (max-width: 420px) {
+    .date-row { grid-template-columns: 1fr; }
+    table.ledger.lthd { min-width: 400px; font-size: 11.5px; }
+    table.ledger.rates { min-width: 380px; font-size: 12px; }
+  }
+
+
+  /* ===== 14호(주택 재산세) 추가 ===== */
+  select:disabled { opacity: .55; cursor: not-allowed; }
+  .chkbox { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink); margin-top: 4px; cursor: pointer; line-height: 1.45; }
+  .chkbox input[type="checkbox"] { flex: 0 0 auto; width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--accent); }
+  .chkbox > span { font-weight: 700; }
+  .chkbox > span span { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .kv .v small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+  table.ledger.cmp { min-width: 560px; }
+  table.ledger.cmp td, table.ledger.cmp th { white-space: nowrap; }
+  table.ledger.rates { min-width: 430px; }
+  table.ledger.rates td.cur, table.ledger.rates tr.cur td.special { color: var(--accent); }
+  .subblock { border: 1px dashed var(--line); border-radius: 12px; padding: 11px 12px; margin-top: 10px; background: var(--bg); }
+  .subblock .sb-t { font-size: 11.5px; font-weight: 800; color: var(--muted); margin: 0 0 6px; letter-spacing: 0.02em; }
+  @media (max-width: 420px) {
+    table.ledger.cmp { min-width: 520px; font-size: 11.5px; }
+    table.ledger.rates { min-width: 390px; font-size: 12px; }
+  }
+
+  /* ===== 15호(증여세) 추가 ===== */
+  .kv .v .warn { color: var(--warn); }
+  table.ledger.rates td.cur, table.ledger.rates tr.cur td.num { color: var(--accent); }
+  table.ledger.cmp { min-width: 520px; }
+  @media (max-width: 420px) {
+    table.ledger.cmp { min-width: 480px; font-size: 11.5px; }
+    table.ledger.rates { min-width: 390px; font-size: 12px; }
+  }
+
+  /* ===== 18호(상속세) 추가 ===== */
+  table.ledger.cmp { min-width: 540px; }
+  table.ledger.cmp td.num, table.ledger.cmp th.num { white-space: nowrap; }
+  table.ledger td.stage { white-space: nowrap; }
+  .alert b { overflow-wrap: anywhere; }
+  @media (max-width: 420px) {
+    table.ledger.cmp { min-width: 470px; font-size: 11.5px; }
+    table.ledger.rates { min-width: 390px; font-size: 12px; }
+  }
+
+  /* ===== 24호(해외주식·국내주식 양도소득세) 추가 ===== */
+  .stockrow { border: 1px dashed var(--line); border-radius: 13px; padding: 12px; margin-bottom: 10px; background: var(--bg); }
+  .stockrow .sr-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .stockrow .sr-no { flex: 0 0 auto; font-size: 10.5px; font-weight: 800; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 4px 9px; white-space: nowrap; }
+  .stockrow .sr-head input[type="text"] { flex: 1; min-width: 0; text-align: left; font-size: 13.5px; padding: 8px 10px; }
+  .stockrow .sr-del { flex: 0 0 auto; border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 9px; width: 30px; height: 30px; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .stockrow .sr-del:hover { border-color: var(--warn); color: var(--warn); }
+  .stockrow .field .sr-out { margin-top: 0; padding-top: 21px; font-weight: 700; color: var(--accent); }
+  .stockrow[hidden] { display: none !important; }
+  @media (max-width: 420px) { .stockrow { padding: 10px; } .stockrow .field .sr-out { padding-top: 0; } }
+  table.ledger td.name em { white-space: normal; }
+
+  /* ===== 25호(주택용 전기요금) 추가 ===== */
+  .kwh-quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .kwh-quick button { font-family: inherit; font-size: 11.5px; font-weight: 700; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; cursor: pointer; }
+  .kwh-quick button:hover, .kwh-quick button.active { border-color: var(--accent); color: var(--accent); }
+  .kwh-quick button.active { background: var(--accent-soft); }
+  table.ledger.tiers { min-width: 600px; }
+  table.ledger.tiers td, table.ledger.tiers th { white-space: nowrap; }
+  table.ledger.tiers td.name em { white-space: normal; }
+  .kv .v .subv { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+  .tier-super-note { font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.55; }
+  @media (max-width: 420px) {
+    table.ledger.tiers { min-width: 560px; font-size: 11.5px; }
+  }
+
+  /* ===== 26호(사업주 인건비·4대보험 부담) 추가 ===== */
+  table.ledger th.cur, table.ledger td.cur { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+  table.ledger.sanjae { min-width: 520px; }
+  table.ledger.sanjae td.name { min-width: 230px; white-space: normal; }
+  table.ledger.size-cmp { min-width: 620px; }
+  table.ledger.size-cmp td { white-space: normal; vertical-align: top; }
+  table.ledger.size-cmp td.name { min-width: 150px; }
+  table.ledger.rates { min-width: 620px; }
+  @media (max-width: 420px) {
+    table.ledger.sanjae { min-width: 490px; font-size: 11.5px; }
+    table.ledger.size-cmp { min-width: 570px; font-size: 11.5px; }
+    table.ledger.rates { min-width: 560px; font-size: 11.5px; }
+  }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav" aria-label="상위 메뉴">
+    <a class="back" href="../../">← 실무·생활 툴킷</a>
+    <span class="site">silmu-toolkit</span>
+  </nav>
+
+  <header class="hero-head">
+    <div class="kicker">2026 현행 4대보험 요율 · 사업주 부담 · 퇴직급여 충당 8.33%</div>
+    <h1>2026 사업주 인건비·4대보험 부담 계산기<br>직원 1명 채용 시 회사 총비용</h1>
+    <p class="lede">직원의 <b>월 급여(세전)</b>와 <b>상시 근로자 수</b>, <b>산재보험 업종</b>, <b>월 비과세액</b>을 넣으면 2026년 현행 요율로 <b>사업주 부담 4대보험</b>(국민연금 4.75% · 건강보험 3.595% · 장기요양 13.14% · 고용보험 0.9%+고용안정 0.25% · 산재보험 업종별)과 <b>퇴직급여 충당 8.33%</b>를 계산해 <b>회사 총 인건비(급여+사업주 부담)</b>·<b>사업주 부담률</b>을 보여 줍니다. 근로자 부담분도 함께 병기하며, 모든 계산은 브라우저 안에서만 처리됩니다.</p>
+    <div class="head-tags">
+      <span class="tag">국민연금 4.75% · 건강보험 3.595% · 장기요양 13.14%</span>
+      <span class="tag gold">고용보험 0.9% + 고용안정 0.25%(150인 미만)</span>
+      <span class="tag">산재보험 2026 업종별 + 출퇴근재해 0.06%</span>
+      <span class="tag gold">퇴직급여 충당 8.33% · 두루누리 지원</span>
+    </div>
+  </header>
+
+  <div class="presets" role="group" aria-label="상황별 예시 불러오기">
+    <button class="chip" type="button" data-preset="p-250">월 250만 · 사무직</button>
+    <button class="chip active" type="button" data-preset="p-300">월 300만 · 사무직</button>
+    <button class="chip" type="button" data-preset="p-400-u5">월 400만 · 5인 미만</button>
+    <button class="chip" type="button" data-preset="p-500-nontax">월 500만 · 식대 비과세</button>
+    <button class="chip" type="button" data-preset="reset">초기화</button>
+  </div>
+
+  <div class="grid two">
+    <div class="col">
+
+      <!-- ================= 입력 ================= -->
+      <section class="card" aria-labelledby="c-input-title">
+        <h2 id="c-input-title">1. 급여 · 인원 · 업종 입력</h2>
+        <p class="sub">직원 한 명의 <b>세전 월 급여</b>를 기준으로 사업주 부담을 계산합니다. 비과세 식대가 있으면 그 금액을 빼고 넣으세요.</p>
+
+        <div class="field">
+          <label for="i-wage">직원 월 급여 (세전)</label>
+          <div class="money big">
+            <input id="i-wage" type="text" inputmode="numeric" value="3,000,000" autocomplete="off" aria-describedby="wage-hint">
+            <span class="unit">원</span>
+          </div>
+          <div class="kwh-quick" role="group" aria-label="자주 쓰는 월 급여">
+            <button type="button" data-wage="2500000">250만</button>
+            <button type="button" data-wage="3000000">300만</button>
+            <button type="button" data-wage="4000000">400만</button>
+            <button type="button" data-wage="5000000">500만</button>
+          </div>
+          <span class="hint" id="wage-hint">월 총급여(세전·비과세 포함)입니다. <b>2026 최저임금 월 환산 2,156,880원</b>(주 40시간·209시간 기준)을 참고하세요.</span>
+        </div>
+
+        <div class="field">
+          <label for="i-nontax">월 비과세액 (식대 등 · 선택)</label>
+          <div class="money">
+            <input id="i-nontax" type="text" inputmode="numeric" value="0" autocomplete="off" aria-describedby="nontax-hint">
+            <span class="unit">원</span>
+          </div>
+          <div class="kwh-quick" role="group" aria-label="비과세 빠른 입력">
+            <button type="button" data-nontax="0">비과세 없음</button>
+            <button type="button" data-nontax="200000">식대 20만원</button>
+          </div>
+          <span class="hint" id="nontax-hint">식대 월 20만원(식사를 따로 제공하지 않는 경우) 등 <b>비과세 근로소득은 4대보험 보수에서도 빠집니다</b>(고용산재보험료징수법 시행령 제2조의2). 보수월액 = 급여 − 비과세.</span>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="i-size">상시 근로자 수 (사업 규모)</label>
+            <select id="i-size">
+              <option value="under5">5인 미만 (고용안정 0.25%)</option>
+              <option value="under150" selected>5인 이상 ~ 150인 미만 (0.25%)</option>
+              <option value="priority">150인 이상 우선지원대상기업 (0.45%)</option>
+              <option value="large">150인 이상 ~ 1,000인 미만 대규모 (0.65%)</option>
+              <option value="over1000">1,000인 이상 · 국가·지방자치단체 (0.85%)</option>
+            </select>
+            <span class="hint">5인 미만/이상에 따라 <b>연차유급휴가·가산수당</b> 적용이 달라집니다(주휴·퇴직급여·4대보험은 5인 미만도 적용).</span>
+          </div>
+          <div class="field">
+            <label for="i-industry">산재보험 업종 (사업종류)</label>
+            <select id="i-industry" aria-describedby="ind-hint"></select>
+            <span class="hint" id="ind-hint">2026년 고용노동부고시 제2025-91호 <b>사업종류별 요율 + 출퇴근재해 0.06%</b>. 사업종류 예시표로 최종 확인하세요.</span>
+          </div>
+        </div>
+
+        <label class="chkbox" for="i-durunuri">
+          <input id="i-durunuri" type="checkbox">
+          <span>두루누리 사회보험료 지원 대상 (10인 미만 · 월평균보수 270만원 미만 신규가입 근로자)
+            <span>국민연금·고용보험 사업주 몫의 80%를 최대 36개월 지원(2026년 사업주 한도: 국민연금 월 87,400원·고용보험 월 21,160원). 지원신청일 직전 1년간 가입 이력이 없는 신규가입자, 전년도 재산 과세표준 6억·종합소득 4,300만원 미만 요건 충족 시.</span>
+          </span>
+        </label>
+      </section>
+
+      <!-- ================= 입력 기준 ================= -->
+      <section class="card" aria-labelledby="c-guide-title">
+        <h2 id="c-guide-title">2. 입력 기준 · 계산 가정</h2>
+        <div class="notes">
+          <ul>
+            <li><b>보수월액</b>: 4대보험료는 세전 급여에서 <b>비과세 근로소득</b>(식대 월 20만원 등)을 뺀 보수월액이 기준입니다. 국민연금은 보수월액에서 천원 미만을 절사한 <b>기준소득월액</b>(하한 410,000원·상한 6,590,000원, 2026.7.1~2027.6.30)에 요율을 곱합니다.</li>
+            <li><b>국민연금 4.75%</b>·<b>건강보험 3.595%</b>는 사업주·근로자가 같은 금액을 절반씩 부담합니다. <b>장기요양</b>은 급여가 아니라 <b>건강보험료 × 13.14%</b>(소득 대비 0.9448%)입니다.</li>
+            <li><b>건강보험료</b>는 월 보험료 기준 하한 20,160원(각 10,080원)·상한 9,183,480원(각 4,591,740원)이 있습니다(2026년).</li>
+            <li><b>고용보험</b>: 실업급여 1.8%를 사업주·근로자가 0.9%씩 부담하고, <b>고용안정·직업능력개발사업</b>은 사업주만 150인 미만 0.25% / 150인 이상 우선지원대상기업 0.45% / 150~1,000인 미만 대규모 0.65% / 1,000인 이상·국가·지방자치단체 0.85%를 부담합니다.</li>
+            <li><b>산재보험</b>: 사업주 전액 부담. 2026년 사업종류별 요율(사무·전문 서비스 0.6%~석탄·채석 18.5%)에 출퇴근재해 요율 0.06%를 더합니다(2026년 전체 평균 1.47%).</li>
+            <li><b>퇴직급여 충당 8.33%</b>: 1년간 쌓이는 퇴직금이 대략 1개월분 임금이므로 월급여의 1/12을 매월 충당으로 잡습니다. 급여(세전)를 기준으로 하며 비과세 여부와 무관합니다.</li>
+            <li><b>5인 미만</b>: 연차유급휴가·가산수당·부당해고 제한은 미적용이지만 <b>주휴일(주휴수당)·퇴직급여(1년 이상)·최저임금·해고예고·4대보험</b>은 그대로 적용됩니다.</li>
+            <li><b>반영하지 않은 것</b>: 소득세 원천징수, 연차·주휴·가산수당 등 별도 수당(월급에 포함 여부에 따라 다름), 건강보험 연말 정산, 퇴직연금 운용수수료, 채용·교육 비용, 2027년 요율 인상(국민연금 5.0% 등).</li>
+          </ul>
+          <div class="src">근거: 4대사회보험 정보연계센터 4대보험료 모의계산·보험료율 안내(2026년 기준), 국민연금공단 4대보험 보험료율(2026.1), 보건복지부 2026년도 장기요양보험료율 0.9448%(2025.11.4), 국민건강보험공단 2026년도 보험료율 인상 안내(7.19%), 고용노동부고시 제2025-91호(2025.12.31) 2026년도 사업종류별 산재보험료율·평균 1.47%, 고용산재보험료징수법 시행령 제12조·제2조의2, 근로자퇴직급여 보장법 제3조·제8조, 근로기준법 제11조·제55조·제56조·제60조, 고용노동부·보건복지부 두루누리 사업 운영지침(2026.1), 2026년 최저임금 고시.</div>
+        </div>
+      </section>
+
+    </div>
+    <div class="col">
+
+      <!-- ================= 결과 ================= -->
+      <section class="card result" aria-labelledby="res-title">
+        <div class="res-head">
+          <h2 id="res-title">회사 총 인건비 요약</h2>
+          <span class="stamp">2026 4대보험 요율</span>
+        </div>
+        <div class="hero">
+          <div class="k" id="res-k">회사 총 인건비 (월)</div>
+          <div class="v" id="res-v">—</div>
+          <div class="sub" id="res-sub">—</div>
+          <div class="verdict" id="res-verdict">—</div>
+        </div>
+        <div class="alert neutral" id="res-alert">월 급여를 입력하면 2026년 현행 요율로 회사 총 인건비를 계산합니다.</div>
+        <div id="kv-main" style="margin-top:4px;"></div>
+        <div class="mini-grid three" style="margin-top:12px;">
+          <div class="mini">
+            <div class="k">사업주 4대보험 (월)</div>
+            <div class="v" id="mini1v">—</div>
+            <div class="d" id="mini1d">—</div>
+          </div>
+          <div class="mini">
+            <div class="k">퇴직급여 충당 (월)</div>
+            <div class="v" id="mini2v">—</div>
+            <div class="d" id="mini2d">—</div>
+          </div>
+          <div class="mini">
+            <div class="k">회사 총 인건비 (연)</div>
+            <div class="v" id="mini3v">—</div>
+            <div class="d" id="mini3d">—</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 사업주 내역 ================= -->
+      <section class="card" aria-labelledby="calc-title">
+        <h2 id="calc-title">사업주 부담 4대보험 · 퇴직급여 충당 내역</h2>
+        <p class="sub">요율과 산식 그대로 계산합니다. 각 보험료는 10원 미만 절사입니다.</p>
+        <div class="table-scroll">
+          <table class="ledger">
+            <thead><tr><th>항목</th><th>산식</th><th class="num">사업주 부담 (월)</th></tr></thead>
+            <tbody id="ins-body"></tbody>
+          </table>
+        </div>
+        <div class="ledger-foot">
+          <div class="ln"><span>사업주 4대보험 합계</span><b id="foot-ins">—</b></div>
+          <div class="ln"><span>퇴직급여 충당 (월급여 × 1/12)</span><b id="foot-sev">—</b></div>
+          <div class="ln"><span>사업주 부담 합계 (4대보험 + 퇴직급여)</span><b id="foot-burden">—</b></div>
+          <div class="ln total"><span>회사 총 인건비 (급여 + 사업주 부담)</span><b id="foot-total">—</b></div>
+        </div>
+      </section>
+
+      <!-- ================= 근로자 참고 ================= -->
+      <section class="card" aria-labelledby="worker-title">
+        <h2 id="worker-title">근로자 부담 4대보험 (참고 · 급여명세서 공제)</h2>
+        <p class="sub">국민연금·건강보험·장기요양은 사업주와 같은 금액, 고용보험은 실업급여 0.9%만 근로자가 부담합니다. 산재보험·고용안정은 사업주 전액입니다.</p>
+        <div class="table-scroll">
+          <table class="ledger">
+            <thead><tr><th>항목</th><th>산식</th><th class="num">근로자 공제 (월)</th></tr></thead>
+            <tbody id="worker-body"></tbody>
+          </table>
+        </div>
+        <div class="ledger-foot">
+          <div class="ln total"><span>근로자 4대보험 공제 합계</span><b id="foot-worker">—</b></div>
+        </div>
+      </section>
+
+      <!-- ================= 요율표 ================= -->
+      <section class="card" aria-labelledby="rate-title">
+        <h2 id="rate-title">2026 4대보험 요율표 · 현재 구간 강조</h2>
+        <p class="sub">2026년 1월 기준 현행 요율입니다. 고용안정·직업능력개발사업은 상시 근로자 수에 따라 달라지며, 현재 선택한 구간을 강조합니다.</p>
+        <div class="table-scroll">
+          <table class="ledger rates">
+            <thead><tr><th>보험</th><th class="num">사업주</th><th class="num">근로자</th><th class="num">합계</th><th>기준 · 비고</th></tr></thead>
+            <tbody>
+              <tr class="cur">
+                <td class="name">국민연금</td>
+                <td class="num">4.75%</td>
+                <td class="num">4.75%</td>
+                <td class="num">9.5%</td>
+                <td class="rate" style="white-space:normal;text-align:left;">기준소득월액 — 하한 410,000원 · 상한 6,590,000원(2026.7.1~2027.6.30), 천원 미만 절사</td>
+              </tr>
+              <tr class="cur">
+                <td class="name">건강보험</td>
+                <td class="num">3.595%</td>
+                <td class="num">3.595%</td>
+                <td class="num">7.19%</td>
+                <td class="rate" style="white-space:normal;text-align:left;">보수월액 — 월 보험료 하한 20,160원 · 상한 9,183,480원(각 10,080원 · 4,591,740원)</td>
+              </tr>
+              <tr class="cur">
+                <td class="name">장기요양보험</td>
+                <td class="num">13.14%</td>
+                <td class="num">13.14%</td>
+                <td class="num">—</td>
+                <td class="rate" style="white-space:normal;text-align:left;">건강보험료 × 13.14%(소득 대비 0.9448%) — 급여에 바로 곱하지 않음</td>
+              </tr>
+              <tr class="cur">
+                <td class="name">고용보험 — 실업급여</td>
+                <td class="num">0.9%</td>
+                <td class="num">0.9%</td>
+                <td class="num">1.8%</td>
+                <td class="rate" style="white-space:normal;text-align:left;">보수월액</td>
+              </tr>
+              <tr id="rate-stab-under150" data-stab="under150">
+                <td class="name">고용보험 — 고용안정·직업능력개발<em>150인 미만 (5인 미만 포함)</em></td>
+                <td class="num">0.25%</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td class="rate" style="white-space:normal;text-align:left;">사업주 전액 — 상시 근로자 150명 미만</td>
+              </tr>
+              <tr id="rate-stab-priority" data-stab="priority">
+                <td class="name">고용보험 — 고용안정·직업능력개발<em>150인 이상 우선지원대상기업</em></td>
+                <td class="num">0.45%</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td class="rate" style="white-space:normal;text-align:left;">사업주 전액 — 우선지원대상기업(업종별 500·300·200·100명 이하)</td>
+              </tr>
+              <tr id="rate-stab-large" data-stab="large">
+                <td class="name">고용보험 — 고용안정·직업능력개발<em>150인 이상 ~ 1,000인 미만 대규모</em></td>
+                <td class="num">0.65%</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td class="rate" style="white-space:normal;text-align:left;">사업주 전액 — 우선지원대상기업에 해당하지 않는 사업</td>
+              </tr>
+              <tr id="rate-stab-over1000" data-stab="over1000">
+                <td class="name">고용보험 — 고용안정·직업능력개발<em>1,000인 이상 · 국가·지방자치단체</em></td>
+                <td class="num">0.85%</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td class="rate" style="white-space:normal;text-align:left;">사업주 전액 — 1,000인 이상 및 국가·지방자치단체가 직접 하는 사업</td>
+              </tr>
+              <tr>
+                <td class="name">산재보험<em id="rate-sanjae-note">업종별 요율 + 출퇴근재해 0.06%</em></td>
+                <td class="num" id="rate-sanjae-emp">—</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td class="rate" style="white-space:normal;text-align:left;">사업주 전액 — 2026년 사업종류별 0.5~18.5% + 출퇴근재해 0.06%(평균 1.47%)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sched-note">2026년 국민연금 보험료율은 2025년 연금개혁(국민연금법 개정)에 따라 9.0%에서 9.5%로 올랐고, 2027년에는 10.0%(사업주 5.0%)로 다시 오릅니다. 건강보험료율은 2026년 7.19%, 장기요양보험료율은 건강보험료의 13.14%(0.9448%)입니다. 국민연금·건강보험 상한에 걸리면 급여가 더 높아도 보험료는 늘지 않습니다.</p>
+
+        <div class="sect-label">2026 산재보험 업종별 요율 (현재 업종 강조)</div>
+        <div class="table-scroll">
+          <table class="ledger sanjae">
+            <thead><tr><th>사업종류</th><th class="num">사업종류별</th><th class="num">출퇴근재해</th><th class="num">적용 요율 (사업주)</th></tr></thead>
+            <tbody id="sanjae-body"></tbody>
+          </table>
+        </div>
+        <p class="sched-note">고용노동부고시 제2025-91호(2025.12.31, 2026.1.1~12.31 시행)의 사업종류별 산재보험료율(‰)에 전 업종 공통 출퇴근재해 요율 0.6‰(0.06%)를 더한 값입니다. 2026년 평균 산재보험료율은 1.47%입니다. 실제 사업종류는 근로복지공단의 사업종류 예시표와 관할 지사 확인으로 정해집니다.</p>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ================= 5인 미만 vs 5인 이상 ================= -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="size-title">
+    <h2 id="size-title">5인 미만 vs 5인 이상 — 직원 1명 늘 때 달라지는 것</h2>
+    <p class="sub">상시 근로자 5명 이상인지에 따라 근로기준법 적용 범위가 달라집니다. 현재 선택한 규모의 열을 강조합니다. 주휴수당·퇴직급여·4대보험은 5인 미만도 적용됩니다.</p>
+    <div class="table-scroll">
+      <table class="ledger size-cmp">
+        <thead><tr><th>항목</th><th id="size-th-5u">5인 미만</th><th id="size-th-5o">5인 이상</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="name">연차유급휴가·연차수당</td>
+            <td id="sc-1a">미적용</td>
+            <td id="sc-1b">적용 — 1년 이상 15일, 3년 이상 매 2년 1일 가산(최대 25일)</td>
+            <td>근로기준법 제60조</td>
+          </tr>
+          <tr>
+            <td class="name">연장·야간·휴일 가산수당</td>
+            <td id="sc-2a">미적용 — 일한 시간의 임금(100%)만 지급</td>
+            <td id="sc-2b">적용 — 50% 이상 가산</td>
+            <td>근로기준법 제56조</td>
+          </tr>
+          <tr>
+            <td class="name">부당해고 제한·노동위원회 구제신청</td>
+            <td id="sc-3a">미적용</td>
+            <td id="sc-3b">적용</td>
+            <td>근로기준법 제23조·제28조</td>
+          </tr>
+          <tr>
+            <td class="name">근로시간(주 52시간) 제한</td>
+            <td id="sc-4a">미적용</td>
+            <td id="sc-4b">적용 — 연장근로 주 12시간 한도</td>
+            <td>근로기준법 제50조·제53조</td>
+          </tr>
+          <tr>
+            <td class="name">주휴일·주휴수당</td>
+            <td id="sc-5a">적용 — 1주 평균 1회 이상 유급휴일(주 15시간 이상)</td>
+            <td id="sc-5b">적용 — 1주 평균 1회 이상 유급휴일(주 15시간 이상)</td>
+            <td>근로기준법 제55조 제1항</td>
+          </tr>
+          <tr>
+            <td class="name">퇴직급여(퇴직금)</td>
+            <td id="sc-6a">적용 — 1년 이상 계속근로·4주 평균 주 15시간 이상</td>
+            <td id="sc-6b">적용 — 1년 이상 계속근로·4주 평균 주 15시간 이상</td>
+            <td>근로자퇴직급여 보장법 제3조·제8조</td>
+          </tr>
+          <tr>
+            <td class="name">최저임금</td>
+            <td id="sc-7a">적용</td>
+            <td id="sc-7b">적용</td>
+            <td>최저임금법 제3조·제6조</td>
+          </tr>
+          <tr>
+            <td class="name">4대보험(국민연금·건강·고용·산재)</td>
+            <td id="sc-8a">적용 — 근로자 1명 이상 사업장</td>
+            <td id="sc-8b">적용 — 근로자 1명 이상 사업장</td>
+            <td>국민연금법·국민건강보험법·고용보험법·산업재해보상보험법</td>
+          </tr>
+          <tr>
+            <td class="name">근로계약서·해고예고(30일)·휴게·금품청산(14일)</td>
+            <td id="sc-9a">적용</td>
+            <td id="sc-9b">적용</td>
+            <td>근로기준법 제17조·제26조·제54조·제36조</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sched-note">출처: 근로기준법 제11조·시행령 제7조 별표 1, 제55조·제56조·제60조, 근로자퇴직급여 보장법 제3조·제8조, 고용노동부 1350 상담(2026.4.30). 상시 근로자 수는 사업장별로 법 적용 사유 발생일 전 1개월 동안의 연인원을 같은 기간 가동일수로 나눠 산정합니다(근로기준법 시행령 제7조의2). 아르바이트·단시간 근로자도 포함하고 대표자·파견근로자는 제외합니다.</p>
+  </section>
+
+  <!-- ================= 체크리스트 ================= -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="tips-title">
+    <h2 id="tips-title">사업주 점검 체크리스트</h2>
+    <p class="sub">입력값(급여·인원·업종·비과세·두루누리)에 따라 바뀌는 동적 점검입니다.</p>
+    <div class="checklist" id="checklist"></div>
+  </section>
+
+  <!-- ================= 이럴 때 이렇게 ================= -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="cases-title">
+    <h2 id="cases-title">이럴 때 이렇게</h2>
+    <div class="act gold">
+      <div class="ico">1</div>
+      <div class="body">
+        <p class="t">월 300만원 사무직 1명 — 회사 총 인건비는 월 3,568,820원</p>
+        <p class="d">세전 급여 <b>3,000,000원</b> + 사업주 4대보험 <b>318,820원</b>(국민연금 142,500 · 건강보험 107,850 · 장기요양 14,170 · 고용보험 34,500 · 산재보험 19,800) + 퇴직급여 충당 <b>250,000원</b>. 급여의 <b>119.0%</b>가 실제 회사 부담이고, 사업주 4대보험만 급여의 10.63%입니다. (전문·보건·교육·여가관련 서비스업 0.66% 기준)</p>
+      </div>
+    </div>
+    <div class="act">
+      <div class="ico">2</div>
+      <div class="body">
+        <p class="t">같은 월 400만원, 5인 미만 음식·숙박업이면?</p>
+        <p class="d">사업주 4대보험 <b>433,090원</b>(산재 0.86% 34,400원 포함) + 퇴직급여 충당 333,333원 = 회사 총 인건비 <b>4,766,423원</b>. 사무직(0.66%)보다 산재보험료만 월 8,000원(연 96,000원) 더 듭니다. 5인 미만이라도 <b>퇴직급여(1년 이상 근속)·주휴수당·4대보험</b>은 그대로 적용되고, 연차유급휴가·가산수당만 미적용입니다.</p>
+      </div>
+    </div>
+    <div class="act warn">
+      <div class="ico">3</div>
+      <div class="body">
+        <p class="t">월 250만원 신입, 두루누리 지원 시 사업주 부담 월 108,560원 절감</p>
+        <p class="d">10인 미만 사업장에서 월평균보수 270만원 미만 신규가입자라면 국민연금 사업주 최대 87,400원 + 고용보험 사업주 최대 21,160원을 최대 36개월 지원합니다(근로자 몫 별도). 사업주 4대보험 265,670원이 157,110원으로 줄고, 회사 총 인건비는 2,974,003원 → <b>2,865,443원</b>입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 결과 저장 ================= -->
+  <section class="card no-print" style="margin-top:14px;" aria-labelledby="save-title">
+    <h2 id="save-title">결과 저장</h2>
+    <p class="sub">계산 요약을 복사해 메모·메신저에 붙이거나 인쇄·PDF로 남길 수 있습니다.</p>
+    <div class="btn-row">
+      <button class="btn" id="copy-btn" type="button">📋 결과 요약 복사</button>
+      <button class="btn secondary" id="print-btn" type="button">🖨 인쇄 / PDF</button>
+    </div>
+    <div class="preview-box" id="preview-main"></div>
+  </section>
+
+  <!-- ================= 계산 기준 ================= -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="rule-title">
+    <h2 id="rule-title">계산 기준 (2026년 현행 4대보험 · 퇴직급여)</h2>
+    <div class="notes">
+      <ol>
+        <li><b>국민연금 (별도 점검)</b>: 2026년 보험료율 9.5%의 절반인 <b>4.75%</b>를 사업주와 근로자가 각각 부담합니다(국민연금법 부칙 — 2025년 연금개혁으로 2026년 9.5% 시작, 2033년 13%까지 매년 0.5%p 인상). 기준소득월액은 보수월액에서 <b>천원 미만을 절사</b>하고 하한 <b>410,000원</b>·상한 <b>6,590,000원</b>(2026.7.1~2027.6.30)으로 맞춘 뒤 4.75%를 곱해 10원 미만을 절사합니다. 상한이면 사업주·근로자 각 313,020원, 하한이면 각 19,470원입니다.</li>
+        <li><b>건강보험</b>: 2026년 보험료율 <b>7.19%</b>(전년 7.09%)의 절반인 <b>3.595%</b>를 사업주·근로자가 각각 부담합니다(보수월액 × 3.595%, 10원 미만 절사). 2026년 직장가입자 보수월액보험료는 월 <b>하한 20,160원</b>(각 10,080원)·<b>상한 9,183,480원</b>(각 4,591,740원)입니다.</li>
+        <li><b>장기요양보험</b>: 2026년 보험료율 <b>0.9448%</b>(전년 0.9182%)로, 건강보험료에 <b>13.14%</b>(0.9448% ÷ 7.19%)를 곱해 산정합니다(사업주·근로자 각 50%, 10원 미만 절사). 급여에 13.14%를 바로 곱하면 안 됩니다. 건강보험료가 상한에 걸리면 장기요양도 함께 멈춥니다.</li>
+        <li><b>고용보험</b>: 실업급여 보험료율 1.8%(1천분의 18)를 사업주·근로자가 <b>0.9%씩</b> 부담하고, 고용안정·직업능력개발사업 보험료율(고용산재보험료징수법 시행령 제12조)은 사업주만 <b>150명 미만 0.25%</b>, 150명 이상 우선지원대상기업 0.45%, 150명 이상 1,000명 미만(우선지원 제외) 0.65%, 1,000명 이상·국가·지방자치단체 0.85%를 부담합니다. 상시근로자 수는 국내 모든 사업을 합산하며(공동주택 관리 사업은 단지별), 인원 증가로 요율이 오르면 다음 연도부터 3년간 종전 요율을 적용합니다.</li>
+        <li><b>산재보험</b>: 사업주 전액 부담. 고용노동부고시 제2025-91호(2025.12.31)의 2026년 사업종류별 산재보험료율에 전 업종 공통 <b>출퇴근재해 0.06%(0.6‰)</b>를 더합니다. 2026년 평균 산재보험료율은 1.47%(사업종류별 평균 1.41% + 출퇴근재해 0.06%)입니다. 예: 금융·보험 0.56%, 전문·보건·교육·여가 서비스 0.66%, 도소매·음식·숙박 0.86%, 건설 3.56%, 임업 5.86%, 석탄·채석광업 18.56%.</li>
+        <li><b>보수월액(4대보험 기준)</b>: 소득세법상 근로소득에서 <b>비과세 근로소득</b>을 뺀 금액입니다(고용산재보험료징수법 시행령 제2조의2). 식대(식사를 따로 제공하지 않는 경우) 월 20만원, 자가운전보조금 월 20만원, 출산·보육수당 월 20만원 등이 대표적입니다. 현물 식사나 요건을 못 갖춘 수당은 과세·보수에 포함됩니다. 월 소정근로시간 60시간 미만 단시간근로자 등은 국민연금·건강보험 직장가입자 제외 대상입니다.</li>
+        <li><b>퇴직급여 충당 8.33%</b>: 계속근로 1년 이상·4주 평균 주 15시간 이상이면 퇴직금(30일분 이상 평균임금)을 지급해야 하며, 1년분이 대략 1개월 임금이므로 월급여의 <b>1/12(8.33%)</b>을 매월 충당으로 계산했습니다(월급 300만원 → 250,000원). 5인 미만 사업장에도 적용됩니다(근로자퇴직급여 보장법 제3조 — 2010.12.1부터). 퇴직연금 DC형은 연 임금총액의 1/12 이상을 납입합니다. 계산은 세전 급여 기준이고 비과세 여부와 무관합니다.</li>
+        <li><b>두루누리 사회보험료 지원(2026)</b>: 국민연금·고용보험 가입 근로자가 <b>10명 미만</b>인 사업장에서 <b>월평균보수 270만원 미만</b>인 <b>신규가입자</b>(지원신청일 직전 1년간 가입 이력 없음)와 그 사업주의 국민연금·고용보험료 <b>80%</b>를 최대 36개월 지원합니다. 2026년 한도는 국민연금 사업주·근로자 각 월 최대 <b>87,400원</b>, 고용보험 사업주 월 최대 <b>21,160원</b>·근로자 월 최대 16,560원입니다. 전년도 재산 과세표준 합계 6억원 이상 또는 종합소득 4,300만원 이상이면 제외되고, 사업주 본인·법인의 대표이사 보험료는 지급하지 않습니다.</li>
+        <li><b>5인 미만·5인 이상</b>: 연차유급휴가(제60조), 연장·야간·휴일 가산수당(제56조), 부당해고 제한(제23조)·노동위 구제신청(제28조), 근로시간 제한(제50조·제53조)은 상시 5인 이상 사업장에만 적용됩니다. 주휴일·주휴수당(제55조 제1항), 해고예고(제26조), 휴게(제54조), 근로계약서(제17조), 금품청산(제36조), 최저임금(2026년 시급 10,320원, 월 환산 2,156,880원), 퇴직급여, 4대보험은 5인 미만에도 적용됩니다.</li>
+        <li><b>그 밖의 참고</b>: 소득세·지방소득세 원천징수, 4대보험 연말 정산과 두루누리 정산, 연차·주휴·가산수당·명절상여 등 별도 수당, 채용·교육·장비 비용, 퇴직연금 운용수수료는 반영하지 않았습니다. 2027년에는 국민연금 보험료율이 10.0%(사업주 5.0%), 최저임금이 10,700원으로 오릅니다. 실제 보험료는 공단 고지서와 4대보험 정보연계센터 모의계산으로 확인하세요.</li>
+      </ol>
+      <div class="src">근거: 4대사회보험 정보연계센터 4대보험료 모의계산·보험료율 안내(2026년 기준), 국민연금공단 4대보험 보험료율(2026.1), 보건복지부 보도자료 2026년도 장기요양보험료율 0.9448%(2025.11.4), 국민건강보험공단 2026년도 보험료율 인상 안내(7.19%), 고용노동부고시 제2025-91호 2026년도 사업종류별 산재보험료율(2025.12.31), 고용노동부 보도자료 2026년 평균 산재보험료율 1.47%, 고용산재보험료징수법 시행령 제12조(고용보험료율)·제2조의2(보수에서 제외되는 금품), 고용노동부 「2026년 고용보험 안내」(2026.2), 고용노동부·보건복지부 「사회보험사각지대해소 사업 운영지침」(2026.1), 근로자퇴직급여 보장법(2026.9.18 시행) 제3조·제8조·제9조, 근로기준법 제11조·제17조·제26조·제36조·제54조·제55조·제56조·제60조, 고용노동부 1350 상담(2026.4.30), 2026년 최저임금 고시(10,320원), 국가법령정보센터.</div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문</h2>
+
+    <details class="faq">
+      <summary>2026년 직원 월급이 300만원이면 회사가 실제로 부담하는 인건비는 얼마인가요?</summary>
+      <p>세전 월급 300만원, 상시 150인 미만, 비과세 없음, 전문·보건·교육·여가관련 서비스업(산재 0.66%) 기준이면 사업주 4대보험은 318,820원입니다(국민연금 142,500원, 건강보험 107,850원, 장기요양 14,170원, 고용보험 34,500원, 산재보험 19,800원). 여기에 퇴직급여 충당 250,000원(월급여 × 1/12)을 더하면 회사 총 인건비는 월 3,568,820원, 연 42,825,840원입니다. 급여의 119.0% 수준으로, 사업주 4대보험 부담률은 급여의 10.63%입니다. 산재 업종·상시 인원·비과세에 따라 금액이 달라집니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>2026년 사업주 4대보험 요율은 얼마인가요?</summary>
+      <p>국민연금은 총 9.5% 중 사업주 4.75%(기준소득월액 하한 41만원·상한 659만원, 2026.7.1~2027.6.30), 건강보험은 총 7.19% 중 사업주 3.595%, 장기요양보험은 건강보험료의 13.14%(소득 대비 0.9448%)입니다. 고용보험은 실업급여 1.8% 중 사업주 0.9%에 고용안정·직업능력개발사업 0.25%(150명 미만), 0.45%(150명 이상 우선지원대상기업), 0.65%(150명 이상 1,000명 미만 대규모), 0.85%(1,000명 이상·국가·지방자치단체)를 사업주가 더 부담합니다. 산재보험은 2026년 사업종류별 요율에 출퇴근재해 0.06%를 더해 업종별 0.56~18.56%이고 사업주가 전액 부담합니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>5인 미만 사업장도 퇴직금·주휴수당·4대보험을 줘야 하나요?</summary>
+      <p>네. 다만 항목마다 다릅니다. 연차유급휴가(근로기준법 제60조), 연장·야간·휴일 가산수당(제56조), 부당해고 제한(제23조)·노동위원회 구제신청(제28조)은 상시 5인 이상 사업장에만 적용됩니다. 반면 주휴일·주휴수당(제55조 제1항), 해고예고(제26조), 최저임금, 근로계약서·휴게·금품청산(제36조)은 5인 미만에도 적용되고, 퇴직급여(근로자퇴직급여 보장법 제3조·제8조)는 2010년 12월 1일부터 5인 미만 사업장에도 적용되어 1년 이상 계속근로하고 4주 평균 주 15시간 이상 일한 근로자에게 퇴직금을 지급해야 합니다. 국민연금·건강보험·고용보험·산재보험도 근로자를 1명 이상 고용하면 가입 대상입니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>퇴직급여 충당 8.33%는 어떻게 계산하나요?</summary>
+      <p>근로자퇴직급여 보장법상 퇴직금은 1년 이상 계속근로한 근로자에게 30일분 이상의 평균임금을 지급하며, 1년간 쌓이는 퇴직금은 대략 1개월분의 임금이므로 매월 급여의 1/12, 즉 8.33%를 충당으로 잡습니다(월급 300만원 → 250,000원). 퇴직연금 DC형은 사용자가 매년 임금총액의 1/12 이상을 납입합니다. 1년 미만 근속이거나 4주 평균 주 15시간 미만이면 퇴직금 지급 대상은 아니지만, 퇴직연금 가입 여부는 제도 규약을 확인하세요. 퇴직금은 지급 사유가 생긴 날부터 14일 이내에 지급해야 합니다(합의 시 연장 가능).</p>
+    </details>
+
+    <details class="faq">
+      <summary>두루누리 사회보험료 지원은 얼마나 받을 수 있나요?</summary>
+      <p>고용보험·국민연금 가입 근로자가 10명 미만인 사업장에서 월평균보수 270만원 미만인 근로자가 지원신청일 직전 1년간 국민연금·고용보험 취득 이력이 없는 신규가입자이면 국민연금·고용보험료의 80%를 최대 36개월 지원합니다. 2026년 지원 한도는 국민연금 근로자·사업주 각 월 최대 87,400원(2026년 9.5% 인상 반영), 고용보험 근로자 월 최대 16,560원·사업주 월 최대 21,160원입니다. 전년도 재산 과세표준 합계 6억원 이상 또는 종합소득 4,300만원 이상이면 제외되고 사업주 본인·법인의 대표이사 보험료는 지원하지 않습니다. 신청은 4대보험 정보연계센터 또는 국민연금공단·근로복지공단 지사에서 합니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>비과세 식대 20만원과 산재보험 업종 요율은 어떻게 반영되나요?</summary>
+      <p>식대(월 20만원, 식사를 따로 제공하지 않는 경우)·자가운전보조금(월 20만원)·출산·보육수당(월 20만원) 같은 비과세 근로소득은 소득세뿐 아니라 4대보험 보수에서도 빠집니다(고용산재보험료징수법 시행령 제2조의2). 월 급여 500만원 중 식대 비과세가 20만원이면 보수월액은 480만원으로 줄어 사업주 보험료도 함께 내려갑니다. 산재보험료는 2026년 고용노동부고시 제2025-91호 사업종류별 요율에 출퇴근재해 요율 0.06%를 더해 적용하며(전문·보건·교육·여가 서비스업 0.66%, 도소매·음식·숙박업 0.86%, 건설업 3.56%, 석탄·채석광업 18.56%), 2026년 전체 평균은 1.47%입니다. 사업종류는 근로복지공단의 사업종류 예시표로 최종 확인하세요.</p>
+    </details>
+  </section>
+
+  <footer class="foot">
+    <span>© 실무·생활 무료 툴킷 · 입력값은 서버로 전송되지 않습니다.</span>
+    <span class="print-hide"><a href="../../">다른 도구 보기</a> · <a href="../salary-net-pay/">연봉 실수령액 계산기</a> · <a href="../annual-leave-pay/">연차·주휴수당 계산기</a> · <a href="../severance-pay/">퇴직금 계산기</a> · <a href="https://www.4insure.or.kr" target="_blank" rel="noopener">4대보험 정보연계센터</a> · <a href="../../about/">사이트 소개</a> · <a href="../../terms/">이용약관</a> · <a href="../../privacy/">개인정보처리방침</a></span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">복사되었습니다</div>
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var digits = function (v) { return Number(String(v == null ? '' : v).replace(/[^0-9]/g, '')) || 0; };
+  var toNum = function (v) {
+    if (typeof v === 'number') return isFinite(v) ? v : 0;
+    var s = String(v == null ? '' : v).replace(/,/g, '').replace(/[^0-9.\-]/g, '');
+    var n = Number(s);
+    return isFinite(n) ? n : 0;
+  };
+  var comma = function (n) {
+    var neg = n < 0;
+    var s = String(Math.round(Math.abs(n)));
+    s = s.replace(/\B(?=(?:\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + s;
+  };
+  var won = function (n) { return comma(n) + '원'; };
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  };
+  var floor10 = function (n) { return Math.floor(n / 10 + 1e-7) * 10; };
+  var pct2 = function (x) {
+    if (!isFinite(x)) x = 0;
+    return (Math.round(x * 10000) / 100).toFixed(2) + '%';
+  };
+  var ratePct = function (x) {
+    var n = Number(x);
+    if (!isFinite(n)) n = 0;
+    var v = Math.round(n * 100000) / 1000;
+    var s = v.toFixed(3).replace(/0+$/, '').replace(/\.$/, '');
+    return s + '%';
+  };
+
+  /* ---------- 입력 서식 (천 단위 콤마 + 커서 유지) ---------- */
+  function formatMoney(el) {
+    var before = el.value.slice(0, el.selectionStart == null ? 0 : el.selectionStart);
+    var caretDigits = before.replace(/[^0-9]/g, '').length;
+    var raw = el.value.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '').slice(0, 9);
+    var out = raw ? comma(Number(raw)) : '';
+    el.value = out;
+    if (document.activeElement === el) {
+      var pos = 0, seen = 0;
+      if (caretDigits > 0) {
+        for (var i = 0; i < out.length; i++) {
+          if (out.charCodeAt(i) >= 48 && out.charCodeAt(i) <= 57) {
+            seen++;
+            if (seen === caretDigits) { pos = i + 1; break; }
+          }
+        }
+        if (seen < caretDigits) pos = out.length;
+      }
+      try { el.setSelectionRange(pos, pos); } catch (e) { /* noop */ }
+    }
+  }
+
+  /* ---------- 상수 (2026년 현행 4대보험 · 퇴직급여) ---------- */
+  var PENSION_RATE = 0.0475;    /* 국민연금 사업주(근로자) 몫 — 총 9.5% (2026년) */
+  var PENSION_MIN = 410000;     /* 기준소득월액 하한 (2026.7.1~2027.6.30) */
+  var PENSION_MAX = 6590000;    /* 기준소득월액 상한 (2026.7.1~2027.6.30) */
+  var HEALTH_RATE = 0.03595;    /* 건강보험 사업주(근로자) 몫 — 총 7.19% (2026년) */
+  var HEALTH_MIN = 10080;       /* 근로자/사업주 각 몫 하한: 보수월액보험료 20,160원의 50% */
+  var HEALTH_MAX = 4591740;     /* 각 몫 상한: 보수월액보험료 9,183,480원의 50% */
+  var LTC_RATIO = 0.9448 / 7.19; /* 장기요양 = 건강보험료 × 13.14% (0.9448% ÷ 7.19%) */
+  var UNEMP_RATE = 0.009;       /* 고용보험 실업급여 사업주(근로자) 0.9% — 총 1.8% */
+  var COMMUTE_RATE = 0.0006;    /* 산재보험 출퇴근재해 요율 0.06% (전 업종 공통) */
+  var SEVERANCE_RATE = 1 / 12;  /* 퇴직급여 충당 8.33% (1개월분 ÷ 12) */
+  var DURUNURI_WAGE_LIMIT = 2700000;
+  var DURUNURI_PENSION_CAP = 87400; /* 2026년 국민연금 사업주/근로자 각 월 최대 */
+  var DURUNURI_EMP_CAP = 21160;     /* 2026년 고용보험 사업주 월 최대 (근로자 16,560원) */
+  var MIN_WAGE_2026 = 10320;
+  var MIN_WAGE_MONTH_2026 = 2156880; /* 10,320원 × 209시간 */
+  var MIN_WAGE_2027 = 10700;
+  var MIN_WAGE_MONTH_2027 = 2236300; /* 10,700원 × 209시간 */
+
+  var SIZES = {
+    under5:   { key: 'under5',   label: '5인 미만',                          short: '5인 미만',           stability: 0.0025 },
+    under150: { key: 'under150', label: '5인 이상 ~ 150인 미만',              short: '5인 이상 150인 미만', stability: 0.0025 },
+    priority: { key: 'priority', label: '150인 이상 우선지원대상기업',         short: '150인 이상 우선지원', stability: 0.0045 },
+    large:    { key: 'large',    label: '150인 이상 ~ 1,000인 미만 대규모',    short: '150~999인 대규모',   stability: 0.0065 },
+    over1000: { key: 'over1000', label: '1,000인 이상 · 국가·지방자치단체',    short: '1,000인 이상',       stability: 0.0085 }
+  };
+  var STAB_KEY = { under5: 'under150', under150: 'under150', priority: 'priority', large: 'large', over1000: 'over1000' };
+
+  /* 2026년도 사업종류별 산재보험료율 (고용노동부고시 제2025-91호, 단위 ‰) */
+  var INDUSTRIES = [
+    { key: 'office',          label: '전문·보건·교육·여가관련 서비스업 — 사무·학원·병원·복지 등', permil: 6 },
+    { key: 'finance',         label: '금융 및 보험업', permil: 5 },
+    { key: 'realestate',      label: '부동산 및 임대업', permil: 7 },
+    { key: 'retail',          label: '도소매·음식·숙박업', permil: 8 },
+    { key: 'facility',        label: '시설관리 및 사업지원 서비스업', permil: 8 },
+    { key: 'etc',             label: '기타의 각종사업', permil: 8 },
+    { key: 'utility',         label: '전기·가스·증기·수도사업', permil: 7 },
+    { key: 'elec',            label: '제조업 — 전기기계·정밀기구·전자제품', permil: 6 },
+    { key: 'food',            label: '제조업 — 식료품', permil: 16 },
+    { key: 'textile',         label: '제조업 — 섬유 및 섬유제품', permil: 11 },
+    { key: 'wood',            label: '제조업 — 목재 및 종이제품', permil: 20 },
+    { key: 'print',           label: '제조업 — 출판·인쇄·제본', permil: 9 },
+    { key: 'chem',            label: '제조업 — 화학 및 고무제품', permil: 13 },
+    { key: 'pharm',           label: '제조업 — 의약품·화장품·연탄·석유제품', permil: 7 },
+    { key: 'machinery',       label: '제조업 — 기계기구·금속·비금속광물제품', permil: 13 },
+    { key: 'smelt',           label: '제조업 — 금속제련', permil: 10 },
+    { key: 'ship',            label: '제조업 — 선박건조 및 수리', permil: 24 },
+    { key: 'craft',           label: '제조업 — 수제품 및 기타제품', permil: 12 },
+    { key: 'transport_land',  label: '운수업 — 육상 및 수상운수', permil: 18 },
+    { key: 'transport_other', label: '운수·창고·통신업 — 철도·항공·창고·운수관련서비스', permil: 8 },
+    { key: 'telecom',         label: '통신업', permil: 9 },
+    { key: 'construction',    label: '건설업', permil: 35 },
+    { key: 'mining_other',    label: '광업 — 석회석·금속·비금속·기타광업', permil: 57 },
+    { key: 'mining_coal',     label: '광업 — 석탄광업 및 채석업', permil: 185 },
+    { key: 'forestry',        label: '임업', permil: 58 },
+    { key: 'fishery',         label: '어업', permil: 27 },
+    { key: 'agriculture',     label: '농업', permil: 20 },
+    { key: 'public',          label: '국가 및 지방자치단체의 사업', permil: 9 },
+    { key: 'average',         label: '업종 미확인 — 2026년 전체 평균(출퇴근재해 포함)', permil: null, total: 0.0147 }
+  ];
+  var IND_MAP = {};
+  for (var ii = 0; ii < INDUSTRIES.length; ii++) IND_MAP[INDUSTRIES[ii].key] = INDUSTRIES[ii];
+
+  function industryRate(ind) {
+    if (typeof ind.total === 'number') return ind.total;
+    return ind.permil / 1000 + COMMUTE_RATE;
+  }
+
+  /* ---------- 계산 엔진 (순수 함수) ---------- */
+  function computeEmployer(inp) {
+    inp = inp || {};
+    var wage = Math.floor(toNum(inp.wage));
+    if (!isFinite(wage) || wage < 0) wage = 0;
+    if (wage > 500000000) wage = 500000000;
+    var nontax = Math.floor(toNum(inp.nontax));
+    if (!isFinite(nontax) || nontax < 0) nontax = 0;
+    if (nontax > wage) nontax = wage;
+    var taxable = wage - nontax;
+    var sizeKey = SIZES[inp.size] ? inp.size : 'under150';
+    var size = SIZES[sizeKey];
+    var indKey = IND_MAP[inp.industry] ? inp.industry : 'office';
+    var ind = IND_MAP[indKey];
+
+    var r = {
+      wage: wage, nontax: nontax, taxable: taxable,
+      sizeKey: sizeKey, size: size, industryKey: indKey, industry: ind,
+      sanjaeRate: industryRate(ind),
+      pensionBase: 0, pension: 0, health: 0, ltc: 0, unemp: 0, stability: 0, emp: 0, sanjae: 0,
+      employerInsurance: 0, severance: 0, employerBurden: 0, totalMonthly: 0, totalAnnual: 0,
+      workerPension: 0, workerHealth: 0, workerLtc: 0, workerUnemp: 0, workerInsurance: 0, workerNetBeforeTax: 0,
+      employerInsRate: 0, employerBurdenRate: 0, totalRate: 0, workerRate: 0,
+      pensionCap: false, pensionLow: false, healthCap: false, healthLow: false,
+      durunuriChecked: !!inp.durunuri, durunuriSupportPension: 0, durunuriSupportEmp: 0, durunuriSupport: 0,
+      durunuriWageOk: false, durunuriSizeOk: false, totalMonthlyAfterDurunuri: 0
+    };
+
+    if (taxable > 0) {
+      /* 국민연금: 기준소득월액(천원 미만 절사 → 하한 41만·상한 659만) × 4.75% */
+      var pBase = Math.floor(taxable / 1000) * 1000;
+      if (pBase < PENSION_MIN) { pBase = PENSION_MIN; r.pensionLow = true; }
+      if (pBase > PENSION_MAX) { pBase = PENSION_MAX; r.pensionCap = true; }
+      r.pensionBase = pBase;
+      r.pension = floor10(pBase * PENSION_RATE);
+      r.workerPension = r.pension;
+
+      /* 건강보험: 보수월액 × 3.595% (하한 10,080원·상한 4,591,740원은 사업주/근로자 각 몫) */
+      var h = floor10(taxable * HEALTH_RATE);
+      if (h > HEALTH_MAX) { h = HEALTH_MAX; r.healthCap = true; }
+      if (h < HEALTH_MIN) { h = HEALTH_MIN; r.healthLow = true; }
+      r.health = h;
+      r.workerHealth = h;
+      r.ltc = floor10(h * LTC_RATIO);
+      r.workerLtc = r.ltc;
+
+      /* 고용보험: 실업급여 0.9% + 고용안정·직업능력개발(사업주만) */
+      r.unemp = floor10(taxable * UNEMP_RATE);
+      r.workerUnemp = r.unemp;
+      r.stability = floor10(taxable * size.stability);
+      r.emp = r.unemp + r.stability;
+
+      /* 산재보험: 보수월액 × (사업종류별 + 출퇴근재해 0.06%) — 사업주 전액 */
+      r.sanjae = floor10(taxable * r.sanjaeRate);
+    }
+
+    r.employerInsurance = r.pension + r.health + r.ltc + r.emp + r.sanjae;
+    r.workerInsurance = r.workerPension + r.workerHealth + r.workerLtc + r.workerUnemp;
+    r.severance = Math.round(wage * SEVERANCE_RATE); /* 월급여 × 1/12 (8.33%) — 비과세와 무관 */
+    r.employerBurden = r.employerInsurance + r.severance;
+    r.totalMonthly = wage + r.employerBurden;
+    r.totalAnnual = r.totalMonthly * 12;
+    if (wage > 0) {
+      r.employerInsRate = r.employerInsurance / wage;
+      r.employerBurdenRate = r.employerBurden / wage;
+      r.totalRate = r.totalMonthly / wage;
+      r.workerRate = r.workerInsurance / wage;
+    }
+    r.workerNetBeforeTax = Math.max(0, wage - r.workerInsurance);
+
+    /* 두루누리 지원 (사업주 몫만 비용 절감) */
+    r.durunuriWageOk = taxable > 0 && taxable < DURUNURI_WAGE_LIMIT;
+    r.durunuriSizeOk = sizeKey === 'under5' || sizeKey === 'under150';
+    if (r.durunuriChecked && r.durunuriWageOk && r.durunuriSizeOk) {
+      r.durunuriSupportPension = Math.min(floor10(r.pension * 0.8), DURUNURI_PENSION_CAP);
+      r.durunuriSupportEmp = Math.min(floor10(r.emp * 0.8), DURUNURI_EMP_CAP);
+      r.durunuriSupport = r.durunuriSupportPension + r.durunuriSupportEmp;
+    }
+    r.totalMonthlyAfterDurunuri = r.totalMonthly - r.durunuriSupport;
+    return r;
+  }
+
+  /* ---------- 읽기 ---------- */
+  var last = null, lastInput = null;
+  function readInput() {
+    return {
+      wage: digits($('i-wage').value),
+      nontax: digits($('i-nontax').value),
+      size: $('i-size').value || 'under150',
+      industry: $('i-industry').value || 'office',
+      durunuri: !!$('i-durunuri').checked
+    };
+  }
+
+  /* ---------- 산재 업종 선택상자 만들기 ---------- */
+  function buildIndustrySelect() {
+    var sel = $('i-industry');
+    if (!sel) return;
+    var html = '';
+    for (var i = 0; i < INDUSTRIES.length; i++) {
+      var ind = INDUSTRIES[i];
+      var rate = industryRate(ind);
+      var label = ind.label + ' (' + ratePct(rate) + ')';
+      html += '<option value="' + ind.key + '"' + (ind.key === 'office' ? ' selected' : '') + '>' + esc(label) + '</option>';
+    }
+    sel.innerHTML = html;
+    if (!sel.value) sel.value = 'office';
+  }
+
+  /* ---------- 렌더 ---------- */
+  function kvRow(k, v, cls, sub) {
+    return '<div class="kv"><span class="k">' + k + '</span><span class="v' + (cls ? ' ' + cls : '') + '">' + v + (sub ? '<small class="subv">' + sub + '</small>' : '') + '</span></div>';
+  }
+
+  function renderResult(r, inp) {
+    $('res-k').textContent = '회사 총 인건비 (월)';
+    $('res-v').textContent = won(r.totalMonthly);
+    var sub = '급여 ' + won(r.wage) + ' + 사업주 4대보험 ' + won(r.employerInsurance) + ' + 퇴직급여 충당 ' + won(r.severance);
+    if (r.durunuriSupport > 0) sub += ' · 두루누리 차감 시 ' + won(r.totalMonthlyAfterDurunuri);
+    $('res-sub').textContent = sub;
+
+    var vEl = $('res-verdict');
+    if (r.wage <= 0) {
+      vEl.textContent = '월 급여를 입력하면 계산합니다';
+    } else {
+      vEl.textContent = '사업주 부담률 ' + pct2(r.employerBurdenRate) + ' — 4대보험 ' + pct2(r.employerInsRate) + ' + 퇴직급여 8.33%';
+    }
+    vEl.classList.remove('warn');
+
+    var aEl = $('res-alert');
+    var aCls = 'neutral', aHtml = '';
+    if (r.wage <= 0) {
+      aCls = 'warn';
+      aHtml = '월 급여를 입력하면 2026년 현행 요율로 사업주 4대보험·퇴직급여 충당·회사 총 인건비를 계산합니다.';
+    } else if (r.durunuriChecked) {
+      if (!r.durunuriSizeOk) {
+        aCls = 'warn';
+        aHtml = '두루누리 지원 대상 아님 — 국민연금·고용보험 가입 근로자 <b>10명 미만</b> 사업장만 지원합니다(현재: ' + esc(r.size.label) + ').';
+      } else if (!r.durunuriWageOk) {
+        aCls = 'warn';
+        aHtml = '두루누리 지원 대상 아님 — 월평균보수 <b>270만원 미만</b>이어야 합니다(현재 보수월액 ' + won(r.taxable) + '). 지원금 0원으로 계산했습니다.';
+      } else if (r.durunuriSupport > 0) {
+        aCls = 'ok';
+        aHtml = '두루누리 지원 반영 — 사업주 지원금 <b>월 ' + won(r.durunuriSupport) + '</b>(국민연금 ' + won(r.durunuriSupportPension) + ' + 고용보험 ' + won(r.durunuriSupportEmp) + ') 차감 시 회사 총 인건비 <b>' + won(r.totalMonthlyAfterDurunuri) + '</b>. 근로자 몫 지원금은 별도입니다.';
+      } else {
+        aHtml = '두루누리 지원 대상 여부를 확인하세요 — 10인 미만·월평균보수 270만원 미만·직전 1년 가입 이력이 없는 신규가입자.';
+      }
+    } else if (r.pensionCap) {
+      aCls = 'warn';
+      aHtml = '국민연금 <b>상한</b> 적용 — 기준소득월액 6,590,000원 상한으로 사업주·근로자 각 <b>' + won(r.pension) + '</b>에서 더 늘지 않습니다.';
+    } else if (r.healthCap) {
+      aCls = 'warn';
+      aHtml = '건강보험 <b>상한</b> 적용 — 보수월액보험료 상한(월 9,183,480원)으로 사업주·근로자 각 <b>' + won(r.health) + '</b>이 고정됩니다.';
+    } else if (r.pensionLow) {
+      aHtml = '국민연금 <b>하한</b> 적용 — 기준소득월액이 410,000원 미만이라 410,000원 기준으로 계산했습니다.';
+    } else if (r.sizeKey === 'under5') {
+      aHtml = '5인 미만 사업장 — 연차유급휴가·가산수당·부당해고 제한은 미적용이지만, <b>주휴수당·퇴직급여·최저임금·4대보험</b>은 그대로 적용됩니다.';
+    } else {
+      aHtml = '보수월액 ' + won(r.taxable) + ' 기준 — ' + esc(r.size.short) + ' · 산재 ' + ratePct(r.sanjaeRate) + '. 2026년 현행 요율 추정이며 실제 고지액은 공단 청구서로 확인하세요.';
+    }
+    aEl.className = 'alert ' + aCls;
+    aEl.innerHTML = aHtml;
+
+    var kv = '';
+    kv += kvRow('세전 월급여', won(r.wage));
+    kv += kvRow('월 비과세액 (식대 등)', won(r.nontax), '', r.nontax > 0 ? '보수월액 = 급여 − 비과세' : '비과세 없음');
+    kv += kvRow('4대보험 보수월액', won(r.taxable), '', r.nontax > 0 ? won(r.wage) + ' − ' + won(r.nontax) : '급여 전액이 보수월액');
+    kv += kvRow('사업주 국민연금 (4.75%)', won(r.pension), '', '기준소득월액 ' + won(r.pensionBase) + ' × 4.75%' + (r.pensionCap ? ' · 상한 659만원' : (r.pensionLow ? ' · 하한 41만원' : '')));
+    kv += kvRow('사업주 건강보험 (3.595%)', won(r.health), '', '보수월액 ' + won(r.taxable) + ' × 3.595%' + (r.healthCap ? ' · 상한 적용' : (r.healthLow ? ' · 하한 적용' : '')));
+    kv += kvRow('사업주 장기요양 (13.14%)', won(r.ltc), '', '건강보험료 ' + won(r.health) + ' × 13.14%');
+    kv += kvRow('사업주 고용보험', won(r.emp), '', '실업급여 0.9% + 고용안정 ' + ratePct(r.size.stability));
+    kv += kvRow('사업주 산재보험', won(r.sanjae), '', '업종 ' + ratePct(r.sanjaeRate) + (r.industry.total != null ? ' (2026년 평균)' : ' (사업종류별 ' + ratePct(r.industry.permil / 1000) + ' + 출퇴근재해 0.06%)'));
+    kv += kvRow('사업주 4대보험 합계', won(r.employerInsurance), 'accent', '급여 대비 ' + pct2(r.employerInsRate));
+    kv += kvRow('퇴직급여 충당 (월)', won(r.severance), '', '월급여 × 1/12 (8.33%)');
+    kv += kvRow('사업주 부담 합계 (4대+퇴직)', won(r.employerBurden), 'gold', '급여 대비 ' + pct2(r.employerBurdenRate));
+    kv += kvRow('회사 총 인건비 (연)', won(r.totalAnnual), 'accent', '월 ' + won(r.totalMonthly) + ' × 12');
+    kv += kvRow('(참고) 근로자 4대보험 공제', won(r.workerInsurance), '', '급여 대비 ' + pct2(r.workerRate) + ' · 산재·고용안정은 근로자 부담 없음');
+    kv += kvRow('(참고) 소득세 전 근로자 수령액', won(r.workerNetBeforeTax), '', '급여 − 근로자 4대보험 (근로소득세 별도)');
+    $('kv-main').innerHTML = kv;
+
+    $('mini1v').textContent = won(r.employerInsurance);
+    $('mini1d').textContent = r.wage > 0 ? ('급여 대비 ' + pct2(r.employerInsRate) + ' · 근로자 공제 ' + won(r.workerInsurance)) : '급여를 입력하세요';
+    $('mini2v').textContent = won(r.severance);
+    $('mini2d').textContent = '연 ' + won(r.severance * 12) + ' · 월급여 ÷ 12 (8.33%)';
+    $('mini3v').textContent = won(r.totalAnnual);
+    $('mini3d').textContent = r.wage > 0 ? ('월 총 인건비 × 12 · 급여의 ' + pct2(r.totalRate)) : '—';
+  }
+
+  function insRow(name, em, formula, amount) {
+    return '<tr><td class="name">' + name + (em ? '<em>' + em + '</em>' : '') + '</td><td>' + formula + '</td><td class="num">' + won(amount) + '</td></tr>';
+  }
+
+  function renderIns(r) {
+    var sanFormula = '보수월액 ' + won(r.taxable) + ' × ' + ratePct(r.sanjaeRate) +
+      (r.industry.total != null ? ' (2026년 전체 평균)' : ' (사업종류별 ' + ratePct(r.industry.permil / 1000) + ' + 출퇴근재해 0.06%)');
+    var html = '';
+    html += insRow('국민연금', '사업주·근로자 절반씩', '기준소득월액 ' + won(r.pensionBase) + ' × 4.75%', r.pension);
+    html += insRow('건강보험', '총 7.19%의 50%', '보수월액 ' + won(r.taxable) + ' × 3.595%', r.health);
+    html += insRow('장기요양보험', '건강보험료의 13.14%', '건강보험료 ' + won(r.health) + ' × 13.14%', r.ltc);
+    html += insRow('고용보험 — 실업급여', '총 1.8%의 50%', '보수월액 ' + won(r.taxable) + ' × 0.9%', r.unemp);
+    html += insRow('고용보험 — 고용안정·직업능력개발', '사업주 전액 · ' + esc(r.size.short), '보수월액 ' + won(r.taxable) + ' × ' + ratePct(r.size.stability), r.stability);
+    html += insRow('산재보험', '사업주 전액 · ' + esc(r.industry.label), sanFormula, r.sanjae);
+    html += insRow('퇴직급여 충당', '1년 이상 근속 시 지급 의무', '월급여 ' + won(r.wage) + ' × 1/12 (8.33%)', r.severance);
+    $('ins-body').innerHTML = html;
+    $('foot-ins').textContent = won(r.employerInsurance);
+    $('foot-sev').textContent = won(r.severance);
+    $('foot-burden').textContent = won(r.employerBurden);
+    $('foot-total').textContent = won(r.totalMonthly);
+  }
+
+  function renderWorker(r) {
+    var html = '';
+    html += insRow('국민연금', '사업주와 같은 금액', '기준소득월액 ' + won(r.pensionBase) + ' × 4.75%', r.workerPension);
+    html += insRow('건강보험', '사업주와 같은 금액', '보수월액 ' + won(r.taxable) + ' × 3.595%', r.workerHealth);
+    html += insRow('장기요양보험', '건강보험료의 13.14%', '건강보험료 ' + won(r.workerHealth) + ' × 13.14%', r.workerLtc);
+    html += insRow('고용보험 — 실업급여', '총 1.8%의 50%', '보수월액 ' + won(r.taxable) + ' × 0.9%', r.workerUnemp);
+    $('worker-body').innerHTML = html;
+    $('foot-worker').textContent = won(r.workerInsurance);
+  }
+
+  function renderRateHighlight(r) {
+    var stabKey = STAB_KEY[r.sizeKey];
+    var keys = ['under150', 'priority', 'large', 'over1000'];
+    for (var i = 0; i < keys.length; i++) {
+      var el = $('rate-stab-' + keys[i]);
+      if (el) el.className = (keys[i] === stabKey) ? 'cur' : '';
+    }
+    var empEl = $('rate-sanjae-emp');
+    if (empEl) empEl.textContent = ratePct(r.sanjaeRate);
+  }
+
+  function renderSanjaeTable(r) {
+    var html = '';
+    for (var i = 0; i < INDUSTRIES.length; i++) {
+      var ind = INDUSTRIES[i];
+      var isAvg = typeof ind.total === 'number';
+      var rate = industryRate(ind);
+      var c1 = isAvg ? '—' : ratePct(ind.permil / 1000);
+      var c2 = isAvg ? '—' : '0.06%';
+      html += '<tr' + (ind.key === r.industryKey ? ' class="cur"' : '') + '><td class="name">' + esc(ind.label) + (isAvg ? '<em>출퇴근재해 포함 평균</em>' : '') + '</td><td class="num">' + c1 + '</td><td class="num">' + c2 + '</td><td class="num">' + ratePct(rate) + '</td></tr>';
+    }
+    $('sanjae-body').innerHTML = html;
+  }
+
+  function renderSizeCols(r) {
+    var isU5 = r.sizeKey === 'under5';
+    var thU = $('size-th-5u'), thO = $('size-th-5o');
+    if (thU) thU.className = isU5 ? 'cur' : '';
+    if (thO) thO.className = isU5 ? '' : 'cur';
+    for (var i = 1; i <= 9; i++) {
+      var a = $('sc-' + i + 'a'), b = $('sc-' + i + 'b');
+      if (a) a.className = isU5 ? 'cur' : '';
+      if (b) b.className = isU5 ? '' : 'cur';
+    }
+  }
+
+  function renderChecklist(r) {
+    var html = '';
+    function chk(kind, title, desc) {
+      var mark = kind === 'ok' ? '✓' : (kind === 'bad' ? '!' : 'i');
+      html += '<div class="chk ' + kind + '"><span class="m">' + mark + '</span><span><span class="t">' + title + '</span><span class="d">' + desc + '</span></span></div>';
+    }
+
+    if (r.sizeKey === 'under5') {
+      chk('', '5인 미만 — 연차유급휴가·가산수당·부당해고 제한은 미적용', '대신 주휴일(주휴수당)·퇴직급여(1년 이상)·최저임금·해고예고·근로계약서·4대보험은 5인 미만에도 그대로 적용됩니다. 직원이 5인 이상이 되면 연차 15일·가산수당 50%·해고 제한이 새로 적용됩니다.');
+    } else {
+      chk('', '5인 이상 — 연차유급휴가(1년 이상 15일)·가산수당 50%·해고 제한 적용', '미사용 연차수당 부담(1일 통상임금 × 미사용 일수)에 대비하고, 주휴수당이 월급에 포함돼 있는지 급여명세서로 확인하세요.');
+    }
+
+    chk('', '퇴직급여 충당 월 ' + won(r.severance) + ' (급여의 8.33%)', '1년 이상 계속근로·4주 평균 주 15시간 이상이면 퇴직금 지급 의무 — 5인 미만도 적용됩니다(근로자퇴직급여 보장법 제3조). 1년 미만·주 15시간 미만은 대상 아님. DC형 퇴직연금은 연 임금총액의 1/12 이상 납입, 퇴직금은 14일 이내 지급.');
+
+    if (r.durunuriChecked) {
+      if (!r.durunuriSizeOk) {
+        chk('bad', '두루누리 대상 아님 — 10인 미만 사업장만 지원', '상시 근로자 10명 미만 사업장이어야 합니다(현재 선택: ' + esc(r.size.label) + ').');
+      } else if (!r.durunuriWageOk) {
+        chk('bad', '두루누리 대상 아님 — 월평균보수 270만원 미만', '현재 보수월액 ' + won(r.taxable) + '으로 기준을 넘어 지원금 0원입니다. 비과세를 뺀 보수 기준입니다.');
+      } else if (r.durunuriSupport > 0) {
+        chk('ok', '두루누리 지원 반영 — 사업주 지원금 월 ' + won(r.durunuriSupport), '국민연금 사업주 ' + won(r.durunuriSupportPension) + '(80%, 월 한도 87,400원) + 고용보험 사업주 ' + won(r.durunuriSupportEmp) + '(80%, 월 한도 21,160원). 신규가입자(직전 1년 가입 이력 없음)·재산 6억·종합소득 4,300만원 미만 요건, 최대 36개월. 근로자 몫 지원금은 별도입니다.');
+      } else {
+        chk('', '두루누리 지원 — 급여를 입력하면 지원금을 계산합니다', '10인 미만·월평균보수 270만원 미만·신규가입자 요건을 확인하세요.');
+      }
+    } else if (r.durunuriSizeOk) {
+      if (r.wage > 0 && r.durunuriWageOk) {
+        var maxSupport = Math.min(floor10(r.pension * 0.8), DURUNURI_PENSION_CAP) + Math.min(floor10(r.emp * 0.8), DURUNURI_EMP_CAP);
+        chk('ok', '두루누리 지원 가능성 — 사업주 월 최대 ' + won(maxSupport) + ' 절감', '10인 미만 사업장에서 월평균보수 270만원 미만 신규가입자(직전 1년 가입 이력 없음)라면 국민연금·고용보험 사업주 몫의 80%를 최대 36개월 지원합니다(2026년 한도: 국민연금 월 87,400원·고용보험 월 21,160원). 위 체크박스를 켜면 반영 금액을 보여 줍니다.');
+      } else if (r.wage > 0) {
+        chk('', '두루누리 지원 대상 여부 확인 — 월평균보수 270만원 미만', '보수월액이 270만원 이상이면 두루누리 지원 대상이 아닙니다. 10인 미만 사업장의 신규가입자에 한해 지원합니다.');
+      }
+    }
+
+    if (r.nontax === 0) {
+      chk('', '비과세 식대(월 20만원)로 보수월액을 줄일 수 있습니다', '식대 월 20만원(식사를 따로 제공하지 않는 경우)·자가운전보조금 20만원·출산·보육수당 20만원은 비과세 근로소득으로 4대보험 보수에서도 빠집니다(고용산재보험료징수법 시행령 제2조의2). 요건을 갖추면 사업주 보험료도 함께 줄어듭니다.');
+    } else if (r.nontax > 200000) {
+      chk('bad', '비과세 ' + won(r.nontax) + ' — 한도(식대 월 20만원) 초과 가능', '한도를 넘는 부분은 과세·보수에 포함됩니다. 식대 비과세 요건(식사를 따로 제공하지 않을 것)과 항목별 한도(식대·자가운전보조금·출산보육수당 각 월 20만원)를 확인하세요.');
+    } else {
+      chk('ok', '비과세 월 ' + won(r.nontax) + ' 반영 — 보수월액 ' + won(r.taxable), '4대보험료는 비과세를 뺀 보수월액 기준입니다. 식대 월 20만원 한도와 식사 미제공 요건을 확인하세요.');
+    }
+
+    if (r.pensionCap) chk('bad', '국민연금 상한 적용 — 기준소득월액 659만원', '보수월액이 659만원을 넘어 국민연금은 사업주·근로자 각 ' + won(r.pension) + '으로 고정됩니다.');
+    if (r.pensionLow) chk('', '국민연금 하한 적용 — 기준소득월액 41만원', '보수월액이 41만원 미만이어도 41만원 기준(사업주 ' + won(r.pension) + ')으로 부과됩니다.');
+    if (r.healthCap) chk('bad', '건강보험 상한 적용 — 보험료 ' + won(r.health), '보험료액 상한(월 9,183,480원, 사업주·근로자 각 4,591,740원)에 도달해 장기요양보험료도 함께 고정됩니다.');
+    if (r.healthLow) chk('', '건강보험 하한 적용 — 보험료 10,080원', '월 보험료 하한(20,160원, 사업주·근로자 각 10,080원)이 적용됩니다.');
+
+    if (r.wage > 0) {
+      if (r.wage < MIN_WAGE_MONTH_2026) {
+        chk('bad', '2026 최저임금 미달 가능 — 월 환산 ' + won(MIN_WAGE_MONTH_2026), '주 40시간(209시간) 기준 2026 최저시급 10,320원. 단시간이면 시간급 기준으로 따로 비교하세요. 수습 3개월 이내(1년 이상 계약·단순노무 제외)는 90%(9,288원)까지 감액 가능.');
+      } else {
+        chk('ok', '2026 최저임금(월 환산 ' + won(MIN_WAGE_MONTH_2026) + ') 이상', '2027년 1월 1일 이후 근로분부터 최저시급 ' + comma(MIN_WAGE_2027) + '원(월 환산 ' + won(MIN_WAGE_MONTH_2027) + ')으로 오릅니다. 연봉 인상·인건비 예산에 미리 반영하세요.');
+      }
+    }
+
+    chk('', '2027년 국민연금 요율 인상 예고 — 사업주 5.0%', '2025년 연금개혁에 따라 2026년 4.75%에서 2033년 6.5%까지 매년 0.25%p 오릅니다. 2027년 1월부터 총 10.0%(사업주·근로자 각 5.0%)가 적용됩니다.');
+
+    if (r.sizeKey === 'under5' || r.sizeKey === 'under150') {
+      chk('', '상시 근로자 150명 이상이 되면 고용안정 요율 인상', '고용보험 고용안정·직업능력개발사업 요율이 0.25% → 0.45%(우선지원대상기업) / 0.65%(대규모) / 0.85%(1,000명 이상)로 오릅니다. 인원 증가 사유가 발생한 다음 연도부터 3년간은 종전 요율이 유지됩니다.');
+    }
+
+    chk('', '산재보험료 사업주 부담 월 ' + won(r.sanjae) + ' — ' + ratePct(r.sanjaeRate), '2026년 사업종류별 요율 + 출퇴근재해 0.06%. 산재보험은 사업주 전액 부담(근로자 공제 없음)이며, 사업종류는 근로복지공단 사업종류 예시표·관할 지사로 최종 확인하세요.');
+    chk('', '월 소정근로시간 60시간(주 15시간) 미만 단시간 근로자 주의', '국민연금·건강보험 직장가입자 제외 대상입니다(국민연금은 월 8일·60시간 이상 또는 소득 고시금액 이상이면 가입). 고용보험은 3개월 이상 계속 근로 등 요건에 따라 적용됩니다.');
+    chk('', '건강보험료는 이듬해 3월에 보수총액 기준으로 정산합니다', '매월 보수월액으로 예납하고 다음 해 3월 전년도 보수총액과 맞춰 차액을 추가 납부·환급받습니다. 연봉 인상·상여 지급 시 다음 해 정산 부담을 고려하세요.');
+    chk('', '입사·퇴사 시 4대보험 취득·상실 신고', '취득·상실 신고를 기한 안에 해야 하며, 4대보험 정보연계센터에서 일괄 신고할 수 있습니다. 기한을 넘기면 가산세가 붙을 수 있습니다.');
+
+    $('checklist').innerHTML = html;
+  }
+
+  function buildSummary(r) {
+    if (!r || r.wage <= 0) return '2026 사업주 인건비·4대보험 부담 계산기 — 월 급여를 입력하지 않았습니다.';
+    var lines = [];
+    lines.push('[2026 사업주 인건비·4대보험 부담 계산기]');
+    lines.push('· 세전 월급여: ' + won(r.wage) + (r.nontax > 0 ? ' (월 비과세 ' + won(r.nontax) + ' → 보수월액 ' + won(r.taxable) + ')' : ''));
+    lines.push('· 상시 인원: ' + r.size.label + ' / 산재 업종: ' + r.industry.label + ' (' + ratePct(r.sanjaeRate) + ')');
+    lines.push('· 사업주 4대보험: ' + won(r.employerInsurance) + ' (급여 대비 ' + pct2(r.employerInsRate) + ')');
+    lines.push('  국민연금 ' + won(r.pension) + ' / 건강보험 ' + won(r.health) + ' / 장기요양 ' + won(r.ltc) + ' / 고용보험 ' + won(r.emp) + ' / 산재보험 ' + won(r.sanjae));
+    lines.push('· 퇴직급여 충당(월): ' + won(r.severance) + ' (급여의 8.33%)');
+    lines.push('· 사업주 부담 합계(월): ' + won(r.employerBurden) + ' (급여 대비 ' + pct2(r.employerBurdenRate) + ')');
+    lines.push('· 회사 총 인건비: 월 ' + won(r.totalMonthly) + ' / 연 ' + won(r.totalAnnual) + ' (급여의 ' + pct2(r.totalRate) + ')');
+    lines.push('· 근로자 4대보험 공제(참고, 월): ' + won(r.workerInsurance) + ' (급여 대비 ' + pct2(r.workerRate) + ')');
+    if (r.durunuriSupport > 0) lines.push('· 두루누리 사업주 지원금(월): ' + won(r.durunuriSupport) + ' → 차감 시 회사 총 인건비 ' + won(r.totalMonthlyAfterDurunuri));
+    lines.push('※ 2026년 현행 요율 기준 추정 · 참고용(실제 고지액은 공단 청구서 확인)');
+    return lines.join('\n');
+  }
+
+  function renderPreview() {
+    var text = last ? buildSummary(last) : '';
+    var box = $('preview-main');
+    box.textContent = text;
+    box.setAttribute('data-summary', text);
+  }
+
+  function render() {
+    var inp = readInput();
+    var r = computeEmployer(inp);
+    lastInput = inp;
+    last = r;
+    renderResult(r, inp);
+    renderIns(r);
+    renderWorker(r);
+    renderRateHighlight(r);
+    renderSanjaeTable(r);
+    renderSizeCols(r);
+    renderChecklist(r);
+    renderPreview();
+  }
+
+  /* ---------- 프리셋 ---------- */
+  var PRESETS = {
+    'p-250': { wage: 2500000, nontax: 0, size: 'under150', industry: 'office', durunuri: false },
+    'p-300': { wage: 3000000, nontax: 0, size: 'under150', industry: 'office', durunuri: false },
+    'p-400-u5': { wage: 4000000, nontax: 0, size: 'under5', industry: 'retail', durunuri: false },
+    'p-500-nontax': { wage: 5000000, nontax: 200000, size: 'under150', industry: 'machinery', durunuri: false }
+  };
+
+  function applyPreset(key) {
+    var c = PRESETS[key];
+    if (!c) return;
+    $('i-wage').value = comma(c.wage);
+    $('i-nontax').value = comma(c.nontax);
+    $('i-size').value = c.size;
+    $('i-industry').value = c.industry;
+    $('i-durunuri').checked = !!c.durunuri;
+    render();
+  }
+
+  function resetAll() {
+    applyPreset('p-300');
+  }
+
+  /* ---------- 이벤트 ---------- */
+  $('i-wage').addEventListener('input', function () { formatMoney(this); render(); });
+  $('i-nontax').addEventListener('input', function () { formatMoney(this); render(); });
+  $('i-size').addEventListener('change', function () { render(); });
+  $('i-industry').addEventListener('change', function () { render(); });
+  $('i-durunuri').addEventListener('change', function () { render(); });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.kwh-quick button[data-wage]'), function (btn) {
+    btn.addEventListener('click', function () {
+      $('i-wage').value = comma(digits(btn.getAttribute('data-wage')));
+      render();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.kwh-quick button[data-nontax]'), function (btn) {
+    btn.addEventListener('click', function () {
+      $('i-nontax').value = comma(digits(btn.getAttribute('data-nontax')));
+      render();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-preset]'), function (chip) {
+    chip.addEventListener('click', function () {
+      var key = chip.getAttribute('data-preset');
+      Array.prototype.forEach.call(document.querySelectorAll('.chip[data-preset]'), function (c) { c.classList.remove('active'); });
+      if (key === 'reset') { resetAll(); }
+      else { chip.classList.add('active'); applyPreset(key); }
+    });
+  });
+
+  /* ---------- 복사·인쇄 ---------- */
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove('show'); }, 2000);
+  }
+  function selectPreview(box) {
+    var range = document.createRange();
+    range.selectNodeContents(box);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    toast('요약이 선택되었습니다. 길게 눌러 복사하세요');
+  }
+  function copyFromBox(boxId) {
+    var box = $(boxId);
+    var text = box.getAttribute('data-summary') || box.textContent;
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (ok) {
+      toast('결과 요약을 복사했습니다');
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast('결과 요약을 복사했습니다');
+      }).catch(function () { selectPreview(box); });
+    } else {
+      selectPreview(box);
+    }
+  }
+  $('copy-btn').addEventListener('click', function () { copyFromBox('preview-main'); });
+  $('print-btn').addEventListener('click', function () { window.print(); });
+
+  /* ---------- 초기화 ---------- */
+  buildIndustrySelect();
+  render();
+
+  /* 테스트·검증용 훅 */
+  if (typeof window !== 'undefined') {
+    window.__emp = {
+      computeEmployer: computeEmployer,
+      readInput: readInput,
+      render: render,
+      applyPreset: applyPreset,
+      resetAll: resetAll,
+      buildSummary: function () { return last ? buildSummary(last) : ''; },
+      PRESETS: PRESETS,
+      SIZES: SIZES,
+      INDUSTRIES: INDUSTRIES,
+      industryRate: industryRate,
+      get last() { return last; },
+      get lastInput() { return lastInput; }
+    };
+  }
+})();
+</script>
+
+</body>
+</html>
