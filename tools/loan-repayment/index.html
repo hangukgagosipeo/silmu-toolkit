@@ -1,0 +1,2035 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>대출 이자·중도상환수수료 계산기 | 원리금균등·원금균등·만기일시 상환 스케줄 & 대환 손익</title>
+<meta name="description" content="대출 원금·연 이자율·기간·거치기간으로 원리금균등상환·원금균등상환·만기일시상환 3가지 방식의 첫 달·마지막 달 납입액과 총 이자, 회차별 상환 스케줄을 비교합니다. 중도상환원금 × 수수료율 × (잔존일수 ÷ 약정기간)으로 중도상환수수료와 대환(갈아타기) 손익분기 개월 수를 계산합니다. 2025년 개편 요율과 3년 면제 기준을 반영했으며 입력값은 서버로 전송되지 않습니다.">
+<meta name="keywords" content="대출 이자 계산기, 중도상환수수료 계산기, 원리금균등상환, 원금균등상환, 만기일시상환, 대출 상환 스케줄, 상환 계산기, 대환 계산기, 대출 갈아타기, 중도상환수수료, 잔존일수, 약정기간, 거치기간, 주담대 이자 계산, 전세대출 이자, 신용대출 이자, 3억 30년 이자, 이자 계산기">
+<meta name="author" content="hangukgagosipeo">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://silmu-toolkit.netlify.app/tools/loan-repayment/">
+<meta property="og:title" content="대출 이자·중도상환수수료 계산기">
+<meta property="og:description" content="원리금균등·원금균등·만기일시 3가지 상환 방식 비교와 회차별 스케줄, 중도상환수수료·대환 손익분기까지 계산합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://silmu-toolkit.netlify.app/tools/loan-repayment/">
+<meta property="og:site_name" content="실무·생활 무료 툴킷">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="대출 이자·중도상환수수료 계산기">
+<meta name="twitter:description" content="3가지 상환 방식의 납입액·총 이자 비교, 중도상환수수료와 갈아타기 손익분기를 계산합니다. 입력값은 서버로 전송되지 않습니다.">
+<meta name="theme-color" content="#0E6B4E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "대출 이자·중도상환수수료 계산기",
+  "url": "https://silmu-toolkit.netlify.app/tools/loan-repayment/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "대출 원금·연 이자율·기간·거치기간을 입력해 원리금균등상환·원금균등상환·만기일시상환 3가지 방식의 첫 달·마지막 달 납입액, 총 이자액, 총 상환금액과 회차별(또는 연도별) 상환 스케줄을 비교합니다. 중도상환원금 × 수수료율 × (잔존일수 ÷ 약정기간)으로 중도상환수수료(면제 한도 반영)를 계산하고, 기존 금리 유지 시 남은 이자와 대환 후 이자 + 중도상환수수료를 비교해 갈아타기 순이익과 손익분기 개월 수를 보여 줍니다. 입력값은 서버로 전송되지 않습니다."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "원리금균등상환과 원금균등상환, 만기일시상환은 무엇이 다른가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "원리금균등상환은 매월 원금과 이자를 합친 납입액이 같도록 나누는 방식입니다(월 납입액 = P × i × (1+i)^m ÷ ((1+i)^m − 1), i는 월 이자율, m은 상환 개월 수). 초기 부담이 원금균등보다 적고 매월 납입액이 일정합니다. 원금균등상환은 매월 같은 원금(P ÷ m)을 갚고 남은 잔액에 대한 이자를 더해, 첫 달 납입액이 가장 크고 매월 줄어듭니다. 총 이자는 보통 원금균등, 원리금균등, 만기일시 순으로 적습니다. 만기일시상환은 만기 전까지 이자만 내다가 마지막 회차에 원금을 한 번에 갚는 방식으로 총 이자가 가장 많습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "거치기간이 있으면 납입액은 어떻게 바뀌나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "거치기간에는 원금을 갚지 않고 이자(P × i)만 냅니다. 거치기간이 끝나면 남은 기간(m = 전체 기간 − 거치기간) 동안 원리금균등 또는 원금균등 방식으로 원금을 나눠 갚습니다. 예를 들어 3억원, 연 4%, 30년에 거치기간 1년이면 첫 12개월은 월 100만원의 이자만 내고, 이후 348개월 동안 원금을 나눠 갑니다. 만기일시상환은 전체 기간이 이자만 내는 구조라 거치기간이 따로 적용되지 않습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "중도상환수수료는 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "중도상환수수료 = 중도상환원금 × 수수료율 × (잔존일수 ÷ 대출기간)입니다. 대출기간이 3년을 넘으면 대출일로부터 3년째 되는 날을 만기로 간주하므로 기준기간은 보통 1,095일(3년)입니다. 잔존일수는 상환일부터 그 기준 만기일까지 남은 일수입니다. 예를 들어 2억원을 수수료율 0.6%, 기준기간 1,095일, 잔존일수 365일에 상환하면 2억원 × 0.6% × 365 ÷ 1,095 = 약 40만원입니다. 은행에 따라 하루 정도 기간 계산이 다를 수 있고 원 미만은 반올림합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "중도상환수수료가 면제되는 경우는 언제인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "금융소비자보호법 제20조 제1항 제4호 나목에 따라 중도상환수수료는 원칙적으로 부과할 수 없고 대출일부터 3년 이내 상환할 때만 부과할 수 있습니다. 따라서 대출일부터 3년이 지나면 전액 면제됩니다. 그 밖에 부동산담보대출은 연 원금 10% 이내 상환분이 면제되는 경우가 많고(상품별, 이월 불가), 대출 후 14일 이내 철회, 사망·경매 등 강제 회수 시에도 면제됩니다. 인터넷전문은행·일부 상품은 자체적으로 수수료를 받지 않기도 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "대출 갈아타기(대환)는 언제 이득인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "남은 기간 동안의 이자 절감액이 중도상환수수료보다 크면 갈아타는 것이 이득입니다. 이 계산기는 기존 금리 유지 시 남은 이자와 새 금리로 대환 후 남은 이자(같은 남은 기간·상환 방식)의 차이에서 중도상환수수료를 빼 순이익을 계산하고, 매월 누적 이자 절감액이 수수료를 넘어서는 손익분기 개월 수를 보여 줍니다. 다만 새 대출의 설정비·인지세·근저당 말소 비용, 변동금리 금리 변동, 신용점수·DSR 규제, 중도상환수수료율 개편(2025.1.13 이후 신규 대출 적용)도 함께 확인해야 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "2025년 중도상환수수료 제도 개편으로 무엇이 바뀌었나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2025년 1월 13일 이후 신규 대출부터 금융소비자 보호에 관한 감독규정 개정으로 중도상환수수료를 자금운용 차질에 따른 기회비용, 인지세·감정평가비·모집수수료 등 실제 비용 범위 안에서만 부과하게 되었습니다. 이에 따라 은행권 주택담보대출 고정금리 평균 수수료율은 1.43%에서 0.56%로, 변동금리 신용대출은 0.83%에서 0.11%로 낮아졌습니다. 2026년 요율은 금융협회별로 매년 공시되며(예: KB국민은행 2026.1.1 이후 부동산담보 변동 0.55%·그 외 0.75%, 신용 변동 0.11%·그 외 0.18%), 상호금융권은 2026년 1월 1일부터 적용 시점이 다릅니다. 2025.1.13 이전 약정은 종전 요율이 유지됩니다." }
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --bg: #F6F4EF;
+    --surface: #FFFFFF;
+    --surface-2: #EFECE4;
+    --ink: #17191C;
+    --muted: #646870;
+    --line: #E2DED4;
+    --accent: #0E6B4E;
+    --accent-soft: #E5F3EE;
+    --accent-ink: #FFFFFF;
+    --gold: #9A7B33;
+    --gold-soft: #F7EFDC;
+    --warn: #B85D19;
+    --warn-soft: #FDF1E6;
+    --shadow: 0 1px 3px rgba(20, 24, 28, 0.06);
+    --shadow-lg: 0 12px 32px -18px rgba(20, 46, 38, 0.55);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121417;
+      --surface: #1B1E23;
+      --surface-2: #242830;
+      --ink: #F2F4F7;
+      --muted: #9BA1AB;
+      --line: #2C313A;
+      --accent: #2CC896;
+      --accent-soft: #132F26;
+      --accent-ink: #0B1914;
+      --gold: #D6B36A;
+      --gold-soft: #2B2417;
+      --warn: #F29D52;
+      --warn-soft: #2E2115;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 12px 32px -18px rgba(0, 0, 0, 0.8);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+  }
+  body { padding: 14px 14px calc(34px + env(safe-area-inset-bottom)); }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  [hidden] { display: none !important; }
+
+  .topnav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 7px 12px;
+    border-radius: 999px;
+  }
+  .back:hover { color: var(--accent); border-color: var(--accent); }
+  .topnav .site {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  header.hero-head {
+    padding: 2px 2px 18px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+  .kicker {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  h1 {
+    margin: 6px 0 8px;
+    font-size: clamp(21px, 5.4vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+  .lede {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    max-width: 68ch;
+  }
+  .head-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+  .tag.gold { color: var(--gold); background: var(--gold-soft); }
+
+  .modetabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .modetab {
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 10px 8px;
+    border-radius: 13px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    transition: all .15s ease;
+  }
+  .modetab .mt-s { font-size: 10.5px; font-weight: 700; opacity: .85; }
+  .modetab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: var(--shadow);
+  }
+  .modetab:hover:not(.active) { border-color: var(--accent); color: var(--accent); }
+
+  .presets {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 0 4px;
+    margin-bottom: 16px;
+  }
+  .presets::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .15s ease;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 900px) {
+    .grid.two { grid-template-columns: 0.94fr 1.06fr; align-items: start; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .card + .card { margin-top: 14px; }
+  .grid.two > .col > .card + .card { margin-top: 14px; }
+  .card h2 {
+    margin: 0 0 3px;
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .card .sub { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); }
+  .sect-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 18px 0 8px;
+  }
+  .sect-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  .field { margin-bottom: 12px; }
+  .field:last-child { margin-bottom: 0; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .hint {
+    display: block;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.45;
+    font-weight: 400;
+  }
+  .hint b { color: var(--ink); }
+  input[type="text"], input[type="date"], select {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 12px;
+    border-radius: 11px;
+    outline: none;
+    font-variant-numeric: tabular-nums;
+    -moz-appearance: textfield;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  select { font-size: 13.5px; }
+  input[type="text"] { text-align: right; }
+  input:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .money { position: relative; }
+  .money .unit {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .money input { padding-right: 32px; }
+  .money.big input { font-size: 18px; font-weight: 800; }
+
+  .limit-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 14px;
+  }
+  .limit-inline:last-child { margin-bottom: 0; }
+  .limit-inline span {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 8px;
+  }
+  .limit-inline b { color: var(--accent); }
+  .limit-inline .gold b { color: var(--gold); }
+
+  .result { box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--accent) 22%, var(--line)); }
+  .res-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .stamp {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    border-radius: 999px;
+    padding: 3px 9px;
+    white-space: nowrap;
+  }
+  .hero {
+    background: linear-gradient(155deg, var(--accent-soft) 0%, var(--surface) 78%);
+    border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--line));
+    border-radius: 15px;
+    padding: 16px;
+  }
+  .hero .k {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+  }
+  .hero .v {
+    font-size: clamp(28px, 8vw, 38px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .hero .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .verdict {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 9px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    border-radius: 999px;
+    padding: 5px 11px;
+  }
+  .verdict.warn { color: var(--warn); background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 25%, transparent); }
+
+  .kv {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 13.5px;
+  }
+  .kv:last-child { border-bottom: 0; }
+  .kv .k { color: var(--muted); }
+  .kv .v { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+  .kv .v.accent { color: var(--accent); }
+  .kv .v.gold { color: var(--gold); }
+  .kv .v.warn { color: var(--warn); }
+
+  .checklist { display: grid; gap: 7px; }
+  .chk {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .chk .m {
+    flex: 0 0 18px;
+    height: 18px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+  .chk.ok .m { background: var(--accent-soft); color: var(--accent); }
+  .chk.bad .m { background: var(--warn-soft); color: var(--warn); }
+  .chk .t { font-weight: 700; }
+  .chk .d { display: block; font-size: 11px; font-weight: 400; color: var(--muted); margin-top: 1px; }
+
+  .table-scroll { overflow-x: auto; margin: 0 -2px; }
+  table.ledger {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    min-width: 420px;
+  }
+  table.ledger th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+    padding: 0 6px 7px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  table.ledger td {
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--line);
+    font-variant-numeric: tabular-nums;
+    vertical-align: middle;
+  }
+  table.ledger tr:last-child td { border-bottom: 0; }
+  table.ledger .num { text-align: right; white-space: nowrap; }
+  table.ledger .rate { text-align: center; color: var(--muted); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  table.ledger td.name { font-weight: 700; }
+  table.ledger td.name em {
+    display: block;
+    font-style: normal;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: normal;
+  }
+  table.ledger tr.muted td { color: var(--muted); }
+  table.ledger tr.sub td { font-weight: 700; background: var(--surface-2); }
+  table.ledger tr.sub td.name { padding-left: 10px; }
+  table.ledger tr.cur td { background: var(--accent-soft); font-weight: 800; color: var(--accent); }
+  table.ledger tr.cur td.name em { color: var(--accent); }
+  .ledger-foot { margin-top: 12px; border-top: 2px solid var(--ink); padding-top: 2px; }
+  .ledger-foot .ln {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 0;
+    font-size: 13px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .ledger-foot .ln span { color: var(--muted); }
+  .ledger-foot .ln b { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .ledger-foot .ln.total { border-bottom: 0; padding-top: 9px; font-size: 15px; }
+  .ledger-foot .ln.total span { color: var(--ink); font-weight: 800; }
+  .ledger-foot .ln.total b { font-weight: 800; color: var(--accent); }
+
+  .bar {
+    display: flex;
+    height: 16px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--surface-2);
+    margin: 4px 0 10px;
+  }
+  .bar .s { height: 100%; transition: width .2s ease; }
+  .bar .net { background: var(--accent); }
+  .bar .ins { background: var(--gold); }
+  .bar .tax { background: var(--warn); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; }
+  .legend i.net { background: var(--accent); }
+  .legend i.ins { background: var(--gold); }
+  .legend i.tax { background: var(--warn); }
+  .legend b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .act {
+    display: flex;
+    gap: 11px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--bg);
+  }
+  .act + .act { margin-top: 9px; }
+  .act .ico {
+    flex: 0 0 26px;
+    height: 26px;
+    border-radius: 9px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .act.gold .ico { background: var(--gold-soft); color: var(--gold); }
+  .act.warn .ico { background: var(--warn-soft); color: var(--warn); }
+  .act .body { min-width: 0; }
+  .act .t { font-size: 13px; font-weight: 800; margin: 0 0 2px; }
+  .act .d { font-size: 12.5px; color: var(--muted); margin: 0; }
+  .act .d b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .mini-grid.three { grid-template-columns: repeat(3, 1fr); }
+  .mini {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 11px 12px;
+  }
+  .mini .k { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .mini .v {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+    letter-spacing: -0.02em;
+  }
+  .mini .d { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+
+  .alert {
+    border: 1px solid color-mix(in srgb, var(--warn) 25%, transparent);
+    background: var(--warn-soft);
+    color: var(--warn);
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+  .alert b { color: inherit; font-variant-numeric: tabular-nums; }
+  .alert.ok {
+    border-color: color-mix(in srgb, var(--accent) 25%, transparent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .alert.neutral {
+    border-color: var(--line);
+    background: var(--bg);
+    color: var(--muted);
+  }
+
+  .btn {
+    width: 100%;
+    border: 0;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 12px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn.secondary {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn-row .btn { margin-top: 12px; }
+
+  .preview-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 13px;
+    white-space: pre-wrap;
+    line-height: 1.65;
+    user-select: text;
+    -webkit-user-select: text;
+    font-variant-numeric: tabular-nums;
+    margin-top: 12px;
+  }
+  .preview-box:empty { display: none; }
+
+  .notes { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+  .notes ol, .notes ul { margin: 6px 0 0; padding-left: 18px; }
+  .notes li { margin-bottom: 5px; }
+  .notes b { color: var(--ink); font-weight: 700; }
+  .src {
+    margin-top: 12px;
+    font-size: 11.5px;
+    color: var(--muted);
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+    line-height: 1.6;
+  }
+  .src a { color: var(--muted); }
+
+  details.adv {
+    margin-top: 14px;
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+  }
+  details.adv summary {
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  details.adv summary::-webkit-details-marker { display: none; }
+  details.adv summary::after { content: "＋"; color: var(--accent); font-weight: 800; }
+  details.adv[open] summary::after { content: "−"; }
+
+  details.faq { border-bottom: 1px solid var(--line); padding: 11px 0; }
+  details.faq:last-of-type { border-bottom: 0; }
+  details.faq summary {
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 700;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after {
+    content: "+";
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 16px;
+    line-height: 1;
+    flex: 0 0 auto;
+  }
+  details.faq[open] summary::after { content: "−"; }
+  details.faq p { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+  details.faq p b { color: var(--ink); }
+
+  footer.foot {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 11.5px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    justify-content: space-between;
+  }
+  footer.foot a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--line); }
+  footer.foot a:hover { color: var(--accent); }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: var(--surface);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all .2s ease;
+    z-index: 99;
+    max-width: 88vw;
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 560px) {
+    .mini-grid.three { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 420px) {
+    .card { padding: 15px; }
+    .row-2 { grid-template-columns: 1fr; }
+    .btn-row { grid-template-columns: 1fr; }
+    .btn-row .btn + .btn { margin-top: 0; }
+    .mini-grid { grid-template-columns: 1fr; }
+    .modetab { font-size: 12.5px; padding: 9px 6px; }
+    .modetab .mt-s { font-size: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .topnav, .presets, .modetabs, .no-print, .btn, footer.foot .print-hide { display: none !important; }
+    .card { box-shadow: none; border-color: #bbb; break-inside: avoid; }
+    .grid.two { grid-template-columns: 1fr; }
+    .hero { background: #f4f6f5; }
+  }
+  /* ===== 9호(대출 이자·중도상환수수료) 추가 ===== */
+  .lbl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+  .lbl-row label { margin-bottom: 0; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--bg); flex: 0 0 auto; }
+  .seg button { font-family: inherit; border: 0; background: transparent; color: var(--muted); font-size: 11px; font-weight: 800; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+  .seg button.active { background: var(--accent); color: var(--accent-ink); }
+  .seg.full { display: flex; width: 100%; border-radius: 11px; margin-bottom: 10px; }
+  .seg.full button { flex: 1; padding: 8px 6px; font-size: 12px; }
+  .qbtns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .qbtn { font-family: inherit; font-size: 11px; font-weight: 700; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; cursor: pointer; }
+  .qbtn:hover { border-color: var(--accent); color: var(--accent); }
+  .methods { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 760px) { .methods { grid-template-columns: repeat(3, 1fr); } }
+  .method { font-family: inherit; text-align: left; background: var(--bg); border: 1px solid var(--line); border-radius: 13px; padding: 12px; color: var(--ink); cursor: pointer; transition: all .15s ease; width: 100%; }
+  .method:hover { border-color: var(--accent); }
+  .method.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: var(--shadow); }
+  .method .m-name { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12.5px; font-weight: 800; }
+  .method .m-tag { font-size: 10px; font-weight: 800; color: var(--accent); white-space: nowrap; }
+  .method .m-big { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 7px; font-variant-numeric: tabular-nums; }
+  .method .m-big small { font-size: 10.5px; font-weight: 700; color: var(--muted); letter-spacing: 0; }
+  .method .m-line { display: flex; justify-content: space-between; gap: 6px; font-size: 11.5px; color: var(--muted); padding: 4px 0; border-bottom: 1px dashed var(--line); }
+  .method .m-line:last-child { border-bottom: 0; }
+  .method .m-line b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .method .m-line.wide { flex-direction: column; gap: 1px; }
+  .method .m-line.wide b { color: var(--accent); }
+  .sched-wrap { max-height: 430px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; margin-top: 10px; }
+  .sched-wrap table.ledger { min-width: 430px; }
+  .sched-wrap table.ledger th { position: sticky; top: 0; background: var(--surface); padding-top: 8px; z-index: 1; }
+  .sched-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
+  .sched-note { font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.55; }
+  @media print {
+    .sched-wrap { max-height: none; overflow: visible; }
+    .method { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="topnav" aria-label="상위 메뉴">
+    <a class="back" href="../../">← 실무·생활 툴킷</a>
+    <span class="site">silmu-toolkit</span>
+  </nav>
+
+  <header class="hero-head">
+    <div class="kicker">2026 현행 기준 · 대출·대환 필수</div>
+    <h1>대출 이자·중도상환수수료<br>계산기</h1>
+    <p class="lede">대출 원금·연 이자율·기간·거치기간으로 원리금균등상환·원금균등상환·만기일시상환 3가지 방식의 납입액과 총 이자, 회차별 상환 스케줄을 한눈에 비교합니다. 중도상환수수료(중도상환원금 × 수수료율 × 잔존일수 ÷ 약정기간)와 대환(갈아타기) 손익분기 개월 수까지 계산하세요. 모든 계산은 브라우저 안에서만 처리됩니다.</p>
+    <div class="head-tags">
+      <span class="tag">원리금균등 · 원금균등 · 만기일시 비교</span>
+      <span class="tag">거치기간 지원</span>
+      <span class="tag">중도상환수수료 3년 기준</span>
+      <span class="tag gold">대환 손익분기 자동</span>
+    </div>
+  </header>
+
+  <div class="presets" role="group" aria-label="상황별 예시 불러오기">
+    <button class="chip active" type="button" data-preset="mortgage">주담대 3억·30년</button>
+    <button class="chip" type="button" data-preset="jeonse">전세대출 1.5억·2년</button>
+    <button class="chip" type="button" data-preset="credit">신용대출 5천만·5년</button>
+    <button class="chip" type="button" data-preset="swap">3%대→2%대 갈아타기</button>
+    <button class="chip" type="button" data-preset="reset">초기화</button>
+  </div>
+
+  <div class="modetabs" role="tablist" aria-label="계산 종류">
+    <button class="modetab active" type="button" role="tab" data-tab="loan" aria-selected="true">
+      <span>1. 대출 상환 계산</span>
+      <span class="mt-s">3가지 상환 방식 · 회차별 스케줄</span>
+    </button>
+    <button class="modetab" type="button" role="tab" data-tab="swap" aria-selected="false">
+      <span>2. 중도상환수수료 · 갈아타기</span>
+      <span class="mt-s">대환 손익 · 손익분기 개월</span>
+    </button>
+  </div>
+
+  <!-- ================= TAB 1 : 대출 상환 ================= -->
+  <div id="panel-loan">
+  <div class="grid two">
+
+    <div class="col">
+
+      <section class="card" aria-labelledby="loan-cond-title">
+        <h2 id="loan-cond-title">1. 대출 조건</h2>
+        <p class="sub">원금·금리·기간을 입력하면 3가지 상환 방식을 동시에 비교합니다.</p>
+
+        <div class="field">
+          <div class="lbl-row">
+            <label for="loan-principal">대출 원금</label>
+            <div class="seg" role="group" aria-label="원금 단위">
+              <button type="button" class="active" data-punit="won">원</button>
+              <button type="button" data-punit="man">만원</button>
+            </div>
+          </div>
+          <div class="money big">
+            <input id="loan-principal" type="text" inputmode="numeric" value="300,000,000" autocomplete="off">
+            <span class="unit" id="loan-principal-unit">원</span>
+          </div>
+          <span class="hint">빌린 원금 전액입니다. 중도상환을 계산할 때는 남은 원금(잔액)을 넣으세요. <b>만원</b> 버튼을 누르면 만원 단위로 입력할 수 있습니다.</span>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="loan-rate">연 이자율</label>
+            <div class="money">
+              <input id="loan-rate" type="text" inputmode="decimal" value="4.0" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="loan-grace">거치기간 (개월)</label>
+            <div class="money">
+              <input id="loan-grace" type="text" inputmode="numeric" value="0" autocomplete="off">
+              <span class="unit">개월</span>
+            </div>
+          </div>
+        </div>
+        <span class="hint">거치기간에는 원금을 갚지 않고 <b>이자만</b> 냅니다. 없으면 0을 입력하세요. 만기일시상환은 기간 전체가 이자만 내는 구조라 거치기간이 따로 적용되지 않습니다.</span>
+
+        <div class="field" style="margin-top:12px;">
+          <div class="lbl-row">
+            <label for="loan-term">대출 기간</label>
+            <div class="seg" role="group" aria-label="기간 단위">
+              <button type="button" class="active" data-tunit="year">년</button>
+              <button type="button" data-tunit="month">개월</button>
+            </div>
+          </div>
+          <div class="money">
+            <input id="loan-term" type="text" inputmode="decimal" value="30" autocomplete="off">
+            <span class="unit" id="loan-term-unit">년</span>
+          </div>
+          <span class="hint">최대 50년(600개월)까지 계산합니다. 예: 30년 → 360회차.</span>
+        </div>
+
+        <div class="limit-inline" aria-label="자동 환산">
+          <span>총 상환 회차 <b id="auto-months">360회</b></span>
+          <span>거치 후 상환 <b id="auto-amort">360회</b></span>
+          <span>월 이자율 <b id="auto-mrate">0.3333%</b></span>
+        </div>
+      </section>
+
+      <section class="card no-print" aria-labelledby="save-loan-title">
+        <h2 id="save-loan-title">결과 저장</h2>
+        <p class="sub">요약을 복사해 메일·메신저에 붙이거나 인쇄·PDF로 남길 수 있습니다.</p>
+        <div class="btn-row">
+          <button class="btn" id="copy-btn-loan" type="button">📋 결과 요약 복사</button>
+          <button class="btn secondary" id="print-btn-loan" type="button">🖨 인쇄 / PDF</button>
+        </div>
+        <div class="preview-box" id="preview-loan"></div>
+      </section>
+
+    </div>
+
+    <div class="col">
+
+      <section class="card result" aria-labelledby="res-loan-title">
+        <div class="res-head">
+          <h2 id="res-loan-title">상환 요약</h2>
+          <span class="stamp">2026 현행 기준</span>
+        </div>
+
+        <div class="hero">
+          <div class="k" id="res-method-name">원리금균등상환 · 첫 달 납입액</div>
+          <div class="v" id="res-loan-payment">—</div>
+          <div class="sub" id="res-loan-sub">—</div>
+          <div class="verdict" id="res-loan-verdict">—</div>
+        </div>
+
+        <div class="alert neutral" id="res-loan-alert">대출 원금을 입력하면 상환액이 계산됩니다.</div>
+      </section>
+
+      <section class="card" aria-labelledby="methods-title">
+        <h2 id="methods-title">3가지 상환 방식 나란히 비교</h2>
+        <p class="sub">카드를 누르면 아래 상환 스케줄이 그 방식으로 바뀝니다.</p>
+        <div class="methods" id="methods"></div>
+      </section>
+
+      <section class="card" aria-labelledby="sched-title">
+        <h2 id="sched-title">회차별 상환 스케줄</h2>
+        <p class="sub" id="sched-sub">—</p>
+        <div class="seg full" role="group" aria-label="스케줄 상환 방식">
+          <button type="button" class="active" data-smethod="equal">원리금균등</button>
+          <button type="button" data-smethod="principal">원금균등</button>
+          <button type="button" data-smethod="bullet">만기일시</button>
+        </div>
+        <div class="sched-head">
+          <span class="hint" style="margin:0;">회차·납입금·원금·이자·잔액 (원)</span>
+          <div class="seg" role="group" aria-label="스케줄 보기">
+            <button type="button" class="active" data-view="year">연도별 요약</button>
+            <button type="button" data-view="all">전체 회차</button>
+          </div>
+        </div>
+        <div class="sched-wrap">
+          <table class="ledger">
+            <thead>
+              <tr><th id="th-period">기간</th><th class="num">납입금</th><th class="num">원금</th><th class="num">이자</th><th class="num">잔액</th></tr>
+            </thead>
+            <tbody id="sched-body"></tbody>
+          </table>
+        </div>
+        <div class="ledger-foot">
+          <div class="ln"><span>총 납입금 (원금 + 이자)</span><b id="s-pay">—</b></div>
+          <div class="ln"><span>총 원금</span><b id="s-principal">—</b></div>
+          <div class="ln total"><span>총 이자액</span><b id="s-interest">—</b></div>
+        </div>
+        <p class="sched-note">원 미만은 회차별 반올림하며, 마지막 회차는 남은 잔액을 모두 상환하도록 조정해 잔액이 0원이 되게 계산합니다.</p>
+      </section>
+
+      <section class="card" aria-labelledby="loan-tips-title">
+        <h2 id="loan-tips-title">요건·점검</h2>
+        <div class="checklist" id="checklist-loan"></div>
+
+        <div class="sect-label">이럴 때 이렇게</div>
+
+        <div class="act">
+          <div class="ico">1</div>
+          <div class="body">
+            <p class="t">매달 부담을 낮추고 싶다면 — 원리금균등·만기일시</p>
+            <p class="d">원리금균등상환은 매월 납입액이 같아 가계 예산을 짜기 쉽고, 만기일시상환은 만기 전까지 이자만 내다가 만기에 원금을 한 번에 갚습니다. 총 이자는 보통 원금균등 &lt; 원리금균등 &lt; 만기일시 순으로 적습니다.</p>
+          </div>
+        </div>
+        <div class="act gold">
+          <div class="ico">2</div>
+          <div class="body">
+            <p class="t">총 이자를 줄이고 싶다면 — 원금균등상환</p>
+            <p class="d">매달 같은 원금을 갚아 잔액이 빨리 줄어 총 이자가 가장 적지만, 첫 달 납입액이 가장 큽니다. 초기 현금 여유가 있을 때 유리합니다.</p>
+          </div>
+        </div>
+        <div class="act warn">
+          <div class="ico">3</div>
+          <div class="body">
+            <p class="t">중도상환·갈아타기를 생각 중이라면 — 2번 탭</p>
+            <p class="d">대출일부터 <b>3년</b>이 지나면 중도상환수수료가 0원입니다. 지금 갚거나 대환할 때 수수료와 이자 절감액을 비교하려면 위의 <b>2. 중도상환수수료 · 갈아타기</b> 탭을 누르세요.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+  </div>
+
+  <!-- ================= TAB 2 : 중도상환수수료 · 갈아타기 ================= -->
+  <div id="panel-swap" hidden>
+  <div class="grid two">
+
+    <div class="col">
+
+      <section class="card" aria-labelledby="swap-fee-title">
+        <h2 id="swap-fee-title">1. 중도상환수수료</h2>
+        <p class="sub">중도상환수수료 = 중도상환원금 × 수수료율 × (잔존일수 ÷ 약정기간)</p>
+
+        <div class="field">
+          <label for="swap-repay">중도상환 원금 (미리 갚는 금액)</label>
+          <div class="money big">
+            <input id="swap-repay" type="text" inputmode="numeric" value="200,000,000" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+          <span class="hint">전액 상환이면 남은 원금 전체, 일부만 갚으면 갚는 금액만 넣으세요. 대환 비교에서는 이 금액을 <b>대환할 잔액</b>으로도 사용합니다.</span>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="swap-fee-rate">수수료율</label>
+            <div class="money">
+              <input id="swap-fee-rate" type="text" inputmode="decimal" value="0.6" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="swap-exempt">면제 한도 (%)</label>
+            <div class="money">
+              <input id="swap-exempt" type="text" inputmode="decimal" value="0" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+          </div>
+        </div>
+        <span class="hint">수수료율은 약정서·은행 앱의 상환 조회 화면에 적힌 <b>약정 당시 요율</b>을 넣으세요. 면제 한도는 이번 상환 원금 중 수수료가 면제되는 비율입니다(예: 잔액 10% 이내 상환분 면제 상품에서 잔액 전액을 갚으면 10, 잔액의 10% 이하만 갚으면 100). 없으면 0.</span>
+
+        <div class="field" style="margin-top:12px;">
+          <div class="lbl-row">
+            <label for="swap-term-days">약정기간 · 기준기간 (일)</label>
+            <div class="qbtns" style="margin:0;">
+              <button type="button" class="qbtn" data-days="365">1년</button>
+              <button type="button" class="qbtn" data-days="1095">3년</button>
+              <button type="button" class="qbtn" data-days="1825">5년</button>
+            </div>
+          </div>
+          <div class="money">
+            <input id="swap-term-days" type="text" inputmode="numeric" value="1,095" autocomplete="off">
+            <span class="unit">일</span>
+          </div>
+          <span class="hint">대출기간이 3년을 넘어도 은행은 <b>대출일로부터 3년째 되는 날</b>을 만기로 보고 <b>1,095일(3년)</b>을 기준으로 계산합니다(금소법상 3년 이내 상환분만 부과 가능). 약정서에 다른 기준이 있으면 그 값을 넣으세요.</span>
+        </div>
+
+        <div class="field">
+          <div class="lbl-row">
+            <label for="swap-days" id="swap-days-label">경과일수 (대출 실행일부터 오늘까지)</label>
+            <div class="seg" role="group" aria-label="일수 입력 기준">
+              <button type="button" data-dmode="remain">잔존일수</button>
+              <button type="button" class="active" data-dmode="elapsed">경과일수</button>
+            </div>
+          </div>
+          <div class="money">
+            <input id="swap-days" type="text" inputmode="numeric" value="730" autocomplete="off">
+            <span class="unit">일</span>
+          </div>
+          <span class="hint" id="swap-days-hint">대출 실행일부터 오늘까지 지난 일수입니다. 잔존일수 = 기준기간 − 경과일수로 자동 계산합니다.</span>
+        </div>
+
+        <div class="limit-inline" aria-label="자동 환산">
+          <span>잔존일수 <b id="auto-remain-days">365일</b></span>
+          <span>잔존 비율 <b id="auto-remain-pct">33.3%</b></span>
+          <span class="gold">수수료 대상 원금 <b id="auto-fee-base">200,000,000원</b></span>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="swap-cmp-title">
+        <h2 id="swap-cmp-title">2. 갈아타기(대환) 비교</h2>
+        <p class="sub">같은 남은 기간·같은 상환 방식으로 기존 금리 유지와 새 금리 대환의 남은 이자를 비교합니다.</p>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="swap-old-rate">기존 대출 금리 (연)</label>
+            <div class="money">
+              <input id="swap-old-rate" type="text" inputmode="decimal" value="3.5" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="swap-new-rate">새 대출 금리 (연)</label>
+            <div class="money">
+              <input id="swap-new-rate" type="text" inputmode="decimal" value="2.9" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="swap-remain-months">남은 상환기간 (개월)</label>
+            <div class="money">
+              <input id="swap-remain-months" type="text" inputmode="numeric" value="240" autocomplete="off">
+              <span class="unit">개월</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="swap-method">남은 기간 상환 방식</label>
+            <select id="swap-method">
+              <option value="equal" selected>원리금균등상환</option>
+              <option value="principal">원금균등상환</option>
+              <option value="bullet">만기일시상환</option>
+            </select>
+          </div>
+        </div>
+        <span class="hint">대환 후에도 <b>같은 남은 기간</b>으로 원리금을 갚는다고 가정합니다. 실제 새 대출 기간·변동금리·DSR 한도에 따라 달라질 수 있습니다.</span>
+      </section>
+
+      <section class="card no-print" aria-labelledby="save-swap-title">
+        <h2 id="save-swap-title">결과 저장</h2>
+        <p class="sub">요약을 복사해 메일·메신저에 붙이거나 인쇄·PDF로 남길 수 있습니다.</p>
+        <div class="btn-row">
+          <button class="btn" id="copy-btn-swap" type="button">📋 결과 요약 복사</button>
+          <button class="btn secondary" id="print-btn-swap" type="button">🖨 인쇄 / PDF</button>
+        </div>
+        <div class="preview-box" id="preview-swap"></div>
+      </section>
+
+    </div>
+
+    <div class="col">
+
+      <section class="card result" aria-labelledby="res-swap-title">
+        <div class="res-head">
+          <h2 id="res-swap-title">갈아타기 손익 요약</h2>
+          <span class="stamp">2026 현행 기준</span>
+        </div>
+
+        <div class="hero">
+          <div class="k">갈아타기 순이익 (남은 이자 절감 − 중도상환수수료)</div>
+          <div class="v" id="res-swap-net">—</div>
+          <div class="sub" id="res-swap-sub">—</div>
+          <div class="verdict" id="res-swap-verdict">—</div>
+        </div>
+
+        <div class="mini-grid three" style="margin-top:12px;">
+          <div class="mini">
+            <div class="k">중도상환수수료</div>
+            <div class="v" id="res-swap-fee">—</div>
+            <div class="d" id="res-swap-fee-d">—</div>
+          </div>
+          <div class="mini">
+            <div class="k">남은 이자 절감액</div>
+            <div class="v" id="res-swap-saving">—</div>
+            <div class="d" id="res-swap-saving-d">—</div>
+          </div>
+          <div class="mini">
+            <div class="k">손익분기 개월</div>
+            <div class="v" id="res-swap-breakeven">—</div>
+            <div class="d" id="res-swap-breakeven-d">—</div>
+          </div>
+        </div>
+
+        <div class="alert neutral" id="res-swap-alert">중도상환 원금과 남은 기간을 입력하면 손익이 계산됩니다.</div>
+
+        <div class="sect-label">계산 내역</div>
+        <div class="kv"><span class="k">중도상환 원금</span><span class="v" id="sw-repay">—</span></div>
+        <div class="kv"><span class="k">잔존일수 / 기준기간</span><span class="v" id="sw-days">—</span></div>
+        <div class="kv"><span class="k">수수료율 · 면제 한도</span><span class="v" id="sw-fee-rate">—</span></div>
+        <div class="kv"><span class="k">= 중도상환수수료</span><span class="v warn" id="sw-fee">—</span></div>
+        <div class="kv"><span class="k">기존 금리 유지 시 남은 이자</span><span class="v" id="sw-old-interest">—</span></div>
+        <div class="kv"><span class="k">대환 후 예상 이자</span><span class="v" id="sw-new-interest">—</span></div>
+        <div class="kv"><span class="k">− 남은 이자 절감액</span><span class="v accent" id="sw-saving">—</span></div>
+        <div class="kv"><span class="k">= 갈아타기 순이익</span><span class="v gold" id="sw-net">—</span></div>
+        <p class="sched-note">새 대출의 설정비·인지세·근저당 말소 비용, 변동금리의 향후 금리 변동, 신용점수·DSR 규제는 반영하지 않았습니다. 상환기간이 같아도 새 대출의 거치기간·상환 방식이 다르면 실제 이자는 달라집니다.</p>
+      </section>
+
+      <section class="card" aria-labelledby="swap-tips-title">
+        <h2 id="swap-tips-title">요건·점검</h2>
+        <div class="checklist" id="checklist-swap"></div>
+
+        <div class="sect-label">이럴 때 이렇게</div>
+
+        <div class="act">
+          <div class="ico">1</div>
+          <div class="body">
+            <p class="t">3년이 곧 지나요 — 기다리면 수수료 0원</p>
+            <p class="d">금융소비자보호법상 중도상환수수료는 대출일부터 <b>3년 이내</b> 상환할 때만 부과할 수 있습니다. 잔존일수가 얼마 안 남았다면, 기다리는 동안의 이자 차이와 수수료를 함께 비교하세요.</p>
+          </div>
+        </div>
+        <div class="act gold">
+          <div class="ico">2</div>
+          <div class="body">
+            <p class="t">부동산담보대출은 연 10% 이내 상환분 면제</p>
+            <p class="d">주담대는 보통 연 원금의 <b>10%</b> 이내 상환분은 수수료가 면제됩니다(상품별 확인, 이월 불가). 면제 한도를 나눠 상환하면 수수료를 줄일 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="act warn">
+          <div class="ico">3</div>
+          <div class="body">
+            <p class="t">대환 전에 꼭 확인할 것</p>
+            <p class="d">① 새 대출의 <b>약정 요율</b>(담보 고정금리는 1%대까지 오르는 상품도 있음) ② 신용점수·DSR·대출 한도 ③ 설정비·인지세·근저당 말소 비용 ④ 14일 이내 철회 가능 여부. 중도상환수수료 개편(2025.1.13)은 신규 대출부터 적용되며, 기존 약정은 약정 당시 요율이 유지됩니다.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+  </div>
+
+  <!-- ================= 계산 기준 ================= -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="rule-title">
+    <h2 id="rule-title">계산 기준 (2026년 현행)</h2>
+    <div class="notes">
+      <ol>
+        <li><b>원리금균등상환</b>: 월 이자율 i = 연 이자율 ÷ 12, 상환 개월 수 m = 대출 기간 − 거치기간. 월 납입액 A = P × i × (1+i)^m ÷ ((1+i)^m − 1). 거치기간에는 원금 없이 이자 P × i만 냅니다. 이자율이 0%이면 A = P ÷ m.</li>
+        <li><b>원금균등상환</b>: 매월 원금 P ÷ m을 똑같이 갚고, 이자는 남은 잔액 × i로 매월 줄어듭니다. 첫 달 납입액이 가장 크고 마지막 달이 가장 작습니다.</li>
+        <li><b>만기일시상환</b>: 만기 전까지 매월 이자 P × i만 내고, 마지막 회차에 원금 P와 마지막 이자를 함께 상환합니다. 거치기간 설정은 적용되지 않습니다.</li>
+        <li><b>중도상환수수료</b>: 중도상환원금 × 수수료율 × (잔존일수 ÷ 대출기간). 대출기간이 3년을 초과하면 대출일로부터 3년째 되는 날을 만기로 간주하므로 기준기간은 보통 <b>1,095일(3년)</b>입니다. 잔존일수는 상환일부터 그 기준 만기일까지의 일수이며, 은행에 따라 하루 정도 차이가 날 수 있습니다. 원 미만은 반올림합니다.</li>
+        <li><b>법적 근거·제도 개편</b>: 「금융소비자 보호에 관한 법률」 제20조 제1항 제4호 나목에 따라 중도상환수수료는 원칙적으로 부과할 수 없고 대출일부터 3년 이내 상환할 때만 부과할 수 있습니다(3년 경과 시 0원). 2025년 1월 13일 이후 신규 대출부터는 「금융소비자 보호에 관한 감독규정」 개정으로 실비용 범위 안에서만 부과하도록 바뀌어 요율이 크게 낮아졌습니다(은행권 주담대 고정 평균 1.43% → 0.56%, 신용대출 변동 0.83% → 0.11%). 2026년 요율은 금융협회별로 매년 공시되며, 예를 들어 KB국민은행은 2026.1.1 이후 신규 대출 부동산담보 변동 0.55%·그 외 0.75%, 신용 변동 0.11%·그 외 0.18%입니다. 상호금융권은 2026년 1월 1일 이후로 시행 시점이 다릅니다. 2025.1.13 이전에 약정한 대출은 약정 당시 요율이 그대로 적용됩니다.</li>
+        <li><b>면제</b>: 대출일부터 3년 경과, 부동산담보대출의 연 원금 10% 이내 상환분(상품별), 대출 후 14일 이내 철회, 사망·경매 등 강제 회수 시 면제 등이 있습니다. 인터넷전문은행·일부 상품은 자체적으로 수수료를 받지 않기도 합니다. 약정서의 면제 조항을 확인하세요.</li>
+        <li><b>갈아타기(대환) 비교 가정</b>: 중도상환 원금(잔액)을 같은 남은 기간·같은 상환 방식(선택)으로 ① 기존 금리 유지와 ② 새 금리 대환으로 각각 원리금을 갚을 때의 총 이자를 비교합니다. 순이익 = 남은 이자 절감액 − 중도상환수수료. 손익분기 개월 수는 매월 누적 이자 절감액이 중도상환수수료 이상이 되는 첫 회차입니다. 설정비·인지세·근저당 말소 비용, 변동금리 금리 변동, 신용점수·DSR 규제는 제외했습니다.</li>
+        <li><b>최고금리 경고</b>: 이자제한법상 최고이자율은 연 20%입니다. 입력 금리가 20%를 넘으면 경고를 표시합니다.</li>
+        <li><b>가정</b>: 원금은 매월 말 상환, 이자는 매월 잔액에 연 이자율 ÷ 12를 곱해 계산, 원 미만 반올림, 마지막 회차에 잔액 정리. 실제 은행 이자는 일 단위 계산·거치기간 이자 처리·상환일자에 따라 몇 원~몇천 원 차이가 날 수 있습니다.</li>
+      </ol>
+      <div class="src">
+        근거: 「금융소비자 보호에 관한 법률」 제20조 제1항 제4호 나목, 「금융소비자 보호에 관한 감독규정」 제14조(2025.1.13 시행), 금융위원회 보도자료 〈1월 13일 신규 대출부터 중도상환수수료율이 인하됩니다〉(2025.1.9), KB국민은행 수수료 공시(2026.1.1 적용), 하나은행 대출 수수료 안내, 「이자제한법」 제2조. 2026년 12월 18일 현행 기준으로 대조해 작성했습니다.<br>
+        이 페이지는 참고용 계산기이며 금융·법률 자문이 아닙니다. 수수료율·면제 기준·상환 스케줄은 대출 약정서와 거래 은행 앱에서 확인하세요.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문</h2>
+
+    <details class="faq">
+      <summary>원리금균등상환과 원금균등상환, 만기일시상환은 무엇이 다른가요?</summary>
+      <p><b>원리금균등상환</b>은 매월 원금과 이자를 합친 납입액이 같도록 나누는 방식입니다(월 납입액 = P × i × (1+i)^m ÷ ((1+i)^m − 1), i는 월 이자율, m은 상환 개월 수). 초기 부담이 원금균등보다 적고 매월 납입액이 일정합니다. <b>원금균등상환</b>은 매월 같은 원금(P ÷ m)을 갚고 남은 잔액에 대한 이자를 더해, 첫 달 납입액이 가장 크고 매월 줄어듭니다. 총 이자는 보통 원금균등 &lt; 원리금균등 &lt; 만기일시 순으로 적습니다. <b>만기일시상환</b>은 만기 전까지 이자만 내다가 마지막 회차에 원금을 한 번에 갚는 방식으로 총 이자가 가장 많습니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>거치기간이 있으면 납입액은 어떻게 바뀌나요?</summary>
+      <p>거치기간에는 원금을 갚지 않고 <b>이자(P × i)만</b> 냅니다. 거치기간이 끝나면 남은 기간(m = 전체 기간 − 거치기간) 동안 원리금균등 또는 원금균등 방식으로 원금을 나눠 갚습니다. 예를 들어 3억원, 연 4%, 30년에 거치기간 1년이면 첫 12개월은 월 <b>100만원</b>의 이자만 내고, 이후 348개월 동안 원금을 나눠 갑니다. 만기일시상환은 전체 기간이 이자만 내는 구조라 거치기간이 따로 적용되지 않습니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>중도상환수수료는 어떻게 계산하나요?</summary>
+      <p><b>중도상환수수료 = 중도상환원금 × 수수료율 × (잔존일수 ÷ 대출기간)</b>입니다. 대출기간이 3년을 넘으면 대출일로부터 <b>3년째 되는 날을 만기로 간주</b>하므로 기준기간은 보통 <b>1,095일(3년)</b>입니다. 잔존일수는 상환일부터 그 기준 만기일까지 남은 일수입니다. 예를 들어 2억원을 수수료율 0.6%, 기준기간 1,095일, 잔존일수 365일에 상환하면 2억원 × 0.6% × 365 ÷ 1,095 = 약 <b>40만원</b>입니다. 은행에 따라 하루 정도 기간 계산이 다를 수 있고 원 미만은 반올림합니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>중도상환수수료가 면제되는 경우는 언제인가요?</summary>
+      <p>금융소비자보호법 제20조 제1항 제4호 나목에 따라 중도상환수수료는 원칙적으로 부과할 수 없고 <b>대출일부터 3년 이내 상환할 때만</b> 부과할 수 있습니다. 따라서 대출일부터 3년이 지나면 전액 면제됩니다. 그 밖에 부동산담보대출은 연 원금 <b>10% 이내</b> 상환분이 면제되는 경우가 많고(상품별, 이월 불가), 대출 후 14일 이내 철회, 사망·경매 등 강제 회수 시에도 면제됩니다. 인터넷전문은행·일부 상품은 자체적으로 수수료를 받지 않기도 합니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>대출 갈아타기(대환)는 언제 이득인가요?</summary>
+      <p><b>남은 기간 동안의 이자 절감액이 중도상환수수료보다 크면</b> 갈아타는 것이 이득입니다. 이 계산기는 ① 기존 금리 유지 시 남은 이자와 ② 새 금리로 대환 후 남은 이자(같은 남은 기간·상환 방식)의 차이에서 중도상환수수료를 빼 순이익을 계산하고, 매월 누적 이자 절감액이 수수료를 넘어서는 <b>손익분기 개월 수</b>를 보여 줍니다. 다만 새 대출의 설정비·인지세·근저당 말소 비용, 변동금리 금리 변동, 신용점수·DSR 규제, 중도상환수수료율 개편(2025.1.13 이후 신규 대출 적용)도 함께 확인해야 합니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>2025년 중도상환수수료 제도 개편으로 무엇이 바뀌었나요?</summary>
+      <p>2025년 1월 13일 이후 신규 대출부터 「금융소비자 보호에 관한 감독규정」 개정으로 중도상환수수료를 자금운용 차질에 따른 기회비용, 인지세·감정평가비·모집수수료 등 <b>실제 비용 범위 안에서만</b> 부과하게 되었습니다. 이에 따라 은행권 주택담보대출 고정금리 평균 수수료율은 1.43%에서 <b>0.56%</b>로, 변동금리 신용대출은 0.83%에서 <b>0.11%</b>로 낮아졌습니다. 2026년 요율은 금융협회별로 매년 공시되며(예: KB국민은행 2026.1.1 이후 부동산담보 변동 0.55%·그 외 0.75%, 신용 변동 0.11%·그 외 0.18%), 상호금융권은 2026년 1월 1일부터 적용 시점이 다릅니다. 2025.1.13 이전 약정은 종전 요율이 유지됩니다.</p>
+    </details>
+  </section>
+
+  <footer class="foot">
+    <span>© 실무·생활 무료 툴킷 · 입력값은 서버로 전송되지 않습니다.</span>
+    <span class="print-hide"><a href="../../">다른 도구 보기</a> · <a href="../salary-net-pay/">연봉 실수령액 계산기</a> · <a href="../housing-tax-deduction/">주택자금 공제 계산기</a> · <a href="https://www.fsc.go.kr" target="_blank" rel="noopener">금융위원회</a> · <a href="https://www.kfb.or.kr" target="_blank" rel="noopener">은행연합회</a></span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">복사되었습니다</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var digits = function (v) { return Number(String(v == null ? '' : v).replace(/[^0-9]/g, '')) || 0; };
+  var comma = function (n) {
+    var s = String(Math.round(n));
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  };
+  var won = function (n) { return comma(n) + '원'; };
+  var wonSigned = function (n) { return (n < 0 ? '−' : '') + comma(Math.abs(n)) + '원'; };
+  var pct1 = function (n) { return (Math.round(n * 10) / 10).toFixed(1) + '%'; };
+  var trimPct = function (n) { return String(Math.round(n * 100) / 100) + '%'; };
+  var numVal = function (v) {
+    var s = String(v == null ? '' : v).replace(/,/g, '').replace(/[^0-9.]/g, '');
+    var p = parseFloat(s);
+    return isFinite(p) ? p : 0;
+  };
+  var cleanDecimal = function (el, maxDec) {
+    var raw = String(el.value).replace(/[^0-9.]/g, '');
+    var parts = raw.split('.');
+    var out = parts[0].slice(0, 6);
+    if (parts.length > 1) out += '.' + parts.slice(1).join('').slice(0, maxDec);
+    if (out.charAt(0) === '.') out = '0' + out;
+    if (el.value !== out) el.value = out;
+    return out;
+  };
+  var fmtNum = function (v) { return String(Math.round(v * 100) / 100); };
+
+  /* ---------- 입력 서식 (천 단위 콤마 + 커서 유지) ---------- */
+  function formatMoney(el) {
+    var before = el.value.slice(0, el.selectionStart == null ? 0 : el.selectionStart);
+    var caretDigits = before.replace(/[^0-9]/g, '').length;
+    var raw = el.value.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '').slice(0, 12);
+    var out = raw ? comma(Number(raw)) : '';
+    el.value = out;
+    if (document.activeElement === el) {
+      var pos = 0, seen = 0;
+      if (caretDigits > 0) {
+        for (var i = 0; i < out.length; i++) {
+          if (out.charCodeAt(i) >= 48 && out.charCodeAt(i) <= 57) {
+            seen++;
+            if (seen === caretDigits) { pos = i + 1; break; }
+          }
+        }
+        if (seen < caretDigits) pos = out.length;
+      }
+      try { el.setSelectionRange(pos, pos); } catch (e) { /* noop */ }
+    }
+  }
+
+  /* ---------- 상수 ---------- */
+  var MAX_MONTHS = 600;
+  var MAX_RATE = 20;
+  var METHOD_LABEL = { equal: '원리금균등상환', principal: '원금균등상환', bullet: '만기일시상환' };
+
+  /* ---------- 상환 스케줄 엔진 ---------- */
+  function buildSchedule(P, annualRate, months, grace, method) {
+    P = Math.max(0, Math.round(P || 0));
+    var n = Math.min(MAX_MONTHS, Math.max(1, Math.round(months || 0)));
+    var rate = Math.max(0, Number(annualRate) || 0);
+    var i = rate / 100 / 12;
+    var g = method === 'bullet' ? 0 : Math.min(Math.max(0, Math.round(grace || 0)), n - 1);
+    var rows = [];
+    var out = { rows: rows, n: n, g: g, rate: rate, monthlyPayment: 0, totalPayment: 0, totalInterest: 0, totalPrincipal: 0, firstPayment: 0, lastPayment: 0, postGraceFirst: 0, empty: P <= 0 };
+    if (P <= 0) return out;
+    var balance = P;
+    var k, interest, principal, payment;
+    if (method === 'equal') {
+      var m = n - g;
+      var A;
+      if (i === 0) A = P / m;
+      else { var f = Math.pow(1 + i, m); A = P * i * f / (f - 1); }
+      var pay = Math.round(A);
+      out.monthlyPayment = pay;
+      for (k = 1; k <= n; k++) {
+        if (balance <= 0) break;
+        interest = Math.round(balance * i);
+        if (k <= g) {
+          principal = 0; payment = interest;
+        } else if (k === n) {
+          principal = balance; payment = principal + interest; balance = 0;
+        } else {
+          principal = pay - interest;
+          if (principal < 0) principal = 0;
+          if (principal >= balance) principal = balance;
+          payment = principal + interest;
+          balance -= principal;
+        }
+        rows.push({ k: k, payment: payment, principal: principal, interest: interest, balance: balance });
+      }
+    } else if (method === 'principal') {
+      var m2 = n - g;
+      var base = Math.round(P / m2);
+      out.monthlyPayment = base;
+      for (k = 1; k <= n; k++) {
+        if (balance <= 0) break;
+        interest = Math.round(balance * i);
+        if (k <= g) {
+          principal = 0; payment = interest;
+        } else if (k === n || base >= balance) {
+          principal = balance; payment = principal + interest; balance = 0;
+        } else {
+          principal = base; payment = principal + interest; balance -= principal;
+        }
+        rows.push({ k: k, payment: payment, principal: principal, interest: interest, balance: balance });
+      }
+    } else {
+      var per = Math.round(P * i);
+      out.monthlyPayment = per;
+      for (k = 1; k <= n; k++) {
+        interest = per;
+        if (k === n) { principal = P; payment = P + interest; balance = 0; }
+        else { principal = 0; payment = interest; }
+        rows.push({ k: k, payment: payment, principal: principal, interest: interest, balance: balance });
+      }
+    }
+    var tp = 0, ti = 0, tpr = 0;
+    for (var j = 0; j < rows.length; j++) { tp += rows[j].payment; ti += rows[j].interest; tpr += rows[j].principal; }
+    out.totalPayment = tp;
+    out.totalInterest = ti;
+    out.totalPrincipal = tpr;
+    out.firstPayment = rows.length ? rows[0].payment : 0;
+    out.lastPayment = rows.length ? rows[rows.length - 1].payment : 0;
+    out.postGraceFirst = rows.length ? rows[Math.min(g, rows.length - 1)].payment : 0;
+    return out;
+  }
+
+  function yearSummary(rows) {
+    var years = [];
+    for (var j = 0; j < rows.length; j++) {
+      var r = rows[j];
+      var y = Math.floor((r.k - 1) / 12);
+      if (!years[y]) years[y] = { y: y + 1, from: r.k, to: r.k, payment: 0, principal: 0, interest: 0, balance: r.balance };
+      var o = years[y];
+      o.to = r.k;
+      o.payment += r.payment;
+      o.principal += r.principal;
+      o.interest += r.interest;
+      o.balance = r.balance;
+    }
+    return years;
+  }
+
+  /* ---------- 상태 ---------- */
+  var activeTab = 'loan';
+  var loanMethod = 'equal';
+  var loanView = 'year';
+  var loanPUnit = 'won';
+  var loanTUnit = 'year';
+  var swapDayMode = 'elapsed';
+
+  /* ---------- 프리셋 4종 ---------- */
+  var PRESETS = {
+    mortgage: { tab: 'loan', P: 300000000, rate: 4.0, months: 360, grace: 0 },
+    jeonse: { tab: 'loan', P: 150000000, rate: 3.5, months: 24, grace: 0 },
+    credit: { tab: 'loan', P: 50000000, rate: 6.5, months: 60, grace: 0 },
+    swap: { tab: 'swap', repay: 200000000, feeRate: 0.6, exempt: 0, termDays: 1095, dayMode: 'elapsed', dayVal: 730, oldRate: 3.5, newRate: 2.9, remainMonths: 240, method: 'equal' }
+  };
+
+  function setPUnit(unit) {
+    loanPUnit = unit;
+    document.querySelectorAll('.seg button[data-punit]').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-punit') === unit);
+    });
+    $('loan-principal-unit').textContent = unit === 'man' ? '만원' : '원';
+  }
+  function setTUnit(unit) {
+    loanTUnit = unit;
+    document.querySelectorAll('.seg button[data-tunit]').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-tunit') === unit);
+    });
+    $('loan-term-unit').textContent = unit === 'year' ? '년' : '개월';
+  }
+  function setDayMode(mode) {
+    swapDayMode = mode;
+    document.querySelectorAll('.seg button[data-dmode]').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-dmode') === mode);
+    });
+    $('swap-days-label').textContent = mode === 'elapsed' ? '경과일수 (대출 실행일부터 오늘까지)' : '잔존일수 (오늘부터 기준기간 만기까지)';
+    $('swap-days-hint').textContent = mode === 'elapsed'
+      ? '대출 실행일부터 오늘까지 지난 일수입니다. 잔존일수 = 기준기간 − 경과일수로 자동 계산합니다.'
+      : '상환일부터 기준기간 만기까지 남은 일수입니다. 3년(1,095일) 기준으로 1년 지났으면 730일.';
+  }
+
+  /* ---------- 탭 1 입력 읽기 ---------- */
+  function readLoan() {
+    var pRaw = digits($('loan-principal').value);
+    var P = loanPUnit === 'man' ? pRaw * 10000 : pRaw;
+    var rate = Math.max(0, numVal($('loan-rate').value));
+    var termRaw = numVal($('loan-term').value);
+    var monthsRaw = loanTUnit === 'year' ? termRaw * 12 : termRaw;
+    var months = Math.round(monthsRaw);
+    var monthsCapped = months > MAX_MONTHS;
+    if (months > MAX_MONTHS) months = MAX_MONTHS;
+    if (!(months >= 1)) months = 0;
+    var graceRaw = Math.round(digits($('loan-grace').value));
+    var grace = graceRaw;
+    var graceClamped = false;
+    if (loanMethod !== 'bullet' && months > 0 && graceRaw > months - 1) {
+      grace = Math.max(0, months - 1);
+      graceClamped = true;
+    }
+    return { P: P, rate: rate, months: months, monthsCapped: monthsCapped, graceRaw: graceRaw, grace: grace, graceClamped: graceClamped, termRaw: termRaw };
+  }
+
+  function addChk(arr, kind, mark, title, desc) {
+    arr.push('<div class="chk ' + kind + '"><span class="m">' + mark + '</span><span class="t">' + title + (desc ? '<span class="d">' + desc + '</span>' : '') + '</span></div>');
+  }
+
+  /* ---------- 탭 1 렌더 ---------- */
+  function renderLoan() {
+    var st = readLoan();
+    var mlist = ['equal', 'principal', 'bullet'];
+    var sched = {};
+    mlist.forEach(function (mtd) { sched[mtd] = buildSchedule(st.P, st.rate, st.months, st.grace, mtd); });
+    var sel = sched[loanMethod];
+    var empty = st.P <= 0 || !st.months;
+
+    /* 자동 환산 */
+    $('auto-months').textContent = st.months ? st.months + '회' : '—';
+    $('auto-amort').textContent = st.months ? Math.max(0, st.months - (loanMethod === 'bullet' ? 0 : st.grace)) + '회' : '—';
+    $('auto-mrate').textContent = st.rate > 0 ? (Math.round(st.rate / 12 * 10000) / 10000).toFixed(4) + '%' : '0%';
+
+    /* 비교 카드 */
+    var cards = '';
+    mlist.forEach(function (key) {
+      var sc = sched[key];
+      var on = key === loanMethod;
+      cards += '<button type="button" class="method' + (on ? ' active' : '') + '" data-method="' + key + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<div class="m-name"><span>' + METHOD_LABEL[key] + '</span>' + (on ? '<span class="m-tag">스케줄 표시 중</span>' : '') + '</div>' +
+        '<div class="m-big">' + (empty ? '—' : won(sc.firstPayment)) + '<small> 첫 달 납입</small></div>' +
+        '<div class="m-line"><span>마지막 달 납입</span><b>' + (empty ? '—' : won(sc.lastPayment)) + '</b></div>' +
+        '<div class="m-line"><span>총 이자액</span><b>' + (empty ? '—' : won(sc.totalInterest)) + '</b></div>' +
+        '<div class="m-line"><span>총 상환금액</span><b>' + (empty ? '—' : won(sc.totalPayment)) + '</b></div>' +
+        (st.grace > 0 && key !== 'bullet' && !empty ? '<div class="m-line wide"><span>거치 ' + st.grace + '개월 후 첫 납입</span><b>' + won(sc.postGraceFirst) + '</b></div>' : '') +
+        '</button>';
+    });
+    $('methods').innerHTML = cards;
+
+    /* hero */
+    if (empty) {
+      $('res-method-name').textContent = METHOD_LABEL[loanMethod] + ' · 첫 달 납입액';
+      $('res-loan-payment').textContent = '—';
+      $('res-loan-sub').textContent = st.P <= 0 ? '대출 원금을 입력하세요' : '대출 기간을 입력하세요';
+      $('res-loan-verdict').textContent = '입력 대기';
+      $('res-loan-verdict').className = 'verdict warn';
+    } else {
+      $('res-method-name').textContent = METHOD_LABEL[loanMethod] + ' · 첫 달 납입액';
+      $('res-loan-payment').textContent = won(sel.firstPayment);
+      var sub = '';
+      if (st.grace > 0 && loanMethod !== 'bullet') {
+        sub = '거치기간 ' + st.grace + '개월은 이자만 ' + won(sel.firstPayment) + ' → 거치 후 첫 납입 ' + won(sel.postGraceFirst) + ' · ';
+      }
+      sub += '총 이자 ' + won(sel.totalInterest) + ' · 총 상환 ' + won(sel.totalPayment);
+      $('res-loan-sub').textContent = sub;
+      $('res-loan-verdict').textContent = '총 이자 = 원금의 ' + pct1(st.P > 0 ? sel.totalInterest / st.P * 100 : 0) + ' · 마지막 달 ' + won(sel.lastPayment);
+      $('res-loan-verdict').className = 'verdict';
+    }
+
+    /* 안내 */
+    var al = $('res-loan-alert');
+    if (empty) {
+      al.className = 'alert neutral';
+      al.textContent = '대출 원금과 기간을 입력하면 3가지 상환 방식의 납입액과 총 이자가 계산됩니다.';
+    } else if (st.rate > MAX_RATE) {
+      al.className = 'alert';
+      al.innerHTML = '연 이자율이 <b>20%</b>를 넘습니다. 이자제한법상 최고이자율(연 20%)을 확인하세요.';
+    } else if (st.graceClamped) {
+      al.className = 'alert';
+      al.innerHTML = '거치기간은 대출 기간보다 짧아야 합니다. 거치기간을 <b>' + st.grace + '개월</b>로 조정해 계산했습니다.';
+    } else if (st.monthsCapped) {
+      al.className = 'alert';
+      al.innerHTML = '대출 기간은 최대 <b>50년(600개월)</b>까지 계산합니다.';
+    } else if (st.rate === 0) {
+      al.className = 'alert neutral';
+      al.innerHTML = '연 이자율 0% — 무이자 대출로 계산했습니다.';
+    } else if (loanMethod === 'bullet' && st.graceRaw > 0) {
+      al.className = 'alert neutral';
+      al.innerHTML = '만기일시상환은 기간 전체가 이자만 내는 구조라 거치기간 설정은 적용되지 않습니다.';
+    } else {
+      al.className = 'alert ok';
+      al.innerHTML = '2026년 현행 기준으로 <b>3가지 상환 방식</b>을 계산했습니다. 원 미만은 회차별 반올림하고 마지막 회차에 잔액을 정리합니다.';
+    }
+
+    /* 스케줄 */
+    $('sched-sub').textContent = empty
+      ? '대출 조건을 입력하면 회차별 스케줄이 표시됩니다.'
+      : METHOD_LABEL[loanMethod] + ' · ' + st.months + '회차' + (st.grace > 0 && loanMethod !== 'bullet' ? ' (거치 ' + st.grace + '개월 포함)' : '') + ' · ' + (loanView === 'year' ? '연도별 요약' : '전체 회차');
+    $('th-period').textContent = loanView === 'year' ? '연차' : '회차';
+    var body = '';
+    if (empty) {
+      body = '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:18px 6px;">대출 원금과 기간을 입력하면 스케줄이 표시됩니다.</td></tr>';
+    } else if (loanView === 'year') {
+      var ys = yearSummary(sel.rows);
+      ys.forEach(function (o) {
+        body += '<tr><td class="name">' + o.y + '년차<em>' + o.from + '~' + o.to + '회차</em></td>' +
+          '<td class="num">' + won(o.payment) + '</td><td class="num">' + won(o.principal) + '</td><td class="num">' + won(o.interest) + '</td><td class="num">' + won(o.balance) + '</td></tr>';
+      });
+    } else {
+      sel.rows.forEach(function (r) {
+        body += '<tr><td class="name">' + r.k + '회차</td><td class="num">' + won(r.payment) + '</td><td class="num">' + won(r.principal) + '</td><td class="num">' + won(r.interest) + '</td><td class="num">' + won(r.balance) + '</td></tr>';
+      });
+    }
+    $('sched-body').innerHTML = body;
+    $('s-pay').textContent = empty ? '—' : won(sel.totalPayment);
+    $('s-principal').textContent = empty ? '—' : won(sel.totalPrincipal);
+    $('s-interest').textContent = empty ? '—' : won(sel.totalInterest);
+
+    /* 토글 활성 */
+    document.querySelectorAll('.seg button[data-smethod]').forEach(function (b) {
+      var on = b.getAttribute('data-smethod') === loanMethod;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.seg button[data-view]').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-view') === loanView);
+    });
+
+    /* 점검 */
+    var chk = [];
+    if (empty) {
+      addChk(chk, '', '·', '입력 대기', '대출 원금과 기간을 입력하면 상환 부담 비율을 점검해 드립니다.');
+    } else {
+      var burden = st.P > 0 ? sel.totalInterest / st.P * 100 : 0;
+      if (burden >= 50) addChk(chk, 'bad', '!', '총 이자가 원금의 ' + pct1(burden), '기간이 길고 금리가 높을수록 이자 비중이 커집니다. 중도상환·대환을 2번 탭에서 비교해 보세요.');
+      else addChk(chk, 'ok', '✓', '총 이자 원금의 ' + pct1(burden), METHOD_LABEL[loanMethod] + ' 기준 총 이자 ' + won(sel.totalInterest) + '.');
+      if (st.grace > 0 && loanMethod !== 'bullet') addChk(chk, 'ok', '✓', '거치기간 ' + st.grace + '개월 적용', '거치기간 동안 월 ' + won(sel.firstPayment) + ' 이자만 납부하고, 이후 ' + Math.max(0, st.months - st.grace) + '개월 동안 원금을 상환합니다.');
+      else if (st.graceRaw === 0) addChk(chk, '', '·', '거치기간 없음', '거치기간이 있으면 이자만 내는 기간을 설정할 수 있습니다.');
+      var diff = sched.equal.totalInterest - sched.principal.totalInterest;
+      if (diff > 0) addChk(chk, 'ok', '✓', '원금균등이 총 이자 ' + won(diff) + ' 적음', '첫 달 납입액은 원금균등 ' + won(sched.principal.firstPayment) + ' · 원리금균등 ' + won(sched.equal.firstPayment) + '.');
+      if (st.rate > MAX_RATE) addChk(chk, 'bad', '!', '연 20% 초과 금리', '이자제한법상 최고이자율(연 20%)을 확인하세요.');
+      else addChk(chk, 'ok', '✓', '연 이자율 ' + trimPct(st.rate) + ' · ' + st.months + '개월', st.months % 12 === 0 ? (st.months / 12) + '년 기준, 월 이자율 ' + (Math.round(st.rate / 12 * 10000) / 10000).toFixed(4) + '%' : '월 이자율 ' + (Math.round(st.rate / 12 * 10000) / 10000).toFixed(4) + '%');
+    }
+    $('checklist-loan').innerHTML = chk.join('');
+
+    /* 복사용 요약 */
+    var lines = [];
+    lines.push('[대출 상환 계산 결과]');
+    if (!empty) {
+      lines.push('• 대출 원금: ' + won(st.P) + ' · 연 이자율: ' + trimPct(st.rate) + ' · 기간: ' + st.months + '개월' + (st.months % 12 === 0 ? ' (' + (st.months / 12) + '년)' : '') + ' · 거치기간: ' + (loanMethod === 'bullet' ? 0 : st.grace) + '개월');
+      mlist.forEach(function (key) {
+        var sc = sched[key];
+        lines.push('• ' + METHOD_LABEL[key] + ': 첫 달 ' + won(sc.firstPayment) + ' · 마지막 달 ' + won(sc.lastPayment) + ' · 총 이자 ' + won(sc.totalInterest) + ' · 총 상환 ' + won(sc.totalPayment));
+      });
+      lines.push('• 스케줄 표시: ' + METHOD_LABEL[loanMethod] + ' (' + (loanView === 'year' ? '연도별 요약' : '전체 회차') + ')');
+      lines.push('※ 2026년 현행 기준, 원 미만 회차별 반올림·마지막 회차 잔액 정리 가정, 참고용.');
+    } else {
+      lines.push('• 대출 조건이 입력되지 않았습니다.');
+    }
+    var summary = lines.join('\n');
+    $('preview-loan').textContent = summary;
+    $('preview-loan').setAttribute('data-summary', summary);
+  }
+
+  /* ---------- 탭 2 입력 읽기 ---------- */
+  function readSwap() {
+    var termDays = Math.max(0, Math.round(digits($('swap-term-days').value)));
+    var dayVal = Math.max(0, Math.round(digits($('swap-days').value)));
+    var remainDays, clamped = false;
+    if (swapDayMode === 'elapsed') {
+      remainDays = Math.max(0, termDays - dayVal);
+    } else {
+      remainDays = dayVal;
+      if (termDays > 0 && remainDays > termDays) { remainDays = termDays; clamped = true; }
+    }
+    var exempt = Math.min(100, Math.max(0, numVal($('swap-exempt').value)));
+    var feeRate = Math.max(0, numVal($('swap-fee-rate').value));
+    var repay = digits($('swap-repay').value);
+    var feeBase = repay * (1 - exempt / 100);
+    var fee = (termDays > 0 && remainDays > 0) ? Math.round(feeBase * (feeRate / 100) * (remainDays / termDays)) : 0;
+    var oldRate = Math.max(0, numVal($('swap-old-rate').value));
+    var newRate = Math.max(0, numVal($('swap-new-rate').value));
+    var remainRaw = digits($('swap-remain-months').value);
+    var remainMonths = Math.min(MAX_MONTHS, Math.max(0, remainRaw));
+    var method = $('swap-method').value;
+    if (method !== 'equal' && method !== 'principal' && method !== 'bullet') method = 'equal';
+    return { repay: repay, termDays: termDays, dayVal: dayVal, remainDays: remainDays, clamped: clamped, feeRate: feeRate, exempt: exempt, feeBase: feeBase, fee: fee, oldRate: oldRate, newRate: newRate, remainMonths: remainMonths, remainMonthsCapped: remainRaw > MAX_MONTHS, method: method };
+  }
+
+  function computeSwap(s) {
+    var empty = s.repay <= 0 || s.remainMonths <= 0;
+    var oldS = empty ? null : buildSchedule(s.repay, s.oldRate, s.remainMonths, 0, s.method);
+    var newS = empty ? null : buildSchedule(s.repay, s.newRate, s.remainMonths, 0, s.method);
+    var oldInterest = oldS ? oldS.totalInterest : 0;
+    var newInterest = newS ? newS.totalInterest : 0;
+    var saving = oldInterest - newInterest;
+    var net = saving - s.fee;
+    var breakeven = null;
+    if (!empty) {
+      if (s.fee <= 0) {
+        breakeven = saving > 0 ? 0 : null;
+      } else if (saving > 0) {
+        var cum = 0, len = Math.max(oldS.rows.length, newS.rows.length);
+        for (var k = 0; k < len; k++) {
+          var oi = oldS.rows[k] ? oldS.rows[k].interest : 0;
+          var ni = newS.rows[k] ? newS.rows[k].interest : 0;
+          cum += (oi - ni);
+          if (cum >= s.fee) { breakeven = k + 1; break; }
+        }
+      }
+    }
+    return { empty: empty, oldInterest: oldInterest, newInterest: newInterest, saving: saving, net: net, breakeven: breakeven };
+  }
+
+  /* ---------- 탭 2 렌더 ---------- */
+  function renderSwap() {
+    var s = readSwap();
+    var r = computeSwap(s);
+    var pctRemain = s.termDays > 0 ? s.remainDays / s.termDays * 100 : 0;
+
+    /* 자동 환산 */
+    $('auto-remain-days').textContent = s.remainDays + '일';
+    $('auto-remain-pct').textContent = s.termDays > 0 ? pct1(pctRemain) : '—';
+    $('auto-fee-base').textContent = won(s.feeBase);
+
+    /* hero */
+    if (r.empty) {
+      $('res-swap-net').textContent = '—';
+      $('res-swap-sub').textContent = '중도상환 원금과 남은 기간을 입력하세요';
+      $('res-swap-verdict').textContent = '입력 대기';
+      $('res-swap-verdict').className = 'verdict warn';
+    } else {
+      $('res-swap-net').textContent = wonSigned(r.net);
+      $('res-swap-sub').textContent = '남은 이자 절감 ' + won(r.saving) + ' − 중도상환수수료 ' + won(s.fee);
+      var v = $('res-swap-verdict');
+      if (r.net > 0) {
+        v.textContent = r.breakeven === 0 ? '수수료 없음 — 바로 이득' : '이득 · 손익분기 ' + r.breakeven + '개월';
+        v.className = 'verdict';
+      } else if (r.net === 0) {
+        v.textContent = '본전 — 이득도 손해도 없음';
+        v.className = 'verdict warn';
+      } else {
+        v.textContent = '손해 — 갈아타지 않는 편이 유리';
+        v.className = 'verdict warn';
+      }
+    }
+
+    /* 미니 지표 */
+    $('res-swap-fee').textContent = won(s.fee);
+    $('res-swap-fee-d').textContent = s.termDays > 0
+      ? '잔존 ' + comma(s.remainDays) + '일 / 기준 ' + comma(s.termDays) + '일' + (s.exempt > 0 ? ' · ' + trimPct(s.exempt) + ' 면제' : '')
+      : '기준기간을 입력하세요';
+    $('res-swap-saving').textContent = r.empty ? '—' : wonSigned(r.saving);
+    $('res-swap-saving-d').textContent = r.empty ? '—' : '기존 이자 ' + won(r.oldInterest) + ' → 대환 후 ' + won(r.newInterest);
+    var be = $('res-swap-breakeven');
+    if (r.empty) {
+      be.textContent = '—';
+      $('res-swap-breakeven-d').textContent = '—';
+    } else if (r.breakeven === 0) {
+      be.textContent = '즉시';
+      $('res-swap-breakeven-d').textContent = '중도상환수수료 0원 — 첫 달부터 이득';
+    } else if (r.breakeven != null) {
+      be.textContent = r.breakeven + '개월';
+      $('res-swap-breakeven-d').textContent = '누적 이자 절감이 수수료 ' + won(s.fee) + '에 도달하는 시점';
+    } else {
+      be.textContent = '회수 불가';
+      $('res-swap-breakeven-d').textContent = r.saving > 0 ? '남은 ' + s.remainMonths + '개월 안에 수수료를 회수하지 못합니다' : '새 금리가 기존보다 낮지 않아 절감 이자가 없습니다';
+    }
+
+    /* 계산 내역 */
+    $('sw-repay').textContent = won(s.repay);
+    $('sw-days').textContent = comma(s.remainDays) + '일 / ' + comma(s.termDays) + '일' + (s.termDays > 0 ? ' (' + pct1(pctRemain) + ')' : '');
+    $('sw-fee-rate').textContent = trimPct(s.feeRate) + ' · 면제 ' + trimPct(s.exempt);
+    $('sw-fee').textContent = won(s.fee);
+    $('sw-old-interest').textContent = r.empty ? '—' : won(r.oldInterest);
+    $('sw-new-interest').textContent = r.empty ? '—' : won(r.newInterest);
+    $('sw-saving').textContent = r.empty ? '—' : wonSigned(r.saving);
+    $('sw-net').textContent = r.empty ? '—' : wonSigned(r.net);
+
+    /* 안내 */
+    var al = $('res-swap-alert');
+    if (r.empty) {
+      al.className = 'alert neutral';
+      al.textContent = '중도상환 원금과 남은 상환기간을 입력하면 손익이 계산됩니다.';
+    } else if (s.termDays === 0) {
+      al.className = 'alert';
+      al.innerHTML = '약정기간(기준기간)을 입력하세요.';
+    } else if (s.termDays > 1095) {
+      al.className = 'alert';
+      al.innerHTML = '기준기간이 3년(1,095일)을 넘습니다. 금융소비자보호법상 중도상환수수료는 대출일부터 3년 이내 상환분에만 부과되므로 보통 <b>1,095일</b>로 계산합니다. 약정서를 확인하세요.';
+    } else if (s.newRate > MAX_RATE || s.oldRate > MAX_RATE) {
+      al.className = 'alert';
+      al.innerHTML = '연 이자율이 <b>20%</b>를 넘습니다. 이자제한법상 최고이자율(연 20%)을 확인하세요.';
+    } else if (s.remainDays === 0) {
+      al.className = 'alert ok';
+      al.innerHTML = '잔존일수가 0일 — 기준기간이 지나 중도상환수수료가 <b>0원</b>입니다.';
+    } else if (s.clamped) {
+      al.className = 'alert';
+      al.innerHTML = '잔존일수가 기준기간보다 커서 기준기간(<b>' + comma(s.termDays) + '일</b>)으로 맞춰 계산했습니다.';
+    } else if (s.newRate >= s.oldRate) {
+      al.className = 'alert';
+      al.innerHTML = '새 금리(' + trimPct(s.newRate) + ')가 기존 금리(' + trimPct(s.oldRate) + ')보다 낮지 않아 갈아타기 이득이 없습니다.';
+    } else if (r.net < 0) {
+      al.className = 'alert';
+      al.innerHTML = '남은 이자 절감액(' + won(r.saving) + ')이 중도상환수수료(' + won(s.fee) + ')보다 적어 남은 기간 전체로는 <b>' + won(Math.abs(r.net)) + ' 손해</b>입니다.';
+    } else {
+      al.className = 'alert ok';
+      al.innerHTML = '갈아타기로 <b>' + won(r.net) + ' 이득</b>입니다. 손익분기 ' + (r.breakeven === 0 ? '즉시' : r.breakeven + '개월') + ' (남은 기간 ' + s.remainMonths + '개월).';
+    }
+
+    /* 점검 */
+    var chk = [];
+    if (!r.empty && s.termDays > 0) {
+      if (s.remainDays === 0) addChk(chk, 'ok', '✓', '면제 — 3년 경과(잔존일수 0일)', '대출일부터 3년이 지나 중도상환수수료가 0원입니다.');
+      else if (s.exempt >= 100) addChk(chk, 'ok', '✓', '면제 한도 100% — 수수료 0원', '이번 상환금 전액이 면제 한도에 해당합니다.');
+      else addChk(chk, 'bad', '!', '수수료 부과 대상 — 잔존 ' + comma(s.remainDays) + '일', '기준기간 ' + comma(s.termDays) + '일 중 ' + pct1(pctRemain) + '가 남았습니다. 3년이 지나면 수수료가 0원이 됩니다.');
+      if (s.feeRate > 1.5) addChk(chk, 'bad', '!', '수수료율 ' + trimPct(s.feeRate) + ' — 약정서 확인', '2025.1.13 개편 이후 신규 대출은 실비용 기준으로 요율이 낮아졌습니다(은행권 주담대 0.55~0.75% 수준). 2025.1.13 이전 약정은 종전 요율(1%대)일 수 있습니다.');
+      else addChk(chk, 'ok', '✓', '수수료율 ' + trimPct(s.feeRate) + ' 적용', '약정 당시 요율과 2026년 공시 요율을 비교해 보세요.');
+      if (r.saving > 0) addChk(chk, r.net >= 0 ? 'ok' : 'bad', r.net >= 0 ? '✓' : '!', r.net >= 0 ? '수수료 회수 가능 — 손익분기 ' + (r.breakeven === 0 ? '즉시' : r.breakeven + '개월') : '수수료 회수 불가', '남은 이자 절감 ' + won(r.saving) + ' vs 중도상환수수료 ' + won(s.fee) + '.');
+      else addChk(chk, 'bad', '!', '이자 절감 없음', '새 금리가 기존 금리보다 낮아야 이자를 줄일 수 있습니다.');
+      if (s.remainMonths > 0) addChk(chk, '', '·', '남은 기간 ' + s.remainMonths + '개월 · ' + METHOD_LABEL[s.method], '대환 후에도 같은 기간·같은 상환 방식이라고 가정했습니다. 설정비·인지세 등 부대비용은 별도입니다.');
+    } else {
+      addChk(chk, '', '·', '입력 대기', '중도상환 원금과 기준기간을 입력하면 점검 결과가 표시됩니다.');
+    }
+    $('checklist-swap').innerHTML = chk.join('');
+
+    /* 복사용 요약 */
+    var lines = [];
+    lines.push('[중도상환수수료·갈아타기 계산 결과]');
+    if (!r.empty) {
+      lines.push('• 중도상환 원금: ' + won(s.repay) + ' · 수수료율: ' + trimPct(s.feeRate) + ' · 면제 한도: ' + trimPct(s.exempt));
+      lines.push('• 기준기간: ' + comma(s.termDays) + '일 · 잔존일수: ' + comma(s.remainDays) + '일 (' + pct1(pctRemain) + ')');
+      lines.push('• 중도상환수수료: ' + won(s.fee));
+      lines.push('• 기존 금리 ' + trimPct(s.oldRate) + ' 유지 시 남은 이자: ' + won(r.oldInterest));
+      lines.push('• 새 금리 ' + trimPct(s.newRate) + ' 대환 후 예상 이자: ' + won(r.newInterest));
+      lines.push('• 남은 이자 절감액: ' + wonSigned(r.saving));
+      lines.push('• 갈아타기 순이익: ' + wonSigned(r.net));
+      lines.push('• 손익분기: ' + (r.breakeven === 0 ? '즉시(수수료 0원)' : (r.breakeven != null ? r.breakeven + '개월' : '남은 기간 내 회수 불가')) + ' · 남은 기간 ' + s.remainMonths + '개월 · ' + METHOD_LABEL[s.method]);
+      lines.push('※ 같은 남은 기간·상환 방식 가정, 설정비·인지세 등 부대비용 제외, 참고용.');
+    } else {
+      lines.push('• 중도상환 원금과 남은 상환기간이 입력되지 않았습니다.');
+    }
+    var summary = lines.join('\n');
+    $('preview-swap').textContent = summary;
+    $('preview-swap').setAttribute('data-summary', summary);
+  }
+
+  /* ---------- 탭 전환 ---------- */
+  function renderActive() {
+    if (activeTab === 'loan') renderLoan(); else renderSwap();
+  }
+  function setTab(tab) {
+    activeTab = tab;
+    document.querySelectorAll('.modetab[data-tab]').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === tab;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $('panel-loan').hidden = tab !== 'loan';
+    $('panel-swap').hidden = tab !== 'swap';
+    renderActive();
+  }
+  document.querySelectorAll('.modetab[data-tab]').forEach(function (b) {
+    b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
+  });
+
+  /* ---------- 탭 1 이벤트 ---------- */
+  $('loan-principal').addEventListener('input', function () { formatMoney(this); renderLoan(); });
+  $('loan-rate').addEventListener('input', function () { cleanDecimal(this, 3); renderLoan(); });
+  $('loan-term').addEventListener('input', function () { cleanDecimal(this, 2); renderLoan(); });
+  $('loan-grace').addEventListener('input', function () {
+    this.value = this.value.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '').slice(0, 3);
+    renderLoan();
+  });
+
+  document.querySelectorAll('.seg button[data-punit]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var unit = b.getAttribute('data-punit');
+      if (unit === loanPUnit) return;
+      var cur = digits($('loan-principal').value);
+      if (unit === 'man') $('loan-principal').value = cur ? comma(Math.round(cur / 10000)) : '';
+      else $('loan-principal').value = cur ? comma(cur * 10000) : '';
+      setPUnit(unit);
+      renderLoan();
+    });
+  });
+  document.querySelectorAll('.seg button[data-tunit]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var unit = b.getAttribute('data-tunit');
+      if (unit === loanTUnit) return;
+      var cur = numVal($('loan-term').value);
+      if (unit === 'year') $('loan-term').value = cur ? fmtNum(cur / 12) : '';
+      else $('loan-term').value = cur ? fmtNum(cur * 12) : '';
+      setTUnit(unit);
+      renderLoan();
+    });
+  });
+  $('methods').addEventListener('click', function (ev) {
+    var btn = ev.target.closest ? ev.target.closest('.method') : null;
+    if (!btn) return;
+    var mtd = btn.getAttribute('data-method');
+    if (mtd && METHOD_LABEL[mtd]) { loanMethod = mtd; renderLoan(); }
+  });
+  document.querySelectorAll('.seg button[data-smethod]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      loanMethod = b.getAttribute('data-smethod');
+      renderLoan();
+    });
+  });
+  document.querySelectorAll('.seg button[data-view]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      loanView = b.getAttribute('data-view');
+      renderLoan();
+    });
+  });
+
+  /* ---------- 탭 2 이벤트 ---------- */
+  $('swap-repay').addEventListener('input', function () { formatMoney(this); renderSwap(); });
+  $('swap-fee-rate').addEventListener('input', function () { cleanDecimal(this, 3); renderSwap(); });
+  $('swap-exempt').addEventListener('input', function () { cleanDecimal(this, 2); renderSwap(); });
+  $('swap-term-days').addEventListener('input', function () { formatMoney(this); renderSwap(); });
+  $('swap-days').addEventListener('input', function () { formatMoney(this); renderSwap(); });
+  $('swap-old-rate').addEventListener('input', function () { cleanDecimal(this, 3); renderSwap(); });
+  $('swap-new-rate').addEventListener('input', function () { cleanDecimal(this, 3); renderSwap(); });
+  $('swap-remain-months').addEventListener('input', function () {
+    this.value = this.value.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '').slice(0, 4);
+    renderSwap();
+  });
+  $('swap-method').addEventListener('change', renderSwap);
+
+  document.querySelectorAll('.qbtn[data-days]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $('swap-term-days').value = comma(Number(b.getAttribute('data-days')));
+      renderSwap();
+    });
+  });
+  document.querySelectorAll('.seg button[data-dmode]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var mode = b.getAttribute('data-dmode');
+      if (mode === swapDayMode) return;
+      var termDays = Math.max(0, Math.round(digits($('swap-term-days').value)));
+      var cur = Math.max(0, Math.round(digits($('swap-days').value)));
+      if (termDays > 0) {
+        var conv = Math.min(termDays, Math.max(0, termDays - cur));
+        $('swap-days').value = comma(conv);
+      }
+      setDayMode(mode);
+      renderSwap();
+    });
+  });
+
+  /* ---------- 프리셋 ---------- */
+  function applyPreset(key) {
+    var ps = PRESETS[key];
+    if (!ps) return;
+    if (key === 'swap') {
+      setPUnit('won');
+      $('loan-principal').value = comma(ps.repay);
+      $('loan-rate').value = String(ps.oldRate);
+      setTUnit('month');
+      $('loan-term').value = String(ps.remainMonths);
+      $('loan-grace').value = '0';
+      loanMethod = 'equal';
+      loanView = 'year';
+      $('swap-repay').value = comma(ps.repay);
+      $('swap-fee-rate').value = String(ps.feeRate);
+      $('swap-exempt').value = String(ps.exempt);
+      $('swap-term-days').value = comma(ps.termDays);
+      setDayMode(ps.dayMode);
+      $('swap-days').value = comma(ps.dayVal);
+      $('swap-old-rate').value = String(ps.oldRate);
+      $('swap-new-rate').value = String(ps.newRate);
+      $('swap-remain-months').value = String(ps.remainMonths);
+      $('swap-method').value = ps.method;
+      setTab('swap');
+    } else {
+      setPUnit('won');
+      $('loan-principal').value = comma(ps.P);
+      $('loan-rate').value = String(ps.rate);
+      var years = ps.months % 12 === 0 && ps.months >= 24;
+      setTUnit(years ? 'year' : 'month');
+      $('loan-term').value = years ? String(ps.months / 12) : String(ps.months);
+      $('loan-grace').value = String(ps.grace);
+      loanMethod = 'equal';
+      loanView = ps.months > 24 ? 'year' : 'all';
+      setTab('loan');
+    }
+  }
+
+  function resetAll() {
+    setPUnit('won');
+    $('loan-principal').value = '';
+    $('loan-rate').value = '';
+    setTUnit('month');
+    $('loan-term').value = '';
+    $('loan-grace').value = '0';
+    loanMethod = 'equal';
+    loanView = 'all';
+    $('swap-repay').value = '';
+    $('swap-fee-rate').value = '0';
+    $('swap-exempt').value = '0';
+    $('swap-term-days').value = '1,095';
+    setDayMode('remain');
+    $('swap-days').value = '';
+    $('swap-old-rate').value = '';
+    $('swap-new-rate').value = '';
+    $('swap-remain-months').value = '';
+    $('swap-method').value = 'equal';
+    renderActive();
+  }
+
+  document.querySelectorAll('.chip[data-preset]').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var key = chip.getAttribute('data-preset');
+      document.querySelectorAll('.chip[data-preset]').forEach(function (c) { c.classList.remove('active'); });
+      if (key === 'reset') resetAll();
+      else { chip.classList.add('active'); applyPreset(key); }
+    });
+  });
+
+  /* ---------- 복사·인쇄 ---------- */
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove('show'); }, 2000);
+  }
+
+  function selectPreview(box) {
+    var range = document.createRange();
+    range.selectNodeContents(box);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    toast('요약이 선택되었습니다. 길게 눌러 복사하세요');
+  }
+
+  function copyFromBox(boxId) {
+    var box = $(boxId);
+    var text = box.getAttribute('data-summary') || box.textContent;
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+
+    if (ok) {
+      toast('결과 요약을 복사했습니다');
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast('결과 요약을 복사했습니다');
+      }).catch(function () { selectPreview(box); });
+    } else {
+      selectPreview(box);
+    }
+  }
+
+  $('copy-btn-loan').addEventListener('click', function () { copyFromBox('preview-loan'); });
+  $('copy-btn-swap').addEventListener('click', function () { copyFromBox('preview-swap'); });
+  $('print-btn-loan').addEventListener('click', function () { window.print(); });
+  $('print-btn-swap').addEventListener('click', function () { window.print(); });
+
+  /* ---------- 초기화 ---------- */
+  setPUnit('won');
+  setTUnit('year');
+  setDayMode('elapsed');
+  renderLoan();
+})();
+</script>
+</body>
+</html>
