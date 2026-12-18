@@ -1717,7 +1717,7 @@
       if (c.reduction > 0) row('⑨', '세액감면', REDUCTION_LABEL[r.regType][r.regCount] + ' × 임대소득 ÷ 종합소득금액', '−' + won(c.reduction));
       row('⑩', '표준세액공제', '7만원 (다른 세액공제 없음 가정)', '−' + won(c.creditComb));
       row('⑪', '결정세액 (합산)', '산출세액 − 감면 − 표준세액공제', won(c.finalComb), 'sub');
-      row('⑫', '다른 소득만의 결정세액', '합산 전 다른 종합소득 기준', '−' + won(c.finalOther));
+      row('⑫', '다른 소득만의 결정세액', '합산 전 다른 종합소득 기준', c.finalOther > 0 ? '−' + won(c.finalOther) : '0원');
       row('⑬', '임대분 소득세 증가분', '합산 결정세액 − 다른 소득만 세액', won(c.increment), 'sub');
       row('⑭', '지방소득세 (10%)', '임대분 소득세 증가분 기준', won(c.localTax));
       if (c.reduction > 0) row('⑮', '농어촌특별세', '감면세액의 20%', won(c.farmTax));
@@ -1866,11 +1866,15 @@
         addChk(ck, '', 'i', '미등록 — 필요경비 50% · 추가 공제 200만원', '지자체 등록과 세무서 사업자등록을 모두 하고 임대료 증가율을 5% 이하로 지킨 등록임대사업자라면 60%·400만원에 세액감면(조특법 §96)까지 받을 수 있습니다. 다만 의무임대기간(4년·10년)과 임대료 상한 등 의무가 생기므로 혜택과 의무를 함께 비교하세요.');
       }
       if (r.recommended === 'split' || r.recommended === 'comp') {
+        if (!r.splitAvailable) {
+          addChk(ck, 'ok', '✓', '종합과세만 가능 — 분리과세는 총수입금액 2,000만원 초과로 선택 불가', '참고로 같은 수입에 분리과세 계산식을 적용하면 ' + won(r.split.total) + '이지만, 2,000만원을 넘어 선택할 수 없습니다. 종합과세 합산 부담은 ' + won(r.comp.total) + '입니다(다른 소득만의 세액 ' + won(r.comp.finalOther) + ' 제외 — 임대소득 증가분 기준).');
+        } else {
         addChk(ck, 'ok', '✓',
           (r.recommended === 'split' ? '분리과세' : '종합과세') + '가 유리 — ' + won(r.diff) + ' 절감 (분리 ' + won(r.split.total) + ' vs 종합 ' + won(r.comp.total) + ')',
           r.recommended === 'split'
             ? '분리과세 14% + 지방소득세 10% 부담 ' + won(r.split.total) + ' < 종합과세 합산 부담 ' + won(r.comp.total) + '. 합산 과세표준 ' + won(r.comp.baseComb) + '에 적용되는 한계세율이 14%보다 높기 때문입니다.'
             : '종합과세 합산 부담 ' + won(r.comp.total) + ' < 분리과세 부담 ' + won(r.split.total) + '. 합산 과세표준 ' + won(r.comp.baseComb) + '이 ' + (r.bracketIdx >= 0 ? Math.round(BASIC_RATES[r.bracketIdx].rate * 100) + '% 구간' : '낮은 구간') + '이라 14% 분리과세보다 유리합니다(본인 기본공제 150만원·표준세액공제 7만원 가정 — 실제 인적공제가 많으면 종합과세가 더 유리).');
+        }
       }
       addChk(ck, 'ok', '✓', '사업자등록 의무 — 사업개시일부터 20일 이내 (미등록 가산세 ' + won(r.unregPenalty) + ')', '과세 대상 주택임대소득이 있으면 세무서 사업자등록을 해야 합니다(제168조). 미등록 시 주택임대수입금액의 0.2%를 가산세로 냅니다(제81조의12, 산출세액이 없어도 부과) — 총수입금액 ' + won(r.totalIncome) + ' × 0.2% = ' + won(r.unregPenalty) + '. 면세사업자 사업장현황신고는 ' + STATUS_DEADLINE + '까지.');
       addChk(ck, 'ok', '✓', '신고·납부기한 ' + FILING_DEADLINE + ' (월) — 2026년 귀속 종합소득세', '다음 해 5월 1일~5월 31일(제70조). 분리과세를 선택해도 확정신고 의무가 있습니다. 기한을 넘기면 무신고가산세 20%와 납부지연가산세가 붙습니다. 홈택스 "주택임대소득 종합·분리과세 예상세액 비교하기"에서 실제 공제를 반영한 세액을 확인하세요.');
@@ -1906,7 +1910,7 @@
         lines.push('• 분리과세: 선택 불가 (총수입금액 2,000만원 초과)');
       }
       lines.push('• 종합과세: 임대소득금액 ' + won(r.comp.rentalIncome) + ' · 합산 과세표준 ' + won(r.comp.baseComb) + ' (다른 소득 ' + won(r.otherIncome) + ' 포함) → 산출세액 ' + won(r.comp.calcTax) + (r.comp.reduction > 0 ? ' − 감면 ' + won(r.comp.reduction) : '') + ' − 표준세액공제 ' + won(r.comp.creditComb) + ' → 임대분 소득세 증가 ' + won(r.comp.increment) + ' · 지방소득세 ' + won(r.comp.localTax) + ' · 농어촌특별세 ' + won(r.comp.farmTax) + ' → 합계 ' + won(r.comp.total));
-      lines.push('• 권장: ' + (r.recommended === 'split' ? '분리과세' : '종합과세') + ' — ' + won(r.heroTotal) + (r.splitAvailable && r.diff > 0 ? ' (다른 방식 대비 ' + won(r.diff) + ' 절감' : '') + ', 실효세율 ' + pct3(r.effRate) + '%)');
+      lines.push('• 권장: ' + (r.recommended === 'split' ? '분리과세' : '종합과세') + ' — ' + won(r.heroTotal) + (r.splitAvailable && r.diff > 0 ? ' (다른 방식 대비 ' + won(r.diff) + ' 절감)' : '') + ' · 실효세율 ' + pct3(r.effRate) + '%');
       lines.push('• 미등록 가산세(사업자등록 미신청 시): 수입금액 × 0.2% = ' + won(r.unregPenalty));
       lines.push('• 신고·납부기한: ' + FILING_DEADLINE + ' (2026년 귀속 종합소득세 5.1~5.31) · 면세사업자 사업장현황신고 ' + STATUS_DEADLINE);
     }
