@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2026 연차수당·주휴수당 계산기 | 미사용 연차 보상금·알바 주휴수당</title>
+<meta name="description" content="입사일·기준일과 월 통상임금으로 2026년 현행 근로기준법 기준 연차 발생일수(1년 미만 월차 최대 11일, 1년 이상 15일, 3년 이상 매 2년 1일 가산 최대 25일)와 미사용 연차수당을 계산합니다. 주 소정근로시간과 시급·일급·월급으로 주휴수당(1주·월 환산·실질 시급)도 함께 계산합니다. 2026년 최저시급 10,320원 기준을 참고로 보여 줍니다.">
+<meta name="keywords" content="연차수당 계산기, 연차수당, 미사용 연차 보상금, 연차 발생 일수, 2026 연차수당, 1년 미만 연차, 연차 사용촉진, 주휴수당 계산기, 주휴수당, 알바 주휴수당, 주 15시간 미만 주휴수당, 실질 시급, 2026 최저시급 10320, 주휴시간 계산, 통상임금 계산기, 월 소정근로시간 209시간">
+<meta name="author" content="hangukgagosipeo">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://silmu-toolkit.netlify.app/tools/annual-leave-pay/">
+<meta property="og:title" content="2026 연차수당·주휴수당 계산기">
+<meta property="og:description" content="미사용 연차 발생일수·통상임금·연차수당과 알바·단시간 주휴수당(1주·월 환산·실질 시급)을 한 화면에서. 2026년 최저시급 10,320원 기준.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://silmu-toolkit.netlify.app/tools/annual-leave-pay/">
+<meta property="og:site_name" content="실무·생활 무료 툴킷">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2026 연차수당·주휴수당 계산기">
+<meta name="twitter:description" content="연차 발생일수와 미사용 연차수당, 주휴수당과 실질 시급을 계산합니다. 입력값은 서버로 전송되지 않습니다.">
+<meta name="theme-color" content="#0E6B4E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026 연차수당·주휴수당 계산기",
+  "url": "https://silmu-toolkit.netlify.app/tools/annual-leave-pay/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "입사일·기준일과 월 통상임금으로 2026년 현행 근로기준법(제60조·제61조) 기준 연차 발생일수(1년 미만 1개월 개근 시 1일 최대 11일, 1년 이상 15일, 3년 이상 매 2년 1일 가산 최대 25일)와 미사용 연차수당을 계산하고, 1주 소정근로시간과 시급·일급·월급으로 주휴수당(제55조, 주휴시간 최대 8시간, 월 환산 4.345주, 실질 시급)을 계산합니다. 2026년 최저시급 10,320원(월 환산 2,156,880원, 209시간 기준·고용노동부 고시 제2025-47호)을 참고로 안내합니다. 입력값은 서버로 전송되지 않습니다."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "연차수당(미사용 연차 보상금)은 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "1일 통상임금 × 미사용 연차 일수입니다. 1일 통상임금은 월 통상임금(기본급 + 정기·일률·고정 수당) ÷ 월 소정근로시간 × 1일 소정근로시간으로 구합니다. 주 40시간제(주 5일 × 8시간)는 월 소정근로시간 209시간, 1일 소정근로시간 8시간이므로 월 통상임금 350만원이면 시간급 약 16,746원, 1일 통상임금 약 133,971원이고, 여기에 미사용 일수를 곱합니다(근로기준법 제60조 제5항, 시행령 제6조). 상여금 등 정기·일률·고정 수당은 통상임금에 포함하고 성과급·복리후생비 등은 빠집니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "연차휴가는 며칠 발생하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "계속근로 1년 미만이면 1개월 개근할 때마다 1일(최대 11일), 1년 이상 1년간 80% 이상 출근하면 15일이 발생합니다. 3년 이상 계속 근로하면 최초 1년을 초과하는 2년마다 1일을 가산해 최대 25일입니다(3년차 16일, 5년차 17일, 7년차 18일, 21년차 이후 25일). 상시 5인 이상 사업장이고 4주 평균 1주 소정근로시간이 15시간 이상이어야 적용됩니다(근로기준법 제60조, 제11조, 제18조 제3항). 회사가 회계연도 기준으로 부여하면 사번 발생 일수가 다를 수 있어 직접 입력으로 계산하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "사용하지 않은 연차는 언제 소멸하나요? 사용촉진이 있으면 못 받나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "연차는 발생일부터 1년 안에(1년 미만 월차는 입사일부터 1년 안에) 쓰지 않으면 소멸하고, 소멸한 다음 날 미사용 연차수당이 발생합니다. 퇴직하면 남은 연차 전부가 수당 지급 대상이며 퇴직일부터 14일 이내에 지급해야 합니다. 다만 회사가 근로기준법 제61조의 사용촉진을 기한 안에 마치면 보상 의무가 없습니다. 1년 이상 근로자는 만료 6개월 전 기준 10일 이내에 미사용 일수를 서면으로 알리고 촉구한 뒤, 10일 내에 사용 시기를 통보하지 않으면 만료 2개월 전까지 회사가 사용 시기를 서면으로 지정 통보해야 합니다. 임금채권 시효는 3년입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "주휴수당은 어떤 조건일 때 발생하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "① 4주 동안을 평균한 1주 소정근로시간이 15시간 이상, ② 그 주의 소정근로일을 개근, ③ 근로관계가 그 주 7일째 되는 날까지 유지(다음 주 근무 예정)의 세 가지를 갖추면 1주에 1일 이상의 유급휴일(주휴일)이 발생합니다(근로기준법 제55조, 제18조 제3항, 시행령 제30조). 지각·조퇴·연차휴가는 결근이 아니고, 무단결근이 하루라도 있으면 그 주는 발생하지 않습니다. 주휴일 규정은 상시 5인 미만 사업장에도 적용됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "주휴수당은 얼마이고, 2026년 최저시급 기준으로는 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "주휴시간 = (1주 소정근로시간 ÷ 40) × 8시간(최대 8시간)이고, 주휴수당 = 주휴시간 × 시급입니다. 주 40시간이면 8시간분, 주 20시간이면 4시간분입니다. 2026년 최저시급 10,320원(월 환산 2,156,880원, 209시간 기준, 고용노동부 고시 제2025-47호)으로 주 20시간이면 주휴수당은 41,280원, 월 환산(×4.345주) 179,362원이며 실질 시급은 12,384원입니다. 주 40시간을 넘겨 일해도 주휴시간은 8시간이 상한이고, 초과분은 연장근로로 봅니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "퇴사하는 주나 입사 첫 주의 주휴수당, 월급제는 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "고용노동부 행정해석상 1주를 연속된 7일로 보고, 그 주 7일째 되는 날까지 근로관계가 유지되고 소정근로일을 개근했다면 주휴수당이 발생합니다. 예를 들어 월요일부터 금요일까지 근무하고 주휴일이 일요일인 사람이 금요일까지만 근무하고 토요일에 퇴직하면 발생하지 않고, 일요일까지 근로관계가 유지되면 발생합니다. 입사 첫 주도 7일을 채우지 못하면 회사 규정에 따라 달라질 수 있습니다. 월급제는 월급에 주휴수당이 포함된 경우가 많으니(209시간 기준) 근로계약서를 확인하세요." }
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --bg: #F6F4EF;
+    --surface: #FFFFFF;
+    --surface-2: #EFECE4;
+    --ink: #17191C;
+    --muted: #646870;
+    --line: #E2DED4;
+    --accent: #0E6B4E;
+    --accent-soft: #E5F3EE;
+    --accent-ink: #FFFFFF;
+    --gold: #9A7B33;
+    --gold-soft: #F7EFDC;
+    --warn: #B85D19;
+    --warn-soft: #FDF1E6;
+    --shadow: 0 1px 3px rgba(20, 24, 28, 0.06);
+    --shadow-lg: 0 12px 32px -18px rgba(20, 46, 38, 0.55);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121417;
+      --surface: #1B1E23;
+      --surface-2: #242830;
+      --ink: #F2F4F7;
+      --muted: #9BA1AB;
+      --line: #2C313A;
+      --accent: #2CC896;
+      --accent-soft: #132F26;
+      --accent-ink: #0B1914;
+      --gold: #D6B36A;
+      --gold-soft: #2B2417;
+      --warn: #F29D52;
+      --warn-soft: #2E2115;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 12px 32px -18px rgba(0, 0, 0, 0.8);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+  }
+  body { padding: 14px 14px calc(34px + env(safe-area-inset-bottom)); }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  [hidden] { display: none !important; }
+
+  .topnav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 7px 12px;
+    border-radius: 999px;
+  }
+  .back:hover { color: var(--accent); border-color: var(--accent); }
+  .topnav .site {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  header.hero-head {
+    padding: 2px 2px 18px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+  .kicker {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  h1 {
+    margin: 6px 0 8px;
+    font-size: clamp(21px, 5.4vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+  .lede {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    max-width: 68ch;
+  }
+  .head-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+  .tag.gold { color: var(--gold); background: var(--gold-soft); }
+
+  .modetabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .modetab {
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 11px 10px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    transition: all .15s ease;
+  }
+  .modetab .mt-s { font-size: 11px; font-weight: 700; opacity: .85; }
+  .modetab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: var(--shadow);
+  }
+  .modetab:hover:not(.active) { border-color: var(--accent); color: var(--accent); }
+
+  .presets {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 0 4px;
+    margin-bottom: 16px;
+  }
+  .presets::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .15s ease;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  .py-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
+  .chip.mini { padding: 5px 11px; font-size: 11.5px; border-radius: 999px; }
+
+  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 900px) {
+    .grid.two { grid-template-columns: 0.94fr 1.06fr; align-items: start; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .card + .card { margin-top: 14px; }
+  .grid.two > .col > .card + .card { margin-top: 14px; }
+  .card h2 {
+    margin: 0 0 3px;
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .card .sub { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); }
+  .sect-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 18px 0 8px;
+  }
+  .sect-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  .field { margin-bottom: 12px; }
+  .field:last-child { margin-bottom: 0; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .hint {
+    display: block;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.45;
+    font-weight: 400;
+  }
+  .hint b { color: var(--ink); }
+  input[type="text"], input[type="date"], select {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 12px;
+    border-radius: 11px;
+    outline: none;
+    font-variant-numeric: tabular-nums;
+    -moz-appearance: textfield;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  input[type="date"] { font-size: 14px; padding: 9px 10px; min-height: 42px; text-align: left; }
+  select { font-size: 13.5px; }
+  input[type="text"] { text-align: right; }
+  input:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .money { position: relative; }
+  .money .unit {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .money input { padding-right: 32px; }
+  .money.big input { font-size: 18px; font-weight: 800; }
+
+  .checkline {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 11px 0 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+    line-height: 1.45;
+    cursor: pointer;
+  }
+  .checkline input { width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--accent); flex: 0 0 auto; }
+
+  .limit-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 14px;
+  }
+  .limit-inline:last-child { margin-bottom: 0; }
+  .limit-inline span {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 8px;
+  }
+  .limit-inline b { color: var(--accent); }
+  .limit-inline .gold b { color: var(--gold); }
+
+  .result { box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--accent) 22%, var(--line)); }
+  .res-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .stamp {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    border-radius: 999px;
+    padding: 3px 9px;
+    white-space: nowrap;
+  }
+  .hero {
+    background: linear-gradient(155deg, var(--accent-soft) 0%, var(--surface) 78%);
+    border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--line));
+    border-radius: 15px;
+    padding: 16px;
+  }
+  .hero .k {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+  }
+  .hero .v {
+    font-size: clamp(28px, 8vw, 38px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .hero .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .verdict {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 9px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    border-radius: 999px;
+    padding: 5px 11px;
+  }
+  .verdict.warn { color: var(--warn); background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 25%, transparent); }
+
+  .kv {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 13.5px;
+  }
+  .kv:last-child { border-bottom: 0; }
+  .kv .k { color: var(--muted); }
+  .kv .v { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+  .kv .v.accent { color: var(--accent); }
+  .kv .v.gold { color: var(--gold); }
+
+  .checklist { display: grid; gap: 7px; }
+  .chk {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .chk .m {
+    flex: 0 0 18px;
+    height: 18px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+  .chk.ok .m { background: var(--accent-soft); color: var(--accent); }
+  .chk.bad .m { background: var(--warn-soft); color: var(--warn); }
+  .chk .t { font-weight: 700; }
+  .chk .d { display: block; font-size: 11px; font-weight: 400; color: var(--muted); margin-top: 1px; }
+
+  .table-scroll { overflow-x: auto; margin: 0 -2px; }
+  table.ledger {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    min-width: 420px;
+  }
+  table.ledger th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+    padding: 0 6px 7px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  table.ledger td {
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--line);
+    font-variant-numeric: tabular-nums;
+    vertical-align: middle;
+  }
+  table.ledger tr:last-child td { border-bottom: 0; }
+  table.ledger .num { text-align: right; white-space: nowrap; }
+  table.ledger .rate { text-align: center; color: var(--muted); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  table.ledger td.name { font-weight: 700; }
+  table.ledger td.name em {
+    display: block;
+    font-style: normal;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  table.ledger tr.muted td { color: var(--muted); }
+  table.ledger tr.sub td.name { padding-left: 16px; font-weight: 600; }
+  .ledger-foot { margin-top: 12px; border-top: 2px solid var(--ink); padding-top: 2px; }
+  .ledger-foot .ln {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 0;
+    font-size: 13px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .ledger-foot .ln span { color: var(--muted); }
+  .ledger-foot .ln b { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .ledger-foot .ln.total { border-bottom: 0; padding-top: 9px; font-size: 15px; }
+  .ledger-foot .ln.total span { color: var(--ink); font-weight: 800; }
+  .ledger-foot .ln.total b { font-weight: 800; color: var(--accent); }
+  .ledger-foot .ln.cut b { color: var(--warn); }
+
+  .act {
+    display: flex;
+    gap: 11px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--bg);
+  }
+  .act + .act { margin-top: 9px; }
+  .act .ico {
+    flex: 0 0 26px;
+    height: 26px;
+    border-radius: 9px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .act.gold .ico { background: var(--gold-soft); color: var(--gold); }
+  .act.warn .ico { background: var(--warn-soft); color: var(--warn); }
+  .act .body { min-width: 0; }
+  .act .t { font-size: 13px; font-weight: 800; margin: 0 0 2px; }
+  .act .d { font-size: 12.5px; color: var(--muted); margin: 0; }
+  .act .d b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .mini-grid.three { grid-template-columns: repeat(3, 1fr); }
+  .mini {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 11px 12px;
+  }
+  .mini .k { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .mini .v {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+    letter-spacing: -0.02em;
+  }
+  .mini .d { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+
+  .alert {
+    border: 1px solid color-mix(in srgb, var(--warn) 25%, transparent);
+    background: var(--warn-soft);
+    color: var(--warn);
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+  .alert b { color: inherit; font-variant-numeric: tabular-nums; }
+  .alert.ok {
+    border-color: color-mix(in srgb, var(--accent) 25%, transparent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .alert.neutral {
+    border-color: var(--line);
+    background: var(--bg);
+    color: var(--muted);
+  }
+
+  .btn {
+    width: 100%;
+    border: 0;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 12px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn.secondary {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn-row .btn { margin-top: 12px; }
+
+  .preview-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 13px;
+    white-space: pre-wrap;
+    line-height: 1.65;
+    user-select: text;
+    -webkit-user-select: text;
+    font-variant-numeric: tabular-nums;
+    margin-top: 12px;
+  }
+  .preview-box:empty { display: none; }
+
+  .notes { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+  .notes ol, .notes ul { margin: 6px 0 0; padding-left: 18px; }
+  .notes li { margin-bottom: 5px; }
+  .notes b { color: var(--ink); font-weight: 700; }
+  .src {
+    margin-top: 12px;
+    font-size: 11.5px;
+    color: var(--muted);
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+    line-height: 1.6;
+  }
+  .src a { color: var(--muted); }
+
+  details.adv {
+    margin-top: 14px;
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+  }
+  details.adv summary {
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  details.adv summary::-webkit-details-marker { display: none; }
+  details.adv summary::after { content: "＋"; color: var(--accent); font-weight: 800; }
+  details.adv[open] summary::after { content: "−"; }
+
+  details.faq { border-bottom: 1px solid var(--line); padding: 11px 0; }
+  details.faq:last-of-type { border-bottom: 0; }
+  details.faq summary {
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 700;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after {
+    content: "+";
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 16px;
+    line-height: 1;
+    flex: 0 0 auto;
+  }
+  details.faq[open] summary::after { content: "−"; }
+  details.faq p { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+  details.faq p b { color: var(--ink); }
+
+  footer.foot {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 11.5px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    justify-content: space-between;
+  }
+  footer.foot a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--line); }
+  footer.foot a:hover { color: var(--accent); }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: var(--surface);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all .2s ease;
+    z-index: 99;
+    max-width: 88vw;
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 560px) {
+    .mini-grid.three { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 420px) {
+    .card { padding: 15px; }
+    .row-2 { grid-template-columns: 1fr; }
+    .btn-row { grid-template-columns: 1fr; }
+    .btn-row .btn + .btn { margin-top: 0; }
+    .mini-grid { grid-template-columns: 1fr; }
+    .modetab { font-size: 13px; padding: 10px 8px; }
+    .modetab .mt-s { font-size: 10.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .topnav, .presets, .modetabs, .no-print, .btn, footer.foot .print-hide, .py-chips { display: none !important; }
+    .card { box-shadow: none; border-color: #bbb; break-inside: avoid; }
+    .grid.two { grid-template-columns: 1fr; }
+    .hero { background: #f4f6f5; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="topnav" aria-label="상위 메뉴">
+    <a class="back" href="../../">← 실무·생활 툴킷</a>
+    <span class="site">silmu-toolkit</span>
+  </nav>
+
+  <header class="hero-head">
+    <div class="kicker">2026 현행 기준 · 연말·연초 정산 필수</div>
+    <h1>연차수당·주휴수당<br>계산기</h1>
+    <p class="lede">입사일·기준일과 월 통상임금으로 미사용 연차수당을, 주 소정근로시간과 시급·일급·월급으로 주휴수당(1주·월 환산·실질 시급)을 계산합니다. 2026년 최저시급 10,320원 기준과 사용촉진·15시간 미만 판별까지 한 화면에서 확인하세요. 모든 계산은 브라우저 안에서만 처리됩니다.</p>
+    <div class="head-tags">
+      <span class="tag">근로기준법 제60조·제61조</span>
+      <span class="tag">근로기준법 제55조 · 주휴수당</span>
+      <span class="tag">2026년 현행</span>
+      <span class="tag gold">2026 최저시급 10,320원</span>
+    </div>
+  </header>
+
+  <div class="modetabs" role="tablist" aria-label="계산기 선택">
+    <button class="modetab active" type="button" role="tab" data-mode="annual" aria-selected="true">
+      <span>📅 연차수당 계산</span>
+      <span class="mt-s">미사용 연차 보상금</span>
+    </button>
+    <button class="modetab" type="button" role="tab" data-mode="weekly" aria-selected="false">
+      <span>🗓 주휴수당 계산</span>
+      <span class="mt-s">알바·단시간 주휴수당</span>
+    </button>
+  </div>
+
+  <div class="presets" role="group" aria-label="상황별 예시 불러오기">
+    <button class="chip" type="button" data-preset="newbie">1년 미만 신입</button>
+    <button class="chip active" type="button" data-preset="mid3">3년차 직장인</button>
+    <button class="chip" type="button" data-preset="senior7">7년차 장기근속</button>
+    <button class="chip" type="button" data-preset="weekly20">주 20시간 알바 주휴수당</button>
+    <button class="chip" type="button" data-preset="reset">초기화</button>
+  </div>
+
+  <!-- ===================== 연차수당 패널 ===================== -->
+  <div class="grid two" id="panel-annual">
+
+    <!-- ===== 입력 ===== -->
+    <div class="col">
+
+      <section class="card" aria-labelledby="an-period-title">
+        <h2 id="an-period-title">1. 재직 기간 · 연차 발생</h2>
+        <p class="sub">입사일과 기준일로 1년 미만 월차(1개월 개근 시 1일, 최대 11일), 1년 이상 15일, 3년 이상 매 2년 1일 가산(최대 25일)을 자동 계산합니다.</p>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="an-hire">입사일</label>
+            <input id="an-hire" type="date" value="2023-12-18">
+          </div>
+          <div class="field">
+            <label for="an-ref">기준일 (정산일·퇴사일)</label>
+            <input id="an-ref" type="date" value="2026-12-18">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="an-mode">연차 발생 일수 계산 방식</label>
+          <select id="an-mode">
+            <option value="auto">입사일 기준 자동 계산 (1년 미만 월차 · 1년 이상 15일 · 3년 이상 가산)</option>
+            <option value="manual">직접 입력 (회계연도 기준 · 회사 부여 일수)</option>
+          </select>
+        </div>
+
+        <div class="field" id="an-manual-field" hidden>
+          <label for="an-manual-days">발생 연차 일수 (직접 입력)</label>
+          <input id="an-manual-days" type="text" inputmode="numeric" value="" placeholder="예: 16" autocomplete="off">
+          <span class="hint">회계연도 기준으로 부여하거나 회사에서 정한 발생 일수가 다르면 여기에 입력하세요.</span>
+        </div>
+
+        <div class="field">
+          <label for="an-used">사용한 연차 일수</label>
+          <input id="an-used" type="text" inputmode="numeric" value="7" autocomplete="off">
+          <span class="hint">발생한 연차 중 이미 사용한 일수(반차는 0.5일 대신 일 단위로 반올림).</span>
+        </div>
+
+        <div class="limit-inline" aria-label="재직·연차 자동 계산">
+          <span>재직기간 <b id="an-auto-tenure">—</b></span>
+          <span>근속연수 <b id="an-auto-years">—</b></span>
+          <span>발생 연차 <b id="an-auto-days">—</b></span>
+          <span class="gold">미사용 <b id="an-auto-unused">—</b></span>
+        </div>
+
+        <label class="checkline" for="an-small">
+          <input id="an-small" type="checkbox">
+          <span>상시 5인 미만 사업장 — 연차휴가(제60조)·사용촉진(제61조) 규정이 적용되지 않습니다</span>
+        </label>
+        <label class="checkline" for="an-promo">
+          <input id="an-promo" type="checkbox">
+          <span>회사가 연차 사용촉진(제61조) 서면 촉구·서면 지정 통보를 기한 안에 마쳤습니다 — 미사용 연차 보상 의무 없음</span>
+        </label>
+      </section>
+
+      <section class="card" aria-labelledby="an-wage-title">
+        <h2 id="an-wage-title">2. 통상임금</h2>
+        <p class="sub">월 통상임금(기본급 + 정기·일률·고정 수당)을 월 소정근로시간으로 나눠 시간급·1일 통상임금을 구합니다.</p>
+
+        <div class="field">
+          <label for="an-ordinary">월 통상임금 (기본급 + 고정수당)</label>
+          <div class="money big">
+            <input id="an-ordinary" type="text" inputmode="numeric" value="3,500,000" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+          <span class="hint">매월 정기적으로 지급하는 임금. <b>성과급·복리후생비·실비변상적 수당</b>은 통상임금에서 빠집니다.</span>
+        </div>
+
+        <div class="field">
+          <label for="an-weekly">주 소정근로시간 (주휴시간 제외)</label>
+          <input id="an-weekly" type="text" inputmode="numeric" value="40" autocomplete="off">
+          <span class="hint">주 5일 × 8시간이면 <b>40시간</b>(월 소정근로시간 209시간). 주 20시간이면 104시간으로 자동 조정합니다. 40시간 초과분은 상한으로 봅니다.</span>
+        </div>
+
+        <div class="limit-inline" aria-label="통상임금 자동 계산">
+          <span>월 소정근로시간 <b id="an-auto-monthhours">—</b></span>
+          <span>1일 소정근로시간 <b id="an-auto-dayhours">—</b></span>
+          <span>시간급 <b id="an-auto-hourly">—</b></span>
+          <span class="gold">1일 통상임금 <b id="an-auto-daily">—</b></span>
+        </div>
+      </section>
+
+      <section class="card no-print" aria-labelledby="an-save-title">
+        <h2 id="an-save-title">결과 저장</h2>
+        <p class="sub">요약을 복사해 메일·메신저에 붙이거나 인쇄·PDF로 남길 수 있습니다.</p>
+        <div class="btn-row">
+          <button class="btn" id="an-copy-btn" type="button">📋 결과 요약 복사</button>
+          <button class="btn secondary" id="an-print-btn" type="button">🖨 인쇄 / PDF</button>
+        </div>
+        <div class="preview-box" id="an-preview"></div>
+      </section>
+
+    </div>
+
+    <!-- ===== 결과 ===== -->
+    <div class="col">
+
+      <section class="card result" aria-labelledby="an-res-title">
+        <div class="res-head">
+          <h2 id="an-res-title">미사용 연차수당</h2>
+          <span class="stamp">2026 현행 기준</span>
+        </div>
+
+        <div class="hero">
+          <div class="k">미사용 연차수당 (세전)</div>
+          <div class="v" id="an-res-amount">0원</div>
+          <div class="sub" id="an-res-formula">—</div>
+          <div class="verdict" id="an-res-verdict">—</div>
+        </div>
+
+        <div class="mini-grid" style="margin-top:12px;">
+          <div class="mini">
+            <div class="k">미사용 연차 일수</div>
+            <div class="v" id="an-res-unused">0일</div>
+            <div class="d" id="an-res-unused-d">—</div>
+          </div>
+          <div class="mini">
+            <div class="k">1일 통상임금</div>
+            <div class="v" id="an-res-daily">0원</div>
+            <div class="d" id="an-res-daily-d">—</div>
+          </div>
+        </div>
+
+        <div class="alert" id="an-res-alert" style="display:none"></div>
+      </section>
+
+      <section class="card" aria-labelledby="an-break-title">
+        <h2 id="an-break-title">연차수당 계산 내역</h2>
+        <p class="sub">근로기준법 제60조 · 같은 법 시행령 제6조</p>
+        <div class="kv"><span class="k">재직 기간 (입사일 ~ 기준일)</span><span class="v" id="an-b-tenure">—</span></div>
+        <div class="kv"><span class="k">발생 연차 일수</span><span class="v accent" id="an-b-entitled">—</span></div>
+        <div class="kv"><span class="k">− 사용한 연차</span><span class="v" id="an-b-used">—</span></div>
+        <div class="kv"><span class="k">= 미사용 연차</span><span class="v accent" id="an-b-unused">—</span></div>
+        <div class="kv"><span class="k">월 통상임금</span><span class="v" id="an-b-ordinary">—</span></div>
+        <div class="kv"><span class="k">÷ 월 소정근로시간</span><span class="v" id="an-b-monthhours">—</span></div>
+        <div class="kv"><span class="k">= 시간급 통상임금</span><span class="v" id="an-b-hourly">—</span></div>
+        <div class="kv"><span class="k">× 1일 소정근로시간</span><span class="v" id="an-b-dailyhours">—</span></div>
+        <div class="kv"><span class="k">= 1일 통상임금</span><span class="v" id="an-b-daily">—</span></div>
+        <div class="ledger-foot">
+          <div class="ln"><span>산식</span><b id="an-b-formula">—</b></div>
+          <div class="ln total"><span>미사용 연차수당 (세전)</span><b id="an-b-total">—</b></div>
+        </div>
+
+        <details class="adv">
+          <summary>근속연수별 발생 연차 일수표</summary>
+          <div class="table-scroll" style="margin-top:10px;">
+            <table class="ledger">
+              <thead>
+                <tr><th>계속근로기간</th><th class="num">발생 연차</th><th>근거</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="name">1년 미만</td><td class="num">1개월 개근 시 1일 (최대 11일)</td><td class="rate">제60조 ②</td></tr>
+                <tr><td class="name">1년 이상 ~ 3년 미만</td><td class="num">15일</td><td class="rate">제60조 ①</td></tr>
+                <tr><td class="name">3년 이상 ~ 5년 미만</td><td class="num">16일</td><td class="rate">+1일</td></tr>
+                <tr><td class="name">5년 이상 ~ 7년 미만</td><td class="num">17일</td><td class="rate">+2일</td></tr>
+                <tr><td class="name">7년 이상 ~ 9년 미만</td><td class="num">18일</td><td class="rate">+3일</td></tr>
+                <tr><td class="name">9년 이상 ~ 11년 미만</td><td class="num">19일</td><td class="rate">+4일</td></tr>
+                <tr><td class="name">11년 이상 ~ 13년 미만</td><td class="num">20일</td><td class="rate">+5일</td></tr>
+                <tr><td class="name">13년 이상 ~ 15년 미만</td><td class="num">21일</td><td class="rate">+6일</td></tr>
+                <tr><td class="name">15년 이상 ~ 17년 미만</td><td class="num">22일</td><td class="rate">+7일</td></tr>
+                <tr><td class="name">17년 이상 ~ 19년 미만</td><td class="num">23일</td><td class="rate">+8일</td></tr>
+                <tr><td class="name">19년 이상 ~ 21년 미만</td><td class="num">24일</td><td class="rate">+9일</td></tr>
+                <tr><td class="name">21년 이상</td><td class="num">25일 (한도)</td><td class="rate">제60조 ④</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="hint">3년 이상 계속 근로하면 최초 1년을 초과하는 2년마다 1일 가산하고 총 25일이 한도입니다. 1년간 80% 이상 출근한 근로자 기준이며, 상시 5인 이상 사업장·4주 평균 주 소정근로시간 15시간 이상이어야 적용됩니다.</p>
+        </details>
+      </section>
+
+      <section class="card" aria-labelledby="an-chk-title">
+        <h2 id="an-chk-title">요건·점검</h2>
+        <div class="checklist" id="an-checklist"></div>
+
+        <div class="sect-label">이럴 때 이렇게</div>
+        <div id="an-case-list"></div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ===================== 주휴수당 패널 ===================== -->
+  <div class="grid two" id="panel-weekly" hidden>
+
+    <!-- ===== 입력 ===== -->
+    <div class="col">
+
+      <section class="card" aria-labelledby="wk-period-title">
+        <h2 id="wk-period-title">1. 근무 · 임금</h2>
+        <p class="sub">4주 평균 1주 소정근로시간이 15시간 이상이고 소정근로일을 개근하면 1일분(최대 8시간)의 유급휴일이 발생합니다. 시급·일급·월급으로 계산할 수 있습니다.</p>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="wk-basis">임금 기준</label>
+            <select id="wk-basis">
+              <option value="hourly">시급</option>
+              <option value="daily">일급</option>
+              <option value="monthly">월급</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="wk-wage" id="wk-wage-label">시급</label>
+            <div class="money">
+              <input id="wk-wage" type="text" inputmode="numeric" value="10,320" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+          </div>
+        </div>
+        <span class="hint" id="wk-wage-hint">2026년 최저시급은 <b>10,320원</b>(월 환산 2,156,880원, 209시간 기준)입니다.</span>
+
+        <div class="py-chips">
+          <button class="chip mini" type="button" id="wk-min-btn">2026 최저시급 10,320원 적용</button>
+        </div>
+
+        <div class="field">
+          <label for="wk-weekly">1주 소정근로시간 (주휴시간 제외)</label>
+          <input id="wk-weekly" type="text" inputmode="numeric" value="20" autocomplete="off">
+          <span class="hint">근로계약서에 적힌 1주 소정근로시간. 4주 평균 <b>15시간 미만</b>이면 주휴수당이 없고, <b>40시간 초과</b>분은 주휴시간(최대 8시간)에 반영되지 않습니다.</span>
+        </div>
+
+        <div class="limit-inline" aria-label="주휴수당 자동 계산">
+          <span>주휴시간 <b id="wk-auto-holi">—</b></span>
+          <span>시급 환산 <b id="wk-auto-hourly">—</b></span>
+          <span>월 소정근로시간 <b id="wk-auto-monthhours">—</b></span>
+          <span class="gold">1일 소정근로시간 <b id="wk-auto-dayhours">—</b></span>
+        </div>
+
+        <label class="checkline" for="wk-attend">
+          <input id="wk-attend" type="checkbox" checked>
+          <span>이번 주 소정근로일을 모두 개근했습니다 (지각·조퇴·연차휴가는 결근이 아님)</span>
+        </label>
+        <label class="checkline" for="wk-continue">
+          <input id="wk-continue" type="checkbox" checked>
+          <span>다음 주에도 계속 근무합니다 — 그 주 7일째까지 근로관계 유지 (퇴사하는 주는 원칙적으로 제외)</span>
+        </label>
+      </section>
+
+      <section class="card no-print" aria-labelledby="wk-save-title">
+        <h2 id="wk-save-title">결과 저장</h2>
+        <p class="sub">요약을 복사해 메일·메신저에 붙이거나 인쇄·PDF로 남길 수 있습니다.</p>
+        <div class="btn-row">
+          <button class="btn" id="wk-copy-btn" type="button">📋 결과 요약 복사</button>
+          <button class="btn secondary" id="wk-print-btn" type="button">🖨 인쇄 / PDF</button>
+        </div>
+        <div class="preview-box" id="wk-preview"></div>
+      </section>
+
+    </div>
+
+    <!-- ===== 결과 ===== -->
+    <div class="col">
+
+      <section class="card result" aria-labelledby="wk-res-title">
+        <div class="res-head">
+          <h2 id="wk-res-title">주휴수당</h2>
+          <span class="stamp">2026 현행 기준</span>
+        </div>
+
+        <div class="hero">
+          <div class="k">주휴수당 (1주)</div>
+          <div class="v" id="wk-res-weekly">0원</div>
+          <div class="sub" id="wk-res-formula">—</div>
+          <div class="verdict" id="wk-res-verdict">—</div>
+        </div>
+
+        <div class="mini-grid" style="margin-top:12px;">
+          <div class="mini">
+            <div class="k">월 환산 주휴수당 (×4.345주)</div>
+            <div class="v" id="wk-res-monthly">0원</div>
+            <div class="d" id="wk-res-monthly-d">—</div>
+          </div>
+          <div class="mini">
+            <div class="k">실질 시급 (주휴수당 포함)</div>
+            <div class="v" id="wk-res-effective">0원</div>
+            <div class="d" id="wk-res-effective-d">—</div>
+          </div>
+        </div>
+
+        <div class="alert" id="wk-res-alert" style="display:none"></div>
+      </section>
+
+      <section class="card" aria-labelledby="wk-break-title">
+        <h2 id="wk-break-title">주휴수당 계산 내역</h2>
+        <p class="sub">근로기준법 제55조 · 제18조 ③ · 같은 법 시행령 제30조</p>
+        <div class="kv"><span class="k">1주 소정근로시간</span><span class="v" id="wk-b-time">—</span></div>
+        <div class="kv"><span class="k">주휴시간 = (주 소정근로시간 ÷ 40) × 8 (최대 8시간)</span><span class="v accent" id="wk-b-holi">—</span></div>
+        <div class="kv"><span class="k" id="wk-b-hourly-k">시급</span><span class="v" id="wk-b-hourly">—</span></div>
+        <div class="kv"><span class="k">주휴수당 (1주)</span><span class="v accent" id="wk-b-pay">—</span></div>
+        <div class="kv"><span class="k">월 환산 (×4.345주)</span><span class="v" id="wk-b-monthly">—</span></div>
+        <div class="kv"><span class="k">연간 환산 (×52주)</span><span class="v" id="wk-b-annual">—</span></div>
+        <div class="kv"><span class="k">실질 시급 (기본 시급 + 주휴수당 ÷ 주 소정근로시간)</span><span class="v gold" id="wk-b-effective">—</span></div>
+        <div class="ledger-foot">
+          <div class="ln"><span>산식</span><b id="wk-b-formula">—</b></div>
+          <div class="ln total"><span>주휴수당 (1주)</span><b id="wk-b-total">—</b></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="wk-chk-title">
+        <h2 id="wk-chk-title">요건·점검</h2>
+        <div class="checklist" id="wk-checklist"></div>
+
+        <div class="sect-label">이럴 때 이렇게</div>
+        <div id="wk-case-list"></div>
+      </section>
+
+    </div>
+  </div>
+
+  <section class="card" style="margin-top:14px;" aria-labelledby="rule-title">
+    <h2 id="rule-title">계산 기준 (2026년 현행)</h2>
+    <div class="notes">
+      <ol>
+        <li><b>연차 발생</b>(근로기준법 제60조): 계속근로기간 1년 미만이거나 1년간 80% 미만 출근한 근로자는 1개월 개근 시 1일(최대 11일), 1년간 80% 이상 출근한 근로자는 15일입니다. 3년 이상 계속 근로하면 최초 1년을 초과하는 계속 근로연수 매 2년마다 1일을 가산하고 총 25일이 한도입니다(3년차 16일 · 5년차 17일 · 7년차 18일 · 21년차 25일). 상시 5인 이상 사업장(제11조), 4주 평균 1주 소정근로시간 15시간 이상(제18조 ③)이어야 적용됩니다.</li>
+        <li><b>미사용 연차수당</b>: 1일 통상임금 × 미사용 연차 일수. 1일 통상임금 = 시간급 통상임금 × 1일 소정근로시간(근로기준법 제60조 ⑤, 시행령 제6조). 월급제는 월 통상임금 ÷ 월 소정근로시간(주 40시간제 209시간 = (40 + 주휴 8) × 4.345주)이 시간급 통상임금입니다. 통상임금에는 기본급과 정기·일률·고정 수당이 들어가고 성과급·복리후생비·실비변상적 수당은 빠집니다.</li>
+        <li><b>소멸·지급 시기</b>: 연차는 발생일부터 1년 안에(1년 미만 월차는 입사일부터 1년 안에) 쓰지 않으면 소멸하고, 소멸한 날의 다음 날 미사용 연차수당이 발생합니다(제60조 ⑦). 퇴직하면 남은 연차 전부가 수당 지급 대상이고 퇴직일부터 14일 이내에 지급해야 합니다(제36조). 임금채권 시효는 3년(제49조).</li>
+        <li><b>사용촉진</b>(제61조): 1년 이상 근로자는 ① 연차 사용기간이 끝나기 6개월 전을 기준으로 10일 이내에 미사용 일수를 서면으로 알리고 사용 시기를 정해 통보하도록 서면 촉구 → ② 10일 안에 통보하지 않으면 사용기간이 끝나기 2개월 전까지 회사가 사용 시기를 서면 지정 통보. 두 조치를 기한 안에 마치면 근로자가 쓰지 않아 소멸한 연차는 보상 의무가 없습니다. 1년 미만 근로자는 만료 3개월 전 기준 10일 이내(그 후 발생분은 1개월 전 5일 이내)에 같은 절차를 밟습니다.</li>
+        <li><b>주휴수당</b>(근로기준법 제55조, 제18조 ③, 시행령 제30조): ① 4주 동안을 평균한 1주 소정근로시간 15시간 이상 ② 그 주의 소정근로일 개근 ③ 그 주 7일째 되는 날까지 근로관계 유지. 주휴시간 = (1주 소정근로시간 ÷ 40) × 8시간(최대 8시간), 주휴수당 = 주휴시간 × 시급. 월 환산은 ×4.345주, 연간 환산은 ×52주입니다. 지각·조퇴·연차휴가는 결근으로 보지 않으며, 무단결근이 하루라도 있으면 그 주는 발생하지 않습니다.</li>
+        <li><b>2026년 최저임금</b>: 시간급 10,320원, 월 환산 2,156,880원(주 소정근로 40시간 · 월 환산 기준시간 209시간) — 고용노동부 고시 제2025-47호(2025.8.5, 2026.1.1~12.31 적용).</li>
+        <li><b>5인 미만 사업장·단시간 근로자</b>: 주휴일 규정(제55조)은 상시 5인 미만 사업장에도 적용되지만, 연차휴가(제60조)·사용촉진(제61조)은 적용되지 않습니다. 4주 평균 1주 소정근로시간 15시간 미만인 근로자에게는 주휴·연차 규정이 적용되지 않습니다.</li>
+        <li><b>가정</b>: 1년간 80% 이상 출근, 입사일 기준 연차 부여, 월급제·시급제의 통상임금에 기본급과 고정수당만 포함. 회계연도 기준 부여, 단체협약·취업규칙에 따른 평균임금 등 회사 규정이 다르면 직접 입력으로 확인하세요. 금액은 원 미만 반올림.</li>
+      </ol>
+      <div class="src">
+        근거: 「근로기준법」 제11조·제18조·제36조·제49조·제55조·제60조·제61조, 같은 법 시행령 제6조·제30조·별표 2, 고용노동부 고시 제2025-47호(2026년 적용 최저임금), 고용노동부 1350 상담사례(2026). 2026년 12월 18일 현행 조문과 고용노동부 안내를 대조해 작성했습니다.<br>
+        이 페이지는 참고용 계산기이며 법률·노무 자문이 아닙니다. 실제 지급액은 회사 취업규칙·근로계약서와 고용노동부 상담(1350)으로 확인하세요.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문</h2>
+
+    <details class="faq">
+      <summary>연차수당(미사용 연차 보상금)은 어떻게 계산하나요?</summary>
+      <p><b>1일 통상임금 × 미사용 연차 일수</b>입니다. 1일 통상임금은 <b>월 통상임금(기본급 + 정기·일률·고정 수당) ÷ 월 소정근로시간 × 1일 소정근로시간</b>으로 구합니다. 주 40시간제(주 5일 × 8시간)는 월 소정근로시간 209시간, 1일 소정근로시간 8시간이므로 월 통상임금 350만원이면 시간급 약 16,746원, 1일 통상임금 약 133,971원이고, 여기에 미사용 일수를 곱합니다(근로기준법 제60조 제5항, 시행령 제6조). 상여금 등 정기·일률·고정 수당은 통상임금에 포함하고 성과급·복리후생비 등은 빠집니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>연차휴가는 며칠 발생하나요?</summary>
+      <p>계속근로 <b>1년 미만</b>이면 1개월 개근할 때마다 1일(최대 11일), <b>1년 이상</b> 1년간 80% 이상 출근하면 15일이 발생합니다. <b>3년 이상</b> 계속 근로하면 최초 1년을 초과하는 2년마다 1일을 가산해 최대 25일입니다(3년차 16일, 5년차 17일, 7년차 18일, 21년차 이후 25일). 상시 5인 이상 사업장이고 4주 평균 1주 소정근로시간이 15시간 이상이어야 적용됩니다(근로기준법 제60조, 제11조, 제18조 제3항). 회사가 회계연도 기준으로 부여하면 사번 발생 일수가 다를 수 있어 <b>직접 입력</b>으로 계산하세요.</p>
+    </details>
+
+    <details class="faq">
+      <summary>사용하지 않은 연차는 언제 소멸하나요? 사용촉진이 있으면 못 받나요?</summary>
+      <p>연차는 <b>발생일부터 1년 안에</b>(1년 미만 월차는 입사일부터 1년 안에) 쓰지 않으면 소멸하고, 소멸한 다음 날 미사용 연차수당이 발생합니다. 퇴직하면 남은 연차 전부가 수당 지급 대상이며 <b>퇴직일부터 14일 이내</b>에 지급해야 합니다. 다만 회사가 근로기준법 <b>제61조의 사용촉진</b>을 기한 안에 마치면 보상 의무가 없습니다. 1년 이상 근로자는 만료 6개월 전 기준 10일 이내에 미사용 일수를 서면으로 알리고 촉구한 뒤, 10일 내에 사용 시기를 통보하지 않으면 만료 2개월 전까지 회사가 사용 시기를 서면으로 지정 통보해야 합니다. 임금채권 시효는 3년입니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>주휴수당은 어떤 조건일 때 발생하나요?</summary>
+      <p>① <b>4주 동안을 평균한 1주 소정근로시간이 15시간 이상</b> ② 그 주의 <b>소정근로일을 개근</b> ③ <b>근로관계가 그 주 7일째 되는 날까지 유지</b>(다음 주 근무 예정)의 세 가지를 갖추면 1주에 1일 이상의 유급휴일(주휴일)이 발생합니다(근로기준법 제55조, 제18조 제3항, 시행령 제30조). 지각·조퇴·연차휴가는 결근이 아니고, 무단결근이 하루라도 있으면 그 주는 발생하지 않습니다. 주휴일 규정은 <b>상시 5인 미만 사업장에도 적용</b>됩니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>주휴수당은 얼마이고, 2026년 최저시급 기준으로는 얼마인가요?</summary>
+      <p><b>주휴시간 = (1주 소정근로시간 ÷ 40) × 8시간(최대 8시간)</b>이고, <b>주휴수당 = 주휴시간 × 시급</b>입니다. 주 40시간이면 8시간분, 주 20시간이면 4시간분입니다. 2026년 최저시급 10,320원(월 환산 2,156,880원, 209시간 기준, 고용노동부 고시 제2025-47호)으로 주 20시간이면 주휴수당은 41,280원, 월 환산(×4.345주) 179,362원이며 실질 시급은 12,384원입니다. 주 40시간을 넘겨 일해도 주휴시간은 8시간이 상한이고, 초과분은 연장근로로 봅니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>퇴사하는 주나 입사 첫 주의 주휴수당, 월급제는 어떻게 되나요?</summary>
+      <p>고용노동부 행정해석상 1주를 연속된 7일로 보고, 그 주 <b>7일째 되는 날까지 근로관계가 유지</b>되고 소정근로일을 개근했다면 주휴수당이 발생합니다. 예를 들어 월요일부터 금요일까지 근무하고 주휴일이 일요일인 사람이 금요일까지만 근무하고 토요일에 퇴직하면 발생하지 않고, 일요일까지 근로관계가 유지되면 발생합니다. 입사 첫 주도 7일을 채우지 못하면 회사 규정에 따라 달라질 수 있습니다. <b>월급제</b>는 월급에 주휴수당이 포함된 경우가 많으니(209시간 기준) 근로계약서를 확인하세요.</p>
+    </details>
+  </section>
+
+  <footer class="foot">
+    <span>© 실무·생활 무료 툴킷 · 입력값은 서버로 전송되지 않습니다.</span>
+    <span><a href="../../">다른 도구 보기</a> · <a href="https://www.moel.go.kr" target="_blank" rel="noopener">고용노동부</a> · <a href="https://www.minimumwage.go.kr" target="_blank" rel="noopener">최저임금위원회</a></span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">복사되었습니다</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var digits = function (v) { return Number(String(v == null ? '' : v).replace(/[^0-9]/g, '')) || 0; };
+  var comma = function (n) {
+    var s = String(Math.round(n));
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  };
+  var won = function (n) { return comma(n) + '원'; };
+  var fmtHours = function (h) {
+    var r = Math.round(h * 100) / 100;
+    var s = String(r);
+    if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
+    var parts = s.split('.');
+    return parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (parts[1] ? '.' + parts[1] : '') + '시간';
+  };
+
+  /* ---------- 입력 서식 (천 단위 콤마 + 커서 유지) ---------- */
+  function formatMoney(el) {
+    var before = el.value.slice(0, el.selectionStart == null ? 0 : el.selectionStart);
+    var caretDigits = before.replace(/[^0-9]/g, '').length;
+    var raw = el.value.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '').slice(0, 12);
+    var out = raw ? comma(Number(raw)) : '';
+    el.value = out;
+    if (document.activeElement === el) {
+      var pos = 0, seen = 0;
+      if (caretDigits > 0) {
+        for (var i = 0; i < out.length; i++) {
+          if (out.charCodeAt(i) >= 48 && out.charCodeAt(i) <= 57) {
+            seen++;
+            if (seen === caretDigits) { pos = i + 1; break; }
+          }
+        }
+        if (seen < caretDigits) pos = out.length;
+      }
+      try { el.setSelectionRange(pos, pos); } catch (e) { /* noop */ }
+    }
+  }
+
+  /* ---------- 날짜 유틸 (UTC 정오 기준으로 시간대 영향 제거) ---------- */
+  var MS_DAY = 86400000;
+  function parseDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    var dt = new Date(Date.UTC(y, mo - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+    return dt;
+  }
+  function addMonths(dt, delta) {
+    var y = dt.getUTCFullYear(), m = dt.getUTCMonth() + delta, d = dt.getUTCDate();
+    var first = new Date(Date.UTC(y, m, 1));
+    var last = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
+    return new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth(), Math.min(d, last)));
+  }
+  function dayDiff(a, b) { return Math.round((b.getTime() - a.getTime()) / MS_DAY); }
+  function isoDate(dt) {
+    var y = dt.getUTCFullYear(), m = dt.getUTCMonth() + 1, d = dt.getUTCDate();
+    return y + '-' + (m < 10 ? '0' + m : m) + '-' + (d < 10 ? '0' + d : d);
+  }
+  function fullMonths(hire, ref) {
+    var months = (ref.getUTCFullYear() - hire.getUTCFullYear()) * 12 + (ref.getUTCMonth() - hire.getUTCMonth());
+    if (months < 0) return 0;
+    if (addMonths(hire, months).getTime() > ref.getTime()) months -= 1;
+    return months < 0 ? 0 : months;
+  }
+
+  /* ---------- 2026년 현행 근로기준법 파라미터 ---------- */
+  var WEEKS_PER_MONTH = 4.345;
+  var MIN_HOURLY_2026 = 10320;
+  var MIN_MONTHLY_2026 = 2156880;
+
+  function cappedWeekly(w) { return Math.min(Math.max(w, 0), 40); }
+  /* 주휴시간: (주 소정근로시간 ÷ 40) × 8, 최대 8시간, 주 15시간 미만은 0 */
+  function holidayHoursOf(w) {
+    var cw = cappedWeekly(w);
+    if (cw < 15) return 0;
+    return Math.min(8, cw / 5);
+  }
+  function monthlyHoursOf(w) {
+    var cw = cappedWeekly(w);
+    return Math.round((cw + holidayHoursOf(w)) * WEEKS_PER_MONTH);
+  }
+  function dailyHoursOf(w) {
+    return Math.min(8, cappedWeekly(w) / 5);
+  }
+  function leaveDaysAuto(hire, ref) {
+    var m = fullMonths(hire, ref);
+    var y = Math.floor(m / 12);
+    if (y < 1) return { days: Math.min(11, m), years: y, months: m, kind: 'monthly', added: 0 };
+    var added = y >= 3 ? Math.min(10, Math.floor((y - 1) / 2)) : 0;
+    return { days: 15 + added, years: y, months: m, kind: 'annual', added: added };
+  }
+
+  /* ---------- 프리셋 ---------- */
+  var PRESETS = {
+    newbie: { mode: 'auto', hire: '2026-06-01', ref: '2026-12-18', manualDays: '', used: 2, ordinary: 2600000, weekly: 40, small: false, promo: false },
+    mid3: { mode: 'auto', hire: '2023-12-18', ref: '2026-12-18', manualDays: '', used: 7, ordinary: 3500000, weekly: 40, small: false, promo: false },
+    senior7: { mode: 'auto', hire: '2019-12-18', ref: '2026-12-18', manualDays: '', used: 5, ordinary: 5000000, weekly: 40, small: false, promo: false },
+    weekly20: { basis: 'hourly', wage: 10320, weekly: 20, attended: true, continues: true }
+  };
+
+  /* ---------- 연차수당: 입력·계산 ---------- */
+  function readAnnual() {
+    return {
+      mode: $('an-mode').value,
+      hire: parseDate($('an-hire').value),
+      ref: parseDate($('an-ref').value),
+      manualDays: digits($('an-manual-days').value),
+      used: digits($('an-used').value),
+      ordinary: digits($('an-ordinary').value),
+      weekly: digits($('an-weekly').value),
+      small: $('an-small').checked,
+      promo: $('an-promo').checked
+    };
+  }
+
+  function calcAnnual(p) {
+    var r = {};
+    r.datesOk = !!(p.hire && p.ref && dayDiff(p.hire, p.ref) >= 0);
+    r.valid = p.mode === 'auto' ? r.datesOk : true;
+    r.months = 0; r.years = 0; r.remMonths = 0; r.days = 0;
+    r.entitled = 0; r.added = 0; r.kind = 'manual';
+    if (r.datesOk) {
+      r.days = dayDiff(p.hire, p.ref) + 1;
+      var m = fullMonths(p.hire, p.ref);
+      r.months = m;
+      r.years = Math.floor(m / 12);
+      r.remMonths = m % 12;
+    }
+    if (p.mode === 'auto') {
+      if (r.datesOk) {
+        var a = leaveDaysAuto(p.hire, p.ref);
+        r.entitled = a.days; r.added = a.added; r.kind = a.kind;
+      }
+    } else {
+      r.entitled = p.manualDays;
+      r.kind = 'manual';
+    }
+    r.used = p.used;
+    r.unused = Math.max(0, r.entitled - r.used);
+    r.overUsed = Math.max(0, r.used - r.entitled);
+    r.weekly = p.weekly;
+    r.cappedWeekly = cappedWeekly(p.weekly);
+    r.dailyHours = dailyHoursOf(p.weekly);
+    r.holidayHours = holidayHoursOf(p.weekly);
+    r.monthlyHours = monthlyHoursOf(p.weekly);
+    r.hourly = r.monthlyHours > 0 ? p.ordinary / r.monthlyHours : 0;
+    r.dailyOrd = r.hourly * r.dailyHours;
+    r.dailyRounded = Math.round(r.dailyOrd);
+    r.over15 = p.weekly >= 15;
+    r.eligible = !p.small && r.over15;
+    r.promoAmount = (r.eligible && r.entitled > 0) ? r.dailyRounded * r.unused : 0;
+    r.amount = p.promo ? 0 : r.promoAmount;
+    return r;
+  }
+
+  /* ---------- 주휴수당: 입력·계산 ---------- */
+  function readWeekly() {
+    return {
+      basis: $('wk-basis').value,
+      wage: digits($('wk-wage').value),
+      weekly: digits($('wk-weekly').value),
+      attended: $('wk-attend').checked,
+      continues: $('wk-continue').checked
+    };
+  }
+
+  function calcWeekly(p) {
+    var r = {};
+    r.weekly = p.weekly;
+    r.cappedWeekly = cappedWeekly(p.weekly);
+    r.over40 = p.weekly > 40;
+    r.holiHours = holidayHoursOf(p.weekly);
+    r.monthlyHours = monthlyHoursOf(p.weekly);
+    r.dailyHours = dailyHoursOf(p.weekly);
+    if (p.basis === 'hourly') r.hourly = p.wage;
+    else if (p.basis === 'daily') r.hourly = r.dailyHours > 0 ? p.wage / r.dailyHours : 0;
+    else r.hourly = r.monthlyHours > 0 ? p.wage / r.monthlyHours : 0;
+    r.over15 = p.weekly >= 15;
+    r.eligible = r.over15 && p.attended && p.continues && p.weekly > 0;
+    r.pay = r.eligible ? Math.round(r.holiHours * r.hourly) : 0;
+    r.monthly = Math.round(r.pay * WEEKS_PER_MONTH);
+    r.annual = Math.round(r.pay * 52);
+    r.effective = (r.eligible && r.cappedWeekly > 0) ? Math.round(r.hourly + r.pay / r.cappedWeekly) : Math.round(r.hourly);
+    r.belowMin = r.hourly > 0 && r.hourly < MIN_HOURLY_2026 - 0.5;
+    return r;
+  }
+
+  function setText(id, txt) { $(id).textContent = txt; }
+
+  /* ---------- 연차수당: 렌더 ---------- */
+  function renderAnnual() {
+    var p = readAnnual();
+    var r = calcAnnual(p);
+
+    if (p.mode === 'manual') $('an-manual-field').removeAttribute('hidden');
+    else $('an-manual-field').setAttribute('hidden', '');
+
+    setText('an-auto-tenure', r.datesOk ? r.years + '년 ' + r.remMonths + '개월 · ' + comma(r.days) + '일' : '—');
+    setText('an-auto-years', r.datesOk ? r.years + '년' : '—');
+    setText('an-auto-days', r.valid ? r.entitled + '일' : '—');
+    setText('an-auto-unused', r.valid ? r.unused + '일' : '—');
+    setText('an-auto-monthhours', r.monthlyHours > 0 ? comma(r.monthlyHours) + '시간' : '—');
+    setText('an-auto-dayhours', r.dailyHours > 0 ? fmtHours(r.dailyHours) : '—');
+    setText('an-auto-hourly', r.hourly > 0 ? won(Math.round(r.hourly)) : '—');
+    setText('an-auto-daily', r.dailyOrd > 0 ? won(r.dailyRounded) : '—');
+
+    /* ---- 히어로 ---- */
+    setText('an-res-amount', won(r.amount));
+    var formula = '—';
+    if (!r.valid) formula = '입사일·기준일을 확인해 주세요';
+    else if (p.small) formula = '상시 5인 미만 — 연차휴가 규정 미적용';
+    else if (p.weekly <= 0) formula = '주 소정근로시간을 입력해 주세요';
+    else if (!r.over15) formula = '주 소정근로시간 ' + fmtHours(p.weekly) + ' — 15시간 미만은 연차휴가 미적용';
+    else if (p.mode === 'manual' && r.entitled <= 0) formula = '발생 연차 일수를 입력해 주세요';
+    else if (r.entitled <= 0) formula = '발생한 연차가 없습니다 (재직 ' + (r.datesOk ? r.years + '년 ' + r.remMonths + '개월' : '—') + ')';
+    else if (r.unused === 0) formula = '발생 ' + r.entitled + '일을 모두 사용했습니다';
+    else if (p.ordinary <= 0) formula = '월 통상임금을 입력해 주세요';
+    else if (p.promo) formula = '사용촉진 요건 충족 — 보상 의무 없음 (계산 전 ' + won(r.promoAmount) + ')';
+    else formula = '1일 통상임금 ' + won(r.dailyRounded) + ' × 미사용 ' + r.unused + '일';
+    setText('an-res-formula', formula);
+
+    var verdict = $('an-res-verdict');
+    if (!r.valid) {
+      verdict.className = 'verdict warn';
+      verdict.textContent = '⚠ 입사일·기준일을 확인하세요';
+    } else if (p.small) {
+      verdict.className = 'verdict warn';
+      verdict.textContent = '✕ 상시 5인 미만 — 연차휴가 규정 미적용';
+    } else if (p.weekly <= 0) {
+      verdict.className = 'verdict warn';
+      verdict.textContent = '⚠ 주 소정근로시간을 입력하세요';
+    } else if (!r.over15) {
+      verdict.className = 'verdict warn';
+      verdict.textContent = '✕ 주 15시간 미만 — 연차휴가 미적용';
+    } else if (p.promo) {
+      verdict.className = 'verdict warn';
+      verdict.textContent = '⚠ 사용촉진 완료 — 보상 의무 없음';
+    } else if (r.entitled <= 0) {
+      verdict.className = 'verdict warn';
+      verdict.textContent = p.mode === 'manual' ? '⚠ 발생 연차 일수를 입력하세요' : '⚠ 아직 발생한 연차가 없습니다';
+    } else if (r.unused === 0) {
+      verdict.className = 'verdict';
+      verdict.textContent = '✓ 미사용 연차 없음 (모두 사용)';
+    } else if (p.ordinary <= 0) {
+      verdict.className = 'verdict warn';
+      verdict.textContent = '⚠ 월 통상임금을 입력하세요';
+    } else {
+      verdict.className = 'verdict';
+      verdict.textContent = '✓ 미사용 ' + r.unused + '일 — 연차수당 청구 대상';
+    }
+
+    setText('an-res-unused', r.valid ? r.unused + '일' : '—');
+    setText('an-res-unused-d', r.valid ? ('발생 ' + r.entitled + '일 − 사용 ' + r.used + '일' + (r.overUsed > 0 ? ' (초과 사용 ' + r.overUsed + '일)' : '')) : '—');
+    setText('an-res-daily', r.dailyOrd > 0 ? won(r.dailyRounded) : '—');
+    setText('an-res-daily-d', r.dailyOrd > 0 ? ('시간급 ' + won(Math.round(r.hourly)) + ' × ' + fmtHours(r.dailyHours)) : '—');
+
+    /* ---- 알림 ---- */
+    var alertEl = $('an-res-alert');
+    if (!r.valid) {
+      alertEl.style.display = 'block';
+      alertEl.className = 'alert';
+      alertEl.innerHTML = '기준일은 입사일과 같거나 이후여야 합니다.';
+    } else if (p.small) {
+      alertEl.style.display = 'block';
+      alertEl.className = 'alert';
+      alertEl.innerHTML = '상시 5인 미만 사업장에는 연차휴가(제60조)와 사용촉진(제61조) 규정이 적용되지 않습니다. 다만 5인 미만이라도 <b>주휴수당</b>은 적용됩니다.';
+    } else if (p.weekly <= 0) {
+      alertEl.style.display = 'block';
+      alertEl.className = 'alert';
+      alertEl.innerHTML = '주 소정근로시간(주휴시간 제외)을 입력하면 월 소정근로시간과 1일 통상임금이 계산됩니다. 주 40시간·1일 8시간이면 <b>209시간</b>입니다.';
+    } else if (!r.over15) {
+      alertEl.style.display = 'block';
+      alertEl.className = 'alert';
+      alertEl.innerHTML = '4주 평균 1주 소정근로시간이 <b>15시간 미만</b>이면 연차휴가 규정이 적용되지 않습니다(근로기준법 제18조 ③).';
+    } else if (p.promo) {
+      alertEl.style.display = 'block';
+      alertEl.className = 'alert';
+      alertEl.innerHTML = '<b>사용촉진(제61조) 요건 충족 — 보상 의무 없음.</b> 회사가 기한 안에 1차 서면 촉구와 2차 서면 지정 통보를 모두 했다면 쓰지 않은 연차는 보상하지 않습니다. 계산 전 금액은 ' + won(r.promoAmount) + '입니다. 두 단계 중 하나라도 빠졌거나 기한을 넘겼다면 보상 의무가 남습니다.';
+    } else if (r.years >= 1 && r.years <= 2 && r.kind === 'annual' && r.entitled > 0) {
+      alertEl.style.display = 'block';
+      alertEl.className = 'alert neutral';
+      alertEl.innerHTML = '1년 미만 기간에 발생한 월차(최대 11일)는 입사 1년이 되는 날 기준으로 정산됩니다. 회사가 정산하지 않았다면 <b>직접 입력</b>으로 월차를 더해 계산하세요.';
+    } else if (r.kind === 'monthly' && r.entitled > 0) {
+      alertEl.style.display = 'block';
+      alertEl.className = 'alert ok';
+      alertEl.innerHTML = '1년 미만 근로자 — 1개월 개근할 때마다 1일(최대 11일)이 발생합니다. 사용기간은 <b>입사일부터 1년</b>이며, 1년이 지나면 그다음 날 15일이 새로 발생합니다.';
+    } else {
+      alertEl.style.display = 'none';
+    }
+
+    /* ---- 계산 내역 ---- */
+    setText('an-b-tenure', r.datesOk ? (r.years + '년 ' + r.remMonths + '개월 (' + comma(r.days) + '일)') : '—');
+    if (!r.valid) setText('an-b-entitled', '—');
+    else if (r.kind === 'monthly') setText('an-b-entitled', r.entitled + '일 (1년 미만 · 1개월 개근 시 1일)');
+    else if (r.kind === 'manual') setText('an-b-entitled', r.entitled + '일 (직접 입력)');
+    else setText('an-b-entitled', r.entitled + '일 (기본 15일' + (r.added > 0 ? ' + 3년 이상 가산 ' + r.added + '일' : '') + ')');
+    setText('an-b-used', r.valid ? r.used + '일' : '—');
+    setText('an-b-unused', r.valid ? r.unused + '일' : '—');
+    setText('an-b-ordinary', r.valid ? won(p.ordinary) : '—');
+    setText('an-b-monthhours', r.valid && r.monthlyHours > 0 ? comma(r.monthlyHours) + '시간' : '—');
+    setText('an-b-hourly', r.valid && r.hourly > 0 ? won(Math.round(r.hourly)) : '—');
+    setText('an-b-dailyhours', r.valid && r.dailyHours > 0 ? fmtHours(r.dailyHours) : '—');
+    setText('an-b-daily', r.valid && r.dailyOrd > 0 ? won(r.dailyRounded) : '—');
+    setText('an-b-formula', (r.valid && r.eligible && r.unused > 0 && !p.promo) ? (won(r.dailyRounded) + ' × ' + r.unused + '일') : '—');
+    setText('an-b-total', won(r.amount));
+
+    renderAnnualChecklist(r, p);
+    renderPreview('an-preview', buildAnnualSummary(r, p));
+  }
+
+  function renderAnnualChecklist(r, p) {
+    var items = [];
+    if (!r.valid) {
+      items.push({ cls: 'bad', mark: '!', t: '입사일·기준일을 확인하세요', d: '기준일은 입사일과 같거나 이후여야 합니다.' });
+    } else {
+      items.push({
+        cls: p.small ? 'bad' : 'ok',
+        mark: p.small ? '✕' : '✓',
+        t: '상시 5인 이상 사업장',
+        d: p.small ? '5인 미만 사업장에는 연차휴가(제60조)·사용촉진(제61조)이 적용되지 않습니다.' : '근로기준법 제60조 연차휴가가 적용됩니다.'
+      });
+      items.push({
+        cls: r.over15 ? 'ok' : 'bad',
+        mark: r.over15 ? '✓' : '✕',
+        t: '4주 평균 1주 소정근로시간 15시간 이상',
+        d: p.weekly <= 0 ? '주 소정근로시간을 입력해 주세요.' : (r.over15 ? '현재 ' + fmtHours(p.weekly) + ' — 요건 충족' : '현재 ' + fmtHours(p.weekly) + ' — 15시간 미만은 연차휴가가 적용되지 않습니다.')
+      });
+      items.push({
+        cls: r.entitled > 0 ? 'ok' : 'bad',
+        mark: r.entitled > 0 ? '✓' : '!',
+        t: '발생 연차 ' + r.entitled + '일',
+        d: r.kind === 'monthly' ? '1년 미만 — 1개월 개근 시 1일(최대 11일)'
+          : (r.kind === 'manual' ? '직접 입력한 발생 일수'
+          : '1년 이상 15일' + (r.added > 0 ? ' + 3년 이상 가산 ' + r.added + '일(최대 25일)' : ''))
+      });
+      if (p.promo) {
+        items.push({ cls: 'bad', mark: '!', t: '사용촉진 완료 — 보상 의무 없음', d: '근로기준법 제61조의 서면 촉구·서면 지정 통보를 기한 안에 마쳤다면 그 연차는 보상하지 않습니다.' });
+      } else if (r.unused > 0 && r.eligible) {
+        items.push({ cls: 'ok', mark: '₩', t: '미사용 ' + r.unused + '일 — 수당 대상', d: '1일 통상임금 ' + won(r.dailyRounded) + ' × ' + r.unused + '일 = ' + won(r.promoAmount) });
+      } else if (r.overUsed > 0) {
+        items.push({ cls: '', mark: 'i', t: '발생보다 사용이 ' + r.overUsed + '일 많음', d: '사용 ' + r.used + '일 > 발생 ' + r.entitled + '일 — 미사용 연차수당은 0원입니다.' });
+      } else {
+        items.push({ cls: '', mark: 'i', t: '미사용 연차 없음', d: '발생한 연차를 모두 사용했습니다.' });
+      }
+      items.push({ cls: '', mark: 'i', t: '수당 지급 시기', d: '연차는 발생일부터 1년 안에 쓰지 않으면 소멸하고, 소멸한 다음 날 미사용 연차수당이 발생합니다. 퇴직하면 퇴직일부터 14일 이내에 지급해야 합니다(제36조).' });
+      items.push({ cls: '', mark: 'i', t: '임금채권 시효 3년', d: '연차수당을 받지 못했다면 근로기준법 제49조에 따라 3년 안에 청구하세요.' });
+    }
+    var html = '';
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      html += '<div class="chk ' + it.cls + '"><span class="m">' + it.mark + '</span><span><span class="t">' + it.t + '</span><span class="d">' + it.d + '</span></span></div>';
+    }
+    $('an-checklist').innerHTML = html;
+
+    var cases = [];
+    if (!r.valid) {
+      cases.push({ cls: 'warn', t: '날짜를 확인하세요', d: '기준일은 입사일과 같거나 이후여야 합니다.' });
+    } else if (p.small) {
+      cases.push({ cls: 'warn', t: '상시 5인 미만 — 연차휴가 규정 미적용', d: '근로기준법 제11조·시행령 별표 1에 따라 5인 미만 사업장에는 연차휴가(제60조)와 사용촉진(제61조)이 적용되지 않습니다. 주휴수당은 적용됩니다.' });
+    } else if (p.weekly <= 0) {
+      cases.push({ cls: 'warn', t: '주 소정근로시간을 입력하세요', d: '주 소정근로시간(주휴시간 제외)을 입력하면 월 소정근로시간과 1일 통상임금이 계산됩니다. 주 40시간·1일 8시간이면 209시간입니다.' });
+    } else if (!r.over15) {
+      cases.push({ cls: 'warn', t: '주 15시간 미만 — 연차휴가 미적용', d: '4주 동안을 평균해 1주 소정근로시간이 15시간 미만이면 연차휴가 규정이 적용되지 않습니다(근로기준법 제18조 ③).' });
+    } else {
+      if (r.kind === 'monthly') {
+        cases.push({ cls: '', t: '1년 미만 — 1개월 개근 시 1일 (최대 11일)', d: '현재 ' + r.months + '개월 경과 → ' + r.entitled + '일 발생. 사용기간은 입사일부터 1년이며, 1년이 되는 날 15일이 새로 발생합니다.' });
+      } else if (r.kind === 'annual') {
+        cases.push({ cls: '', t: '1년 이상 — 기본 15일' + (r.added > 0 ? ' + 가산 ' + r.added + '일' : ''), d: '계속근로 ' + r.years + '년 → ' + r.entitled + '일. 3년 이상 계속 근로하면 최초 1년을 초과하는 2년마다 1일 가산(최대 25일)입니다.' });
+      } else {
+        cases.push({ cls: '', t: '직접 입력한 발생 연차 ' + r.entitled + '일', d: '회계연도 기준 등 회사 규정에 따른 발생 일수로 계산했습니다.' });
+      }
+      if (p.promo) {
+        cases.push({ cls: 'gold', t: '사용촉진을 마쳤다면 보상 의무 없음', d: '제61조 — 만료 6개월 전 10일 이내 1차 서면 촉구, 10일 내 미통보 시 만료 2개월 전까지 2차 서면 지정 통보. 기한을 넘기거나 서면이 아니면 효력이 없습니다.' });
+      } else if (r.unused > 0 && r.entitled > 0) {
+        cases.push({ cls: 'gold', t: '미사용 ' + r.unused + '일 = ' + won(r.amount), d: '1일 통상임금 ' + won(r.dailyRounded) + ' × ' + r.unused + '일. 회사가 사용촉진을 하지 않았다면 청구할 수 있습니다. 지급 시기는 휴가청구권이 소멸한 날의 다음 날, 퇴직하면 퇴직일부터 14일 이내입니다.' });
+      } else if (r.unused === 0 && r.entitled > 0) {
+        cases.push({ cls: '', t: '연차를 모두 사용했습니다', d: '미사용 연차가 없어 연차수당은 0원입니다.' });
+      }
+      if (r.years === 1 && p.mode === 'auto') {
+        cases.push({ cls: '', t: '1년 미만 월차 정산 확인', d: '입사 첫 1년 동안 발생한 월차(최대 11일)는 입사 1년이 되는 날 소멸하고 그다음 날 수당이 발생합니다. 회사가 정산하지 않았다면 직접 입력에 월차를 더해 보세요.' });
+      }
+      if (p.weekly > 40) {
+        cases.push({ cls: '', t: '주 40시간 초과분은 상한 적용', d: '월 소정근로시간은 주 40시간(209시간) 기준으로 계산했습니다. 40시간을 넘는 부분은 연장근로로 봅니다.' });
+      }
+      if (p.weekly > 15 && p.weekly < 40) {
+        cases.push({ cls: '', t: '단시간 근로자 계산', d: '주 ' + fmtHours(p.weekly) + ' → 월 소정근로시간 ' + comma(r.monthlyHours) + '시간, 1일 소정근로시간 ' + fmtHours(r.dailyHours) + '(주 소정근로시간 ÷ 5)으로 계산했습니다.' });
+      }
+      if (p.mode === 'auto' && r.datesOk && r.years >= 1 && r.kind === 'annual') {
+        cases.push({ cls: '', t: '회계연도 기준이면 직접 입력', d: '입사일 기준 자동 계산은 기준일이 입사기념일을 지나면 새 연차가 발생한 것으로 봅니다. 회사가 회계연도 기준으로 부여하면 해당 연도 부여 일수를 직접 입력하세요.' });
+      }
+      cases.push({ cls: '', t: '통상임금에는 어떤 수당이 들어가나요?', d: '기본급과 정기·일률·고정 수당은 통상임금에 포함하고, 성과급·복리후생비·실비변상적 수당은 빠집니다. 식대 등이 통상임금인지 다툼이 있으면 회사 규정을 확인하세요.' });
+    }
+    var html2 = '';
+    for (var k = 0; k < cases.length; k++) {
+      var c = cases[k];
+      var ico = c.cls === 'warn' ? '!' : (c.cls === 'gold' ? '₩' : String(k + 1));
+      html2 += '<div class="act ' + c.cls + '"><div class="ico">' + ico + '</div><div class="body"><p class="t">' + c.t + '</p><p class="d">' + c.d + '</p></div></div>';
+    }
+    $('an-case-list').innerHTML = html2;
+  }
+
+  /* ---------- 주휴수당: 렌더 ---------- */
+  function renderWeekly() {
+    var p = readWeekly();
+    var r = calcWeekly(p);
+
+    /* 기준별 라벨·힌트 */
+    var basisName = p.basis === 'hourly' ? '시급' : (p.basis === 'daily' ? '일급' : '월급');
+    setText('wk-wage-label', basisName);
+    var hint = $('wk-wage-hint');
+    if (p.basis === 'hourly') {
+      hint.innerHTML = '2026년 최저시급은 <b>10,320원</b>(월 환산 2,156,880원, 209시간 기준)입니다.';
+    } else if (p.basis === 'daily') {
+      hint.innerHTML = '일급 ÷ 1일 소정근로시간(' + fmtHours(r.dailyHours) + ')으로 시급을 환산합니다. 8시간 일급이면 시급으로 나눠 계산합니다.';
+    } else {
+      hint.innerHTML = '월급 ÷ 월 소정근로시간(' + comma(r.monthlyHours) + '시간)으로 시급을 환산합니다. 월급제는 <b>월급에 주휴수당이 포함</b>된 경우가 많습니다.';
+    }
+
+    setText('wk-auto-holi', r.holiHours > 0 ? fmtHours(r.holiHours) : '0시간');
+    setText('wk-auto-hourly', r.hourly > 0 ? won(Math.round(r.hourly)) : '—');
+    setText('wk-auto-monthhours', r.monthlyHours > 0 ? comma(r.monthlyHours) + '시간' : '—');
+    setText('wk-auto-dayhours', r.dailyHours > 0 ? fmtHours(r.dailyHours) : '—');
+
+    /* ---- 히어로 ---- */
+    setText('wk-res-weekly', won(r.pay));
+    var formula = '—';
+    if (p.weekly <= 0) formula = '1주 소정근로시간을 입력해 주세요';
+    else if (!r.over15) formula = '주 ' + fmtHours(p.weekly) + ' — 15시간 미만은 주휴수당 없음';
+    else if (!p.attended) formula = '이번 주 미개근 — 주휴수당 없음';
+    else if (!p.continues) formula = '다음 주 근무 예정 없음 — 주휴수당 없음';
+    else if (r.hourly <= 0) formula = '시급(임금)을 입력해 주세요';
+    else formula = '주휴시간 ' + fmtHours(r.holiHours) + ' × 시급 ' + won(Math.round(r.hourly));
+    setText('wk-res-formula', formula);
+
+    var verdict = $('wk-res-verdict');
+    if (p.weekly <= 0) {
+      verdict.className = 'verdict warn';
+      verdict.textContent = '⚠ 주 소정근로시간을 입력하세요';
+    } else if (!r.over15) {
+      verdict.className = 'verdict warn';
+      verdict.textContent = '✕ 주 15시간 미만 — 주휴수당 없음';
+    } else if (!p.attended) {
+      verdict.className = 'verdict warn';
+      verdict.textContent = '✕ 이번 주 미개근 — 그 주 주휴수당 없음';
+    } else if (!p.continues) {
+      verdict.className = 'verdict warn';
+      verdict.textContent = '✕ 다음 주 근무 예정 없음 — 퇴사 주 등 주휴수당 없음';
+    } else if (r.hourly <= 0) {
+      verdict.className = 'verdict warn';
+      verdict.textContent = '⚠ 시급(임금)을 입력하세요';
+    } else {
+      verdict.className = 'verdict';
+      verdict.textContent = '✓ 주 15시간 이상 · 개근 — 주휴수당 ' + won(r.pay);
+    }
+
+    setText('wk-res-monthly', r.eligible ? won(r.monthly) : '0원');
+    setText('wk-res-monthly-d', r.eligible ? ('1주 주휴수당 ' + won(r.pay) + ' × 4.345주') : '주휴수당이 발생하지 않습니다');
+    setText('wk-res-effective', r.hourly > 0 ? won(r.effective) : '—');
+    setText('wk-res-effective-d', r.hourly > 0
+      ? (r.eligible ? ('기본 시급 ' + won(Math.round(r.hourly)) + ' + 주휴 ' + won(Math.round(r.pay / r.cappedWeekly)) + '/시간') : ('기본 시급 ' + won(Math.round(r.hourly)) + ' (주휴수당 없음)'))
+      : '—');
+
+    /* ---- 알림 ---- */
+    var alertEl = $('wk-res-alert');
+    var msgs = [];
+    if (!r.over15 && p.weekly > 0) {
+      alertEl.style.display = 'block';
+      alertEl.className = 'alert';
+      alertEl.innerHTML = '4주 평균 1주 소정근로시간이 <b>15시간 미만</b>이면 주휴일 규정이 적용되지 않아 주휴수당이 0원입니다(근로기준법 제18조 ③).';
+    } else if (r.over15 && !p.attended) {
+      alertEl.style.display = 'block';
+      alertEl.className = 'alert';
+      alertEl.innerHTML = '<b>이번 주 미개근</b> — 무단결근이 하루라도 있으면 그 주의 주휴수당은 발생하지 않습니다. 지각·조퇴·연차휴가는 결근으로 보지 않습니다.';
+    } else if (r.over15 && !p.continues) {
+      alertEl.style.display = 'block';
+      alertEl.className = 'alert';
+      alertEl.innerHTML = '<b>다음 주 근무 예정 없음(퇴사 주 등)</b> — 원칙적으로 주휴수당이 없습니다. 다만 그 주 7일째 되는 날까지 근로관계가 유지되면 발생한다는 행정해석(임금근로시간과-1736, 2021.8.4.)이 있으니 퇴사일을 확인하세요.';
+    } else if (r.eligible && r.hourly <= 0) {
+      alertEl.style.display = 'block';
+      alertEl.className = 'alert neutral';
+      alertEl.innerHTML = '시급(임금)을 입력하면 주휴수당과 월 환산액이 계산됩니다.';
+    } else if (r.eligible) {
+      alertEl.style.display = 'block';
+      alertEl.className = p.basis === 'monthly' ? 'alert neutral' : (r.belowMin ? 'alert' : 'alert ok');
+      if (p.basis === 'monthly') {
+        alertEl.innerHTML = '<b>월급제 안내</b> — 월급제는 월급 안에 주휴수당이 포함된 경우가 많습니다(209시간 기준). 이 금액은 월급 중 주휴분' + (r.belowMin ? '이며, 시급 환산액 ' + won(Math.round(r.hourly)) + '이 2026년 최저시급 10,320원보다 낮습니다.' : '으로 추가 지급이 아닐 수 있습니다.') + ' 근로계약서를 확인하세요.';
+      } else if (r.belowMin) {
+        alertEl.innerHTML = '<b>2026년 최저시급 미만</b> — 입력한 시급(환산 ' + won(Math.round(r.hourly)) + ')이 2026년 최저시급 10,320원보다 낮습니다. 최저임금은 주휴수당을 제외한 기본 시급 기준으로 확인합니다.';
+      } else {
+        alertEl.innerHTML = '주휴수당은 <b>주휴시간 ' + fmtHours(r.holiHours) + ' × 시급 ' + won(Math.round(r.hourly)) + ' = ' + won(r.pay) + '</b>입니다. 주휴수당을 포함한 실질 시급은 ' + won(r.effective) + ', 월 환산은 ' + won(r.monthly) + '입니다.';
+      }
+    } else {
+      alertEl.style.display = 'none';
+    }
+
+    /* ---- 계산 내역 ---- */
+    setText('wk-b-time', p.weekly > 0 ? fmtHours(p.weekly) + (r.over40 ? ' (' + fmtHours(r.cappedWeekly) + ' 상한 적용)' : '') : '—');
+    setText('wk-b-holi', p.weekly > 0 ? fmtHours(r.holiHours) : '—');
+    setText('wk-b-hourly-k', p.basis === 'hourly' ? '시급' : (p.basis === 'daily' ? '시급 (일급 ÷ 1일 소정근로시간)' : '시급 (월급 ÷ 월 소정근로시간)'));
+    setText('wk-b-hourly', r.hourly > 0 ? won(Math.round(r.hourly)) : '—');
+    setText('wk-b-pay', won(r.pay));
+    setText('wk-b-monthly', won(r.monthly));
+    setText('wk-b-annual', won(r.annual));
+    setText('wk-b-effective', r.hourly > 0 ? won(r.effective) : '—');
+    setText('wk-b-formula', (r.eligible && r.pay > 0) ? (fmtHours(r.holiHours) + ' × ' + won(Math.round(r.hourly))) : '—');
+    setText('wk-b-total', won(r.pay));
+
+    renderWeeklyChecklist(r, p);
+    renderPreview('wk-preview', buildWeeklySummary(r, p));
+  }
+
+  function renderWeeklyChecklist(r, p) {
+    var items = [];
+    items.push({
+      cls: r.over15 ? 'ok' : 'bad',
+      mark: r.over15 ? '✓' : '✕',
+      t: '4주 평균 1주 소정근로시간 15시간 이상',
+      d: r.over15 ? '현재 ' + fmtHours(p.weekly) + ' — 요건 충족' : '현재 ' + fmtHours(p.weekly) + ' — 15시간 미만은 주휴일 규정이 적용되지 않습니다(제18조 ③).'
+    });
+    items.push({
+      cls: p.attended ? 'ok' : 'bad',
+      mark: p.attended ? '✓' : '✕',
+      t: '이번 주 소정근로일 개근',
+      d: p.attended ? '지각·조퇴·연차휴가는 결근으로 보지 않습니다.' : '무단결근이 하루라도 있으면 그 주 주휴수당은 발생하지 않습니다.'
+    });
+    items.push({
+      cls: p.continues ? 'ok' : 'bad',
+      mark: p.continues ? '✓' : '✕',
+      t: '근로관계 유지 (다음 주 근무 예정)',
+      d: p.continues ? '그 주 7일째 되는 날까지 근로관계가 유지되어야 합니다.' : '퇴사하는 주는 원칙적으로 주휴수당이 없습니다. 7일째까지 근로관계가 유지되면 발생한다는 행정해석도 있으니 회사에 확인하세요.'
+    });
+    if (r.over40) {
+      items.push({ cls: '', mark: 'i', t: '주 40시간 초과분은 상한', d: '주휴시간은 최대 8시간이고, 40시간을 넘는 부분은 소정근로가 아닌 연장근로입니다(5인 이상 사업장은 50% 가산).' });
+    }
+    if (r.hourly > 0 && r.belowMin) {
+      items.push({ cls: 'bad', mark: '!', t: '2026년 최저시급 미만', d: '환산 시급 ' + won(Math.round(r.hourly)) + '이 2026년 최저시급 10,320원보다 낮습니다.' });
+    } else if (r.hourly > 0) {
+      items.push({ cls: 'ok', mark: '✓', t: '2026년 최저시급 이상', d: '2026년 최저시급 10,320원 · 월 환산 2,156,880원(209시간 기준) — 고용노동부 고시 제2025-47호.' });
+    }
+    items.push({ cls: '', mark: 'i', t: '5인 미만 사업장도 주휴일 규정 적용', d: '주휴일(제55조)과 15시간 기준(제18조)은 상시 5인 미만 사업장에도 적용됩니다.' });
+    var html = '';
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      html += '<div class="chk ' + it.cls + '"><span class="m">' + it.mark + '</span><span><span class="t">' + it.t + '</span><span class="d">' + it.d + '</span></span></div>';
+    }
+    $('wk-checklist').innerHTML = html;
+
+    var cases = [];
+    if (p.weekly <= 0) {
+      cases.push({ cls: 'warn', t: '1주 소정근로시간을 입력하세요', d: '근로계약서에 적힌 1주 소정근로시간(주휴시간 제외)을 입력하면 주휴수당이 계산됩니다.' });
+    } else if (!r.over15) {
+      cases.push({ cls: 'warn', t: '주 15시간 미만 — 주휴수당 0원', d: '4주 동안을 평균해 1주 소정근로시간이 15시간 미만이면 주휴일 규정이 적용되지 않습니다(근로기준법 제18조 ③). 현재 ' + fmtHours(p.weekly) + '입니다.' });
+    } else if (!p.attended) {
+      cases.push({ cls: 'warn', t: '이번 주 미개근 — 그 주 주휴수당 없음', d: '소정근로일에 결근이 있으면 그 주의 주휴수당은 발생하지 않습니다. 다음 주에 개근하면 다시 발생합니다. 지각·조퇴·연차휴가는 결근으로 보지 않습니다.' });
+    } else if (!p.continues) {
+      cases.push({ cls: 'warn', t: '다음 주 근무 예정 없음 — 주휴수당 없음', d: '고용노동부 행정해석상 1주를 연속된 7일로 보고, 그 주 7일째 되는 날까지 근로관계가 유지되면 주휴수당이 발생합니다. 소정근로일이 월~금, 주휴일이 일요일이면 금요일까지만 근무하고 토요일에 퇴직하면 발생하지 않고, 일요일까지 근로관계가 유지되면 발생합니다.' });
+    } else {
+      cases.push({ cls: 'gold', t: '주휴수당 ' + won(r.pay) + ' (1주)', d: '주휴시간 ' + fmtHours(r.holiHours) + ' × 시급 ' + won(Math.round(r.hourly)) + '. 월 환산 ' + won(r.monthly) + ', 연간 환산 ' + won(r.annual) + '입니다.' });
+      cases.push({ cls: '', t: '실질 시급 ' + won(r.effective), d: '기본 시급 ' + won(Math.round(r.hourly)) + '에 주휴수당을 주 소정근로시간으로 나눈 ' + won(Math.round(r.pay / r.cappedWeekly)) + '을 더한 값입니다. 2026년 최저시급 10,320원의 실질 시급 환산은 주 40시간 기준 12,384원입니다.' });
+    }
+    if (r.over40) {
+      cases.push({ cls: '', t: '주 40시간을 넘겨도 주휴시간은 8시간 상한', d: '주휴시간 = (주 소정근로시간 ÷ 40) × 8시간에서 40시간을 넘는 부분은 소정근로가 아니라 연장근로입니다. 연장근로는 5인 이상 사업장에서 50%를 가산해 받습니다.' });
+    }
+    if (p.basis === 'monthly') {
+      cases.push({ cls: '', t: '월급제 — 주휴수당이 월급에 포함됐는지 확인', d: '주 40시간제 월급제는 월급(209시간 기준)에 주휴 8시간분이 포함되어 있는 경우가 많습니다. 이 계산의 주휴수당은 월급 중 주휴분으로, 추가 지급이 아닐 수 있습니다. 근로계약서·급여명세서를 확인하세요.' });
+    } else if (p.basis === 'daily') {
+      cases.push({ cls: '', t: '일급제 — 일급 ÷ 1일 소정근로시간으로 시급 환산', d: '일급 ' + won(p.wage) + ' ÷ ' + fmtHours(r.dailyHours) + ' = 시급 ' + won(Math.round(r.hourly)) + '. 주휴수당은 시급 × 주휴시간으로 계산했습니다.' });
+    }
+    cases.push({ cls: '', t: '퇴사하는 주·입사 첫 주', d: '그 주 7일째 되는 날까지 근로관계가 유지되고 소정근로일을 개근했다면 주휴수당이 발생합니다(행정해석 임금근로시간과-1736, 2021.8.4.). 입사 첫 주는 7일을 채우지 못하면 회사 규정에 따라 달라질 수 있습니다.' });
+    cases.push({ cls: '', t: '5인 미만 사업장도 주휴일 규정은 적용', d: '근로기준법 제55조(주휴일)와 제18조(15시간 기준)는 상시 5인 미만 사업장에도 적용됩니다. 5인 미만에서 빠지는 것은 연차휴가·가산수당 등입니다.' });
+    cases.push({ cls: '', t: '4주 평균이 15시간 이상이면 대상', d: '주마다 근무시간이 달라도 4주 평균이 15시간 이상이면 주휴 규정이 적용됩니다. 어느 한 주에 결근하면 그 주에 한해 발생하지 않습니다.' });
+
+    var html2 = '';
+    for (var k = 0; k < cases.length; k++) {
+      var c = cases[k];
+      var ico = c.cls === 'warn' ? '!' : (c.cls === 'gold' ? '₩' : String(k + 1));
+      html2 += '<div class="act ' + c.cls + '"><div class="ico">' + ico + '</div><div class="body"><p class="t">' + c.t + '</p><p class="d">' + c.d + '</p></div></div>';
+    }
+    $('wk-case-list').innerHTML = html2;
+  }
+
+  /* ---------- 요약 텍스트 ---------- */
+  function buildAnnualSummary(r, p) {
+    var L = [];
+    L.push('[2026 연차수당 계산 요약]');
+    if (!r.valid) {
+      L.push('- 입사일·기준일을 확인해 주세요.');
+      return L.join('\n');
+    }
+    if (r.datesOk) L.push('- 재직: ' + isoDate(p.hire) + ' ~ ' + isoDate(p.ref) + ' (' + r.years + '년 ' + r.remMonths + '개월, ' + comma(r.days) + '일)');
+    if (r.kind === 'monthly') L.push('- 발생 연차: ' + r.entitled + '일 (1년 미만 · 1개월 개근 시 1일, 최대 11일)');
+    else if (r.kind === 'manual') L.push('- 발생 연차: ' + r.entitled + '일 (직접 입력)');
+    else L.push('- 발생 연차: ' + r.entitled + '일 (1년 이상 15일' + (r.added > 0 ? ' + 3년 이상 가산 ' + r.added + '일' : '') + ')');
+    L.push('- 사용 ' + r.used + '일 → 미사용 ' + r.unused + '일');
+    L.push('- 월 통상임금 ' + won(p.ordinary) + ' ÷ ' + comma(r.monthlyHours) + '시간 = 시간급 ' + won(Math.round(r.hourly)) + ' × ' + fmtHours(r.dailyHours) + ' = 1일 통상임금 ' + won(r.dailyRounded));
+    if (p.small) L.push('- 상시 5인 미만 사업장 — 연차휴가 규정 미적용 (0원)');
+    else if (!r.over15) L.push('- 주 소정근로시간 15시간 미만 — 연차휴가 미적용 (0원)');
+    else if (p.promo) L.push('- 사용촉진(근로기준법 제61조) 요건 충족 — 미사용 연차 보상 의무 없음 (계산 전 ' + won(r.promoAmount) + ')');
+    else L.push('- 미사용 연차수당(세전): ' + won(r.amount));
+    L.push('※ 2026년 현행 근로기준법(제60조·제61조) 기준 참고치입니다. 회계연도 기준 등 회사 규정이 다르면 직접 입력으로 확인하세요.');
+    return L.join('\n');
+  }
+
+  function buildWeeklySummary(r, p) {
+    var L = [];
+    L.push('[2026 주휴수당 계산 요약]');
+    var basisName = p.basis === 'hourly' ? '시급' : (p.basis === 'daily' ? '일급' : '월급');
+    L.push('- 1주 소정근로시간 ' + fmtHours(p.weekly) + ' · ' + basisName + ' ' + won(p.wage) + (p.basis !== 'hourly' ? ' (시급 환산 ' + won(Math.round(r.hourly)) + ')' : ''));
+    L.push('- 주휴시간: ' + fmtHours(r.holiHours) + ' = (' + fmtHours(p.weekly) + ' ÷ 40) × 8시간 (최대 8시간)');
+    if (p.weekly <= 0) L.push('- 1주 소정근로시간을 입력해 주세요.');
+    else if (!r.over15) L.push('- 주 15시간 미만 — 주휴수당 없음 (0원)');
+    else if (!p.attended) L.push('- 이번 주 미개근 — 주휴수당 없음 (0원)');
+    else if (!p.continues) L.push('- 다음 주 근무 예정 없음(퇴사 주 등) — 주휴수당 없음 (0원)');
+    else {
+      L.push('- 주휴수당(1주): ' + won(r.pay));
+      L.push('- 월 환산(×4.345주): ' + won(r.monthly) + ' · 연간(×52주): ' + won(r.annual));
+      L.push('- 실질 시급(주휴수당 포함): ' + won(r.effective));
+    }
+    if (p.basis === 'monthly') L.push('- 월급제는 월급에 주휴수당이 포함된 경우가 많습니다(209시간 기준). 근로계약서를 확인하세요.');
+    L.push('※ 2026년 최저시급 ' + comma(MIN_HOURLY_2026) + '원(월 환산 2,156,880원 · 209시간 기준) 참고. 근로기준법 제55조·제18조 ③ 기준 참고치입니다.');
+    return L.join('\n');
+  }
+
+  function renderPreview(id, text) {
+    var box = $(id);
+    box.textContent = text;
+    box.setAttribute('data-summary', text);
+  }
+
+  /* ---------- 이벤트 ---------- */
+  var MONEY_IDS = ['an-ordinary', 'wk-wage'];
+  for (var i = 0; i < MONEY_IDS.length; i++) {
+    (function (el) {
+      el.addEventListener('input', function () { formatMoney(el); render(); });
+      el.addEventListener('blur', function () { formatMoney(el); render(); });
+    })($(MONEY_IDS[i]));
+  }
+
+  var PLAIN_IDS = ['an-used', 'an-manual-days', 'an-weekly', 'wk-weekly'];
+  for (i = 0; i < PLAIN_IDS.length; i++) {
+    (function (el) {
+      el.addEventListener('input', function () {
+        el.value = el.value.replace(/[^0-9]/g, '').slice(0, 4);
+        render();
+      });
+    })($(PLAIN_IDS[i]));
+  }
+
+  ['an-hire', 'an-ref', 'an-mode', 'an-small', 'an-promo', 'wk-basis', 'wk-attend', 'wk-continue'].forEach(function (id) {
+    $(id).addEventListener('change', function () {
+      if (id === 'wk-basis') {
+        var b = $('wk-basis').value;
+        var w = digits($('wk-weekly').value);
+        var val = MIN_HOURLY_2026;
+        if (b === 'daily') val = Math.round(MIN_HOURLY_2026 * dailyHoursOf(w));
+        else if (b === 'monthly') val = Math.round(MIN_HOURLY_2026 * monthlyHoursOf(w));
+        $('wk-wage').value = comma(val);
+      }
+      render();
+    });
+  });
+
+  $('wk-min-btn').addEventListener('click', function () {
+    $('wk-basis').value = 'hourly';
+    $('wk-wage').value = comma(MIN_HOURLY_2026);
+    render();
+  });
+
+  /* ---------- 탭 ---------- */
+  function setMode(m) {
+    document.querySelectorAll('.modetab').forEach(function (b) {
+      var on = b.getAttribute('data-mode') === m;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $('panel-annual').hidden = m !== 'annual';
+    $('panel-weekly').hidden = m !== 'weekly';
+  }
+  document.querySelectorAll('.modetab').forEach(function (b) {
+    b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); render(); });
+  });
+
+  /* ---------- 프리셋 ---------- */
+  function applyPreset(key) {
+    var ps = PRESETS[key];
+    if (!ps) return;
+    if (key === 'weekly20') {
+      setMode('weekly');
+      $('wk-basis').value = ps.basis;
+      $('wk-wage').value = comma(ps.wage);
+      $('wk-weekly').value = ps.weekly;
+      $('wk-attend').checked = ps.attended;
+      $('wk-continue').checked = ps.continues;
+    } else {
+      setMode('annual');
+      $('an-mode').value = ps.mode;
+      $('an-hire').value = ps.hire;
+      $('an-ref').value = ps.ref;
+      $('an-manual-days').value = ps.manualDays;
+      $('an-used').value = ps.used;
+      $('an-ordinary').value = comma(ps.ordinary);
+      $('an-weekly').value = ps.weekly;
+      $('an-small').checked = ps.small;
+      $('an-promo').checked = ps.promo;
+    }
+  }
+
+  function resetAll() {
+    $('an-mode').value = 'auto';
+    $('an-hire').value = '';
+    $('an-ref').value = '';
+    $('an-manual-days').value = '';
+    $('an-used').value = '';
+    $('an-ordinary').value = '';
+    $('an-weekly').value = '40';
+    $('an-small').checked = false;
+    $('an-promo').checked = false;
+    $('wk-basis').value = 'hourly';
+    $('wk-wage').value = '';
+    $('wk-weekly').value = '';
+    $('wk-attend').checked = true;
+    $('wk-continue').checked = true;
+  }
+
+  document.querySelectorAll('.chip[data-preset]').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var key = chip.getAttribute('data-preset');
+      document.querySelectorAll('.chip[data-preset]').forEach(function (c) { c.classList.remove('active'); });
+      if (key === 'reset') resetAll();
+      else { chip.classList.add('active'); applyPreset(key); }
+      render();
+    });
+  });
+
+  /* ---------- 복사·인쇄 ---------- */
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove('show'); }, 2000);
+  }
+
+  function copyFromBox(boxId) {
+    var box = $(boxId);
+    var text = box.getAttribute('data-summary') || box.textContent;
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+
+    if (ok) {
+      toast('결과 요약을 복사했습니다');
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast('결과 요약을 복사했습니다');
+      }).catch(function () { selectPreview(box); });
+    } else {
+      selectPreview(box);
+    }
+  }
+
+  function selectPreview(box) {
+    var range = document.createRange();
+    range.selectNodeContents(box);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    toast('요약이 선택되었습니다. 길게 눌러 복사하세요');
+  }
+
+  $('an-copy-btn').addEventListener('click', function () { copyFromBox('an-preview'); });
+  $('wk-copy-btn').addEventListener('click', function () { copyFromBox('wk-preview'); });
+  $('an-print-btn').addEventListener('click', function () { window.print(); });
+  $('wk-print-btn').addEventListener('click', function () { window.print(); });
+
+  function render() {
+    renderAnnual();
+    renderWeekly();
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

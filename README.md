@@ -32,6 +32,7 @@ Netlify(루트 `/`)와 GitHub Pages(`/silmu-toolkit/`) 어디에 올려도 그�
 
 | 주소 | 기능 |
 | --- | --- |
+| `/tools/annual-leave-pay/` | 2026년 현행 기준 연차수당·주휴수당 계산기 — 입사일·기준일 자동 연차 발생(1년 미만 1개월 개근 시 1일 최대 11일, 1년 이상 15일, 3년 이상 매 2년 1일 가산 최대 25일) 또는 직접 입력, 사용촉진(제61조)·5인 미만·15시간 미만 판별, 월 통상임금 ÷ 월 소정근로시간(주 40시간 209시간 자동 조정) × 1일 소정근로시간으로 1일 통상임금과 미사용 연차수당, 주 소정근로시간·시급/일급/월급 기준 주휴수당(주휴시간 최대 8시간, 1주·월 환산 ×4.345주·실질 시급, 2026 최저시급 10,320원 안내) |
 | `/tools/severance-pay/` | 2026년 현행 기준 퇴직금·퇴직소득세 실수령액 계산기 — 입사일·퇴사일 재직일수와 1년(365일) 미만 판별, 최근 3개월 급여+상여·연차수당 3/12 반영 1일 평균임금과 1일 통상임금 비교(큰 금액 적용), 근속연수공제·환산급여·환산급여공제·기본세율·지방소득세 10% 퇴직소득세 계산 내역표, 일시금 vs IRP 과세이연 및 연차별 30%·40%·50% 감면·연금수령한도 비교 |
 | `/tools/year-end-tax/` | 2026년 귀속 연말정산 신용카드·체크카드·현금영수증 소득공제 시뮬레이터 — 25% 문턱, 결제수단·사용처별 공제율, 2026년 자녀 수별 기본한도, 추가한도, 예상 절세액, 12월 맞춤 액션 |
 | `/tools/pension-tax-credit/` | 2026년 귀속 연말정산 연금저축·IRP 세액공제 계산기 — 연금저축 600만·합산 900만·ISA 전환 +300만 한도, 16.5%/13.2% 공제율, 예상 환급액, 12월 막차 추가 납입 여력, 산출세액 한도, 중도해지 16.5% 환수 안내 |
@@ -47,6 +48,7 @@ tools/year-end-tax/index.html  연말정산 카드 소득공제 시뮬레이터 
 tools/pension-tax-credit/index.html  연말정산 연금저축·IRP 세액공제 계산기 (한국어 단독 페이지)
 tools/housing-tax-deduction/index.html  연말정산 월세·주택자금 공제 계산기 (한국어 단독 페이지)
 tools/medical-edu-tax-credit/index.html  연말정산 의료비·교육비·기부금 세액공제 계산기 (한국어 단독 페이지)
+tools/annual-leave-pay/index.html  연차수당·주휴수당 계산기 (한국어 단독 페이지)
 tools/severance-pay/index.html  퇴직금·퇴직소득세 실수령액 계산기 (한국어 단독 페이지)
 prompts/index.html    프롬프트·템플릿 팩 Vol.1 쇼케이스 (샘플 3종 체험)
 en/index.html         English (USD)
@@ -54,7 +56,7 @@ id/index.html         Bahasa Indonesia (IDR)
 ja/index.html         日本語 (JPY)
 zh/index.html         简体中文 (CNY)
 robots.txt            검색엔진 수집 + 사이트맵 위치
-sitemap.xml           5개 언어 URL + 연말정산·퇴직금·프롬프트 쇼케이스 URL
+sitemap.xml           5개 언어 URL + 연말정산·퇴직금·연차수당·프롬프트 쇼케이스 URL
 netlify.toml          Netlify 배포 설정 (publish = ".")
 .nojekyll             GitHub Pages에서 Jekyll 처리 없이 그대로 서빙
 ```
