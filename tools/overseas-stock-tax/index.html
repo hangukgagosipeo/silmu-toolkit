@@ -1686,6 +1686,7 @@
   };
   var won = function (n) { return comma(n) + '원'; };
   var signWon = function (n) { return n > 0 ? '+' + won(n) : (n < 0 ? '-' + won(-n) : '0원'); };
+  var negWon = function (n) { return n > 0 ? '−' + won(n) : '0원'; };
   var clampInt = function (v, lo, hi) {
     var n = Math.round(Number(v));
     if (!isFinite(n)) n = lo;
@@ -2014,7 +2015,7 @@
     kv += kvRow('취득가액 합계', won(r.totalBuy) + '<small>취득 시점 환율 적용</small>');
     kv += kvRow('필요경비 합계', won(r.totalCost) + '<small>수수료·거래세 등</small>');
     kv += kvRow('통산 전 이익 합계', won(r.gainSum) + '<small>이익 종목 + 기타 양도소득</small>');
-    kv += kvRow('통산 전 손실 합계', '−' + won(r.lossSum) + '<small>손실 종목 + 기타 양도손실</small>', r.lossSum > 0 ? 'warn' : '');
+    kv += kvRow('통산 전 손실 합계', negWon(r.lossSum) + '<small>손실 종목 + 기타 양도손실</small>', r.lossSum > 0 ? 'warn' : '');
     kv += kvRow('양도소득금액 (통산 후)', won(r.netTotal) + '<small>이익 − 손실 (같은 해만, 이월 없음)</small>', r.netTotal < 0 ? 'warn' : 'gold');
     kv += kvRow('기본공제', won(r.deductionApplied) + '<small>연 250만원 한도 (남은 공제 이월 없음)</small>');
     kv += kvRow('과세표준', won(r.taxBase) + '<small>양도소득금액 − 기본공제</small>');
@@ -2085,10 +2086,10 @@
       var effNo = r.noDedBase > 0 ? r.noDedTotal / r.noDedBase : 0;
       var effDiff = (effNo - r.effective) * 100;
       var diffStr = effDiff > 0 ? ('−' + (Math.round(effDiff * 100) / 100).toFixed(2).replace(/\.?0+$/, '') + '%p') : '0%p';
-      body += '<tr><td class="name">과세표준</td><td class="num">' + won(r.noDedBase) + '</td><td class="num">' + won(r.taxBase) + '</td><td class="num">−' + won(r.deductionApplied) + '</td></tr>';
-      body += '<tr><td class="name">양도소득세 (20%)</td><td class="num">' + won(r.noDedIncome) + '</td><td class="num">' + won(r.incomeTax) + '</td><td class="num">−' + won(r.noDedIncome - r.incomeTax) + '</td></tr>';
-      body += '<tr><td class="name">지방소득세 (10%)</td><td class="num">' + won(r.noDedLocal) + '</td><td class="num">' + won(r.localTax) + '</td><td class="num">−' + won(r.noDedLocal - r.localTax) + '</td></tr>';
-      body += '<tr class="total"><td class="name">총 납부세액</td><td class="num">' + won(r.noDedTotal) + '</td><td class="num">' + won(r.totalTax) + '</td><td class="num">−' + won(r.deductionSaving) + '</td></tr>';
+      body += '<tr><td class="name">과세표준</td><td class="num">' + won(r.noDedBase) + '</td><td class="num">' + won(r.taxBase) + '</td><td class="num">' + negWon(r.deductionApplied) + '</td></tr>';
+      body += '<tr><td class="name">양도소득세 (20%)</td><td class="num">' + won(r.noDedIncome) + '</td><td class="num">' + won(r.incomeTax) + '</td><td class="num">' + negWon(r.noDedIncome - r.incomeTax) + '</td></tr>';
+      body += '<tr><td class="name">지방소득세 (10%)</td><td class="num">' + won(r.noDedLocal) + '</td><td class="num">' + won(r.localTax) + '</td><td class="num">' + negWon(r.noDedLocal - r.localTax) + '</td></tr>';
+      body += '<tr class="total"><td class="name">총 납부세액</td><td class="num">' + won(r.noDedTotal) + '</td><td class="num">' + won(r.totalTax) + '</td><td class="num">' + negWon(r.deductionSaving) + '</td></tr>';
       body += '<tr><td class="name">실효세율</td><td class="num">' + pct2(effNo) + '</td><td class="num">' + pct2(r.effective) + '</td><td class="num">' + diffStr + '</td></tr>';
     }
     $('ded-body').innerHTML = body;
@@ -2116,7 +2117,7 @@
     add('양도차익 (필요경비 차감 후)', '양도가액 − 취득가액 − 필요경비 = ' + won(r.totalSell) + ' − ' + won(r.totalBuy) + ' − ' + won(r.totalCost), signWon(r.totalSell - r.totalBuy - r.totalCost));
     add('기타 양도소득 · 손실', '기타 양도소득 ' + won(r.otherGain) + ' − 기타 양도손실 ' + won(r.otherLoss), signWon(r.otherGain - r.otherLoss));
     add('양도소득금액 (손익 통산)', '이익 ' + won(r.gainSum) + ' − 손실 ' + won(r.lossSum) + ' (같은 해만, 이월 없음)', won(r.netTotal), r.netTotal < 0 ? 'muted' : 'sub');
-    add('양도소득 기본공제', 'min(250만원, 양도소득금액) — 국내·국외 주식 합산 연 1회', '−' + won(r.deductionApplied));
+    add('양도소득 기본공제', 'min(250만원, 양도소득금액) — 국내·국외 주식 합산 연 1회', negWon(r.deductionApplied));
     add('과세표준', '양도소득금액 − 기본공제', won(r.taxBase));
     add('양도소득세 (20%)', '과세표준 × 20% (해외주식 단일세율)', won(r.incomeTax));
     add('지방소득세 (10%)', '양도소득세 × 10% (지방세법 제103조의3)', won(r.localTax));
@@ -2124,7 +2125,7 @@
     $('calc-body').innerHTML = rows.join('');
 
     $('foot-net').textContent = won(r.netTotal);
-    $('foot-ded').textContent = '−' + won(r.deductionApplied);
+    $('foot-ded').textContent = negWon(r.deductionApplied);
     $('foot-base').textContent = won(r.taxBase);
     $('foot-income').textContent = won(r.incomeTax);
     $('foot-local').textContent = won(r.localTax);
@@ -2330,7 +2331,7 @@
     add('필요경비', '매도 수수료·증권거래세 등 양도비', won(r.cost));
     add('양도차익', '양도가액 − 취득가액 − 필요경비', signWon(r.gain));
     if (r.major) {
-      add('기본공제', 'min(250만원, 양도차익) — 국내·국외 주식 합산 연 1회', '−' + won(r.deductionApplied));
+      add('기본공제', 'min(250만원, 양도차익) — 국내·국외 주식 합산 연 1회', negWon(r.deductionApplied));
       add('과세표준', '양도차익 − 기본공제', won(r.taxBase));
       if (r.taxable && r.taxBase > 0) {
         if (r.bracket === 'short') add('적용세율', '중소기업 외 법인 주식 · 1년 미만 보유 → 30% 단일세율', '30%');
