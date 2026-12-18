@@ -842,7 +842,7 @@
             <label for="family">공제대상가족 수 (본인 포함)</label>
             <select id="family">
               <option value="1">1명 (본인만)</option>
-              <option value="2">2명</option>
+              <option value="2" selected>2명</option>
               <option value="3">3명</option>
               <option value="4">4명</option>
               <option value="5">5명</option>
@@ -1448,7 +1448,7 @@
     rowsTargets.forEach(function (v) {
       var isCur = curAnnual > 0 && Math.abs(v - curAnnual) < 1;
       var res = isCur ? r : computeAnnualSalary(v, s);
-      var label = comma(Math.round(v / 10000)) + '만원';
+      var label = v >= 100000000 ? (comma(Math.round(v / 10000000) / 10) + '억원') : (comma(Math.round(v / 10000)) + '만원');
       html += '<tr class="' + (isCur ? 'cur' : '') + '">' +
         '<td class="name">' + label + (isCur ? ' ◀ 현재' : '') + '</td>' +
         '<td class="num">' + won(res.monthlyNet) + '</td>' +
