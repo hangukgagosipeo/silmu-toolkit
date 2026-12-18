@@ -944,7 +944,7 @@
   }
 
   /* ===== 27호(전세보증금 반환보증 보험료) 추가 ===== */
-  table.ledger.cmp { min-width: 680px; }
+  table.ledger.cmp { min-width: 600px; font-size: 12px; }
   table.ledger.cmp td, table.ledger.cmp th { white-space: nowrap; }
   table.ledger.cmp td.name em { white-space: normal; }
   table.ledger.cmp td.status { white-space: normal; min-width: 130px; font-size: 11.5px; font-weight: 700; }
@@ -952,24 +952,28 @@
   table.ledger.cmp td.status.ok { color: var(--accent); }
   table.ledger.cmp td.status.no { color: var(--warn); }
   table.ledger.cmp tr.cur td.status.ok, table.ledger.cmp tr.cur td.status.no { color: inherit; }
-  table.ledger.steps { min-width: 640px; }
+  table.ledger.steps { min-width: 600px; font-size: 12px; }
   table.ledger.steps td { white-space: normal; vertical-align: top; }
   table.ledger.steps td.name { min-width: 150px; }
   table.ledger.steps td.name em { white-space: normal; }
   table.ledger.steps td.num { white-space: normal; font-weight: 700; }
-  table.ledger.hugrates { min-width: 560px; }
+  table.ledger.hugrates { min-width: 520px; font-size: 12px; }
   table.ledger.hugrates td, table.ledger.hugrates th { white-space: nowrap; }
   table.ledger.hugrates td.cellcur { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
   table.ledger.hugrates tr.cur td { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
-  table.ledger.instcmp { min-width: 640px; }
+  table.ledger.instcmp { min-width: 600px; font-size: 12px; }
   table.ledger.instcmp td { white-space: normal; vertical-align: top; }
   table.ledger.instcmp td.name { min-width: 110px; white-space: nowrap; }
   .kv .v .neg { color: var(--accent); }
   @media (max-width: 420px) {
-    table.ledger.cmp { min-width: 620px; font-size: 11.5px; }
-    table.ledger.steps { min-width: 580px; font-size: 11.5px; }
-    table.ledger.hugrates { min-width: 520px; font-size: 11.5px; }
-    table.ledger.instcmp { min-width: 580px; font-size: 11.5px; }
+    table.ledger.cmp { min-width: 560px; font-size: 11.5px; }
+    table.ledger.steps { min-width: 540px; font-size: 11.5px; }
+    table.ledger.hugrates { min-width: 500px; font-size: 11.5px; }
+    table.ledger.instcmp { min-width: 560px; font-size: 11.5px; }
+  }
+  @media (min-width: 900px) {
+    .grid.two { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); }
+    .grid.two > .col { min-width: 0; }
   }
 </style>
 </head>
@@ -1940,7 +1944,7 @@
       if (r.typeKey === 'officetel') chk('', '주거용 오피스텔 — 계약서·중개대상물확인설명서에 「주거용」 표기 필수', '근린생활시설 등은 보증 대상 주택이 아닙니다. 민간임대주택 등기로 주거용이 확인되면 표기가 없어도 됩니다. HUG·SGI 요율은 아파트가 아닌 「기타」 구간을 적용합니다.');
       if (r.typeKey === 'apt') chk('', '아파트 — KB시세·부동산테크 시세가 우선, 공시가격 126%는 비아파트 기준', '시세가 있으면 공시가격보다 시세를 먼저 적용합니다. 시세 하락 시 보증한도가 줄어 갱신이 거절될 수 있습니다.');
       if (r.typeKey === 'villa' || r.typeKey === 'detached' || r.typeKey === 'multi' || r.typeKey === 'senior') {
-        chk('', '공시가격 기준 — 보증금 상한은 사실상 공시가격의 126%', '공시가격 × 140%가 주택가격(1순위)이며, 여기에 담보인정비율 90%를 곱한 주택가액이 보증한도 기준입니다. ' + (r.priceMode === 'market' ? '현재 시세를 직접 입력했으니 실제 HUG 산정은 공시가격 기준으로 낮아질 수 있습니다.' : '현재 공시가격 ' + won(r.priceInput) + ' × 140% = ' + won(r.hugPrice) + '로 계산했습니다.'));
+        chk('', '공시가격 기준 — 보증금 상한은 사실상 공시가격의 126%', '공시가격 × 140%가 주택가격(1순위)이며, 여기에 담보인정비율 90%를 곱한 주택가액이 보증한도 기준입니다. ' + (r.priceMode === 'market' ? '현재 시세를 직접 입력했으니 실제 HUG 산정은 공시가격 기준으로 낮아질 수 있습니다.' : '현재 공시가격 ' + won(r.priceInput) + ' × 140% = ' + won(r.hugPrice) + '으로 계산했습니다.'));
       }
     }
 
@@ -1977,7 +1981,7 @@
     else if (r.hfEligible) chk('bad', 'HF 가입 불가 — ' + esc(r.hfReasons.filter(function (x) { return x !== 'HF 전세자금보증 이용(또는 동시 신청) 세대주만 가입'; })[0] || '요건 확인'), 'LTV ' + pct2(r.hfLtv) + ', 주택가격 ' + won(r.hfPrice) + '. HF는 보증금 수도권 7억·그 외 5억, 주택가격 12억원 이하, LTV 90% 이하, 임대인 법인 불가입니다.');
     else chk('', 'HF 일반전세지킴보증 — HF 전세자금보증 이용자 전용 (현재 참고값)', 'HF 전세대출을 이용 중이거나 동시 신청(대출 실행)한 세대주만 가입할 수 있습니다. 전세대출 없이 자기 돈으로 전세를 구했다면 HUG 또는 SGI만 후보입니다.');
 
-    if (r.sgiOk) chk('ok', 'SGI 전세금보장신용보험 가입 가능 — 최종 요율 ' + rateStr(r.sgiRate) + ' (LTV ' + pct2(r.sgiLtv) + ')', 'SGI는 LTV ' + (r.type.apt ? '아파트 상한 없음' : '아파트 외 10억원 이하') + ', 신규 가입은 LTV 90% 이하. 요율 변동 시점·신용도에 따라 달라질 수 있어 지점·앱 견적을 확인하세요.');
+    if (r.sgiOk) chk('ok', 'SGI 전세금보장신용보험 가입 가능 — 최종 요율 ' + rateStr(r.sgiRate) + ' (LTV ' + pct2(r.sgiLtv) + ')', 'SGI는 ' + (r.type.apt ? '아파트 상한 없음' : '아파트 외 10억원 이하') + ', 신규 가입은 LTV 90% 이하. 요율 변동 시점·신용도에 따라 달라질 수 있어 지점·앱 견적을 확인하세요.');
     else chk('bad', 'SGI 가입 불가 — ' + esc(r.sgiReasons[0] || '요건 확인'), 'SGI LTV ' + pct2(r.sgiLtv) + ' (신규 가입은 90% 이하만, 기본요율 아파트 0.229%·기타 0.260%). 임대인 법인 불가, 동일 임대인 1건, 묵시적 갱신 원칙 불가입니다.');
 
     /* 세제·지원 */
