@@ -1720,7 +1720,8 @@
 
     var formulaTxt, unitTxt;
     if (r.mode === 'desc') {
-      formulaTxt = (r.spouse ? '배우자 1.5 : ' : '') + '자녀 ' + r.nStocks + '명 각 1 = ' + unitsStr((r.spouse ? 3 : 0) + 2 * r.nStocks);
+      var dParen = r.deadEff > 0 ? ' (생존 ' + r.alive + ' + 대습 ' + r.deadEff + ')' : '';
+      formulaTxt = (r.spouse ? '배우자 1.5 : ' : '') + '자녀 주식 ' + r.nStocks + '개 각 1' + dParen + ' = ' + unitsStr((r.spouse ? 3 : 0) + 2 * r.nStocks);
       unitTxt = unitsStr((r.spouse ? 3 : 0) + 2 * r.nStocks) + ' 기준';
     } else if (r.mode === 'parent') {
       formulaTxt = (r.spouse ? '배우자 1.5 : ' : '') + '직계존속 ' + r.parents + '명 각 1 = ' + unitsStr((r.spouse ? 3 : 0) + 2 * r.parents);
@@ -1735,7 +1736,6 @@
     row('②', '순상속재산', '상속재산 − 상속채무 (' + won(r.estate) + ' − ' + won(r.debt) + ')', won(r.netEstate), 'sub');
     row('③', '법정상속분 비율 산식', formulaTxt, unitTxt);
 
-    var step = 4;
     for (var i = 0; i < r.heirs.length; i++) {
       var h = r.heirs[i];
       row('④', '법정상속분 — ' + esc(h.name), esc(h.frac) + ' (' + pctStr(h.sharePct) + '%) · 순상속재산 × ' + esc(h.frac), won(h.legal));
