@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2026 법정 상속분·유류분 계산기 | 배우자 1.5배·대습상속·유류분 비율·침해액</title>
+<meta name="description" content="2026년 현행 민법 기준으로 법정 상속분과 유류분을 계산합니다. 상속 순위(직계비속·직계존속·형제자매)와 배우자 1.5배 가산(민법 제1009조), 대습상속(제1001조·제1010조 — 2026.3.17 개정 반영), 직계비속·배우자 1/2·직계존속 1/3 유류분(제1112조 — 형제자매 유류분은 2024.4.25 위헌 결정으로 폐지), 유류분 기초재산(상속재산 + 증여 − 채무)과 침해액(부족분), 반환 순서·소멸시효까지 안내합니다. 입력값은 서버로 전송되지 않습니다.">
+<meta name="keywords" content="법정상속분 계산기, 2026 법정상속분, 유류분 계산기, 유류분 비율, 유류분 침해액, 유류분 부족액, 유류분 산정 기초재산, 배우자 상속분 1.5배, 5할 가산, 대습상속, 대습상속분, 손자녀 상속분, 며느리 사위 대습상속, 상속순위 직계비속 직계존속 형제자매, 민법 제1009조, 민법 제1112조, 형제자매 유류분 폐지, 2024.4.25 위헌, 생전 증여 유류분, 특별수익, 유류분 반환 순서, 유류분 소멸시효, 상속권 상실 선고, 2026 민법 개정, 유류분 1/2, 직계존속 1/3, 상속재산 분할, 유류분 반환 청구">
+<meta name="author" content="hangukgagosipeo">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hangukgagosipeo.github.io/silmu-toolkit/tools/inheritance-share/">
+<meta property="og:title" content="2026 법정 상속분·유류분 계산기 — 배우자 1.5배·대습상속·유류분 비율·침해액">
+<meta property="og:description" content="배우자 1.5배 가산, 대습상속(사망 자녀의 배우자·손자녀), 유류분(직계비속·배우자 1/2, 직계존속 1/3 — 형제자매 폐지), 유류분 기초재산과 침해액(부족분)을 2026년 현행 민법으로 계산합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hangukgagosipeo.github.io/silmu-toolkit/tools/inheritance-share/">
+<meta property="og:site_name" content="실무·생활 무료 툴킷">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2026 법정 상속분·유류분 계산기 — 배우자 1.5배·대습상속·유류분 비율·침해액">
+<meta name="twitter:description" content="법정 상속분(배우자 1.5배·대습상속)과 유류분(1/2·1/3, 형제자매 폐지), 유류분 기초재산·침해액·반환 순서까지 2026년 현행 민법으로 계산합니다.">
+<meta name="theme-color" content="#0E6B4E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026 법정 상속분·유류분 계산기 (배우자 1.5배·대습상속·유류분 침해액)",
+  "url": "https://hangukgagosipeo.github.io/silmu-toolkit/tools/inheritance-share/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "description": "2026년 현행 민법 기준으로 법정 상속분과 유류분을 계산합니다. 상속 순위(직계비속·직계존속·형제자매)와 배우자 1.5배 가산(민법 제1009조), 대습상속(제1001조·제1003조·제1010조 — 2026.3.17 개정 반영), 직계비속·배우자 1/2·직계존속 1/3 유류분(제1112조 — 형제자매 유류분은 헌법재판소 2024.4.25 위헌 결정과 2024.9.20 개정으로 폐지), 유류분 기초재산(상속재산 + 증여 − 채무, 제1113조)과 침해액(부족분), 반환 순서(제1116조)·소멸시효(제1117조)를 안내합니다. 입력값은 서버로 전송되지 않습니다."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "법정 상속분은 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "민법 제1009조에 따라 같은 순위의 상속인은 균분(제1항)하고, 피상속인의 배우자는 직계비속 또는 직계존속과 공동상속할 때 그 상속분의 5할(1.5배)을 가산합니다(제2항). 배우자는 직계비속·직계존속이 있으면 그들과 같은 순위로 공동상속하고, 둘 다 없으면 단독상속합니다(제1003조 제1항). 예를 들어 배우자와 자녀 2명이면 1.5 : 1 : 1로 나눠 배우자 3/7, 자녀 각 2/7이고, 배우자와 부모 2명도 배우자 3/7, 부모 각 2/7로 같습니다. 직계비속이 있으면 직계존속(부모)은, 직계비속이나 직계존속이 있으면 형제자매는 상속인이 아닙니다(제1000조)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "형제자매도 유류분을 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 헌법재판소는 2024년 4월 25일 선고 2020헌가4 등 결정에서 형제자매의 유류분을 정한 민법 제1112조 제4호를 위헌으로 결정했고, 이 조항은 결정한 날부터 효력을 잃었습니다(헌법재판소법 제47조 제2항). 이어 2024년 9월 20일 개정(법률 제20432호, 2025년 1월 31일 시행)으로 같은 호가 삭제되어 지금 유류분권리자는 직계비속(법정상속분의 1/2), 배우자(1/2), 직계존속(1/3)뿐입니다. 다만 형제자매의 법정상속인 지위(3순위)는 그대로여서 배우자·직계비속·직계존속이 모두 없을 때만 형제자매가 균분으로 상속합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "유류분은 얼마이고 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "유류분액 = 유류분 산정의 기초재산 × 그 상속인의 법정상속분 × 유류분율입니다(민법 제1112조, 제1113조). 유류분율은 직계비속·배우자 1/2, 직계존속 1/3입니다. 기초재산은 상속개시 시 피상속인이 가진 재산에 증여재산을 더하고 채무 전액을 뺀 금액입니다(제1113조 제1항). 상속인이 아닌 제3자에게 한 증여는 원칙적으로 상속개시 전 1년간 것만 산입하고(제1114조), 공동상속인이 받은 특별수익은 기간 제한 없이 산입합니다. 2026년 3월 17일 시행 개정으로 부양·기여에 대한 보상으로 한 증여·유증은 기여에 상응하는 범위에서 특별수익에서 빠집니다(제1008조 단서). 예를 들어 배우자와 자녀 2명, 상속재산 10억원, 증여·채무 0원이면 기초재산 10억원으로 배우자 유류분은 10억 × 3/7 × 1/2 = 214,285,714원, 자녀 각 10억 × 2/7 × 1/2 = 142,857,143원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "유류분 침해액(부족분)은 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "부족액 = 유류분액 − 유류분권리자의 특별수익(생전 증여·유증) − 순상속분액입니다(대법원 판례 법리). 순상속분액은 그 상속인이 상속으로 실제로 얻은 재산에서 분담하는 상속채무를 뺀 금액이며, 이 계산기는 남은 상속재산(상속재산 − 채무)을 법정상속분대로 나눠 받는다고 간단히 가정합니다. 예를 들어 상속재산 0원, 생전에 장남에게 10억원을 증여한 경우(배우자와 자녀 2명) 기초재산은 10억원이고 배우자 유류분 214,285,714원, 차남 142,857,143원이 그대로 부족액(침해액)이 됩니다. 장남은 특별수익 10억원이 차감돼 부족액이 0원입니다. 부족액 한도에서 유증을 받은 사람에게 먼저, 부족하면 증여받은 사람에게 반환을 청구합니다(제1115조, 제1116조)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "대습상속은 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "상속인이 될 자녀(또는 형제자매)가 상속개시 전에 사망했거나 결격(제1004조)·상속권 상실 선고(제1004조의2)를 받으면 그 직계비속이 그 사람의 순위를 이어받아 상속합니다(민법 제1001조). 대습상속인의 상속분은 피대습자의 상속분에 의하고(제1010조 제1항), 대습자가 여럿이면 그 몫 안에서 제1009조에 따라 나눕니다(제1010조 제2항). 사망한 사람의 배우자(며느리·사위)도 손자녀와 함께 대습상속하며 손자녀 한 사람 몫의 1.5배를 받습니다(제1003조 제2항). 다만 2026년 3월 17일 개정으로 배우자 대습은 사망한 사람의 배우자로 한정되어 결격·상속권 상실자의 배우자는 대습상속하지 못합니다. 상속포기는 대습원인이 아닙니다. 예를 들어 배우자, 생존 자녀 1명, 사망 자녀 1명(배우자와 자녀 2명)이면 배우자 3/7, 생존 자녀 2/7, 사망 자녀 몫 2/7은 며느리·사위 6/49, 손자녀 각 4/49입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2026년 3월 17일 개정 민법으로 유류분이 어떻게 달라졌나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "첫째, 상속권 상실 선고(제1004조의2) 대상이 직계존속에서 배우자·직계비속 등 모든 상속인으로 넓어졌습니다. 부양의무를 중대하게 위반하거나 피상속인 등에게 중대한 범죄행위·심히 부당한 대우를 한 경우 유언집행자나 공동상속인의 청구로 가정법원이 상속권 상실을 선고하며, 확정되면 상속개시 때로 소급해 상속권과 유류분을 잃습니다(2024년 4월 25일 이후 상속개시분부터 적용). 둘째, 부양·기여에 대한 보상으로 한 증여·유증은 기여에 상응하는 범위에서 특별수익에서 제외되어 유류분 기초재산에서도 빠집니다(제1008조 단서, 제1118조). 셋째, 2026년 3월 17일 이후 상속이 개시된 경우 유류분 부족액은 원물 반환이 아니라 부족한 한도에서 재산 가액의 지급을 청구하는 방식이 되고 청구한 날부터 이자가 가산됩니다(제1115조 제1항, 부칙 제3조). 유류분율(직계비속·배우자 1/2, 직계존속 1/3)과 형제자매 유류분 폐지는 그대로입니다."
+      }
+    }
+  ]
+}
+</script>
+<style>
+
+
+
+  :root {
+    --bg: #F6F4EF;
+    --surface: #FFFFFF;
+    --surface-2: #EFECE4;
+    --ink: #17191C;
+    --muted: #646870;
+    --line: #E2DED4;
+    --accent: #0E6B4E;
+    --accent-soft: #E5F3EE;
+    --accent-ink: #FFFFFF;
+    --gold: #9A7B33;
+    --gold-soft: #F7EFDC;
+    --warn: #B85D19;
+    --warn-soft: #FDF1E6;
+    --shadow: 0 1px 3px rgba(20, 24, 28, 0.06);
+    --shadow-lg: 0 12px 32px -18px rgba(20, 46, 38, 0.55);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121417;
+      --surface: #1B1E23;
+      --surface-2: #242830;
+      --ink: #F2F4F7;
+      --muted: #9BA1AB;
+      --line: #2C313A;
+      --accent: #2CC896;
+      --accent-soft: #132F26;
+      --accent-ink: #0B1914;
+      --gold: #D6B36A;
+      --gold-soft: #2B2417;
+      --warn: #F29D52;
+      --warn-soft: #2E2115;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 12px 32px -18px rgba(0, 0, 0, 0.8);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+  }
+  body { padding: 14px 14px calc(34px + env(safe-area-inset-bottom)); }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  [hidden] { display: none !important; }
+
+  .topnav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 7px 12px;
+    border-radius: 999px;
+  }
+  .back:hover { color: var(--accent); border-color: var(--accent); }
+  .topnav .site {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  header.hero-head {
+    padding: 2px 2px 18px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+  .kicker {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  h1 {
+    margin: 6px 0 8px;
+    font-size: clamp(21px, 5.4vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+  .lede {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    max-width: 68ch;
+  }
+  .head-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+  .tag.gold { color: var(--gold); background: var(--gold-soft); }
+
+  .modetabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .modetab {
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 10px 8px;
+    border-radius: 13px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    transition: all .15s ease;
+  }
+  .modetab .mt-s { font-size: 10.5px; font-weight: 700; opacity: .85; }
+  .modetab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: var(--shadow);
+  }
+  .modetab:hover:not(.active) { border-color: var(--accent); color: var(--accent); }
+
+  .presets {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 0 4px;
+    margin-bottom: 16px;
+  }
+  .presets::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .15s ease;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 900px) {
+    .grid.two { grid-template-columns: 0.94fr 1.06fr; align-items: start; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .card + .card { margin-top: 14px; }
+  .grid.two > .col > .card + .card { margin-top: 14px; }
+  .card h2 {
+    margin: 0 0 3px;
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .card .sub { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); }
+  .sect-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 18px 0 8px;
+  }
+  .sect-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  .field { margin-bottom: 12px; }
+  .field:last-child { margin-bottom: 0; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .hint {
+    display: block;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.45;
+    font-weight: 400;
+  }
+  .hint b { color: var(--ink); }
+  input[type="text"], input[type="date"], select {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 12px;
+    border-radius: 11px;
+    outline: none;
+    font-variant-numeric: tabular-nums;
+    -moz-appearance: textfield;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  select { font-size: 13.5px; }
+  input[type="text"] { text-align: right; }
+  input:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .money { position: relative; }
+  .money .unit {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .money input { padding-right: 32px; }
+  .money.big input { font-size: 18px; font-weight: 800; }
+
+  .limit-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 14px;
+  }
+  .limit-inline:last-child { margin-bottom: 0; }
+  .limit-inline span {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 8px;
+  }
+  .limit-inline b { color: var(--accent); }
+  .limit-inline .gold b { color: var(--gold); }
+
+  .result { box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--accent) 22%, var(--line)); }
+  .res-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .stamp {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    border-radius: 999px;
+    padding: 3px 9px;
+    white-space: nowrap;
+  }
+  .hero {
+    background: linear-gradient(155deg, var(--accent-soft) 0%, var(--surface) 78%);
+    border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--line));
+    border-radius: 15px;
+    padding: 16px;
+  }
+  .hero .k {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+  }
+  .hero .v {
+    font-size: clamp(28px, 8vw, 38px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .hero .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .verdict {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 9px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    border-radius: 999px;
+    padding: 5px 11px;
+  }
+  .verdict.warn { color: var(--warn); background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 25%, transparent); }
+
+  .kv {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 13.5px;
+  }
+  .kv:last-child { border-bottom: 0; }
+  .kv .k { color: var(--muted); }
+  .kv .v { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+  .kv .v.accent { color: var(--accent); }
+  .kv .v.gold { color: var(--gold); }
+  .kv .v.warn { color: var(--warn); }
+
+  .checklist { display: grid; gap: 7px; }
+  .chk {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .chk .m {
+    flex: 0 0 18px;
+    height: 18px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+  .chk.ok .m { background: var(--accent-soft); color: var(--accent); }
+  .chk.bad .m { background: var(--warn-soft); color: var(--warn); }
+  .chk .t { font-weight: 700; }
+  .chk .d { display: block; font-size: 11px; font-weight: 400; color: var(--muted); margin-top: 1px; }
+
+  .table-scroll { overflow-x: auto; margin: 0 -2px; }
+  table.ledger {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    min-width: 420px;
+  }
+  table.ledger th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+    padding: 0 6px 7px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  table.ledger td {
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--line);
+    font-variant-numeric: tabular-nums;
+    vertical-align: middle;
+  }
+  table.ledger tr:last-child td { border-bottom: 0; }
+  table.ledger .num { text-align: right; white-space: nowrap; }
+  table.ledger .rate { text-align: center; color: var(--muted); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  table.ledger td.name { font-weight: 700; }
+  table.ledger td.name em {
+    display: block;
+    font-style: normal;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: normal;
+  }
+  table.ledger tr.muted td { color: var(--muted); }
+  table.ledger tr.sub td { font-weight: 700; background: var(--surface-2); }
+  table.ledger tr.sub td.name { padding-left: 10px; }
+  table.ledger tr.cur td { background: var(--accent-soft); font-weight: 800; color: var(--accent); }
+  table.ledger tr.cur td.name em { color: var(--accent); }
+  .ledger-foot { margin-top: 12px; border-top: 2px solid var(--ink); padding-top: 2px; }
+  .ledger-foot .ln {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 0;
+    font-size: 13px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .ledger-foot .ln span { color: var(--muted); }
+  .ledger-foot .ln b { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .ledger-foot .ln.total { border-bottom: 0; padding-top: 9px; font-size: 15px; }
+  .ledger-foot .ln.total span { color: var(--ink); font-weight: 800; }
+  .ledger-foot .ln.total b { font-weight: 800; color: var(--accent); }
+
+  .bar {
+    display: flex;
+    height: 16px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--surface-2);
+    margin: 4px 0 10px;
+  }
+  .bar .s { height: 100%; transition: width .2s ease; }
+  .bar .net { background: var(--accent); }
+  .bar .ins { background: var(--gold); }
+  .bar .tax { background: var(--warn); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; }
+  .legend i.net { background: var(--accent); }
+  .legend i.ins { background: var(--gold); }
+  .legend i.tax { background: var(--warn); }
+  .legend b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .act {
+    display: flex;
+    gap: 11px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--bg);
+  }
+  .act + .act { margin-top: 9px; }
+  .act .ico {
+    flex: 0 0 26px;
+    height: 26px;
+    border-radius: 9px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .act.gold .ico { background: var(--gold-soft); color: var(--gold); }
+  .act.warn .ico { background: var(--warn-soft); color: var(--warn); }
+  .act .body { min-width: 0; }
+  .act .t { font-size: 13px; font-weight: 800; margin: 0 0 2px; }
+  .act .d { font-size: 12.5px; color: var(--muted); margin: 0; }
+  .act .d b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .mini-grid.three { grid-template-columns: repeat(3, 1fr); }
+  .mini {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 11px 12px;
+  }
+  .mini .k { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .mini .v {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+    letter-spacing: -0.02em;
+  }
+  .mini .d { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+
+  .alert {
+    border: 1px solid color-mix(in srgb, var(--warn) 25%, transparent);
+    background: var(--warn-soft);
+    color: var(--warn);
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+  .alert b { color: inherit; font-variant-numeric: tabular-nums; }
+  .alert.ok {
+    border-color: color-mix(in srgb, var(--accent) 25%, transparent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .alert.neutral {
+    border-color: var(--line);
+    background: var(--bg);
+    color: var(--muted);
+  }
+
+  .btn {
+    width: 100%;
+    border: 0;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 12px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn.secondary {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn-row .btn { margin-top: 12px; }
+
+  .preview-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 13px;
+    white-space: pre-wrap;
+    line-height: 1.65;
+    user-select: text;
+    -webkit-user-select: text;
+    font-variant-numeric: tabular-nums;
+    margin-top: 12px;
+  }
+  .preview-box:empty { display: none; }
+
+  .notes { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+  .notes ol, .notes ul { margin: 6px 0 0; padding-left: 18px; }
+  .notes li { margin-bottom: 5px; }
+  .notes b { color: var(--ink); font-weight: 700; }
+  .src {
+    margin-top: 12px;
+    font-size: 11.5px;
+    color: var(--muted);
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+    line-height: 1.6;
+  }
+  .src a { color: var(--muted); }
+
+  details.adv {
+    margin-top: 14px;
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+  }
+  details.adv summary {
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  details.adv summary::-webkit-details-marker { display: none; }
+  details.adv summary::after { content: "＋"; color: var(--accent); font-weight: 800; }
+  details.adv[open] summary::after { content: "−"; }
+
+  details.faq { border-bottom: 1px solid var(--line); padding: 11px 0; }
+  details.faq:last-of-type { border-bottom: 0; }
+  details.faq summary {
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 700;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after {
+    content: "+";
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 16px;
+    line-height: 1;
+    flex: 0 0 auto;
+  }
+  details.faq[open] summary::after { content: "−"; }
+  details.faq p { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+  details.faq p b { color: var(--ink); }
+
+  footer.foot {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 11.5px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    justify-content: space-between;
+  }
+  footer.foot a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--line); }
+  footer.foot a:hover { color: var(--accent); }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: var(--surface);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all .2s ease;
+    z-index: 99;
+    max-width: 88vw;
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 560px) {
+    .mini-grid.three { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 420px) {
+    .card { padding: 15px; }
+    .row-2 { grid-template-columns: 1fr; }
+    .btn-row { grid-template-columns: 1fr; }
+    .btn-row .btn + .btn { margin-top: 0; }
+    .mini-grid { grid-template-columns: 1fr; }
+    .modetab { font-size: 12.5px; padding: 9px 6px; }
+    .modetab .mt-s { font-size: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .topnav, .presets, .modetabs, .no-print, .btn, footer.foot .print-hide { display: none !important; }
+    .card { box-shadow: none; border-color: #bbb; break-inside: avoid; }
+    .grid.two { grid-template-columns: 1fr; }
+    .hero { background: #f4f6f5; }
+  }
+  /* ===== 9호(대출 이자·중도상환수수료) 추가 ===== */
+  .lbl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+  .lbl-row label { margin-bottom: 0; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--bg); flex: 0 0 auto; }
+  .seg button { font-family: inherit; border: 0; background: transparent; color: var(--muted); font-size: 11px; font-weight: 800; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+  .seg button.active { background: var(--accent); color: var(--accent-ink); }
+  .seg.full { display: flex; width: 100%; border-radius: 11px; margin-bottom: 10px; }
+  .seg.full button { flex: 1; padding: 8px 6px; font-size: 12px; }
+  .qbtns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .qbtn { font-family: inherit; font-size: 11px; font-weight: 700; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; cursor: pointer; }
+  .qbtn:hover { border-color: var(--accent); color: var(--accent); }
+  .methods { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 760px) { .methods { grid-template-columns: repeat(3, 1fr); } }
+  .method { font-family: inherit; text-align: left; background: var(--bg); border: 1px solid var(--line); border-radius: 13px; padding: 12px; color: var(--ink); cursor: pointer; transition: all .15s ease; width: 100%; }
+  .method:hover { border-color: var(--accent); }
+  .method.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: var(--shadow); }
+  .method .m-name { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12.5px; font-weight: 800; }
+  .method .m-tag { font-size: 10px; font-weight: 800; color: var(--accent); white-space: nowrap; }
+  .method .m-big { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 7px; font-variant-numeric: tabular-nums; }
+  .method .m-big small { font-size: 10.5px; font-weight: 700; color: var(--muted); letter-spacing: 0; }
+  .method .m-line { display: flex; justify-content: space-between; gap: 6px; font-size: 11.5px; color: var(--muted); padding: 4px 0; border-bottom: 1px dashed var(--line); }
+  .method .m-line:last-child { border-bottom: 0; }
+  .method .m-line b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .method .m-line.wide { flex-direction: column; gap: 1px; }
+  .method .m-line.wide b { color: var(--accent); }
+  .sched-wrap { max-height: 430px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; margin-top: 10px; }
+  .sched-wrap table.ledger { min-width: 430px; }
+  .sched-wrap table.ledger th { position: sticky; top: 0; background: var(--surface); padding-top: 8px; z-index: 1; }
+  .sched-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
+  .sched-note { font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.55; }
+  @media print {
+    .sched-wrap { max-height: none; overflow: visible; }
+    .method { break-inside: avoid; }
+  }
+
+  /* ===== 10호(전월세 전환·중개보수) 추가 ===== */
+  .chkbox { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink); margin-top: 10px; cursor: pointer; line-height: 1.45; }
+  .chkbox input[type="checkbox"] { flex: 0 0 auto; width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--accent); }
+  .chkbox > span { font-weight: 700; }
+  .chkbox > span span { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .kv .v small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+  table.ledger th.center, table.ledger td.center { text-align: center; white-space: nowrap; }
+  table.ledger td.center { color: var(--accent); font-weight: 800; font-size: 11px; }
+  @media (max-width: 420px) {
+    .seg.full button { font-size: 11px; padding: 8px 3px; }
+  }
+
+  /* ===== 11호(부동산 취득세) 추가 ===== */
+  .mini-grid.three .mini .v { font-size: 16.5px; }
+  .subblock { border: 1px dashed var(--line); border-radius: 12px; padding: 11px 12px; margin-top: 10px; background: var(--bg); }
+  .subblock .sb-t { font-size: 11.5px; font-weight: 800; color: var(--muted); margin: 0 0 6px; letter-spacing: 0.02em; }
+  .kv .v .neg { color: var(--accent); }
+  .type-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 800; color: var(--gold); background: var(--gold-soft); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  @media (max-width: 420px) {
+    .modetab { font-size: 12px; }
+    .modetab .mt-s { font-size: 9.5px; }
+  }
+
+  /* ===== 12호(실업급여·조기재취업수당) 추가 ===== */
+  table.daytable th.num, table.daytable td.num { text-align: center; }
+  table.daytable td.cur { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+  table.daytable tr.cur td { background: transparent; color: inherit; font-weight: inherit; }
+  table.daytable tr.cur td.cur { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+  @media (max-width: 420px) {
+    table.daytable { min-width: 360px; font-size: 12px; }
+  }
+
+
+  /* ===== 13호(양도소득세) 추가 ===== */
+  .date-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .period-line { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 2px; }
+  .period-line span { font-size: 11px; font-weight: 700; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; }
+  .period-line b { color: var(--accent); }
+  .period-line .gold b { color: var(--gold); }
+  .period-line .warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 30%, var(--line)); }
+  .period-line .warn b { color: var(--warn); }
+  table.ledger td.stage { white-space: nowrap; color: var(--muted); font-size: 11px; font-weight: 800; }
+  table.ledger tr.sub td { font-weight: 800; background: var(--surface-2); }
+  table.ledger tr.total td { font-weight: 800; border-top: 2px solid var(--ink); font-size: 13.5px; }
+  table.ledger tr.total td.num { color: var(--accent); }
+  table.ledger tr.cur td { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+  table.ledger tr.cur td.name em { color: var(--accent); }
+  table.ledger th.center, table.ledger td.center { text-align: center; white-space: nowrap; }
+  table.ledger td.center.cur { color: var(--accent); font-weight: 800; }
+  .badge-soft { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 800; color: var(--gold); background: var(--gold-soft); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  @media (max-width: 420px) {
+    .date-row { grid-template-columns: 1fr; }
+    table.ledger.lthd { min-width: 400px; font-size: 11.5px; }
+    table.ledger.rates { min-width: 380px; font-size: 12px; }
+  }
+
+
+  /* ===== 14호(주택 재산세) 추가 ===== */
+  select:disabled { opacity: .55; cursor: not-allowed; }
+  .chkbox { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink); margin-top: 4px; cursor: pointer; line-height: 1.45; }
+  .chkbox input[type="checkbox"] { flex: 0 0 auto; width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--accent); }
+  .chkbox > span { font-weight: 700; }
+  .chkbox > span span { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .kv .v small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+  table.ledger.cmp { min-width: 560px; }
+  table.ledger.cmp td, table.ledger.cmp th { white-space: nowrap; }
+  table.ledger.rates { min-width: 430px; }
+  table.ledger.rates td.cur, table.ledger.rates tr.cur td.special { color: var(--accent); }
+  .subblock { border: 1px dashed var(--line); border-radius: 12px; padding: 11px 12px; margin-top: 10px; background: var(--bg); }
+  .subblock .sb-t { font-size: 11.5px; font-weight: 800; color: var(--muted); margin: 0 0 6px; letter-spacing: 0.02em; }
+  @media (max-width: 420px) {
+    table.ledger.cmp { min-width: 520px; font-size: 11.5px; }
+    table.ledger.rates { min-width: 390px; font-size: 12px; }
+  }
+
+  /* ===== 15호(증여세) 추가 ===== */
+  .kv .v .warn { color: var(--warn); }
+  table.ledger.rates td.cur, table.ledger.rates tr.cur td.num { color: var(--accent); }
+  table.ledger.cmp { min-width: 520px; }
+  @media (max-width: 420px) {
+    table.ledger.cmp { min-width: 480px; font-size: 11.5px; }
+    table.ledger.rates { min-width: 390px; font-size: 12px; }
+  }
+
+  /* ===== 18호(상속세) 추가 ===== */
+  table.ledger.cmp { min-width: 540px; }
+  table.ledger.cmp td.num, table.ledger.cmp th.num { white-space: nowrap; }
+  table.ledger td.stage { white-space: nowrap; }
+  .alert b { overflow-wrap: anywhere; }
+  @media (max-width: 420px) {
+    table.ledger.cmp { min-width: 470px; font-size: 11.5px; }
+    table.ledger.rates { min-width: 390px; font-size: 12px; }
+  }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav" aria-label="상위 메뉴">
+    <a class="back" href="../../">← 실무·생활 툴킷</a>
+    <span class="site">silmu-toolkit</span>
+  </nav>
+
+  <header class="hero-head">
+    <div class="kicker">2026 현행 민법 · 법정 상속분 · 유류분</div>
+    <h1>2026 법정 상속분·유류분 계산기<br>배우자 1.5배 · 대습상속 · 유류분 비율 · 침해액</h1>
+    <p class="lede">가족 구성(배우자·자녀·대습상속·부모·형제자매)과 상속재산·채무·생전 증여로 2026년 현행 민법 기준 <b>법정 상속분</b>(같은 순위 균분, 배우자 5할 가산 — 제1009조)과 <b>대습상속</b>(제1001조·제1010조), <b>유류분</b>(직계비속·배우자 1/2, 직계존속 1/3 — 제1112조. 형제자매 유류분은 2024.4.25 위헌 결정으로 폐지)과 <b>유류분 침해액(부족분)</b>을 계산합니다. 유류분 기초재산(상속재산 + 증여 − 채무)과 반환 순서·소멸시효까지 안내합니다. 모든 계산은 브라우저 안에서만 처리됩니다.</p>
+    <div class="head-tags">
+      <span class="tag">배우자 1.5배(5할 가산) · 대습상속</span>
+      <span class="tag">유류분 1/2 · 직계존속 1/3</span>
+      <span class="tag gold">형제자매 유류분 폐지(2024.4.25 위헌)</span>
+      <span class="tag gold">유류분 기초재산 · 침해액(부족분)</span>
+    </div>
+  </header>
+
+  <div class="presets" role="group" aria-label="상황별 예시 불러오기">
+    <button class="chip active" type="button" data-preset="p-spouse2">배우자 + 자녀 2명 · 10억</button>
+    <button class="chip" type="button" data-preset="p-child3">자녀 3명만 · 12억</button>
+    <button class="chip" type="button" data-preset="p-parents">배우자 + 부모 · 8억</button>
+    <button class="chip" type="button" data-preset="p-step">대습상속 (며느리·손자녀 2)</button>
+    <button class="chip" type="button" data-preset="reset">초기화</button>
+  </div>
+
+  <div class="grid two">
+
+    <div class="col">
+
+      <section class="card" aria-labelledby="c-family-title">
+        <h2 id="c-family-title">1. 가족 구성 — 상속인</h2>
+        <p class="sub">상속 순위는 <b>직계비속 → 직계존속 → 형제자매 → 4촌 이내 방계혈족</b> 순이고, 배우자는 직계비속·직계존속과 같은 순위로 공동상속하며 그들이 없으면 단독상속합니다(민법 제1000조·제1003조 제1항).</p>
+
+        <label class="chkbox" for="i-spouse" style="margin-top:0;">
+          <input id="i-spouse" type="checkbox" checked>
+          <span>배우자 생존 (법률혼 배우자)
+            <span>사실혼 배우자는 상속인이 아닙니다. 배우자는 직계비속·직계존속과 공동상속할 때 그 상속분의 <b>5할(1.5배)</b>을 더 받습니다(제1009조 제2항).</span>
+          </span>
+        </label>
+
+        <div class="row-2" style="margin-top:12px;">
+          <div class="field">
+            <label for="i-alive">생존 자녀 수 (직계비속)</label>
+            <input id="i-alive" type="text" inputmode="numeric" value="2" autocomplete="off" style="text-align:right;">
+            <span class="hint">자녀 1명당 1주식으로 균분합니다(제1009조 제1항).</span>
+          </div>
+          <div class="field">
+            <label for="i-dead">사전 사망·결격 자녀 수 (대습상속)</label>
+            <input id="i-dead" type="text" inputmode="numeric" value="0" autocomplete="off" style="text-align:right;">
+            <span class="hint">상속개시 전에 사망했거나 결격(제1004조)·상속권 상실 선고(제1004조의2)를 받은 자녀입니다. 상속포기는 대습원인이 아닙니다.</span>
+          </div>
+        </div>
+
+        <div class="subblock" id="grp-dead">
+          <p class="sb-t">대습상속 — 사망 자녀의 몫을 나눌 사람</p>
+          <div class="row-2">
+            <div class="field">
+              <label for="i-grand">사망 자녀 1인당 손자녀 수 (직계비속)</label>
+              <input id="i-grand" type="text" inputmode="numeric" value="1" autocomplete="off" style="text-align:right;">
+              <span class="hint">손자녀는 사망 자녀의 상속분 한도 안에서 균분합니다(제1010조 제2항).</span>
+            </div>
+            <div class="field">
+              <label for="i-dspouse">사망 자녀의 배우자 대습 포함</label>
+              <select id="i-dspouse">
+                <option value="no" selected>포함하지 않음</option>
+                <option value="yes">포함 (며느리·사위)</option>
+              </select>
+              <span class="hint">사망한 사람의 배우자만 대습상속합니다(제1003조 제2항 — <b>2026.3.17 개정</b>). 결격·상속권 상실자의 배우자는 대습 불가. 함께 대습하면 손자녀 1인 몫의 1.5배를 받습니다.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row-2" style="margin-top:12px;">
+          <div class="field">
+            <label for="i-parents">직계존속(부모) 생존 수</label>
+            <select id="i-parents">
+              <option value="0" selected>없음</option>
+              <option value="1">1명</option>
+              <option value="2">2명</option>
+            </select>
+            <span class="hint">직계비속(자녀·대습 손자녀)이 있으면 부모는 상속인이 아닙니다(2순위).</span>
+          </div>
+          <div class="field">
+            <label for="i-siblings">형제자매 수</label>
+            <input id="i-siblings" type="text" inputmode="numeric" value="0" autocomplete="off" style="text-align:right;">
+            <span class="hint">3순위 — 배우자·직계비속·직계존속이 <b>모두 없을 때만</b> 균분 상속합니다. 형제자매에게는 유류분이 없습니다.</span>
+          </div>
+        </div>
+
+        <div class="limit-inline" style="margin-top:12px;">
+          <span>상속인 구성 <b id="d-heirs">—</b></span>
+          <span class="gold">상속 순위 <b id="d-mode">—</b></span>
+        </div>
+        <p class="sched-note" id="d-priority">—</p>
+      </section>
+
+      <section class="card" aria-labelledby="c-estate-title">
+        <h2 id="c-estate-title">2. 상속재산 · 채무 · 생전 증여 (유류분)</h2>
+        <p class="sub">유류분 산정의 기초재산 = <b>상속재산 + 증여재산 − 채무 전액</b>(민법 제1113조 제1항). 유류분액 = 기초재산 × 법정상속분 × 유류분율, 침해액(부족분) = 유류분액 − 특별수익 − 순상속분입니다.</p>
+
+        <div class="field">
+          <label for="i-estate">상속재산 총액 (상속개시 시 적극재산)</label>
+          <div class="money big">
+            <input id="i-estate" type="text" inputmode="numeric" value="1,000,000,000" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+          <span class="hint">유증으로 준 재산을 포함한 상속개시 당시 재산입니다. 부동산은 상속개시 당시 시가로 평가합니다.</span>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="i-debt">상속채무</label>
+            <div class="money">
+              <input id="i-debt" type="text" inputmode="numeric" value="" placeholder="예: 0" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint">피상속인의 빚 전액. 상속세·장례비·소송비용은 포함하지 않습니다(대법원 2012다21720).</span>
+          </div>
+          <div class="field">
+            <label for="i-gift">생전 증여 · 유증액 (기초재산 산입)</label>
+            <div class="money">
+              <input id="i-gift" type="text" inputmode="numeric" value="" placeholder="예: 0" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint">상속개시 전에 준 재산 중 기초재산에 더할 금액. 제3자 증여는 원칙적으로 상속개시 전 <b>1년 이내</b> 것만(제1114조 — 쌍방 해의 시 기간 제한 없음), 공동상속인 특별수익은 기간 제한 없이 산입합니다. 부양·기여 보상 증여는 제외(제1008조 단서, 2026.3.17).</span>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:12px;">
+          <label for="i-recipient">위 증여·유증을 받은 사람 (특별수익)</label>
+          <select id="i-recipient">
+            <option value="none" selected>없음 · 제3자(비상속인)</option>
+          </select>
+          <span class="hint">공동상속인이 받았으면 그 사람의 <b>특별수익</b>으로 차감해 침해액을 계산합니다. 제3자(비상속인)가 받았으면 어느 상속인의 특별수익도 아닙니다.</span>
+        </div>
+
+        <div class="limit-inline" style="margin-top:12px;">
+          <span>순상속재산 <b id="d-net">—</b></span>
+          <span class="gold">유류분 기초재산 <b id="d-base">—</b></span>
+        </div>
+      </section>
+
+      <section class="card no-print" aria-labelledby="save-title">
+        <h2 id="save-title">결과 저장</h2>
+        <p class="sub">요약을 복사해 메일·메신저에 붙이거나 인쇄·PDF로 남길 수 있습니다.</p>
+        <div class="btn-row">
+          <button class="btn" id="copy-btn" type="button">📋 결과 요약 복사</button>
+          <button class="btn secondary" id="print-btn" type="button">🖨 인쇄 / PDF</button>
+        </div>
+        <div class="preview-box" id="preview-main"></div>
+      </section>
+
+    </div>
+
+    <div class="col">
+
+      <section class="card result" aria-labelledby="res-title">
+        <div class="res-head">
+          <h2 id="res-title">법정 상속분 · 유류분 요약</h2>
+          <span class="stamp">2026 현행 기준</span>
+        </div>
+
+        <div class="hero">
+          <div class="k" id="res-k">유류분 침해액 합계 (부족분)</div>
+          <div class="v" id="res-v">—</div>
+          <div class="sub" id="res-sub">—</div>
+          <div class="verdict" id="res-verdict">—</div>
+        </div>
+
+        <div class="alert neutral" id="res-alert">가족 구성과 상속재산을 입력하면 2026년 현행 민법 기준으로 법정 상속분과 유류분을 계산합니다.</div>
+
+        <div id="kv-main" style="margin-top:4px;"></div>
+
+        <div class="mini-grid three" style="margin-top:12px;">
+          <div class="mini">
+            <div class="k" id="mini1k">배우자 법정상속분</div>
+            <div class="v" id="mini1v">—</div>
+            <div class="d" id="mini1d">—</div>
+          </div>
+          <div class="mini">
+            <div class="k" id="mini2k">자녀 1인 법정상속분</div>
+            <div class="v" id="mini2v">—</div>
+            <div class="d" id="mini2d">—</div>
+          </div>
+          <div class="mini">
+            <div class="k">유류분 기초재산</div>
+            <div class="v" id="mini3v">—</div>
+            <div class="d" id="mini3d">상속재산 + 증여 − 채무</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="share-title">
+        <h2 id="share-title">상속인별 법정상속분</h2>
+        <p class="sub">같은 순위의 상속인은 균분하고, 배우자는 직계비속·직계존속의 상속분에 <b>5할(1.5배)</b>을 더합니다(민법 제1009조). 대습상속인은 피대습자의 상속분 한도 안에서 다시 나눕니다(제1010조).</p>
+        <div class="table-scroll">
+          <table class="ledger" style="min-width:520px;">
+            <thead>
+              <tr><th>상속인</th><th>산식 근거</th><th class="num">비율</th><th class="num">법정상속분 금액</th></tr>
+            </thead>
+            <tbody id="share-body">
+              <tr><td class="stage">—</td><td class="name">가족 구성을 입력하세요</td><td class="num">—</td><td class="num">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ledger-foot">
+          <div class="ln"><span>순상속재산 (상속재산 − 상속채무)</span><b id="foot-net">—</b></div>
+          <div class="ln"><span>상속인 수</span><b id="foot-count">—</b></div>
+          <div class="ln total"><span>법정상속분 비율 합계</span><b id="foot-share">—</b></div>
+        </div>
+        <p class="sched-note" id="share-note">금액은 순상속재산을 법정상속분 비율로 나눈 참고값입니다(원 미만 반올림 — 비율 반올림으로 합계가 1원 차이날 수 있음). 실제 분할은 특별수익·기여분·협의분할·유언에 따라 달라집니다.</p>
+      </section>
+
+      <section class="card" aria-labelledby="force-title">
+        <h2 id="force-title">유류분액 · 침해액(부족분)</h2>
+        <p class="sub">유류분액 = 기초재산 × 법정상속분 × 유류분율(<b>직계비속·배우자 1/2, 직계존속 1/3</b> — 민법 제1112조). 부족액 = 유류분액 − 특별수익 − 순상속분액(대법원 법리). 형제자매는 유류분권자가 아닙니다(2024.4.25 위헌 · 제1112조 제4호 삭제).</p>
+        <div class="table-scroll">
+          <table class="ledger" style="min-width:620px;">
+            <thead>
+              <tr><th>상속인</th><th class="num">유류분율</th><th class="num">유류분액</th><th class="num">특별수익</th><th class="num">순상속분</th><th class="num">침해액(부족분)</th></tr>
+            </thead>
+            <tbody id="force-body">
+              <tr><td class="stage">—</td><td class="name">가족 구성을 입력하세요</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ledger-foot">
+          <div class="ln"><span>유류분액 합계 (유류분권리자)</span><b id="foot-force-total">—</b></div>
+          <div class="ln total"><span>침해액(부족분) 합계</span><b id="foot-def-total">—</b></div>
+        </div>
+        <p class="sched-note" id="force-note">순상속분은 남은 상속재산(상속재산 − 채무)을 법정상속분대로 나눠 받는다고 가정한 간단한 값입니다. 대습상속인(손자녀·며느리·사위)도 피대습자의 유류분 범위 안에서 유류분권자입니다(제1118조).</p>
+      </section>
+
+      <section class="card" aria-labelledby="calc-title">
+        <h2 id="calc-title">계산 과정 — 법정상속분 · 유류분 산식</h2>
+        <p class="sub">상속인 구성부터 침해액까지 단계별 산출 근거입니다.</p>
+        <div class="table-scroll">
+          <table class="ledger">
+            <thead>
+              <tr><th>단계</th><th>항목</th><th class="num">금액 · 값</th></tr>
+            </thead>
+            <tbody id="calc-body">
+              <tr><td class="stage">—</td><td class="name">가족구성과 상속재산을 입력하세요</td><td class="num">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ledger-foot">
+          <div class="ln"><span>순상속재산 (상속재산 − 채무)</span><b id="foot-net2">—</b></div>
+          <div class="ln"><span>유류분 기초재산 (상속재산 + 증여 − 채무)</span><b id="foot-base">—</b></div>
+          <div class="ln"><span>유류분액 합계</span><b id="foot-force">—</b></div>
+          <div class="ln total"><span>침해액(부족분) 합계</span><b id="foot-def">—</b></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="cmp-title">
+        <h2 id="cmp-title">상속인 구성별 비율 비교 (법정상속분)</h2>
+        <p class="sub">현재 구성과 같은 행이 강조됩니다. 대습상속이 있으면 사망 자녀의 몫을 그 배우자·손자녀가 다시 나눕니다(제1010조).</p>
+        <div class="table-scroll">
+          <table class="ledger" style="min-width:540px;">
+            <thead>
+              <tr><th>구성</th><th class="num">배우자</th><th class="num">자녀</th><th class="num">직계존속(부모)</th><th>비고</th></tr>
+            </thead>
+            <tbody>
+              <tr id="cmp-sp-c1"><td class="name">배우자 + 자녀 1명</td><td class="num">3/5</td><td class="num">2/5</td><td class="num">—</td><td>1.5 : 1</td></tr>
+              <tr id="cmp-sp-c2"><td class="name">배우자 + 자녀 2명</td><td class="num">3/7</td><td class="num">각 2/7</td><td class="num">—</td><td>1.5 : 1 : 1</td></tr>
+              <tr id="cmp-sp-c3"><td class="name">배우자 + 자녀 3명</td><td class="num">1/3</td><td class="num">각 2/9</td><td class="num">—</td><td>1.5 : 1 : 1 : 1</td></tr>
+              <tr id="cmp-c2"><td class="name">자녀 2명만</td><td class="num">—</td><td class="num">각 1/2</td><td class="num">—</td><td>균분(제1009조①)</td></tr>
+              <tr id="cmp-c3"><td class="name">자녀 3명만</td><td class="num">—</td><td class="num">각 1/3</td><td class="num">—</td><td>균분(제1009조①)</td></tr>
+              <tr id="cmp-sp-p1"><td class="name">배우자 + 부모 1명</td><td class="num">3/5</td><td class="num">—</td><td class="num">2/5</td><td>1.5 : 1</td></tr>
+              <tr id="cmp-sp-p2"><td class="name">배우자 + 부모 2명</td><td class="num">3/7</td><td class="num">—</td><td class="num">각 2/7</td><td>1.5 : 1 : 1</td></tr>
+              <tr id="cmp-p2"><td class="name">부모 2명만</td><td class="num">—</td><td class="num">—</td><td class="num">각 1/2</td><td>균분(제1009조①)</td></tr>
+              <tr id="cmp-sp"><td class="name">배우자 단독</td><td class="num">100%</td><td class="num">—</td><td class="num">—</td><td>직계비속·존속 없음 — 형제자매 배제(제1003조①)</td></tr>
+              <tr id="cmp-s3"><td class="name">형제자매 3명만</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td>각 1/3 · 유류분 없음</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sched-note" id="cmp-note">배우자가 있으면 형제자매는 상속인이 아니고, 직계비속이 있으면 직계존속도 상속인이 아닙니다(제1000조·제1003조①). 유류분율은 직계비속·배우자 1/2, 직계존속 1/3이며 형제자매는 없습니다(제1112조).</p>
+      </section>
+
+      <section class="card" aria-labelledby="tips-title">
+        <h2 id="tips-title">요건·점검</h2>
+        <div class="checklist" id="checklist"></div>
+
+        <div class="sect-label">이럴 때 이렇게</div>
+
+        <div class="act">
+          <div class="ico">1</div>
+          <div class="body">
+            <p class="t">같은 10억 — 배우자가 있으면 배우자 4억 2,857만, 없으면 자녀 3명 각 3억 3,333만</p>
+            <p class="d">배우자와 자녀 2명이 공동상속하면 1.5 : 1 : 1로 나눠 배우자 3/7 = <b>428,571,429원</b>, 자녀 각 2/7 = <b>285,714,286원</b>입니다(제1009조②). 배우자가 없고 자녀 3명이면 균분해 각 1/3 = <b>333,333,333원</b>입니다(제1009조①). 배우자가 있으면 직계존속·형제자매는 상속인이 아니고, 배우자 단독 상속이면 100%를 받습니다(제1003조①). 유류분(1/2)은 배우자 <b>214,285,714원</b>, 자녀 각 <b>142,857,143원</b>(자녀 3명만이면 각 166,666,667원)입니다.</p>
+          </div>
+        </div>
+        <div class="act gold">
+          <div class="ico">2</div>
+          <div class="body">
+            <p class="t">생전에 장남에게 10억 전부 증여 — 배우자 2억 1,428만 · 차남 1억 4,285만 유류분 침해</p>
+            <p class="d">상속재산 0원, 생전 증여 10억원(공동상속인 장남 — 특별수익)이면 기초재산은 10억원입니다(제1113조). 배우자(1.5)와 자녀 2명(각 1)의 법정상속분은 3/7 · 2/7 · 2/7, 유류분은 그 1/2입니다 — 배우자 <b>214,285,714원</b>, 차남 <b>142,857,143원</b>, 장남 142,857,143원. 장남은 받은 10억원이 특별수익으로 차감돼 부족액이 0원이지만, 배우자·차남은 각각 그 금액을 장남을 상대로 유류분 반환으로 청구할 수 있습니다. 반환은 유증이 있으면 유증 먼저, 부족하면 증여 순서입니다(제1116조).</p>
+          </div>
+        </div>
+        <div class="act warn">
+          <div class="ico">3</div>
+          <div class="body">
+            <p class="t">대습상속 — 아들이 먼저 사망해 며느리·손자녀 2명이 아들 몫(2/7)을 나누면 6/49 · 4/49</p>
+            <p class="d">배우자, 생존 자녀 1명, 사전 사망한 자녀 1명(배우자와 자녀 2명)이 있고 상속재산이 9억 8,000만원이면 먼저 배우자 1.5 : 자녀 1 : 자녀 1 → 배우자 3/7(<b>4억 2,000만원</b>), 생존 자녀 2/7(<b>2억 8,000만원</b>), 사망 자녀 몫 2/7(<b>2억 8,000만원</b>)입니다. 사망 자녀의 몫은 그 배우자(며느리·사위) 1.5와 손자녀 각 1의 비율로 다시 나눠 며느리·사위 6/49(1억 2,000만원), 손자녀 각 4/49(8,000만원)이 됩니다(제1010조②). 대습상속인도 유류분권자이므로(제1118조) 유류분은 며느리·사위 6,000만원, 손자녀 각 4,000만원입니다. 2026.3.17 개정으로 사망한 사람의 배우자만 대습상속합니다(제1003조②).</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ================= 계산 기준 ================= -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="rule-title">
+    <h2 id="rule-title">계산 기준 (2026년 현행 민법)</h2>
+    <div class="notes">
+      <ol>
+        <li><b>법정상속 순위 · 배우자</b>: 「민법」 제1000조 — ① 직계비속 ② 직계존속 ③ 형제자매 ④ 4촌 이내의 방계혈족. 제1003조 제1항 — 배우자는 직계비속·직계존속이 있으면 그와 같은 순위의 공동상속인이 되고, 없으면 단독상속인이 됩니다. 따라서 배우자가 있으면 형제자매는 상속인이 되지 않고, 직계비속이 있으면 직계존속은 상속인이 되지 않습니다.</li>
+        <li><b>법정상속분</b>: 제1009조 제1항 — 같은 순위의 상속인은 균분. 제2항 — 배우자의 상속분은 직계비속과 공동으로 상속할 때 직계비속의 상속분의 <b>5할(1.5배)</b>, 직계존속과 공동으로 상속할 때 직계존속의 상속분의 5할을 가산. 예: 배우자 + 자녀 2명 → 1.5 : 1 : 1 = 배우자 3/7, 자녀 각 2/7. 배우자 + 부모 2명 → 배우자 3/7, 부모 각 2/7. 지분은 상속개시 당시의 법에 따릅니다.</li>
+        <li><b>대습상속</b>: 제1001조 — 상속인이 될 직계비속·형제자매가 상속개시 전에 사망하거나 제1004조(결격)·제1004조의2(상속권 상실 선고)에 따라 상속인이 되지 못한 때 그 직계비속이 순위를 갈음합니다(2026.3.17 개정으로 상속권 상실 포함). 제1003조 제2항 — 대습이 가능한 배우자는 <b>사망한 사람의 배우자</b>뿐입니다(2026.3.17 개정, 그 전에는 결격자의 배우자도 가능). 제1010조 — 대습상속인의 상속분은 피대습자의 상속분에 의하고, 대습자가 수인이면 그 상속분 한도에서 제1009조에 따라 나눕니다(배우자 대습 시 1.5배 가산). 상속포기는 대습원인이 아닙니다.</li>
+        <li><b>유류분권리자와 유류분율</b>: 제1112조 — 직계비속 각 법정상속분의 <b>1/2</b>, 배우자 법정상속분의 <b>1/2</b>, 직계존속 각 법정상속분의 <b>1/3</b>. 형제자매를 규정한 제4호는 헌법재판소 2024.4.25 선고 2020헌가4 등 결정으로 위헌이 되어 그 날로 효력을 잃었고(헌법재판소법 제47조 제2항), 2024.9.20 개정(법률 제20432호, 2025.1.31 시행)으로 삭제되었습니다. 형제자매의 제3순위 법정상속인 지위는 유지됩니다. 대습상속인(손자녀·며느리·사위)도 제1118조에 따라 피대습자의 유류분 범위 안에서 유류분권자입니다.</li>
+        <li><b>유류분 산정</b>: 제1113조 제1항 — 유류분은 상속개시 시 피상속인이 가진 재산의 가액에 증여재산의 가액을 가산하고 채무의 전액을 공제하여 산정. <b>유류분액 = (상속재산 + 증여재산 − 채무) × 그 상속인의 법정상속분 × 유류분율</b>. 상속세·장례비·소송비용 등은 공제할 채무에 포함되지 않습니다(대법원 2015.5.14. 2012다21720).</li>
+        <li><b>산입될 증여</b>: 제1114조 — 상속인이 아닌 자에 대한 증여는 상속개시 전 <b>1년간</b>에 한 것만 산입하고, 당사자 쌍방이 유류분권리자에게 손해를 가할 것을 알고 한 증여는 1년 전의 것도 산입합니다. 공동상속인인 특별수익자의 증여는 기간 제한 없이 산입합니다(대법원 1996.2.9. 95다17885). 2026.3.17 시행 개정으로 상당한 기간 동거·간호 등으로 피상속인을 특별히 부양하거나 재산의 유지·증가에 특별히 기여한 데 대한 보상으로 한 증여·유증은 <b>기여에 상응하는 범위에서 특별수익에서 제외</b>됩니다(제1008조 단서 신설, 제1118조 준용, 2024.4.25 이후 상속개시분에 적용 — 부칙 제2조).</li>
+        <li><b>유류분 부족액(침해액)</b>: 유류분액 − 유류분권리자의 특별수익 − 순상속분액(대법원 법리, 대법원 2023.6.15. 2023다203894 등). 이 계산기는 순상속분을 (상속재산 − 채무) × 법정상속분으로 간단히 가정하고, 유류분액·순상속분은 원 미만 반올림합니다.</li>
+        <li><b>반환 순서 · 방법</b>: 제1116조 — 수증자·수유자가 수인인 경우 <b>유증을 먼저</b> 반환하고, 부족하면 증여에 대해 청구합니다. 제1115조 제2항 — 여럿이 받았으면 각자가 얻은 가액에 비례. 2026.3.17 이후 상속이 개시된 경우에는 부족한 한도에서 <b>재산의 가액 지급</b>을 청구할 수 있고 그 날부터 이자를 가산합니다(제1115조 제1항 개정, 부칙 제3조). 그 전 상속개시분은 종전 원물반환 법리입니다.</li>
+        <li><b>상속권 상실 선고</b>: 제1004조의2(2024.9.20 신설, 2026.3.17 개정) — 피상속인에 대한 부양의무를 중대하게 위반하거나 중대한 범죄행위, 그 밖에 심히 부당한 대우를 한 상속인은 피상속인의 공정증서 유언에 따른 유언집행자의 청구, 또는 공동상속인의 청구로 가정법원의 상속권 상실 선고를 받을 수 있습니다(2026.3.17 개정으로 직계존속뿐 아니라 직계비속·배우자 등 모든 상속인이 대상). 확정되면 상속개시 때로 소급해 상속권을 잃습니다.</li>
+        <li><b>소멸시효</b>: 제1117조 — 유류분권리자가 상속의 개시와 반환해야 할 증여 또는 유증을 한 사실을 안 때로부터 <b>1년</b>, 상속이 개시된 때로부터 <b>10년</b> 안에 행사해야 합니다.</li>
+        <li><b>참고용 안내</b>: 이 계산기는 상속재산 분할·특별수익·기여분·유언 해석·증여재산 평가를 단순화한 참고용 추정입니다. 상속개시일(사망일)에 따라 적용 법령이 달라질 수 있고, 실제 분쟁은 반드시 변호사·법무사와 상담하세요.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문</h2>
+
+    <details class="faq">
+      <summary>법정 상속분은 어떻게 계산하나요?</summary>
+      <p>민법 제1009조에 따라 같은 순위의 상속인은 균분(제1항)하고, 피상속인의 배우자는 직계비속 또는 직계존속과 공동상속할 때 그 상속분의 <b>5할(1.5배)</b>을 가산합니다(제2항). 배우자는 직계비속·직계존속이 있으면 그들과 같은 순위로 공동상속하고, 둘 다 없으면 단독상속합니다(제1003조 제1항). 예를 들어 배우자와 자녀 2명이면 1.5 : 1 : 1로 나눠 배우자 3/7, 자녀 각 2/7이고, 배우자와 부모 2명도 배우자 3/7, 부모 각 2/7로 같습니다. 직계비속이 있으면 직계존속(부모)은, 직계비속이나 직계존속이 있으면 형제자매는 상속인이 아닙니다(제1000조).</p>
+    </details>
+
+    <details class="faq">
+      <summary>형제자매도 유류분을 받을 수 있나요?</summary>
+      <p>아니요. 헌법재판소는 2024년 4월 25일 선고 2020헌가4 등 결정에서 형제자매의 유류분을 정한 민법 제1112조 제4호를 위헌으로 결정했고, 이 조항은 결정한 날부터 효력을 잃었습니다(헌법재판소법 제47조 제2항). 이어 2024년 9월 20일 개정(법률 제20432호, 2025년 1월 31일 시행)으로 같은 호가 삭제되어 지금 유류분권리자는 직계비속(법정상속분의 1/2), 배우자(1/2), 직계존속(1/3)뿐입니다. 다만 형제자매의 법정상속인 지위(3순위)는 그대로여서 배우자·직계비속·직계존속이 모두 없을 때만 형제자매가 균분으로 상속합니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>유류분은 얼마이고 어떻게 계산하나요?</summary>
+      <p>유류분액 = 유류분 산정의 기초재산 × 그 상속인의 법정상속분 × 유류분율입니다(민법 제1112조, 제1113조). 유류분율은 직계비속·배우자 <b>1/2</b>, 직계존속 <b>1/3</b>입니다. 기초재산은 상속개시 시 피상속인이 가진 재산에 증여재산을 더하고 채무 전액을 뺀 금액입니다(제1113조 제1항). 상속인이 아닌 제3자에게 한 증여는 원칙적으로 상속개시 전 1년간 것만 산입하고(제1114조), 공동상속인이 받은 특별수익은 기간 제한 없이 산입합니다. 2026년 3월 17일 시행 개정으로 부양·기여에 대한 보상으로 한 증여·유증은 기여에 상응하는 범위에서 특별수익에서 빠집니다(제1008조 단서). 예를 들어 배우자와 자녀 2명, 상속재산 10억원, 증여·채무 0원이면 기초재산 10억원으로 배우자 유류분은 10억 × 3/7 × 1/2 = 214,285,714원, 자녀 각 10억 × 2/7 × 1/2 = 142,857,143원입니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>유류분 침해액(부족분)은 어떻게 계산하나요?</summary>
+      <p>부족액 = 유류분액 − 유류분권리자의 특별수익(생전 증여·유증) − 순상속분액입니다(대법원 판례 법리). 순상속분액은 그 상속인이 상속으로 실제로 얻은 재산에서 분담하는 상속채무를 뺀 금액이며, 이 계산기는 남은 상속재산(상속재산 − 채무)을 법정상속분대로 나눠 받는다고 간단히 가정합니다. 예를 들어 상속재산 0원, 생전에 장남에게 10억원을 증여한 경우(배우자와 자녀 2명) 기초재산은 10억원이고 배우자 유류분 214,285,714원, 차남 142,857,143원이 그대로 부족액(침해액)이 됩니다. 장남은 특별수익 10억원이 차감돼 부족액이 0원입니다. 부족액 한도에서 유증을 받은 사람에게 먼저, 부족하면 증여받은 사람에게 반환을 청구합니다(제1115조, 제1116조).</p>
+    </details>
+
+    <details class="faq">
+      <summary>대습상속은 어떻게 계산하나요?</summary>
+      <p>상속인이 될 자녀(또는 형제자매)가 상속개시 전에 사망했거나 결격(제1004조)·상속권 상실 선고(제1004조의2)를 받으면 그 직계비속이 그 사람의 순위를 이어받아 상속합니다(민법 제1001조). 대습상속인의 상속분은 피대습자의 상속분에 의하고(제1010조 제1항), 대습자가 여럿이면 그 몫 안에서 제1009조에 따라 나눕니다(제1010조 제2항). 사망한 사람의 배우자(며느리·사위)도 손자녀와 함께 대습상속하며 손자녀 한 사람 몫의 1.5배를 받습니다(제1003조 제2항). 다만 2026년 3월 17일 개정으로 배우자 대습은 사망한 사람의 배우자로 한정되어 결격·상속권 상실자의 배우자는 대습상속하지 못합니다. 상속포기는 대습원인이 아닙니다. 예를 들어 배우자, 생존 자녀 1명, 사망 자녀 1명(배우자와 자녀 2명)이면 배우자 3/7, 생존 자녀 2/7, 사망 자녀 몫 2/7은 며느리·사위 6/49, 손자녀 각 4/49입니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>2026년 3월 17일 개정 민법으로 유류분이 어떻게 달라졌나요?</summary>
+      <p>첫째, 상속권 상실 선고(제1004조의2) 대상이 직계존속에서 배우자·직계비속 등 모든 상속인으로 넓어졌습니다. 부양의무를 중대하게 위반하거나 피상속인 등에게 중대한 범죄행위·심히 부당한 대우를 한 경우 유언집행자나 공동상속인의 청구로 가정법원이 상속권 상실을 선고하며, 확정되면 상속개시 때로 소급해 상속권과 유류분을 잃습니다(2024년 4월 25일 이후 상속개시분부터 적용). 둘째, 부양·기여에 대한 보상으로 한 증여·유증은 기여에 상응하는 범위에서 특별수익에서 제외되어 유류분 기초재산에서도 빠집니다(제1008조 단서, 제1118조). 셋째, 2026년 3월 17일 이후 상속이 개시된 경우 유류분 부족액은 원물 반환이 아니라 부족한 한도에서 재산 가액의 지급을 청구하는 방식이 되고 청구한 날부터 이자가 가산됩니다(제1115조 제1항, 부칙 제3조). 유류분율(직계비속·배우자 1/2, 직계존속 1/3)과 형제자매 유류분 폐지는 그대로입니다.</p>
+    </details>
+  </section>
+
+  <footer class="foot">
+    <span>© 실무·생활 무료 툴킷 · 입력값은 서버로 전송되지 않습니다.</span>
+    <span class="print-hide"><a href="../../">다른 도구 보기</a> · <a href="../inheritance-tax/">상속세 계산기</a> · <a href="../rental-income-tax/">주택임대소득 세금 계산기</a> · <a href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터</a> · <a href="../../about/">사이트 소개</a> · <a href="../../terms/">이용약관</a> · <a href="../../privacy/">개인정보처리방침</a></span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">복사되었습니다</div>
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var digits = function (v) { return Number(String(v == null ? '' : v).replace(/[^0-9]/g, '')) || 0; };
+  var comma = function (n) {
+    var neg = n < 0;
+    var s = String(Math.round(Math.abs(n)));
+    s = s.replace(/\B(?=(?:\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + s;
+  };
+  var won = function (n) { return comma(n) + '원'; };
+  var clampInt = function (v, lo, hi) {
+    var n = Math.round(Number(v));
+    if (!isFinite(n)) n = lo;
+    return Math.max(lo, Math.min(hi, n));
+  };
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  };
+  var gcd = function (a, b) {
+    a = Math.abs(a); b = Math.abs(b);
+    while (b) { var t = a % b; a = b; b = t; }
+    return a || 1;
+  };
+  var fracStr = function (num, den) {
+    if (num === den) return '1/1';
+    var g = gcd(num, den);
+    return (num / g) + '/' + (den / g);
+  };
+  var pctStr = function (x) {
+    var r = Math.round(x * 1000) / 1000;
+    var s = String(r);
+    if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
+    return s;
+  };
+  var unitsStr = function (t2) {  /* t2 = 2 × 단위 합계 */
+    if (t2 % 2 === 0) return String(t2 / 2);
+    return Math.floor(t2 / 2) + '.5';
+  };
+
+  /* ---------- 입력 서식 (천 단위 콤마 + 커서 유지) ---------- */
+  function formatMoney(el) {
+    var before = el.value.slice(0, el.selectionStart == null ? 0 : el.selectionStart);
+    var caretDigits = before.replace(/[^0-9]/g, '').length;
+    var raw = el.value.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '').slice(0, 14);
+    var out = raw ? comma(Number(raw)) : '';
+    el.value = out;
+    if (document.activeElement === el) {
+      var pos = 0, seen = 0;
+      if (caretDigits > 0) {
+        for (var i = 0; i < out.length; i++) {
+          if (out.charCodeAt(i) >= 48 && out.charCodeAt(i) <= 57) {
+            seen++;
+            if (seen === caretDigits) { pos = i + 1; break; }
+          }
+        }
+        if (seen < caretDigits) pos = out.length;
+      }
+      try { el.setSelectionRange(pos, pos); } catch (e) { /* noop */ }
+    }
+  }
+
+  /* ---------- 계산 엔진 (순수 함수 — 2026 현행 민법) ---------- */
+  var TYPE_TAG = {
+    spouse: '배우자 · 5할 가산',
+    child: '직계비속 1순위',
+    grand: '대습 직계비속',
+    dspouse: '대습 배우자',
+    parent: '직계존속 2순위',
+    sibling: '형제자매 3순위'
+  };
+
+  function makeHeir(id, name, type, num, den, basis) {
+    var g = gcd(num, den);
+    return {
+      id: id, name: name, type: type,
+      num: num, den: den, frac: fracStr(num, den),
+      share: num / den, basis: basis
+    };
+  }
+
+  function computeShares(inp) {
+    inp = inp || {};
+    var spouse = !!inp.spouse;
+    var alive = clampInt(inp.alive, 0, 10);
+    var dead = clampInt(inp.dead, 0, 5);
+    var grand = clampInt(inp.grand, 0, 10);
+    var dspouse = !!inp.dspouse;
+    var parents = clampInt(inp.parents, 0, 2);
+    var siblings = clampInt(inp.siblings, 0, 10);
+    var estate = Math.max(0, Math.round(inp.estate || 0));
+    var debt = Math.max(0, Math.round(inp.debt || 0));
+    var gift = Math.max(0, Math.round(inp.gift || 0));
+    var recipient = inp.recipient ? String(inp.recipient) : 'none';
+
+    var deadEff = (dead > 0 && (grand > 0 || dspouse)) ? dead : 0;   /* 대습자가 있는 사망 자녀만 1주식 */
+    var hasDesc = alive > 0 || deadEff > 0;
+    var nStocks = alive + deadEff;
+    var mode = 'none';
+    var heirs = [];
+    var i, d, gi, pi, si;
+
+    if (hasDesc) {
+      mode = 'desc';
+      var T2 = (spouse ? 3 : 0) + 2 * nStocks;   /* 1.5 = 3/2 → 2배 단위 정수로 계산 */
+      var units = unitsStr(T2);
+      if (spouse) {
+        heirs.push(makeHeir('spouse', '배우자', 'spouse', 3, T2, '1.5 ÷ ' + units + ' — 5할 가산(제1009조②)'));
+      }
+      for (i = 1; i <= alive; i++) {
+        heirs.push(makeHeir('child-' + i, '자녀 ' + i, 'child', 2, T2, '1 ÷ ' + units + ' — 균분(제1009조①)'));
+      }
+      for (d = 1; d <= deadEff; d++) {
+        var w2 = (dspouse ? 3 : 0) + 2 * grand;
+        var wUnits = unitsStr(w2);
+        if (dspouse) {
+          heirs.push(makeHeir('dspouse-' + d, (deadEff === 1 ? '며느리·사위' : '며느리·사위 ' + d), 'dspouse', 6, T2 * w2,
+            '사망 자녀 몫 × 1.5 ÷ ' + wUnits + ' — 대습(제1003조②·제1010조②)'));
+        }
+        for (gi = 1; gi <= grand; gi++) {
+          heirs.push(makeHeir('grand-' + d + '-' + gi, (deadEff === 1 ? '손자녀 ' + gi : '손자녀 ' + d + '-' + gi), 'grand', 4, T2 * w2,
+            '사망 자녀 몫 × 1 ÷ ' + wUnits + ' — 대습(제1010조②)'));
+        }
+      }
+    } else if (parents > 0) {
+      mode = 'parent';
+      var T2p = (spouse ? 3 : 0) + 2 * parents;
+      var unitsP = unitsStr(T2p);
+      if (spouse) {
+        heirs.push(makeHeir('spouse', '배우자', 'spouse', 3, T2p, '1.5 ÷ ' + unitsP + ' — 5할 가산(제1009조②)'));
+      }
+      for (pi = 1; pi <= parents; pi++) {
+        heirs.push(makeHeir('parent-' + pi, parents === 1 ? '부모' : '부모 ' + pi, 'parent', 2, T2p, '1 ÷ ' + unitsP + ' — 직계존속 균분(제1009조①)'));
+      }
+    } else if (spouse) {
+      mode = 'spouse';
+      heirs.push(makeHeir('spouse', '배우자', 'spouse', 1, 1, '단독상속(제1003조①)'));
+    } else if (siblings > 0) {
+      mode = 'sibling';
+      for (si = 1; si <= siblings; si++) {
+        heirs.push(makeHeir('sib-' + si, '형제자매 ' + si, 'sibling', 1, siblings, '1 ÷ ' + siblings + ' — 균분(제1009조①)'));
+      }
+    }
+
+    var netEstate = Math.max(0, estate - debt);
+    var baseForce = Math.max(0, estate + gift - debt);
+    var totalForce = 0, totalDef = 0, infCount = 0, forceCount = 0;
+
+    for (i = 0; i < heirs.length; i++) {
+      var h = heirs[i];
+      h.sharePct = h.share * 100;
+      h.legal = Math.round(netEstate * h.share);
+      if (h.type === 'sibling') {
+        h.rate = 0;
+        h.rateLabel = '없음';
+        h.force = 0;
+        h.special = 0;
+        h.netShare = h.legal;
+        h.deficiency = 0;
+      } else {
+        h.rate = h.type === 'parent' ? (1 / 3) : (1 / 2);
+        h.rateLabel = h.type === 'parent' ? '1/3' : '1/2';
+        h.force = Math.round(baseForce * h.share * h.rate);
+        h.special = (recipient === h.id) ? gift : 0;
+        h.netShare = h.legal;
+        h.deficiency = Math.max(0, h.force - h.special - h.netShare);
+        forceCount++;
+        totalForce += h.force;
+        if (h.deficiency > 0) { infCount++; totalDef += h.deficiency; }
+      }
+    }
+
+    var flags = {
+      deadNoHeir: dead > 0 && deadEff === 0,
+      parentsIgnored: parents > 0 && mode !== 'parent',
+      siblingsIgnored: siblings > 0 && mode !== 'sibling'
+    };
+
+    return {
+      spouse: spouse, alive: alive, dead: dead, grand: grand, dspouse: dspouse,
+      parents: parents, siblings: siblings,
+      estate: estate, debt: debt, gift: gift, recipient: recipient,
+      deadEff: deadEff, hasDesc: hasDesc, nStocks: nStocks, mode: mode, heirs: heirs,
+      netEstate: netEstate, baseForce: baseForce,
+      totalForce: totalForce, totalDef: totalDef, infCount: infCount, forceCount: forceCount,
+      flags: flags
+    };
+  }
+
+  function modeTitle(r) {
+    if (r.mode === 'desc') return '1순위 직계비속' + (r.spouse ? ' + 배우자' : '');
+    if (r.mode === 'parent') return '2순위 직계존속' + (r.spouse ? ' + 배우자' : '');
+    if (r.mode === 'spouse') return '배우자 단독(제1003조①)';
+    if (r.mode === 'sibling') return '3순위 형제자매';
+    return '상속인 없음';
+  }
+
+  function compositionText(r) {
+    if (r.mode === 'none') return '상속인 없음';
+    var parts = [];
+    if (r.spouse) parts.push('배우자');
+    if (r.mode === 'desc') {
+      if (r.alive > 0) parts.push('자녀 ' + r.alive + '명');
+      if (r.deadEff > 0) {
+        var dd = [];
+        if (r.dspouse) dd.push('배우자(며느리·사위)');
+        if (r.grand > 0) dd.push('손자녀 ' + r.grand + '명');
+        parts.push('사망 자녀 ' + r.deadEff + '명 대습(' + dd.join('·') + ')');
+      }
+    } else if (r.mode === 'parent') {
+      parts.push('부모 ' + r.parents + '명');
+    } else if (r.mode === 'sibling') {
+      parts.push('형제자매 ' + r.siblings + '명');
+    }
+    return parts.join(' + ');
+  }
+
+  function findHeir(r, id) {
+    for (var i = 0; i < r.heirs.length; i++) if (r.heirs[i].id === id) return r.heirs[i];
+    return null;
+  }
+  function firstOfType(r, types) {
+    for (var i = 0; i < r.heirs.length; i++) {
+      if (types.indexOf(r.heirs[i].type) >= 0) return r.heirs[i];
+    }
+    return null;
+  }
+  function recipientName(r) {
+    var h = findHeir(r, r.recipient);
+    return h ? h.name : '제3자(비상속인)';
+  }
+
+  /* ---------- 입력 · 상태 ---------- */
+  function readInputs() {
+    return {
+      spouse: $('i-spouse').checked,
+      alive: digits($('i-alive').value),
+      dead: digits($('i-dead').value),
+      grand: digits($('i-grand').value),
+      dspouse: $('i-dspouse').value === 'yes',
+      parents: Number($('i-parents').value) || 0,
+      siblings: digits($('i-siblings').value),
+      estate: digits($('i-estate').value),
+      debt: digits($('i-debt').value),
+      gift: digits($('i-gift').value),
+      recipient: $('i-recipient').value || 'none'
+    };
+  }
+
+  function syncGroups() {
+    var dead = digits($('i-dead').value);
+    $('grp-dead').hidden = dead <= 0;
+  }
+
+  function rebuildRecipient(r) {
+    var sel = $('i-recipient');
+    var cur = sel.value || 'none';
+    var valid = (cur === 'none');
+    var html = '<option value="none">없음 · 제3자(비상속인)</option>';
+    for (var i = 0; i < r.heirs.length; i++) {
+      if (r.heirs[i].id === cur) valid = true;
+      html += '<option value="' + r.heirs[i].id + '">' + esc(r.heirs[i].name) + '</option>';
+    }
+    sel.innerHTML = html;
+    sel.value = valid ? cur : 'none';
+  }
+
+  /* ---------- 렌더 보조 ---------- */
+  function kvRow(k, v, cls) {
+    return '<div class="kv"><span class="k">' + k + '</span><span class="v' + (cls ? ' ' + cls : '') + '">' + v + '</span></div>';
+  }
+
+  function renderSummary(r) {
+    $('d-heirs').textContent = compositionText(r);
+    $('d-mode').textContent = modeTitle(r);
+    $('d-net').textContent = won(r.netEstate);
+    $('d-base').textContent = won(r.baseForce);
+
+    var note = '';
+    if (r.mode === 'desc') {
+      note = '직계비속이 있어 직계존속(부모)과 형제자매는 상속인이 아닙니다(민법 제1000조).' + (r.spouse ? ' 배우자는 5할(1.5배)을 더 받습니다(제1009조②).' : '');
+    } else if (r.mode === 'parent') {
+      note = '직계비속이 없어 부모(직계존속)가 상속합니다.' + (r.spouse ? ' 배우자는 직계존속 상속분의 5할(1.5배)을 더 받습니다(제1009조②).' : '') + ' 형제자매는 상속인이 아닙니다.';
+    } else if (r.mode === 'spouse') {
+      note = '직계비속도 직계존속도 없어 배우자가 단독상속합니다(제1003조①). 형제자매는 상속인이 아닙니다.';
+    } else if (r.mode === 'sibling') {
+      note = '배우자·직계비속·직계존속이 모두 없어 형제자매가 균분 상속합니다. 형제자매에게는 유류분이 없습니다(제1112조 제4호 삭제).';
+    } else {
+      note = '상속인 구성이 비어 있습니다 — 배우자·생존 자녀·부모·형제자매 중 해당하는 사람을 입력하세요. 상속인이 없으면 재산은 국가에 귀속됩니다(제1058조).';
+    }
+    if (r.flags.deadNoHeir) note += ' 사전 사망 자녀에게 대습상속인(손자녀·배우자)이 없어 그 몫은 생존 자녀로 돌아갑니다.';
+    $('d-priority').textContent = note;
+
+    /* hero */
+    $('res-v').textContent = r.mode === 'none' ? '—' : won(r.totalDef);
+    $('res-sub').textContent = r.mode === 'none'
+      ? '가족 구성을 입력하세요'
+      : ('유류분권리자 ' + r.forceCount + '명 · 침해 ' + r.infCount + '명 · 유류분 기초재산 ' + won(r.baseForce));
+    var vEl = $('res-verdict');
+    if (r.mode === 'none') {
+      vEl.textContent = '상속인 없음';
+      vEl.className = 'verdict warn';
+    } else if (r.infCount > 0) {
+      vEl.textContent = '유류분 침해 — ' + r.infCount + '명 (반환 청구 가능)';
+      vEl.className = 'verdict warn';
+    } else {
+      vEl.textContent = '유류분 침해 없음';
+      vEl.className = 'verdict';
+    }
+
+    var aEl = $('res-alert');
+    if (r.mode === 'none') {
+      aEl.className = 'alert neutral';
+      aEl.textContent = '상속인 구성을 입력하세요 — 배우자·직계비속·직계존속·형제자매가 모두 없으면 상속인이 없습니다.';
+    } else if (r.infCount > 0) {
+      aEl.className = 'alert';
+      aEl.innerHTML = '유류분 침해 <b>' + r.infCount + '명</b> — 부족액 합계 <b>' + won(r.totalDef) + '</b>. 생전 증여·유증으로 법정 최소 몫(유류분)이 부족합니다.' + (r.flags.deadNoHeir ? ' 사전 사망 자녀의 대습상속인이 없어 그 몫은 생존 자녀로 계산했습니다.' : '');
+    } else if (r.gift > 0) {
+      aEl.className = 'alert ok';
+      aEl.textContent = '증여·유증이 있어도 유류분 침해액은 없습니다 — 각자의 순상속분이 유류분액 이상입니다.';
+    } else {
+      aEl.className = 'alert neutral';
+      aEl.textContent = '유류분 침해 없음 — 생전 증여·유증액(기초재산 산입)을 입력하면 침해액을 계산합니다.';
+    }
+
+    /* kv */
+    var kv = '';
+    kv += kvRow('상속인 구성', composeKv(r));
+    kv += kvRow('상속재산', won(r.estate) + '<small>상속개시 시 적극재산</small>');
+    kv += kvRow('− 상속채무', won(r.debt) + '<small>피상속인의 빚 전액(상속세·장례비 제외)</small>');
+    kv += kvRow('= 순상속재산', '<b>' + won(r.netEstate) + '</b><small>상속재산 − 상속채무</small>');
+    kv += kvRow('+ 생전 증여·유증', won(r.gift) + '<small>' + (r.gift > 0 ? '상대: ' + esc(recipientName(r)) : '기초재산 산입액') + '</small>');
+    kv += kvRow('= 유류분 기초재산', '<b>' + won(r.baseForce) + '</b><small>상속재산 + 증여 − 채무 (민법 제1113조①)</small>', 'gold');
+    kv += kvRow('유류분권리자', r.forceCount + '명<small>직계비속·배우자 1/2 · 직계존속 1/3' + (r.heirs.length > r.forceCount ? ' · 형제자매 없음' : '') + '</small>');
+    kv += kvRow('유류분액 합계', won(r.totalForce));
+    kv += kvRow('유류분 침해액 합계', '<b>' + won(r.totalDef) + '</b><small>' + (r.infCount > 0 ? r.infCount + '명 침해' : (r.mode === 'none' ? '상속인 없음' : '침해 없음')) + '</small>', (r.infCount > 0 ? 'warn' : 'accent'));
+    $('kv-main').innerHTML = kv;
+
+    /* mini */
+    var sh = firstOfType(r, ['spouse']);
+    if (sh) {
+      $('mini1k').textContent = '배우자 법정상속분';
+      $('mini1v').textContent = won(sh.legal);
+      $('mini1d').textContent = sh.frac + ' · ' + pctStr(sh.sharePct) + '% · 유류분 ' + won(sh.force);
+    } else {
+      $('mini1k').textContent = '배우자 법정상속분';
+      $('mini1v').textContent = '—';
+      $('mini1d').textContent = '배우자 없음';
+    }
+    var ch = firstOfType(r, ['child', 'grand']);
+    if (ch) {
+      $('mini2k').textContent = ch.type === 'child' ? '자녀 1인 법정상속분' : '손자녀 1인 법정상속분';
+      $('mini2v').textContent = won(ch.legal);
+      $('mini2d').textContent = ch.frac + ' · ' + pctStr(ch.sharePct) + '% · 유류분 ' + won(ch.force);
+    } else {
+      $('mini2k').textContent = '자녀 1인 법정상속분';
+      $('mini2v').textContent = '—';
+      $('mini2d').textContent = '자녀 없음';
+    }
+    $('mini3v').textContent = won(r.baseForce);
+    $('mini3d').textContent = '상속재산 + 증여 − 채무';
+  }
+
+  function composeKv(r) {
+    if (r.mode === 'none') return '<b>상속인 없음</b><small>가족 구성을 입력하세요</small>';
+    return '<b>' + compositionText(r) + '</b><small>' + modeTitle(r) + ' · 상수인 ' + r.heirs.length + '명</small>';
+  }
+
+  function renderShares(r) {
+    if (!r.heirs.length) {
+      $('share-body').innerHTML = '<tr><td class="stage">—</td><td class="name">상속인이 없습니다 — 배우자·자녀·부모·형제자매를 입력하세요</td><td class="num">—</td><td class="num">—</td></tr>';
+      $('foot-net').textContent = won(r.netEstate);
+      $('foot-count').textContent = '0명';
+      $('foot-share').textContent = '—';
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < r.heirs.length; i++) {
+      var h = r.heirs[i];
+      html += '<tr><td class="name">' + esc(h.name) + '<em>' + TYPE_TAG[h.type] + '</em></td>' +
+        '<td>' + esc(h.basis) + '</td>' +
+        '<td class="num">' + h.frac + '<br><small>' + pctStr(h.sharePct) + '%</small></td>' +
+        '<td class="num">' + won(h.legal) + '</td></tr>';
+    }
+    $('share-body').innerHTML = html;
+    $('foot-net').textContent = won(r.netEstate);
+    $('foot-count').textContent = r.heirs.length + '명';
+    $('foot-share').textContent = r.heirs.length ? '100%' : '—';
+  }
+
+  function renderForce(r) {
+    if (!r.heirs.length) {
+      $('force-body').innerHTML = '<tr><td class="stage">—</td><td class="name">상속인이 없습니다</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>';
+      $('foot-force-total').textContent = '0원';
+      $('foot-def-total').textContent = '0원';
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < r.heirs.length; i++) {
+      var h = r.heirs[i];
+      if (h.type === 'sibling') {
+        html += '<tr class="muted"><td class="name">' + esc(h.name) + '<em>형제자매 — 유류분 없음</em></td>' +
+          '<td class="num">없음(폐지)</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>';
+        continue;
+      }
+      var rateTxt = h.rateLabel + (h.type === 'grand' || h.type === 'dspouse' ? '<br><small>대습</small>' : '');
+      var specTxt = h.special > 0 ? won(h.special) : '0원';
+      var defTxt = h.deficiency > 0 ? '<b>' + won(h.deficiency) + '</b>' : '0원';
+      html += '<tr' + (h.deficiency > 0 ? ' class="cur"' : '') + '>' +
+        '<td class="name">' + esc(h.name) + '<em>' + TYPE_TAG[h.type] + '</em></td>' +
+        '<td class="num">' + rateTxt + '</td>' +
+        '<td class="num">' + won(h.force) + '</td>' +
+        '<td class="num">' + specTxt + '</td>' +
+        '<td class="num">' + won(h.netShare) + '</td>' +
+        '<td class="num">' + defTxt + '</td></tr>';
+    }
+    $('force-body').innerHTML = html;
+    $('foot-force-total').textContent = won(r.totalForce);
+    $('foot-def-total').textContent = won(r.totalDef);
+  }
+
+  function renderCalc(r) {
+    var rows = [];
+    function row(stage, name, em, amount, cls) {
+      rows.push('<tr' + (cls ? ' class="' + cls + '"' : '') + '><td class="stage">' + stage + '</td><td class="name">' + name + (em ? '<em>' + em + '</em>' : '') + '</td><td class="num">' + amount + '</td></tr>');
+    }
+    if (r.mode === 'none') {
+      $('calc-body').innerHTML = '<tr><td class="stage">—</td><td class="name">상속인이 없습니다 — 가족 구성을 입력하세요</td><td class="num">—</td></tr>';
+      $('foot-net2').textContent = won(r.netEstate);
+      $('foot-base').textContent = won(r.baseForce);
+      $('foot-force').textContent = '0원';
+      $('foot-def').textContent = '0원';
+      return;
+    }
+    row('①', '상속인 구성 판정', modeTitle(r) + ' — ' + compositionText(r), r.heirs.length + '명');
+
+    var formulaTxt, unitTxt;
+    if (r.mode === 'desc') {
+      formulaTxt = (r.spouse ? '배우자 1.5 : ' : '') + '자녀 ' + r.nStocks + '명 각 1 = ' + unitsStr((r.spouse ? 3 : 0) + 2 * r.nStocks);
+      unitTxt = unitsStr((r.spouse ? 3 : 0) + 2 * r.nStocks) + ' 기준';
+    } else if (r.mode === 'parent') {
+      formulaTxt = (r.spouse ? '배우자 1.5 : ' : '') + '직계존속 ' + r.parents + '명 각 1 = ' + unitsStr((r.spouse ? 3 : 0) + 2 * r.parents);
+      unitTxt = unitsStr((r.spouse ? 3 : 0) + 2 * r.parents) + ' 기준';
+    } else if (r.mode === 'spouse') {
+      formulaTxt = '배우자 단독(제1003조①)';
+      unitTxt = '100%';
+    } else {
+      formulaTxt = '형제자매 ' + r.siblings + '명 각 1 — 균분(제1009조①)';
+      unitTxt = r.siblings + '명 균분';
+    }
+    row('②', '순상속재산', '상속재산 − 상속채무 (' + won(r.estate) + ' − ' + won(r.debt) + ')', won(r.netEstate), 'sub');
+    row('③', '법정상속분 비율 산식', formulaTxt, unitTxt);
+
+    var step = 4;
+    for (var i = 0; i < r.heirs.length; i++) {
+      var h = r.heirs[i];
+      row('④', '법정상속분 — ' + esc(h.name), esc(h.frac) + ' (' + pctStr(h.sharePct) + '%) · 순상속재산 × ' + esc(h.frac), won(h.legal));
+    }
+    row('⑤', '유류분 기초재산', '상속재산 + 증여 − 채무 (' + won(r.estate) + ' + ' + won(r.gift) + ' − ' + won(r.debt) + ')', won(r.baseForce), 'sub');
+    row('⑥', '유류분율', '직계비속·배우자 1/2 · 직계존속 1/3 (형제자매 없음 — 제1112조)', '—');
+
+    var anyForce = false, anyDef = false;
+    for (var k = 0; k < r.heirs.length; k++) {
+      var hh = r.heirs[k];
+      if (hh.rate <= 0) continue;
+      anyForce = true;
+      row('⑦', '유류분액 — ' + esc(hh.name), '기초재산 × ' + esc(hh.frac) + ' × ' + hh.rateLabel + (hh.type === 'grand' || hh.type === 'dspouse' ? ' (대습)' : ''), won(hh.force));
+    }
+    if (!anyForce) row('⑦', '유류분액', '유류분권리자 없음 (형제자매 — 유류분 폐지)', '0원');
+
+    for (var m = 0; m < r.heirs.length; m++) {
+      var hd = r.heirs[m];
+      if (hd.rate <= 0 || hd.deficiency <= 0) continue;
+      anyDef = true;
+      row('⑧', '침해액 — ' + esc(hd.name), '유류분액 ' + won(hd.force) + ' − 특별수익 ' + won(hd.special) + ' − 순상속분 ' + won(hd.netShare), won(hd.deficiency));
+    }
+    if (!anyDef && anyForce) row('⑧', '침해액', '부족액 없음 — 순상속분이 유류분액 이상', '0원');
+    row('⑨', '침해액 합계', r.infCount > 0 ? (r.infCount + '명 침해') : '침해 없음', won(r.totalDef), 'total');
+
+    $('calc-body').innerHTML = rows.join('');
+    $('foot-net2').textContent = won(r.netEstate);
+    $('foot-base').textContent = won(r.baseForce);
+    $('foot-force').textContent = won(r.totalForce);
+    $('foot-def').textContent = won(r.totalDef);
+  }
+
+  var CMP_IDS = ['cmp-sp-c1', 'cmp-sp-c2', 'cmp-sp-c3', 'cmp-c2', 'cmp-c3', 'cmp-sp-p1', 'cmp-sp-p2', 'cmp-p2', 'cmp-sp', 'cmp-s3'];
+  function renderCompare(r) {
+    var key = '';
+    if (r.mode === 'desc' && r.deadEff === 0) {
+      if (r.spouse) { if (r.alive >= 1 && r.alive <= 3) key = 'cmp-sp-c' + r.alive; }
+      else { if (r.alive === 2) key = 'cmp-c2'; else if (r.alive === 3) key = 'cmp-c3'; }
+    } else if (r.mode === 'parent') {
+      if (r.spouse) { if (r.parents === 1) key = 'cmp-sp-p1'; else if (r.parents === 2) key = 'cmp-sp-p2'; }
+      else if (r.parents === 2) key = 'cmp-p2';
+    } else if (r.mode === 'spouse') {
+      key = 'cmp-sp';
+    } else if (r.mode === 'sibling' && r.siblings === 3) {
+      key = 'cmp-s3';
+    }
+    for (var i = 0; i < CMP_IDS.length; i++) {
+      var el = $(CMP_IDS[i]);
+      if (el) el.className = (CMP_IDS[i] === key) ? 'cur' : '';
+    }
+  }
+
+  function renderChecklist(r) {
+    var items = [];
+    function add(cls, mark, title, desc) {
+      items.push('<div class="chk ' + cls + '"><div class="m">' + mark + '</div><div><span class="t">' + title + '</span><span class="d">' + desc + '</span></div></div>');
+    }
+    if (r.mode === 'none') {
+      add('bad', '✕', '상속인이 없습니다 — 가족 구성을 입력하세요', '배우자·직계비속·직계존속·형제자매가 모두 없으면 상속인이 없습니다. 상속인이 없는 재산은 국가에 귀속됩니다(민법 제1058조).');
+    } else if (r.mode === 'desc') {
+      add('ok', '✓', '1순위 직계비속 상속 — ' + (r.spouse ? '배우자와 공동상속' : '배우자 없음'),
+        (r.spouse ? '배우자는 직계비속과 같은 순위의 공동상속인이 되고 5할(1.5배) 가산됩니다(제1003조 제1항, 제1009조 제2항). ' : '배우자가 없으면 직계비속이 균분합니다(제1009조 제1항). ') + '직계비속이 있으면 직계존속(부모)·형제자매는 상속인이 아닙니다(제1000조).');
+    } else if (r.mode === 'parent') {
+      add('ok', '✓', '2순위 직계존속 상속 — 부모 ' + r.parents + '명' + (r.spouse ? ' + 배우자' : ''),
+        (r.spouse ? '배우자는 직계존속과 공동상속하며 직계존속 상속분의 5할(1.5배)을 더 받습니다(제1009조 제2항). ' : '') + '직계비속이 없어 부모(직계존속)가 상속하고, 배우자가 있으면 형제자매는 상속인이 아닙니다(제1000조·제1003조 제1항).');
+    } else if (r.mode === 'spouse') {
+      add('ok', '✓', '배우자 단독상속 — 지분 100%', '직계비속도 직계존속도 없어 배우자가 전부 상속합니다(제1003조 제1항). 이때 형제자매는 상속인이 아닙니다. 배우자 유류분은 법정상속분의 1/2(50%)입니다.');
+    } else if (r.mode === 'sibling') {
+      add('ok', '✓', '3순위 형제자매 상속 — ' + r.siblings + '명 균분', '배우자·직계비속·직계존속이 모두 없어 형제자매가 균분으로 상속합니다(제1000조·제1009조 제1항). 다만 형제자매에게는 유류분이 없습니다(아래 항목).');
+      add('bad', '!', '형제자매 유류분은 폐지 — 법정상속은 가능', '헌법재판소 2024.4.25 선고 2020헌가4 등 결정으로 민법 제1112조 제4호가 즉시 효력을 잃었고, 2024.9.20 개정(2025.1.31 시행)으로 삭제되었습니다. 형제자매는 3순위 법정상속인으로 남지만 유류분 청구권은 없습니다.');
+    }
+    if (r.spouse && r.mode !== 'none') {
+      add('ok', '✓', '배우자 5할 가산(1.5배) 적용', '배우자의 상속분은 직계비속 또는 직계존속의 상속분에 5할을 더합니다(민법 제1009조 제2항). 법률혼 배우자만 해당하며 사실혼 배우자는 상속인이 아닙니다.');
+    }
+    if (r.dead > 0) {
+      if (r.deadEff > 0) {
+        add('ok', '✓', '대습상속 포함 — 사전 사망 자녀 ' + r.deadEff + '명의 몫을 대습자가 상속', '상속인이 될 자녀가 상속개시 전에 사망·결격(제1004조) 또는 상속권 상실 선고(제1004조의2)를 받으면 그 직계비속이 순위를 이어받습니다(제1001조). 대습상속분은 피대습자의 상속분 한도 안에서 제1009조에 따라 나눕니다(제1010조). 상속포기는 대습원인이 아닙니다.');
+        if (r.dspouse) add('ok', '✓', '며느리·사위(사망 자녀의 배우자) 대습상속 포함', '사망한 사람의 배우자만 대습상속인이 되어 손자녀와 함께 1.5 : 1로 나눕니다(제1003조 제2항, 제1010조 제2항). 2026.3.17 개정으로 결격·상속권 상실자의 배우자는 대습상속하지 못합니다.');
+      } else {
+        add('bad', '✕', '사전 사망 자녀에게 대습상속인이 없습니다', '손자녀 수가 0명이고 배우자 대습도 선택하지 않아 그 자녀의 몫은 생존 자녀에게 돌아갑니다. 대습상속인은 직계비속(손자녀)과 사망한 사람의 배우자(며느리·사위)입니다.');
+      }
+    }
+    if (r.flags.parentsIgnored) {
+      add('', '·', '직계존속 ' + r.parents + '명은 이 상속의 상속인이 아닙니다', '1순위 직계비속이 있어 부모(직계존속)는 상속받지 않습니다(민법 제1000조). 입력한 부모 생존 수는 계산에 반영하지 않았습니다.');
+    }
+    if (r.flags.siblingsIgnored) {
+      add('', '·', '형제자매 ' + r.siblings + '명은 이 상속의 상속인이 아닙니다', '형제자매는 3순위로, 배우자·직계비속·직계존속 중 누구라도 있으면 상속인이 되지 못합니다(제1000조·제1003조 제1항).');
+    }
+    if (r.mode !== 'none' && r.gift > 0) {
+      var who = r.recipient === 'none' ? '제3자(비상속인)' : esc(recipientName(r));
+      add('', '·', '생전 증여·유증 ' + won(r.gift) + ' — 유류분 기초재산에 산입', '기초재산 = 상속재산 + 증여 − 채무(민법 제1113조 제1항). 상대: ' + who + '. 상속인이 아닌 제3자에게 한 증여는 상속개시 전 1년 이내 것만 산입하고(제1114조 — 쌍방이 유류분권리자에게 해할 것을 알고 한 증여는 기간 제한 없음), 공동상속인의 특별수익은 기간 제한 없이 산입합니다. 부양·기여에 대한 보상으로 한 증여·유증은 기여에 상응하는 범위에서 제외됩니다(제1008조 단서, 2026.3.17 시행 — 2024.4.25 이후 상속개시분 적용).');
+    }
+    if (r.mode !== 'none') {
+      if (r.infCount > 0) {
+        add('bad', '!', '유류분 침해 ' + r.infCount + '명 — 부족액 합계 ' + won(r.totalDef), '부족액 = 유류분액 − 특별수익 − 순상속분. 반환 순서는 유증을 받은 자에게 먼저, 부족하면 증여받은 자에게 청구합니다(제1116조). 수인이 받았으면 각자가 얻은 가액에 비례합니다(제1115조 제2항). 2026.3.17 이후 상속개시분은 부족한 한도에서 재산의 가액 지급을 청구하고 그 날부터 이자를 가산합니다(제1115조 제1항, 부칙 제3조).');
+      } else if (r.gift > 0) {
+        add('ok', '✓', '유류분 침해 없음 — 부족액 0원', '증여가 있어도 각자의 순상속분이 유류분액 이상이어서 부족액이 없습니다.');
+      }
+    }
+    add('', '·', '유류분 소멸시효 — 안 날부터 1년 · 상속개시부터 10년', '유류분권리자가 상속의 개시와 반환해야 할 증여·유증을 한 사실을 안 때로부터 1년, 상속이 개시된 때로부터 10년 안에 행사해야 합니다(민법 제1117조).');
+    add('', '·', '상속권 상실 선고(패륜상속인) — 2026.3.17 개정', '부양의무의 중대한 위반, 중대한 범죄행위, 그 밖에 심히 부당한 대우가 있는 상속인은 유언집행자·공동상속인의 청구로 가정법원의 상속권 상실 선고를 받을 수 있습니다(제1004조의2 — 2026.3.17 개정으로 모든 상속인이 대상). 확정되면 상속개시 때로 소급해 상속권과 유류분을 상실합니다.');
+    add('', '·', '참고용 추정 — 분쟁 시 변호사·법무사 상담', '특별수익·기여분·유언 해석·협의분할·증여재산 평가는 단순화했습니다(순상속분은 상속재산 − 채무를 법정상속분대로 나눈다고 가정). 상속개시일(사망일)에 따라 적용 법령이 달라질 수 있으며, 형제자매 유류분은 2024.4.25 전 상속개시분은 종전 규정을 따릅니다.');
+    $('checklist').innerHTML = items.join('');
+  }
+
+  function buildSummary(r) {
+    var lines = [];
+    lines.push('[2026 법정 상속분·유류분 요약]');
+    lines.push('■ 구성: ' + compositionText(r) + ' (' + modeTitle(r) + ')');
+    lines.push('■ 상속재산 ' + won(r.estate) + ' − 상속채무 ' + won(r.debt) + ' = 순상속재산 ' + won(r.netEstate));
+    lines.push('■ 생전 증여·유증 ' + won(r.gift) + (r.gift > 0 ? ' (' + recipientName(r) + ')' : '') + ' → 유류분 기초재산 ' + won(r.baseForce));
+    if (r.heirs.length) {
+      lines.push('■ 법정상속분');
+      for (var i = 0; i < r.heirs.length; i++) {
+        var h = r.heirs[i];
+        lines.push('· ' + h.name + ': ' + h.frac + ' (' + pctStr(h.sharePct) + '%) — ' + won(h.legal));
+      }
+      lines.push('■ 유류분액·침해액');
+      var any = false;
+      for (var k = 0; k < r.heirs.length; k++) {
+        var hh = r.heirs[k];
+        if (hh.rate <= 0) { lines.push('· ' + hh.name + ': 유류분 없음(형제자매 — 2024.4.25 위헌·제1112조 제4호 삭제)'); continue; }
+        any = true;
+        lines.push('· ' + hh.name + ': 유류분 ' + won(hh.force) + ' (유류분율 ' + hh.rateLabel + ') · 특별수익 ' + won(hh.special) + ' · 순상속분 ' + won(hh.netShare) + ' · 침해액 ' + won(hh.deficiency));
+      }
+      if (!any) lines.push('· 유류분권리자 없음');
+    } else {
+      lines.push('■ 상속인 없음');
+    }
+    lines.push('■ 유류분 침해액 합계: ' + won(r.totalDef) + (r.infCount > 0 ? ' (' + r.infCount + '명 침해)' : ' (침해 없음)'));
+    lines.push('※ 참고용 계산입니다 — 2026 현행 민법(제1009조·제1112조 등) 기준, 분쟁 시 변호사·법무사 상담. 입력값은 서버로 전송되지 않습니다.');
+    return lines.join('\n');
+  }
+
+  function renderPreview(r) {
+    var text = buildSummary(r);
+    var box = $('preview-main');
+    box.textContent = text;
+    box.setAttribute('data-summary', text);
+  }
+
+  /* ---------- 렌더 ---------- */
+  var last = null;
+
+  function render() {
+    var inp = readInputs();
+    var r = computeShares(inp);
+    last = r;
+    syncGroups();
+    rebuildRecipient(r);
+    renderSummary(r);
+    renderShares(r);
+    renderForce(r);
+    renderCalc(r);
+    renderCompare(r);
+    renderChecklist(r);
+    renderPreview(r);
+  }
+
+  /* ---------- 프리셋 ---------- */
+  var PRESETS = {
+    'p-spouse2': { spouse: true, alive: 2, dead: 0, grand: 1, dspouse: false, parents: 0, siblings: 0, estate: 1000000000, debt: 0, gift: 0, recipient: 'none' },
+    'p-child3':  { spouse: false, alive: 3, dead: 0, grand: 1, dspouse: false, parents: 0, siblings: 0, estate: 1200000000, debt: 0, gift: 0, recipient: 'none' },
+    'p-parents': { spouse: true, alive: 0, dead: 0, grand: 1, dspouse: false, parents: 2, siblings: 0, estate: 800000000, debt: 0, gift: 0, recipient: 'none' },
+    'p-step':    { spouse: true, alive: 1, dead: 1, grand: 2, dspouse: true, parents: 0, siblings: 0, estate: 980000000, debt: 0, gift: 0, recipient: 'none' }
+  };
+  function applyPreset(key) {
+    var c = PRESETS[key];
+    if (!c) return;
+    $('i-spouse').checked = c.spouse;
+    $('i-alive').value = String(c.alive);
+    $('i-dead').value = String(c.dead);
+    $('i-grand').value = String(c.grand);
+    $('i-dspouse').value = c.dspouse ? 'yes' : 'no';
+    $('i-parents').value = String(c.parents);
+    $('i-siblings').value = String(c.siblings);
+    $('i-estate').value = c.estate ? comma(c.estate) : '';
+    $('i-debt').value = c.debt ? comma(c.debt) : '';
+    $('i-gift').value = c.gift ? comma(c.gift) : '';
+    $('i-recipient').value = c.recipient || 'none';
+    syncGroups();
+    render();
+  }
+  function resetAll() {
+    $('i-spouse').checked = false;
+    $('i-alive').value = '0';
+    $('i-dead').value = '0';
+    $('i-grand').value = '1';
+    $('i-dspouse').value = 'no';
+    $('i-parents').value = '0';
+    $('i-siblings').value = '0';
+    $('i-estate').value = '';
+    $('i-debt').value = '';
+    $('i-gift').value = '';
+    $('i-recipient').value = 'none';
+    syncGroups();
+    render();
+  }
+
+  /* ---------- 이벤트 ---------- */
+  ['i-estate', 'i-debt', 'i-gift'].forEach(function (id) {
+    $(id).addEventListener('input', function () { formatMoney(this); render(); });
+  });
+  ['i-alive', 'i-dead', 'i-grand', 'i-siblings'].forEach(function (id) {
+    $(id).addEventListener('input', function () { syncGroups(); render(); });
+    $(id).addEventListener('change', function () { syncGroups(); render(); });
+  });
+  ['i-parents', 'i-dspouse', 'i-recipient'].forEach(function (id) {
+    $(id).addEventListener('change', function () { render(); });
+  });
+  $('i-spouse').addEventListener('change', function () { render(); });
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-preset]'), function (chip) {
+    chip.addEventListener('click', function () {
+      var key = chip.getAttribute('data-preset');
+      Array.prototype.forEach.call(document.querySelectorAll('.chip[data-preset]'), function (c) { c.classList.remove('active'); });
+      if (key === 'reset') resetAll();
+      else { chip.classList.add('active'); applyPreset(key); }
+    });
+  });
+
+  /* ---------- 복사·인쇄 ---------- */
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove('show'); }, 2000);
+  }
+  function selectPreview(box) {
+    var range = document.createRange();
+    range.selectNodeContents(box);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    toast('요약이 선택되었습니다. 길게 눌러 복사하세요');
+  }
+  function copyFromBox(boxId) {
+    var box = $(boxId);
+    var text = box.getAttribute('data-summary') || box.textContent;
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (ok) {
+      toast('결과 요약을 복사했습니다');
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast('결과 요약을 복사했습니다');
+      }).catch(function () { selectPreview(box); });
+    } else {
+      selectPreview(box);
+    }
+  }
+  $('copy-btn').addEventListener('click', function () { copyFromBox('preview-main'); });
+  $('print-btn').addEventListener('click', function () { window.print(); });
+
+  /* ---------- 초기화 ---------- */
+  render();
+
+  /* 테스트·검증용 훅 */
+  if (typeof window !== 'undefined') {
+    window.__ihx = {
+      computeShares: computeShares,
+      compositionText: compositionText,
+      modeTitle: modeTitle,
+      fracStr: fracStr,
+      pctStr: pctStr,
+      readInputs: readInputs,
+      render: render,
+      applyPreset: applyPreset,
+      resetAll: resetAll,
+      buildSummary: buildSummary,
+      PRESETS: PRESETS,
+      get last() { return last; }
+    };
+  }
+})();
+</script>
+
+</body>
+</html>
