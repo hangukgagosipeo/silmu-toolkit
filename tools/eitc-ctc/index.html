@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2026 근로장려금·자녀장려금 계산기 | 단독·홑벌이·맞벌이 지급액 시뮬레이터</title>
+<meta name="description" content="2026년 귀속(2027년 신청) 근로장려금·자녀장려금을 계산합니다. 가구 유형(단독·홑벌이·맞벌이), 부부합산 총급여액 등, 부양자녀 수, 재산 합계액으로 소득·재산 요건을 판정하고 근로장려금(최대 165·285·330만원)과 자녀장려금(자녀 1인당 최대 100만원) 예상 지급액, 재산 50% 감액·기한 후 5% 감액·반기 35% 선지급까지 보여 줍니다. 입력값은 서버로 전송되지 않습니다.">
+<meta name="keywords" content="2026 근로장려금 계산기, 근로장려금 계산기, 자녀장려금 계산기, 2026 근로장려금, 2026 자녀장려금, 근로장려금 지급액, 근로장려금 예상금액, 근로장려금 자격, 근로장려금 소득 기준, 단독가구 2,200만원, 홑벌이 3,200만원, 맞벌이 4,400만원, 최대 165만원, 최대 285만원, 최대 330만원, 자녀장려금 100만원, 자녀장려금 50만원, 7,000만원, 재산 2억 4천만원, 재산 1억 7천만원, 50% 감액, 부채 차감 없음, 기한 후 신청 5% 감액, 95%, 반기 신청 35%, 상반기 근로장려금, 하반기 정산, 2027년 근로장려금, 2027년 귀속 180만 310만 360만, 2,600만원 3,700만원 5,200만원, 근로장려금 점증 평탄 점감, 근로장려금 산정표, 근로장려금 산식, 부양자녀 18세 미만, 중증장애인, 국세 체납 충당 30%, 자녀세액공제 차감, 홈택스 근로장려금, 근로장려금 신청기간 2027년 5월, 2026년 귀속 근로장려금">
+<meta name="author" content="hangukgagosipeo">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hangukgagosipeo.github.io/silmu-toolkit/tools/eitc-ctc/">
+<meta property="og:title" content="2026 근로장려금·자녀장려금 계산기 — 단독·홑벌이·맞벌이 지급액 시뮬레이터">
+<meta property="og:description" content="총급여액 등·부양자녀 수·재산 합계액으로 2026년 귀속 근로장려금(최대 165·285·330만원)과 자녀장려금(자녀 1인당 최대 100만원)을 계산합니다. 소득·재산 요건 판정, 재산 50% 감액, 기한 후 5% 감액, 반기 35% 선지급까지.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hangukgagosipeo.github.io/silmu-toolkit/tools/eitc-ctc/">
+<meta property="og:site_name" content="실무·생활 무료 툴킷">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2026 근로장려금·자녀장려금 계산기 — 단독·홑벌이·맞벌이 지급액">
+<meta name="twitter:description" content="홑벌이 총급여 2,000만원·자녀 2명이면 근로장려금 190만 + 자녀장려금 200만 = 390만원. 재산 1.7억 이상 50% 감액·기한 후 5% 감액까지 한 번에.">
+<meta name="theme-color" content="#0E6B4E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026 근로장려금·자녀장려금 계산기 (단독·홑벌이·맞벌이)",
+  "url": "https://hangukgagosipeo.github.io/silmu-toolkit/tools/eitc-ctc/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "description": "2026년 귀속(2027년 신청) 조세특례제한법 제100조의3~제100조의6·제100조의29 기준으로 근로장려금·자녀장려금을 계산합니다. 가구 유형(단독·홑벌이·맞벌이), 부부합산 연간 총급여액 등, 부양자녀 수, 가구원 합산 재산 합계액(부채 미차감), 신청 구분(정기·반기), 기한 후 신청 여부를 입력하면 소득·재산 요건을 판정하고 근로장려금(단독 165만·홑벌이 285만·맞벌이 330만원, 점증·평탄·점감 산식), 자녀장려금(자녀 1인당 최대 100만원·최소 50만 6,000원), 재산 1억 7천만~2억 4천만원 50% 감액, 기한 후 신청 5% 감액, 반기 신청 35% 선지급·하반기 정산을 보여 줍니다. 입력값은 서버로 전송되지 않습니다."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2026년 귀속 근로장려금·자녀장려금은 얼마까지 받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 귀속(2027년 신청) 기준으로 근로장려금은 단독가구 165만원, 홑벌이 가구 285만원, 맞벌이 가구 330만원이 최대입니다. 총소득 기준은 단독 2,200만원, 홑벌이 3,200만원, 맞벌이 4,400만원 미만이고, 자녀장려금은 총소득 7,000만원 미만 가구의 부양자녀 1명당 최대 100만원(최소 50만 6,000원)입니다. 예를 들어 홑벌이가구 총급여액 등이 2,000만원이고 부양자녀가 2명, 재산 1억원이면 근로장려금 1,900,000원과 자녀장려금 2,000,000원을 합쳐 3,900,000원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "근로장려금 지급액은 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "「조세특례제한법」 제100조의5의 점증·평탄·점감 산식에 따라 계산한 뒤 시행령 별표 11 근로장려금산정표(총급여액 등 10만원 구간)로 금액을 정합니다. 단독가구는 400만원 미만 총급여액 등 × 165/400, 400만~900만원 165만원, 900만~2,200만원 165만원 − (총급여액 등 − 900만원) × 165/1,300입니다. 홑벌이는 700만원 미만 × 285/700, 700만~1,400만원 285만원, 1,400만~3,200만원 285만원 − (총급여액 등 − 1,400만원) × 285/1,800입니다. 맞벌이는 800만원 미만 × 330/800, 800만~1,700만원 330만원, 1,700만~4,400만원 330만원 − (총급여액 등 − 1,700만원) × 330/2,700입니다. 산정액이 1만 5천원 미만이면 지급하지 않고, 점증구간에서 10만원 미만이면 10만원, 점감구간에서 3만원 미만이면 3만원으로 최저 지급액을 보정합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "자녀장려금은 자녀 1명당 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "자녀장려금은 총소득 7,000만원 미만이고 부양자녀(2026년 12월 31일 기준 만 18세 미만, 중증장애인은 연령 제한 없음)가 있는 홑벌이·맞벌이 가구가 대상입니다. 홑벌이는 총급여액 등 2,100만원 미만이면 1명당 100만원이고, 2,100만~7,000만원 미만은 100만원 − (총급여액 등 − 2,100만원) × 50만/4,900만입니다. 맞벌이는 2,500만원 미만이면 1명당 100만원이고, 2,500만~7,000만원 미만은 100만원 − (총급여액 등 − 2,500만원) × 50만/4,500만입니다. 산정표 기준 금액은 최저 506,000원이며 자녀 수를 곱합니다. 연말정산이나 종합소득세 신고에서 받은 자녀세액공제는 자녀장려금에서 차감합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "재산이 1억 7천만원 이상이면 얼마나 감액되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "가구원 전체의 재산 합계액(2026년 6월 1일 기준)이 1억 7천만원 이상 2억 4천만원 미만이면 근로장려금과 자녀장려금 산정액의 50%만 지급합니다. 재산 합계액이 2억 4천만원 이상이면 지급 대상에서 제외됩니다. 재산은 주택·토지·건축물(시가표준액), 승용자동차, 전세금, 예금·주식 등 유가증권, 회원권, 분양권을 합산하며 부채는 차감하지 않습니다. 주택 전세금은 실제 전세금과 간주전세금(기준시가 × 55%) 중 적은 금액으로 평가합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "기한 후 신청과 반기 신청은 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "정기신청은 2027년 5월 1일부터 5월 31일까지(2026년 귀속)이고 전액을 받습니다. 정기신청을 놓치면 2027년 6월 1일부터 11월 30일까지 기한 후 신청을 할 수 있으나 산정액의 95%만 지급합니다(5% 감액). 반기 신청은 근로소득만 있는 가구가 정기신청 대신 선택할 수 있으며, 상반기 소득분은 9월 1일~15일, 하반기 소득분은 다음 해 3월 1일~15일에 신청합니다. 상반기에는 상반기 소득을 연간으로 환산해 산정한 금액의 35%를 근로장려금만 먼저 지급하고, 자녀장려금은 다음 해 6월 실제 연간 소득으로 정산할 때 함께 지급합니다. 정산 결과에 따라 차액을 지급하거나 환수합니다. 사업소득·종교인소득이 있으면 반기 신청을 할 수 없고 정기신청만 가능합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2027년부터 달라지는 점과 신청 일정은 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 12월 2일 국회 본회의를 통과한 개정안(정부 이송 2026.12.11, 공포 전, 2027년 1월 1일 이후 개시하는 과세기간부터 적용)에 따라 2027년 귀속분부터 근로장려금 총소득 기준은 단독 2,600만원, 홑벌이 3,700만원, 맞벌이 5,200만원 미만으로, 최대 지급액은 180만원·310만원·360만원으로 오르고 맞벌이 평탄구간은 800만~1,800만원으로 넓어집니다. 2026년 귀속분에는 종전 기준이 그대로 적용되므로 2027년 3월 하반기 반기신청과 5월 정기신청은 이 계산기의 기준으로 확인해야 합니다. 2026년 귀속 일정은 하반기 반기 2027년 3월 1일~15일, 정기 2027년 5월 1일~31일, 기한 후 2027년 6월 1일~11월 30일입니다."
+      }
+    }
+  ]
+}
+</script>
+<style>
+
+
+
+  :root {
+    --bg: #F6F4EF;
+    --surface: #FFFFFF;
+    --surface-2: #EFECE4;
+    --ink: #17191C;
+    --muted: #646870;
+    --line: #E2DED4;
+    --accent: #0E6B4E;
+    --accent-soft: #E5F3EE;
+    --accent-ink: #FFFFFF;
+    --gold: #9A7B33;
+    --gold-soft: #F7EFDC;
+    --warn: #B85D19;
+    --warn-soft: #FDF1E6;
+    --shadow: 0 1px 3px rgba(20, 24, 28, 0.06);
+    --shadow-lg: 0 12px 32px -18px rgba(20, 46, 38, 0.55);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121417;
+      --surface: #1B1E23;
+      --surface-2: #242830;
+      --ink: #F2F4F7;
+      --muted: #9BA1AB;
+      --line: #2C313A;
+      --accent: #2CC896;
+      --accent-soft: #132F26;
+      --accent-ink: #0B1914;
+      --gold: #D6B36A;
+      --gold-soft: #2B2417;
+      --warn: #F29D52;
+      --warn-soft: #2E2115;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 12px 32px -18px rgba(0, 0, 0, 0.8);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+  }
+  body { padding: 14px 14px calc(34px + env(safe-area-inset-bottom)); }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  [hidden] { display: none !important; }
+
+  .topnav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 7px 12px;
+    border-radius: 999px;
+  }
+  .back:hover { color: var(--accent); border-color: var(--accent); }
+  .topnav .site {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  header.hero-head {
+    padding: 2px 2px 18px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+  .kicker {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  h1 {
+    margin: 6px 0 8px;
+    font-size: clamp(21px, 5.4vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+  .lede {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    max-width: 68ch;
+  }
+  .head-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+  .tag.gold { color: var(--gold); background: var(--gold-soft); }
+
+  .modetabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .modetab {
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 10px 8px;
+    border-radius: 13px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    transition: all .15s ease;
+  }
+  .modetab .mt-s { font-size: 10.5px; font-weight: 700; opacity: .85; }
+  .modetab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: var(--shadow);
+  }
+  .modetab:hover:not(.active) { border-color: var(--accent); color: var(--accent); }
+
+  .presets {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 0 4px;
+    margin-bottom: 16px;
+  }
+  .presets::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .15s ease;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 900px) {
+    .grid.two { grid-template-columns: 0.94fr 1.06fr; align-items: start; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .card + .card { margin-top: 14px; }
+  .grid.two > .col > .card + .card { margin-top: 14px; }
+  .card h2 {
+    margin: 0 0 3px;
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .card .sub { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); }
+  .sect-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 18px 0 8px;
+  }
+  .sect-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  .field { margin-bottom: 12px; }
+  .field:last-child { margin-bottom: 0; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .hint {
+    display: block;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.45;
+    font-weight: 400;
+  }
+  .hint b { color: var(--ink); }
+  input[type="text"], input[type="date"], select {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 12px;
+    border-radius: 11px;
+    outline: none;
+    font-variant-numeric: tabular-nums;
+    -moz-appearance: textfield;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  select { font-size: 13.5px; }
+  input[type="text"] { text-align: right; }
+  input:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .money { position: relative; }
+  .money .unit {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .money input { padding-right: 32px; }
+  .money.big input { font-size: 18px; font-weight: 800; }
+
+  .limit-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 14px;
+  }
+  .limit-inline:last-child { margin-bottom: 0; }
+  .limit-inline span {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 8px;
+  }
+  .limit-inline b { color: var(--accent); }
+  .limit-inline .gold b { color: var(--gold); }
+
+  .result { box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--accent) 22%, var(--line)); }
+  .res-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .stamp {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    border-radius: 999px;
+    padding: 3px 9px;
+    white-space: nowrap;
+  }
+  .hero {
+    background: linear-gradient(155deg, var(--accent-soft) 0%, var(--surface) 78%);
+    border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--line));
+    border-radius: 15px;
+    padding: 16px;
+  }
+  .hero .k {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+  }
+  .hero .v {
+    font-size: clamp(28px, 8vw, 38px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .hero .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .verdict {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 9px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    border-radius: 999px;
+    padding: 5px 11px;
+  }
+  .verdict.warn { color: var(--warn); background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 25%, transparent); }
+
+  .kv {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 13.5px;
+  }
+  .kv:last-child { border-bottom: 0; }
+  .kv .k { color: var(--muted); }
+  .kv .v { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+  .kv .v.accent { color: var(--accent); }
+  .kv .v.gold { color: var(--gold); }
+  .kv .v.warn { color: var(--warn); }
+
+  .checklist { display: grid; gap: 7px; }
+  .chk {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .chk .m {
+    flex: 0 0 18px;
+    height: 18px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+  .chk.ok .m { background: var(--accent-soft); color: var(--accent); }
+  .chk.bad .m { background: var(--warn-soft); color: var(--warn); }
+  .chk .t { font-weight: 700; }
+  .chk .d { display: block; font-size: 11px; font-weight: 400; color: var(--muted); margin-top: 1px; }
+
+  .table-scroll { overflow-x: auto; margin: 0 -2px; }
+  table.ledger {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    min-width: 420px;
+  }
+  table.ledger th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+    padding: 0 6px 7px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  table.ledger td {
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--line);
+    font-variant-numeric: tabular-nums;
+    vertical-align: middle;
+  }
+  table.ledger tr:last-child td { border-bottom: 0; }
+  table.ledger .num { text-align: right; white-space: nowrap; }
+  table.ledger .rate { text-align: center; color: var(--muted); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  table.ledger td.name { font-weight: 700; }
+  table.ledger td.name em {
+    display: block;
+    font-style: normal;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: normal;
+  }
+  table.ledger tr.muted td { color: var(--muted); }
+  table.ledger tr.sub td { font-weight: 700; background: var(--surface-2); }
+  table.ledger tr.sub td.name { padding-left: 10px; }
+  table.ledger tr.cur td { background: var(--accent-soft); font-weight: 800; color: var(--accent); }
+  table.ledger tr.cur td.name em { color: var(--accent); }
+  .ledger-foot { margin-top: 12px; border-top: 2px solid var(--ink); padding-top: 2px; }
+  .ledger-foot .ln {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 0;
+    font-size: 13px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .ledger-foot .ln span { color: var(--muted); }
+  .ledger-foot .ln b { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .ledger-foot .ln.total { border-bottom: 0; padding-top: 9px; font-size: 15px; }
+  .ledger-foot .ln.total span { color: var(--ink); font-weight: 800; }
+  .ledger-foot .ln.total b { font-weight: 800; color: var(--accent); }
+
+  .bar {
+    display: flex;
+    height: 16px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--surface-2);
+    margin: 4px 0 10px;
+  }
+  .bar .s { height: 100%; transition: width .2s ease; }
+  .bar .net { background: var(--accent); }
+  .bar .ins { background: var(--gold); }
+  .bar .tax { background: var(--warn); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; }
+  .legend i.net { background: var(--accent); }
+  .legend i.ins { background: var(--gold); }
+  .legend i.tax { background: var(--warn); }
+  .legend b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .act {
+    display: flex;
+    gap: 11px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--bg);
+  }
+  .act + .act { margin-top: 9px; }
+  .act .ico {
+    flex: 0 0 26px;
+    height: 26px;
+    border-radius: 9px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .act.gold .ico { background: var(--gold-soft); color: var(--gold); }
+  .act.warn .ico { background: var(--warn-soft); color: var(--warn); }
+  .act .body { min-width: 0; }
+  .act .t { font-size: 13px; font-weight: 800; margin: 0 0 2px; }
+  .act .d { font-size: 12.5px; color: var(--muted); margin: 0; }
+  .act .d b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .mini-grid.three { grid-template-columns: repeat(3, 1fr); }
+  .mini {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 11px 12px;
+  }
+  .mini .k { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .mini .v {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+    letter-spacing: -0.02em;
+  }
+  .mini .d { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+
+  .alert {
+    border: 1px solid color-mix(in srgb, var(--warn) 25%, transparent);
+    background: var(--warn-soft);
+    color: var(--warn);
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+  .alert b { color: inherit; font-variant-numeric: tabular-nums; }
+  .alert.ok {
+    border-color: color-mix(in srgb, var(--accent) 25%, transparent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .alert.neutral {
+    border-color: var(--line);
+    background: var(--bg);
+    color: var(--muted);
+  }
+
+  .btn {
+    width: 100%;
+    border: 0;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 12px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn.secondary {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn-row .btn { margin-top: 12px; }
+
+  .preview-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 13px;
+    white-space: pre-wrap;
+    line-height: 1.65;
+    user-select: text;
+    -webkit-user-select: text;
+    font-variant-numeric: tabular-nums;
+    margin-top: 12px;
+  }
+  .preview-box:empty { display: none; }
+
+  .notes { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+  .notes ol, .notes ul { margin: 6px 0 0; padding-left: 18px; }
+  .notes li { margin-bottom: 5px; }
+  .notes b { color: var(--ink); font-weight: 700; }
+  .src {
+    margin-top: 12px;
+    font-size: 11.5px;
+    color: var(--muted);
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+    line-height: 1.6;
+  }
+  .src a { color: var(--muted); }
+
+  details.adv {
+    margin-top: 14px;
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+  }
+  details.adv summary {
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  details.adv summary::-webkit-details-marker { display: none; }
+  details.adv summary::after { content: "＋"; color: var(--accent); font-weight: 800; }
+  details.adv[open] summary::after { content: "−"; }
+
+  details.faq { border-bottom: 1px solid var(--line); padding: 11px 0; }
+  details.faq:last-of-type { border-bottom: 0; }
+  details.faq summary {
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 700;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after {
+    content: "+";
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 16px;
+    line-height: 1;
+    flex: 0 0 auto;
+  }
+  details.faq[open] summary::after { content: "−"; }
+  details.faq p { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+  details.faq p b { color: var(--ink); }
+
+  footer.foot {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 11.5px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    justify-content: space-between;
+  }
+  footer.foot a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--line); }
+  footer.foot a:hover { color: var(--accent); }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: var(--surface);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all .2s ease;
+    z-index: 99;
+    max-width: 88vw;
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 560px) {
+    .mini-grid.three { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 420px) {
+    .card { padding: 15px; }
+    .row-2 { grid-template-columns: 1fr; }
+    .btn-row { grid-template-columns: 1fr; }
+    .btn-row .btn + .btn { margin-top: 0; }
+    .mini-grid { grid-template-columns: 1fr; }
+    .modetab { font-size: 12.5px; padding: 9px 6px; }
+    .modetab .mt-s { font-size: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .topnav, .presets, .modetabs, .no-print, .btn, footer.foot .print-hide { display: none !important; }
+    .card { box-shadow: none; border-color: #bbb; break-inside: avoid; }
+    .grid.two { grid-template-columns: 1fr; }
+    .hero { background: #f4f6f5; }
+  }
+  /* ===== 9호(대출 이자·중도상환수수료) 추가 ===== */
+  .lbl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+  .lbl-row label { margin-bottom: 0; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--bg); flex: 0 0 auto; }
+  .seg button { font-family: inherit; border: 0; background: transparent; color: var(--muted); font-size: 11px; font-weight: 800; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+  .seg button.active { background: var(--accent); color: var(--accent-ink); }
+  .seg.full { display: flex; width: 100%; border-radius: 11px; margin-bottom: 10px; }
+  .seg.full button { flex: 1; padding: 8px 6px; font-size: 12px; }
+  .qbtns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .qbtn { font-family: inherit; font-size: 11px; font-weight: 700; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; cursor: pointer; }
+  .qbtn:hover { border-color: var(--accent); color: var(--accent); }
+  .methods { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 760px) { .methods { grid-template-columns: repeat(3, 1fr); } }
+  .method { font-family: inherit; text-align: left; background: var(--bg); border: 1px solid var(--line); border-radius: 13px; padding: 12px; color: var(--ink); cursor: pointer; transition: all .15s ease; width: 100%; }
+  .method:hover { border-color: var(--accent); }
+  .method.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: var(--shadow); }
+  .method .m-name { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12.5px; font-weight: 800; }
+  .method .m-tag { font-size: 10px; font-weight: 800; color: var(--accent); white-space: nowrap; }
+  .method .m-big { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 7px; font-variant-numeric: tabular-nums; }
+  .method .m-big small { font-size: 10.5px; font-weight: 700; color: var(--muted); letter-spacing: 0; }
+  .method .m-line { display: flex; justify-content: space-between; gap: 6px; font-size: 11.5px; color: var(--muted); padding: 4px 0; border-bottom: 1px dashed var(--line); }
+  .method .m-line:last-child { border-bottom: 0; }
+  .method .m-line b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .method .m-line.wide { flex-direction: column; gap: 1px; }
+  .method .m-line.wide b { color: var(--accent); }
+  .sched-wrap { max-height: 430px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; margin-top: 10px; }
+  .sched-wrap table.ledger { min-width: 430px; }
+  .sched-wrap table.ledger th { position: sticky; top: 0; background: var(--surface); padding-top: 8px; z-index: 1; }
+  .sched-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
+  .sched-note { font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.55; }
+  @media print {
+    .sched-wrap { max-height: none; overflow: visible; }
+    .method { break-inside: avoid; }
+  }
+
+  /* ===== 10호(전월세 전환·중개보수) 추가 ===== */
+  .chkbox { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink); margin-top: 10px; cursor: pointer; line-height: 1.45; }
+  .chkbox input[type="checkbox"] { flex: 0 0 auto; width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--accent); }
+  .chkbox > span { font-weight: 700; }
+  .chkbox > span span { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .kv .v small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+  table.ledger th.center, table.ledger td.center { text-align: center; white-space: nowrap; }
+  table.ledger td.center { color: var(--accent); font-weight: 800; font-size: 11px; }
+  @media (max-width: 420px) {
+    .seg.full button { font-size: 11px; padding: 8px 3px; }
+  }
+
+  /* ===== 11호(부동산 취득세) 추가 ===== */
+  .mini-grid.three .mini .v { font-size: 16.5px; }
+  .subblock { border: 1px dashed var(--line); border-radius: 12px; padding: 11px 12px; margin-top: 10px; background: var(--bg); }
+  .subblock .sb-t { font-size: 11.5px; font-weight: 800; color: var(--muted); margin: 0 0 6px; letter-spacing: 0.02em; }
+  .kv .v .neg { color: var(--accent); }
+  .type-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 800; color: var(--gold); background: var(--gold-soft); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  @media (max-width: 420px) {
+    .modetab { font-size: 12px; }
+    .modetab .mt-s { font-size: 9.5px; }
+  }
+
+  /* ===== 12호(실업급여·조기재취업수당) 추가 ===== */
+  table.daytable th.num, table.daytable td.num { text-align: center; }
+  table.daytable td.cur { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+  table.daytable tr.cur td { background: transparent; color: inherit; font-weight: inherit; }
+  table.daytable tr.cur td.cur { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+  @media (max-width: 420px) {
+    table.daytable { min-width: 360px; font-size: 12px; }
+  }
+
+
+  /* ===== 13호(양도소득세) 추가 ===== */
+  .date-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .period-line { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 2px; }
+  .period-line span { font-size: 11px; font-weight: 700; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; }
+  .period-line b { color: var(--accent); }
+  .period-line .gold b { color: var(--gold); }
+  .period-line .warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 30%, var(--line)); }
+  .period-line .warn b { color: var(--warn); }
+  table.ledger td.stage { white-space: nowrap; color: var(--muted); font-size: 11px; font-weight: 800; }
+  table.ledger tr.sub td { font-weight: 800; background: var(--surface-2); }
+  table.ledger tr.total td { font-weight: 800; border-top: 2px solid var(--ink); font-size: 13.5px; }
+  table.ledger tr.total td.num { color: var(--accent); }
+  table.ledger tr.cur td { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+  table.ledger tr.cur td.name em { color: var(--accent); }
+  table.ledger th.center, table.ledger td.center { text-align: center; white-space: nowrap; }
+  table.ledger td.center.cur { color: var(--accent); font-weight: 800; }
+  .badge-soft { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 800; color: var(--gold); background: var(--gold-soft); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  @media (max-width: 420px) {
+    .date-row { grid-template-columns: 1fr; }
+    table.ledger.lthd { min-width: 400px; font-size: 11.5px; }
+    table.ledger.rates { min-width: 380px; font-size: 12px; }
+  }
+
+
+  /* ===== 14호(주택 재산세) 추가 ===== */
+  select:disabled { opacity: .55; cursor: not-allowed; }
+  .chkbox { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink); margin-top: 4px; cursor: pointer; line-height: 1.45; }
+  .chkbox input[type="checkbox"] { flex: 0 0 auto; width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--accent); }
+  .chkbox > span { font-weight: 700; }
+  .chkbox > span span { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .kv .v small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+  table.ledger.cmp { min-width: 560px; }
+  table.ledger.cmp td, table.ledger.cmp th { white-space: nowrap; }
+  table.ledger.rates { min-width: 430px; }
+  table.ledger.rates td.cur, table.ledger.rates tr.cur td.special { color: var(--accent); }
+  .subblock { border: 1px dashed var(--line); border-radius: 12px; padding: 11px 12px; margin-top: 10px; background: var(--bg); }
+  .subblock .sb-t { font-size: 11.5px; font-weight: 800; color: var(--muted); margin: 0 0 6px; letter-spacing: 0.02em; }
+  @media (max-width: 420px) {
+    table.ledger.cmp { min-width: 520px; font-size: 11.5px; }
+    table.ledger.rates { min-width: 390px; font-size: 12px; }
+  }
+
+  /* ===== 15호(증여세) 추가 ===== */
+  .kv .v .warn { color: var(--warn); }
+  table.ledger.rates td.cur, table.ledger.rates tr.cur td.num { color: var(--accent); }
+  table.ledger.cmp { min-width: 520px; }
+  @media (max-width: 420px) {
+    table.ledger.cmp { min-width: 480px; font-size: 11.5px; }
+    table.ledger.rates { min-width: 390px; font-size: 12px; }
+  }
+
+  /* ===== 18호(상속세) 추가 ===== */
+  table.ledger.cmp { min-width: 540px; }
+  table.ledger.cmp td.num, table.ledger.cmp th.num { white-space: nowrap; }
+  table.ledger td.stage { white-space: nowrap; }
+  .alert b { overflow-wrap: anywhere; }
+  @media (max-width: 420px) {
+    table.ledger.cmp { min-width: 470px; font-size: 11.5px; }
+    table.ledger.rates { min-width: 390px; font-size: 12px; }
+  }
+
+  /* ===== 24호(해외주식·국내주식 양도소득세) 추가 ===== */
+  .stockrow { border: 1px dashed var(--line); border-radius: 13px; padding: 12px; margin-bottom: 10px; background: var(--bg); }
+  .stockrow .sr-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .stockrow .sr-no { flex: 0 0 auto; font-size: 10.5px; font-weight: 800; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 4px 9px; white-space: nowrap; }
+  .stockrow .sr-head input[type="text"] { flex: 1; min-width: 0; text-align: left; font-size: 13.5px; padding: 8px 10px; }
+  .stockrow .sr-del { flex: 0 0 auto; border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 9px; width: 30px; height: 30px; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .stockrow .sr-del:hover { border-color: var(--warn); color: var(--warn); }
+  .stockrow .field .sr-out { margin-top: 0; padding-top: 21px; font-weight: 700; color: var(--accent); }
+  .stockrow[hidden] { display: none !important; }
+  @media (max-width: 420px) { .stockrow { padding: 10px; } .stockrow .field .sr-out { padding-top: 0; } }
+  table.ledger td.name em { white-space: normal; }
+
+  /* ===== 25호(주택용 전기요금) 추가 ===== */
+  .kwh-quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .kwh-quick button { font-family: inherit; font-size: 11.5px; font-weight: 700; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; cursor: pointer; }
+  .kwh-quick button:hover, .kwh-quick button.active { border-color: var(--accent); color: var(--accent); }
+  .kwh-quick button.active { background: var(--accent-soft); }
+  table.ledger.tiers { min-width: 600px; }
+  table.ledger.tiers td, table.ledger.tiers th { white-space: nowrap; }
+  table.ledger.tiers td.name em { white-space: normal; }
+  .kv .v .subv { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+  .tier-super-note { font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.55; }
+  @media (max-width: 420px) {
+    table.ledger.tiers { min-width: 560px; font-size: 11.5px; }
+  }
+
+  /* ===== 26호(사업주 인건비·4대보험 부담) 추가 ===== */
+  table.ledger th.cur, table.ledger td.cur { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+  table.ledger.sanjae { min-width: 520px; }
+  table.ledger.sanjae td.name { min-width: 230px; white-space: normal; }
+  table.ledger.size-cmp { min-width: 620px; }
+  table.ledger.size-cmp td { white-space: normal; vertical-align: top; }
+  table.ledger.size-cmp td.name { min-width: 150px; }
+  table.ledger.rates { min-width: 620px; }
+  @media (max-width: 420px) {
+    table.ledger.sanjae { min-width: 490px; font-size: 11.5px; }
+    table.ledger.size-cmp { min-width: 570px; font-size: 11.5px; }
+    table.ledger.rates { min-width: 560px; font-size: 11.5px; }
+  }
+
+  /* ===== 27호(전세보증금 반환보증 보험료) 추가 ===== */
+  table.ledger.cmp { min-width: 540px; font-size: 12px; }
+  table.ledger.cmp td, table.ledger.cmp th { white-space: normal; vertical-align: top; }
+  table.ledger.cmp td.num, table.ledger.cmp th.num { white-space: nowrap; vertical-align: middle; }
+  table.ledger.cmp td.name { min-width: 76px; }
+  table.ledger.cmp td.name strong { display: block; font-size: 13px; font-weight: 800; }
+  table.ledger.cmp td.name em { white-space: normal; }
+  table.ledger.cmp td.calc { min-width: 150px; }
+  table.ledger.cmp td.calc b { display: block; font-size: 13px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+  table.ledger.cmp td.calc em { display: block; font-style: normal; font-size: 10.5px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+  table.ledger.cmp tr.cur td.calc b { color: inherit; }
+  table.ledger.cmp td.status { min-width: 88px; font-size: 11.5px; font-weight: 700; }
+  table.ledger.cmp td.status em { display: block; font-style: normal; font-size: 10.5px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+  table.ledger.cmp td.status.ok { color: var(--accent); }
+  table.ledger.cmp td.status.no { color: var(--warn); }
+  table.ledger.cmp tr.cur td.status.ok, table.ledger.cmp tr.cur td.status.no { color: inherit; }
+  table.ledger.steps { min-width: 520px; font-size: 11.5px; }
+  table.ledger.steps td { white-space: normal; vertical-align: top; }
+  table.ledger.steps td.name { min-width: 128px; }
+  table.ledger.steps td.name em { white-space: normal; }
+  table.ledger.steps td.num { white-space: normal; font-weight: 700; }
+  table.ledger.hugrates { min-width: 520px; font-size: 12px; }
+  table.ledger.hugrates td, table.ledger.hugrates th { white-space: nowrap; }
+  table.ledger.hugrates td.cellcur { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+  table.ledger.hugrates tr.cur td { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+  table.ledger.instcmp { min-width: 520px; font-size: 11.5px; }
+  table.ledger.instcmp td { white-space: normal; vertical-align: top; }
+  table.ledger.instcmp td.name { min-width: 88px; white-space: nowrap; }
+  .kv .v .neg { color: var(--accent); }
+  @media (max-width: 420px) {
+    table.ledger.cmp { min-width: 520px; font-size: 11.5px; }
+    table.ledger.steps { min-width: 540px; font-size: 11.5px; }
+    table.ledger.hugrates { min-width: 500px; font-size: 11.5px; }
+    table.ledger.instcmp { min-width: 560px; font-size: 11.5px; }
+  }
+  @media (min-width: 900px) {
+    .grid.two { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); }
+    .grid.two > .col { min-width: 0; }
+  }
+
+  /* ===== 28호(근로장려금·자녀장려금) 추가 ===== */
+  table.ledger.housecmp { min-width: 600px; font-size: 12px; }
+  table.ledger.housecmp td, table.ledger.housecmp th { white-space: normal; vertical-align: top; }
+  table.ledger.housecmp td.num, table.ledger.housecmp th.num { white-space: nowrap; }
+  table.ledger.housecmp td.name { min-width: 82px; }
+  table.ledger.housecmp tr.cur td { color: var(--accent); }
+  table.ledger.housecmp tr.cur td.name { font-weight: 800; }
+  table.ledger.eitcstep { min-width: 560px; font-size: 11.5px; }
+  table.ledger.eitcstep td { white-space: normal; vertical-align: top; }
+  table.ledger.eitcstep td.name { min-width: 118px; }
+  table.ledger.eitcstep td.calc { line-height: 1.55; }
+  table.ledger.eitcstep td.num { font-weight: 700; white-space: nowrap; text-align: right; }
+  table.ledger.formulas { min-width: 560px; font-size: 11.5px; }
+  table.ledger.formulas td { white-space: normal; vertical-align: top; line-height: 1.5; }
+  table.ledger.formulas td.name { min-width: 86px; }
+  table.ledger.formulas em { font-style: normal; color: var(--muted); font-weight: 600; }
+  table.ledger.schedtable { min-width: 520px; font-size: 11.5px; }
+  table.ledger.schedtable td { white-space: normal; vertical-align: top; }
+  table.ledger.schedtable td.name { min-width: 132px; }
+  @media (max-width: 420px) {
+    table.ledger.housecmp { min-width: 560px; font-size: 11.5px; }
+    table.ledger.eitcstep { min-width: 540px; font-size: 11.5px; }
+    table.ledger.formulas { min-width: 540px; font-size: 11.5px; }
+    table.ledger.schedtable { min-width: 500px; font-size: 11.5px; }
+  }
+  @media (min-width: 900px) {
+    .grid.two { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); }
+    .grid.two > .col { min-width: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav" aria-label="상위 메뉴">
+    <a class="back" href="../../">← 실무·생활 툴킷</a>
+    <span class="site">silmu-toolkit</span>
+  </nav>
+
+  <header class="hero-head">
+    <div class="kicker">2026년 귀속(2027년 신청) · 조세특례제한법 제100조의3~제100조의6 · 재산 2억 4천만원</div>
+    <h1>2026 근로장려금·자녀장려금 계산기<br>단독 · 홑벌이 · 맞벌이 예상 지급액</h1>
+    <p class="lede">가구 유형과 <b>부부합산 총급여액 등</b>, <b>부양자녀 수</b>, <b>가구원 합산 재산</b>을 넣으면 2026년 귀속 근로장려금(최대 <b>165만·285만·330만원</b>)과 자녀장려금(자녀 1인당 최대 <b>100만원</b>)의 <b>예상 지급액</b>을 계산합니다. <b>소득·재산 요건 판정</b>, 점증·평탄·점감 산식, <b>재산 50% 감액</b>, <b>기한 후 신청 5% 감액</b>, <b>반기 신청 35% 선지급·하반기 정산</b>까지 한 화면에. 모든 계산은 브라우저 안에서만 처리됩니다.</p>
+    <div class="head-tags">
+      <span class="tag">단독 2,200만 · 홑벌이 3,200만 · 맞벌이 4,400만 미만</span>
+      <span class="tag gold">최대 165만 / 285만 / 330만원</span>
+      <span class="tag">자녀장려금 7,000만 미만 · 1인당 100만원</span>
+      <span class="tag gold">재산 1.7억~2.4억 50% 감액 · 2.4억 이상 제외</span>
+    </div>
+  </header>
+
+  <div class="presets" role="group" aria-label="상황별 예시 불러오기">
+    <button class="chip" type="button" data-preset="p-single">단독 1,200만</button>
+    <button class="chip active" type="button" data-preset="p-hol">홑벌이 2,000만·자녀 2명</button>
+    <button class="chip" type="button" data-preset="p-dual">맞벌이 1,500만·자녀 1명</button>
+    <button class="chip" type="button" data-preset="p-asset">재산 1.9억 50% 감액</button>
+    <button class="chip" type="button" data-preset="reset">초기화</button>
+  </div>
+
+  <div class="grid two">
+    <div class="col">
+
+      <!-- ================= 입력 ================= -->
+      <section class="card" aria-labelledby="c-input-title">
+        <h2 id="c-input-title">1. 가구 · 소득 · 재산 입력</h2>
+        <p class="sub">2026년 소득과 2026년 6월 1일 재산 기준입니다. 2027년 3월 반기·5월 정기 신청에 그대로 적용됩니다.</p>
+
+        <div class="field">
+          <label id="lbl-house">가구 유형 (2026.12.31 기준)</label>
+          <div class="seg full" role="group" aria-labelledby="lbl-house" id="seg-house">
+            <button type="button" data-house="single">단독가구</button>
+            <button type="button" data-house="singleEarner" class="active">홑벌이가구</button>
+            <button type="button" data-house="dual">맞벌이가구</button>
+          </div>
+          <span class="hint"><b>단독</b> = 배우자·부양자녀·70세 이상 직계존속 없음 · <b>홑벌이</b> = 배우자 총급여액 등 300만원 미만 또는 한부모(부양자녀·직계존속) · <b>맞벌이</b> = 부부 각각 총급여액 등 300만원 이상.</span>
+        </div>
+
+        <div class="field">
+          <label for="i-income">부부합산 연간 총급여액 등 (근로·사업·종교인소득 합계)</label>
+          <div class="money big">
+            <input id="i-income" type="text" inputmode="numeric" value="20,000,000" autocomplete="off" aria-describedby="income-hint">
+            <span class="unit">원</span>
+          </div>
+          <div class="qbtns" role="group" aria-label="총급여액 등 빠른 입력">
+            <button class="qbtn" type="button" data-income="5000000">500만</button>
+            <button class="qbtn" type="button" data-income="10000000">1,000만</button>
+            <button class="qbtn" type="button" data-income="15000000">1,500만</button>
+            <button class="qbtn" type="button" data-income="20000000">2,000만</button>
+            <button class="qbtn" type="button" data-income="30000000">3,000만</button>
+            <button class="qbtn" type="button" data-income="40000000">4,000만</button>
+          </div>
+          <span class="hint" id="income-hint">사업소득은 <b>총수입금액 × 업종별 조정률</b>을 적용한 금액입니다. <b>지급액 산정은 이 총급여액 등</b>으로 하고, <b>요건 판정은 총소득</b>(아래 가산액 포함)으로 합니다. 비과세·퇴직·양도소득은 제외합니다.</span>
+        </div>
+
+        <div class="field">
+          <label for="i-other">총소득 가산액 — 이자·배당·연금·기타소득 (선택 · 없으면 0)</label>
+          <div class="money">
+            <input id="i-other" type="text" inputmode="numeric" value="0" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+          <span class="hint">요건 판정에 쓰는 <b>총소득 = 총급여액 등 + 이 가산액</b>입니다. 이자·배당·연금·기타소득(총수입 − 필요경비)이 있으면 여기에 더하세요. 총소득이 기준금액 이상이면 지급액이 0원이 됩니다.</span>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="i-children">부양자녀 수 (만 18세 미만)</label>
+            <input id="i-children" type="text" inputmode="numeric" value="2" autocomplete="off" style="text-align:right;">
+            <div class="qbtns" role="group" aria-label="부양자녀 수 빠른 입력">
+              <button class="qbtn" type="button" data-children="0">0명</button>
+              <button class="qbtn" type="button" data-children="1">1명</button>
+              <button class="qbtn" type="button" data-children="2">2명</button>
+              <button class="qbtn" type="button" data-children="3">3명</button>
+            </div>
+            <span class="hint">2026.12.31 기준 <b>18세 미만</b>, 연간 소득금액 100만원 이하. <b>중증장애인</b>은 나이 제한이 없습니다(같은 주소 거주 또는 질병 등 일시 퇴거).</span>
+          </div>
+          <div class="field">
+            <label for="i-assets">가구원 합산 재산 합계액</label>
+            <div class="money">
+              <input id="i-assets" type="text" inputmode="numeric" value="100,000,000" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <div class="qbtns" role="group" aria-label="재산 합계액 빠른 입력">
+              <button class="qbtn" type="button" data-assets="100000000">1억</button>
+              <button class="qbtn" type="button" data-assets="160000000">1.6억</button>
+              <button class="qbtn" type="button" data-assets="170000000">1.7억</button>
+              <button class="qbtn" type="button" data-assets="200000000">2억</button>
+              <button class="qbtn" type="button" data-assets="240000000">2.4억</button>
+              <button class="qbtn" type="button" data-assets="300000000">3억</button>
+            </div>
+            <span class="hint"><b>2026.6.1 기준 · 부채 차감 안 함.</b> 1억 7천만원 이상 ~ 2억 4천만원 미만은 <b>50% 감액</b>, 2억 4천만원 이상은 <b>지급 제외</b>.</span>
+          </div>
+        </div>
+
+        <div class="sect-label">신청 구분</div>
+
+        <div class="field">
+          <label for="i-apply">신청 구분</label>
+          <select id="i-apply">
+            <option value="normal" selected>정기신청 — 2027.5.1~5.31, 전액 지급</option>
+            <option value="half1">반기 — 상반기(2026.9.1~9.15 신청, 35% 선지급)</option>
+            <option value="half2">반기 — 하반기(2027.3.1~3.15 신청, 잔액 정산)</option>
+          </select>
+          <span class="hint">반기 신청은 <b>근로소득만 있는 가구</b>가 정기신청 대신 선택합니다. 상반기에는 근로장려금 연간 예상산정액의 <b>35%</b>만 먼저 지급하고(15만원 미만이면 12월 미지급), <b>자녀장려금은 다음 해 6월 정산 때</b> 함께 지급합니다. 사업·종교인소득이 있으면 정기신청만 가능합니다.</span>
+        </div>
+
+        <label class="chkbox" for="i-late">
+          <input id="i-late" type="checkbox">
+          <span>기한 후 신청 (산정액 5% 감액 → 95% 지급)
+            <span>정기신청(2027.5.31)을 놓친 경우 <b>2027.6.1~11.30</b>에 신청할 수 있습니다. 반기 신청에는 기한 후 신청 제도가 없어 반기 선택 시 체크가 해제됩니다.</span>
+          </span>
+        </label>
+      </section>
+
+      <!-- ================= 입력 기준 ================= -->
+      <section class="card" aria-labelledby="c-guide-title">
+        <h2 id="c-guide-title">2. 입력 기준 · 계산 가정</h2>
+        <div class="notes">
+          <ul>
+            <li><b>귀속연도</b>: 이 계산기는 <b>2026년 귀속(2027년 신청)</b> 기준입니다. 2027년 3월 하반기 반기신청·5월 정기신청·기한 후 신청에 적용되는 현행 조세특례제한법(제100조의3~제100조의6·제100조의29)입니다. 2026.12.2 국회 본회의를 통과한 2027년 귀속 개정분(소득 기준·최대 지급액 인상)은 <b>적용하지 않았습니다</b>.</li>
+            <li><b>두 개의 소득</b>: 요건 판정은 <b>총소득</b>(근로소득 + 사업소득 + 종교인소득 + 이자·배당·연금·기타소득)으로, 지급액 산정은 <b>총급여액 등</b>(근로소득 + 사업소득·총수입금액×업종별 조정률 + 종교인소득)으로 합니다. 이 계산기는 입력한 총급여액 등으로 지급액을 계산하고, 추가 가산액을 더한 총소득으로 요건을 판정합니다.</li>
+            <li><b>근로장려금 산정</b>: 조세특례제한법 제100조의5 제1항 점증·평탄·점감 산식에 따라 계산하되, 실제 법정 결정 방법(같은 조 제5항, 시행령 별표 11 근로장려금산정표)에 맞춰 <b>총급여액 등 10만원 구간</b>에서 산식이 닿는 최댓값을 <b>1,000원 단위로 올림</b>한 금액을 씁니다. 산정표는 홑벌이가구의 저소득 구간(400만원 미만)을 단독가구와 같은 금액으로 정하고 있어, 그 구간은 단독가구 산정액과 큰 금액을 적용합니다.</li>
+            <li><b>자녀장려금 산정</b>: 조세특례제한법 제100조의29 제1항 산식(홑벌이 2,100만원, 맞벌이 2,500만원까지 1명당 100만원, 이후 7,000만원까지 감소)을 <b>총급여액 등 50만원 구간</b>의 아래 경계에서 적용해 1,000원 단위로 올림한 금액(시행령 별표 11의2 산정표 방식)이며, 최저 <b>506,000원</b>입니다. 자녀 수를 곱해 합산합니다.</li>
+            <li><b>감액 순서</b>: 산정액 → ④ 재산 50% 감액(1억 7천만원 이상 2억 4천만원 미만) → ⑤ 기한 후 신청 5% 감액(정기신청 한정) → ⑥ 근로장려금 최저 지급액 보정(감액 후 금액이 1만 5천원 미만이면 0원, 점증구간 10만원 미만이면 10만원, 점감구간 3만원 미만이면 3만원 — 제100조의7 제3항) → ⑦ 최종 지급액. 자녀장려금에는 최저 지급액 보정이 없습니다.</li>
+            <li><b>반기 신청</b>: 상반기분은 상반기 소득을 연간으로 환산한 금액의 <b>35%</b>를 근로장려금만 먼저 지급합니다(15만원 미만이거나 환수가 예상되면 12월 미지급). 자녀장려금은 하반기 정산(2027.6.30까지) 때 근로장려금 잔액과 함께 지급됩니다. 이 계산기는 연간 총급여액 등을 입력받아 <b>연간 산정액의 35%</b>로 상반기 선지급액을 참고 표시하며, 실제 상반기 선지급액은 상반기 총급여를 연간으로 환산한 소득으로 다시 계산하므로 달라질 수 있습니다.</li>
+            <li><b>반영하지 않은 것</b>: 자녀세액공제 중복 차감(연말정산·종합소득세에서 자녀세액공제를 받은 금액은 자녀장려금에서 차감), 국세 체납 충당(환급할 장려금의 30% 한도), 이전 과다지급 장려금 환수액 차감, 상용근로자 월평균 500만원 이상·전문직 사업자 해당 여부, 국적 요건. 이 항목들은 체크리스트에서 안내합니다.</li>
+          </ul>
+          <div class="src">근거: 조세특례제한법 제100조의3·제100조의4·제100조의5·제100조의6·제100조의7·제100조의8·제100조의29·제100조의30, 같은 법 시행령 별표 11·별표 11의2, 국세청 근로·자녀장려금 안내(2026.12.19 확인)·보도참고자료(2026.4.30 정기, 2026.9.1 상반기, 2026.11.2 기한 후), 국회 의안 2223419(2026.12.2 본회의 의결).</div>
+        </div>
+      </section>
+
+    </div>
+    <div class="col">
+
+      <!-- ================= 결과 ================= -->
+      <section class="card result" aria-labelledby="res-title">
+        <div class="res-head">
+          <h2 id="res-title">예상 지급액 요약</h2>
+          <span class="stamp">2026년 귀속 · 2027년 신청</span>
+        </div>
+        <div class="hero">
+          <div class="k" id="res-k">총 예상 지급액 (근로장려금 + 자녀장려금)</div>
+          <div class="v" id="res-v">—</div>
+          <div class="sub" id="res-sub">—</div>
+          <div class="verdict" id="res-verdict">—</div>
+        </div>
+        <div class="alert neutral" id="res-alert">가구 유형과 총급여액 등을 입력하면 근로장려금·자녀장려금 예상 지급액과 자격 판정을 계산합니다.</div>
+        <div id="kv-main" style="margin-top:4px;"></div>
+        <div class="mini-grid three" style="margin-top:12px;">
+          <div class="mini">
+            <div class="k">근로장려금</div>
+            <div class="v" id="mini1v">—</div>
+            <div class="d" id="mini1d">—</div>
+          </div>
+          <div class="mini">
+            <div class="k">자녀장려금</div>
+            <div class="v" id="mini2v">—</div>
+            <div class="d" id="mini2d">—</div>
+          </div>
+          <div class="mini">
+            <div class="k">재산 감액 여부</div>
+            <div class="v" id="mini3v">—</div>
+            <div class="d" id="mini3d">—</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 가구유형별 비교 ================= -->
+      <section class="card" aria-labelledby="cmp-title">
+        <h2 id="cmp-title">가구유형별 기준 · 최대지급액 비교표</h2>
+        <p class="sub">2026년 귀속(2027년 신청) 현행 기준입니다. 현재 선택한 가구 행을 강조하며, 2027년 귀속 개정 예정은 참고 열입니다.</p>
+        <div class="table-scroll">
+          <table class="ledger housecmp">
+            <thead><tr><th>가구유형</th><th class="num">근로장려금<br>총소득 기준</th><th class="num">최대<br>지급액</th><th>평탄구간<br>(최대 지급)</th><th class="num">2027년 귀속 개정 예정<br>기준 · 최대</th><th>자녀장려금</th></tr></thead>
+            <tbody id="cmp-body"></tbody>
+          </table>
+        </div>
+        <p class="sched-note">총소득 기준금액 <b>미만</b>이어야 신청할 수 있습니다. 2027년 귀속분은 2026.12.2 국회 본회의 통과 개정안(공포 전) 기준이며 실제 공포 법령과 다를 수 있습니다. 자녀장려금은 홑벌이·맞벌이만 대상이고 총소득 7,000만원 미만·부양자녀 1명당 최대 100만원(최소 506,000원)입니다.</p>
+      </section>
+
+      <!-- ================= 계산 과정 ================= -->
+      <section class="card" aria-labelledby="step-title">
+        <h2 id="step-title">계산 과정 표</h2>
+        <p class="sub">① 소득·재산 요건 판정부터 ⑦ 최종 지급액까지 단계별로 확인합니다.</p>
+        <div class="table-scroll">
+          <table class="ledger steps eitcstep">
+            <thead><tr><th>단계</th><th>산식 · 근거</th><th class="num">금액 · 결과</th></tr></thead>
+            <tbody id="step-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= 산식 · 일정 ================= -->
+      <section class="card" aria-labelledby="formula-title">
+        <h2 id="formula-title">근로장려금 구간별 산식 · 신청 일정</h2>
+        <p class="sub">총급여액 등(부부합산)을 기준으로 점증 → 평탄 → 점감 순서로 계산합니다. 현재 선택한 가구 행을 강조합니다.</p>
+        <div class="table-scroll">
+          <table class="ledger formulas">
+            <thead><tr><th>가구유형</th><th>점증구간</th><th>평탄구간</th><th>점감구간</th></tr></thead>
+            <tbody id="formula-body"></tbody>
+          </table>
+        </div>
+        <p class="sched-note">위 산식은 조세특례제한법 제100조의5 제1항입니다. 실제 결정액은 같은 조 제5항에 따라 시행령 별표 11 근로장려금산정표(총급여액 등 10만원 구간, 구간에서 산식이 닿는 최댓값을 1,000원 단위 올림)를 적용합니다. 산정액이 1만 5천원 미만이면 0원, 점증구간에서 10만원 미만이면 10만원, 점감구간에서 3만원 미만이면 3만원으로 보정합니다(제100조의7 제3항).</p>
+
+        <div class="sect-label">2026년 귀속 신청 · 지급 일정</div>
+        <div class="table-scroll">
+          <table class="ledger schedtable">
+            <thead><tr><th>신청 구분</th><th>신청 기간</th><th>지급 시기 · 금액</th></tr></thead>
+            <tbody>
+              <tr><td class="name">반기 — 상반기<em>근로소득만 있는 가구</em></td><td>2026.9.1~9.15 <em>종료</em></td><td>2026.12.17 지급 — 연간 예상산정액의 35%(근로장려금만, 15만원 미만은 12월 미지급)</td></tr>
+              <tr><td class="name">반기 — 하반기<em>상반기 신청 시 자동 신청 간주</em></td><td>2027.3.1~3.15</td><td>2027.6.30까지 정산 — 연간 산정액 − 상반기 지급액 + 자녀장려금(환수 가능)</td></tr>
+              <tr><td class="name">정기신청<em>근로·사업·종교인소득자</em></td><td>2027.5.1~5.31</td><td>2027.9.30까지(법정) — 전액 (조기 지급될 수 있음)</td></tr>
+              <tr><td class="name">기한 후 신청<em>정기신청을 놓친 경우</em></td><td>2027.6.1~11.30</td><td>신청일부터 4개월 이내 — 산정액의 95%(5% 감액)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sched-note">반기 신청은 소득 발생연도의 전년도(2025년) 가구·소득·재산 요건으로 심사해 먼저 지급하고, 2027년 6월 정산 때 2026년(2026.6.1 재산, 2026.12.31 가구원) 기준으로 다시 산정합니다. 반기·정기 최종 지급액은 같습니다. 반기 신청 시 상반기 지급액은 상반기 총급여를 연간으로 환산해 계산하므로(상용 계속근무자: 상반기 총급여 + 상반기 총급여 ÷ 근무월수 × 6, 중도퇴사·일용: 상반기 총급여 × 2) 이 계산기의 35%와 차이가 날 수 있습니다.</p>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ================= 체크리스트 ================= -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="tips-title">
+    <h2 id="tips-title">근로·자녀장려금 점검 체크리스트</h2>
+    <p class="sub">입력값(가구 유형·총급여액 등·부양자녀·재산·신청 구분)에 따라 바뀌는 동적 점검입니다.</p>
+    <div class="checklist" id="checklist"></div>
+  </section>
+
+  <!-- ================= 이럴 때 이렇게 ================= -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="cases-title">
+    <h2 id="cases-title">이럴 때 이렇게</h2>
+    <div class="act gold">
+      <div class="ico">1</div>
+      <div class="body">
+        <p class="t">홑벌이 · 총급여액 등 2,000만원 · 자녀 2명 · 재산 1억원 — 합계 3,900,000원</p>
+        <p class="d">근로장려금: 홑벌이 점감구간 <b>2,850,000 − (2,000만 − 1,400만) × 285/1,800 = 1,900,000원</b>. 자녀장려금: 총급여액 등 2,100만원 미만이라 1명당 100만원 × 2명 = <b>2,000,000원</b>. 재산 1억 7천만원 미만이라 감액 없이 <b>3,900,000원</b>입니다. 정기신청(2027.5.1~5.31)으로 전액 받습니다.</p>
+      </div>
+    </div>
+    <div class="act">
+      <div class="ico">2</div>
+      <div class="body">
+        <p class="t">맞벌이 · 총급여액 등 1,500만원 · 자녀 1명 · 재산 1.2억원 — 합계 4,300,000원</p>
+        <p class="d">근로장려금: 맞벌이 평탄구간(800만~1,700만원)이라 최대 <b>3,300,000원</b>. 자녀장려금: 맞벌이 2,500만원 미만이라 1명당 <b>1,000,000원</b>. 맞벌이는 부부 각각 총급여액 등 300만원 이상이어야 하고 총소득 기준은 4,400만원 미만입니다.</p>
+      </div>
+    </div>
+    <div class="act warn">
+      <div class="ico">3</div>
+      <div class="body">
+        <p class="t">홑벌이 · 총급여액 등 2,000만원 · 자녀 2명 · 재산 1.9억원 — 50% 감액으로 1,950,000원</p>
+        <p class="d">감액 전 <b>3,900,000원</b>(근로장려금 1,900,000 + 자녀장려금 2,000,000)에서 재산 합계액이 1억 7천만원 이상 2억 4천만원 미만이라 <b>50%</b>만 지급되어 <b>1,950,000원</b>입니다. 재산은 부채를 차감하지 않으므로 대출이 있어도 합계액 그대로 봅니다. 재산이 2억 4천만원 이상이면 지급 제외입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 결과 저장 ================= -->
+  <section class="card no-print" style="margin-top:14px;" aria-labelledby="save-title">
+    <h2 id="save-title">결과 저장</h2>
+    <p class="sub">계산 요약을 복사해 메모·메신저에 붙이거나 인쇄·PDF로 남길 수 있습니다.</p>
+    <div class="btn-row">
+      <button class="btn" id="copy-btn" type="button">📋 결과 요약 복사</button>
+      <button class="btn secondary" id="print-btn" type="button">🖨 인쇄 / PDF</button>
+    </div>
+    <div class="preview-box" id="preview-main"></div>
+  </section>
+
+  <!-- ================= 계산 기준 ================= -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="rule-title">
+    <h2 id="rule-title">계산 기준 (2026년 귀속 현행 조세특례제한법)</h2>
+    <div class="notes">
+      <ol>
+        <li><b>신청자격</b>: 2026년에 근로소득·사업소득·종교인소득이 있는 거주자(배우자 포함)로서 ① 가구원 구성별 <b>총소득 기준금액 미만</b>(근로장려금: 단독 2,200만원·홑벌이 3,200만원·맞벌이 4,400만원, 자녀장려금: 홑벌이·맞벌이 7,000만원), ② 2026년 6월 1일 현재 가구원 전체 <b>재산 합계액 2억 4천만원 미만</b>(부채 차감 안 함). 총소득 = 근로소득(총급여액) + 사업소득(총수입금액 × 업종별 조정률) + 종교인소득 + 기타소득(총수입 − 필요경비) + 이자·배당·연금소득이며, 비과세·퇴직·양도소득은 제외합니다.</li>
+        <li><b>가구 유형</b>(2026.12.31 기준): <b>단독가구</b>는 배우자·부양자녀(18세 미만)·70세 이상 직계존속이 모두 없는 가구. <b>홑벌이가구</b>는 배우자의 총급여액 등이 300만원 미만이거나, 배우자가 없어도 부양자녀 또는 70세 이상 직계존속(연간 소득금액 100만원 이하, 동거·생계)이 있는 가구(한부모 포함). <b>맞벌이가구</b>는 거주자와 배우자 각각의 총급여액 등이 300만원 이상인 가구.</li>
+        <li><b>근로장려금 산정</b>(조세특례제한법 제100조의5): <b>단독</b> 총급여액 등 400만원 미만 <b>× 165/400</b>, 400만~900만원 <b>165만원</b>, 900만~2,200만원 <b>165만원 − (총급여액 등 − 900만원) × 165/1,300</b>. <b>홑벌이</b> 700만원 미만 <b>× 285/700</b>, 700만~1,400만원 <b>285만원</b>, 1,400만~3,200만원 <b>285만원 − (총급여액 등 − 1,400만원) × 285/1,800</b>. <b>맞벌이</b> 800만원 미만 <b>× 330/800</b>, 800만~1,700만원 <b>330만원</b>, 1,700만~4,400만원 <b>330만원 − (총급여액 등 − 1,700만원) × 330/2,700</b>. 실제 결정액은 시행령 별표 11 근로장려금산정표(10만원 구간)에 따르며, 이 계산기는 구간 안에서 산식이 닿는 최댓값을 1,000원 단위로 올려 반영합니다.</li>
+        <li><b>근로장려금 최저 지급액</b>(제100조의7 제3항): 산정액(재산·기한 후 감액 포함)이 <b>1만 5천원 미만이면 0원</b>, 점증구간 산정액이 1만 5천원 이상 10만원 미만이면 <b>10만원</b>, 점감구간 산정액이 1만 5천원 이상 3만원 미만이면 <b>3만원</b>으로 결정합니다. 맞벌이 가구는 산정표상 총급여액 등 600만원 미만 구간이 해당 없음(부부 각각 300만원 이상이어야 하므로)입니다.</li>
+        <li><b>자녀장려금 산정</b>(제100조의29): <b>홑벌이</b> 총급여액 등 2,100만원 미만 <b>1명당 100만원</b>, 2,100만~7,000만원 미만 <b>100만원 − (총급여액 등 − 2,100만원) × 50만/4,900만</b>. <b>맞벌이</b> 2,500만원 미만 <b>1명당 100만원</b>, 2,500만~7,000만원 미만 <b>100만원 − (총급여액 등 − 2,500만원) × 50만/4,500만</b>. 시행령 별표 11의2 산정표는 50만원 구간의 아래 경계에서 계산한 금액을 1,000원 단위로 올리며, 최저 <b>506,000원</b>(6,950만~7,000만원 구간)입니다. 자녀 수를 곱합니다. 단독가구는 부양자녀가 있으면 홑벌이(한부모)이므로 자녀장려금은 홑벌이 기준으로 계산합니다.</li>
+        <li><b>부양자녀</b>(제100조의4): 거주자(배우자 포함)의 자녀 또는 동거입양자로서 2026.12.31 현재 <b>18세 미만</b>(중증장애인은 연령 제한 없음, 같은 주소 거주 또는 질병 등 일시 퇴거), 연간 소득금액 합계 100만원 이하, 주민등록표상 동거가족으로 생계를 같이 하는 사람. 부양자녀가 과세기간 중 18세 미만인 날이 있으면 18세 미만으로 봅니다.</li>
+        <li><b>재산 요건</b>: 2026.6.1 현재 주택·토지·건축물(시가표준액), 승용자동차(영업용 제외), 전세금, 금융자산·유가증권(예금·주식 등), 회원권, 분양권 등 취득할 수 있는 권리를 합산하며 <b>부채는 차감하지 않습니다</b>. 주택 전세금은 실제 전세금과 간주전세금(기준시가 × 55%) 중 적은 금액, 상가는 실제 전세금, 직계존비속에게 임차한 주택은 간주전세금(100%)으로 평가합니다. <b>1억 7천만원 이상 2억 4천만원 미만은 산정액의 50%만 지급</b>, <b>2억 4천만원 이상은 지급 제외</b>입니다(제100조의5 제4항·시행령 별표 11 비고).</li>
+        <li><b>기한 후 신청·반기 신청</b>: 정기신청은 2027.5.1~5.31이며 기한 후 신청(2027.6.1~11.30)은 산정액의 <b>95%</b>(5% 감액)만 지급합니다(제100조의7 제2항). 반기 신청은 2026년에 근로소득만 있는 가구가 선택하며, 상반기 소득분은 2026.9.1~9.15 신청·12월 17일 지급(연간 예상산정액의 35%, 근로장려금만), 하반기 소득분은 2027.3.1~3.15 신청·2027.6.30까지 정산(연간 산정액 − 상반기 지급액, 자녀장려금 포함)입니다. 상반기 지급액이 15만원 미만이거나 환수가 예상되면 12월에 지급하지 않습니다.</li>
+        <li><b>감액·차감</b>: ① 재산 1억 7천만원 이상 50% 감액 ② 기한 후 신청 5% 감액 ③ 연말정산·종합소득세의 <b>자녀세액공제</b>를 받은 금액은 자녀장려금에서 차감(제100조의30 제2항) ④ 국세 체납액이 있으면 환급할 장려금의 <b>30%를 한도</b>로 충당하고 나머지를 지급(제100조의8 제4항, 2026.2.27 이후 압류분부터 환급 장려금 중 250만원 이하 압류 금지) ⑤ 이전에 과다 지급한 장려금 환수액 차감.</li>
+        <li><b>신청 제외·참고</b>: 2026.12.31 현재 대한민국 국적이 없는 자(국적을 가진 배우자와 혼인, 국적을 가진 부양자녀가 있으면 가능), 2026년 중 다른 거주자의 부양자녀인 자, 전문직 사업자(그 배우자 포함), 2026.12.31 현재 계속 근무하는 상용근로자로서 월평균 근로소득 500만원 이상인 자(그 배우자 포함, 근로장려금만 해당)는 신청할 수 없습니다. 한 가구에서 2인 이상이 신청하면 1인에게만 지급합니다.</li>
+        <li><b>2027년 귀속 개정 예정</b>: 2026.12.2 국회 본회의를 통과한 개정안(정부 이송 2026.12.11, 공포 전)은 2027.1.1 이후 개시하는 과세기간부터 적용됩니다. 단독 2,600만원·180만원, 홑벌이 3,700만원·310만원, 맞벌이 5,200만원·360만원(평탄구간 800만~1,800만원)으로 인상되며, <b>2026년 귀속에는 종전 기준(이 계산기)</b>이 적용됩니다.</li>
+        <li><b>그 밖의 참고</b>: 이 계산은 2026.12.19 확인 법령·국세청 안내 기준 <b>참고용 추정</b>입니다. 실제 지급 여부·금액은 국세청의 소득·재산·가구원 심사와 금융재산 조사로 확정됩니다. 최종 확인은 홈택스(장려금·연말정산·기부금 → 근로·자녀장려금) 또는 장려금 상담센터(1566-3636)·국세상담센터(126)에서 하세요.</li>
+      </ol>
+      <div class="src">근거: 조세특례제한법 제100조의3(신청자격)·제100조의4(부양자녀)·제100조의5(근로장려금 산정)·제100조의6(신청)·제100조의7(결정)·제100조의8(환급·정산)·제100조의29(자녀장려금 산정)·제100조의30(자녀장려금 신청 등), 같은 법 시행령 별표 11(근로장려금 산정표)·별표 11의2(자녀장려금 산정표)·제100조의2, 국세청 근로·자녀장려금 안내(제도안내·신청기간 및 방법·심사 및 지급)·보도참고자료(2026.4.30 정기분, 2026.9.1 상반기분, 2026.11.2 기한 후 신청), 국회 의안정보시스템 의안 2223419(2026.12.2 의결, 정부 이송 2026.12.11).</div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문</h2>
+
+    <details class="faq">
+      <summary>2026년 귀속 근로장려금·자녀장려금은 얼마까지 받나요?</summary>
+      <p>2026년 귀속(2027년 신청) 기준으로 근로장려금은 단독가구 165만원, 홑벌이 가구 285만원, 맞벌이 가구 330만원이 최대입니다. 총소득 기준은 단독 2,200만원, 홑벌이 3,200만원, 맞벌이 4,400만원 미만이고, 자녀장려금은 총소득 7,000만원 미만 가구의 부양자녀 1명당 최대 100만원(최소 50만 6,000원)입니다. 예를 들어 홑벌이가구 총급여액 등이 2,000만원이고 부양자녀가 2명, 재산 1억원이면 근로장려금 1,900,000원과 자녀장려금 2,000,000원을 합쳐 3,900,000원입니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>근로장려금 지급액은 어떻게 계산하나요?</summary>
+      <p>「조세특례제한법」 제100조의5의 점증·평탄·점감 산식에 따라 계산한 뒤 시행령 별표 11 근로장려금산정표(총급여액 등 10만원 구간)로 금액을 정합니다. 단독가구는 400만원 미만 총급여액 등 × 165/400, 400만~900만원 165만원, 900만~2,200만원 165만원 − (총급여액 등 − 900만원) × 165/1,300입니다. 홑벌이는 700만원 미만 × 285/700, 700만~1,400만원 285만원, 1,400만~3,200만원 285만원 − (총급여액 등 − 1,400만원) × 285/1,800입니다. 맞벌이는 800만원 미만 × 330/800, 800만~1,700만원 330만원, 1,700만~4,400만원 330만원 − (총급여액 등 − 1,700만원) × 330/2,700입니다. 산정액이 1만 5천원 미만이면 지급하지 않고, 점증구간에서 10만원 미만이면 10만원, 점감구간에서 3만원 미만이면 3만원으로 최저 지급액을 보정합니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>자녀장려금은 자녀 1명당 얼마인가요?</summary>
+      <p>자녀장려금은 총소득 7,000만원 미만이고 부양자녀(2026년 12월 31일 기준 만 18세 미만, 중증장애인은 연령 제한 없음)가 있는 홑벌이·맞벌이 가구가 대상입니다. 홑벌이는 총급여액 등 2,100만원 미만이면 1명당 100만원이고, 2,100만~7,000만원 미만은 100만원 − (총급여액 등 − 2,100만원) × 50만/4,900만입니다. 맞벌이는 2,500만원 미만이면 1명당 100만원이고, 2,500만~7,000만원 미만은 100만원 − (총급여액 등 − 2,500만원) × 50만/4,500만입니다. 산정표 기준 금액은 최저 506,000원이며 자녀 수를 곱합니다. 연말정산이나 종합소득세 신고에서 받은 자녀세액공제는 자녀장려금에서 차감합니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>재산이 1억 7천만원 이상이면 얼마나 감액되나요?</summary>
+      <p>가구원 전체의 재산 합계액(2026년 6월 1일 기준)이 1억 7천만원 이상 2억 4천만원 미만이면 근로장려금과 자녀장려금 산정액의 50%만 지급합니다. 재산 합계액이 2억 4천만원 이상이면 지급 대상에서 제외됩니다. 재산은 주택·토지·건축물(시가표준액), 승용자동차, 전세금, 예금·주식 등 유가증권, 회원권, 분양권을 합산하며 부채는 차감하지 않습니다. 주택 전세금은 실제 전세금과 간주전세금(기준시가 × 55%) 중 적은 금액으로 평가합니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>기한 후 신청과 반기 신청은 어떻게 다른가요?</summary>
+      <p>정기신청은 2027년 5월 1일부터 5월 31일까지(2026년 귀속)이고 전액을 받습니다. 정기신청을 놓치면 2027년 6월 1일부터 11월 30일까지 기한 후 신청을 할 수 있으나 산정액의 95%만 지급합니다(5% 감액). 반기 신청은 근로소득만 있는 가구가 정기신청 대신 선택할 수 있으며, 상반기 소득분은 9월 1일~15일, 하반기 소득분은 다음 해 3월 1일~15일에 신청합니다. 상반기에는 상반기 소득을 연간으로 환산해 산정한 금액의 35%를 근로장려금만 먼저 지급하고, 자녀장려금은 다음 해 6월 실제 연간 소득으로 정산할 때 함께 지급합니다. 정산 결과에 따라 차액을 지급하거나 환수합니다. 사업소득·종교인소득이 있으면 반기 신청을 할 수 없고 정기신청만 가능합니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>2027년부터 달라지는 점과 신청 일정은 어떻게 되나요?</summary>
+      <p>2026년 12월 2일 국회 본회의를 통과한 개정안(정부 이송 2026.12.11, 공포 전, 2027년 1월 1일 이후 개시하는 과세기간부터 적용)에 따라 2027년 귀속분부터 근로장려금 총소득 기준은 단독 2,600만원, 홑벌이 3,700만원, 맞벌이 5,200만원 미만으로, 최대 지급액은 180만원·310만원·360만원으로 오르고 맞벌이 평탄구간은 800만~1,800만원으로 넓어집니다. 2026년 귀속분에는 종전 기준이 그대로 적용되므로 2027년 3월 하반기 반기신청과 5월 정기신청은 이 계산기의 기준으로 확인해야 합니다. 2026년 귀속 일정은 하반기 반기 2027년 3월 1일~15일, 정기 2027년 5월 1일~31일, 기한 후 2027년 6월 1일~11월 30일입니다.</p>
+    </details>
+  </section>
+
+  <footer class="foot">
+    <span>© 실무·생활 무료 툴킷 · 입력값은 서버로 전송되지 않습니다.</span>
+    <span class="print-hide"><a href="../../">다른 도구 보기</a> · <a href="../salary-net-pay/">연봉 실수령액 계산기</a> · <a href="../year-end-tax/">연말정산 계산기</a> · <a href="../employer-labor-cost/">사업주 인건비 계산기</a> · <a href="../unemployment-benefit/">실업급여 계산기</a> · <a href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스</a> · <a href="https://www.nts.go.kr" target="_blank" rel="noopener">국세청</a> · <a href="../../about/">사이트 소개</a> · <a href="../../terms/">이용약관</a> · <a href="../../privacy/">개인정보처리방침</a></span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">복사되었습니다</div>
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var digits = function (v) { return Number(String(v == null ? '' : v).replace(/[^0-9]/g, '')) || 0; };
+  var toNum = function (v) {
+    if (typeof v === 'number') return isFinite(v) ? v : 0;
+    var s = String(v == null ? '' : v).replace(/,/g, '').replace(/[^0-9.\-]/g, '');
+    var n = Number(s);
+    return isFinite(n) ? n : 0;
+  };
+  var comma = function (n) {
+    var neg = n < 0;
+    var s = String(Math.round(Math.abs(n)));
+    s = s.replace(/\B(?=(?:\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + s;
+  };
+  var won = function (n) { return comma(n) + '원'; };
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  };
+  var clampInt = function (v, lo, hi) {
+    var n = Math.floor(toNum(v));
+    if (!isFinite(n)) n = 0;
+    if (n < lo) n = lo;
+    if (n > hi) n = hi;
+    return n;
+  };
+  var man = function (n) {
+    var v = Math.round(n / 10000);
+    return comma(v) + '만원';
+  };
+  var ceilK = function (x) { return Math.ceil(x / 1000) * 1000; };
+
+  /* ---------- 입력 서식 (천 단위 콤마 + 커서 유지) ---------- */
+  function formatMoney(el) {
+    var before = el.value.slice(0, el.selectionStart == null ? 0 : el.selectionStart);
+    var caretDigits = before.replace(/[^0-9]/g, '').length;
+    var raw = el.value.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '').slice(0, 14);
+    var out = raw ? comma(Number(raw)) : '';
+    el.value = out;
+    if (document.activeElement === el) {
+      var pos = 0, seen = 0;
+      if (caretDigits > 0) {
+        for (var i = 0; i < out.length; i++) {
+          if (out.charCodeAt(i) >= 48 && out.charCodeAt(i) <= 57) {
+            seen++;
+            if (seen === caretDigits) { pos = i + 1; break; }
+          }
+        }
+        if (seen < caretDigits) pos = out.length;
+      }
+      try { el.setSelectionRange(pos, pos); } catch (e) { /* noop */ }
+    }
+  }
+
+  /* ---------- 상수 (2026년 귀속 = 2027년 신청, 현행 조세특례제한법) ---------- */
+  var EITC = {
+    single:       { key: 'single',       label: '단독가구',   limit: 22000000, max: 1650000, phaseEnd: 4000000, flatEnd: 9000000,  nextLimit: 26000000, nextMax: 1800000, nextFlatEnd: 9000000 },
+    singleEarner: { key: 'singleEarner', label: '홑벌이가구', limit: 32000000, max: 2850000, phaseEnd: 7000000, flatEnd: 14000000, nextLimit: 37000000, nextMax: 3100000, nextFlatEnd: 14000000 },
+    dual:         { key: 'dual',         label: '맞벌이가구', limit: 44000000, max: 3300000, phaseEnd: 8000000, flatEnd: 17000000, nextLimit: 52000000, nextMax: 3600000, nextFlatEnd: 18000000 }
+  };
+  var CTC = {
+    singleEarner: { base: 21000000, span: 49000000, cap: 70000000, max: 1000000 },
+    dual:         { base: 25000000, span: 45000000, cap: 70000000, max: 1000000 }
+  };
+  var CTC_MIN = 506000;
+  var ASSET_LIMIT = 240000000;   /* 2억 4천만원 이상 지급 제외 */
+  var ASSET_CUT = 170000000;     /* 1억 7천만원 이상 50% 감액 */
+  var LATE_RATE = 0.95;          /* 기한 후 신청 5% 감액 */
+  var MIN_PAY = 15000, MIN_INC = 100000, MIN_DEC = 30000;
+  var HALF_RATE = 0.35;          /* 반기 상반기 선지급 35% */
+  var HALF_MIN_PAY = 150000;     /* 상반기 지급액 15만원 미만이면 12월 미지급 */
+  var DUAL_MIN_EACH = 3000000;   /* 맞벌이 각자 총급여액 등 300만원 이상 */
+  var HOUSE_ORDER = ['single', 'singleEarner', 'dual'];
+
+  /* ---------- 계산 엔진 (순수 함수) ---------- */
+  function segmentOf(x, H) {
+    if (x >= H.limit || x <= 0) return 'none';
+    if (x < H.phaseEnd) return 'inc';
+    if (x < H.flatEnd) return 'flat';
+    return 'dec';
+  }
+
+  /* 조세특례제한법 제100조의5 제1항 산식 (임의의 총급여액 등 x) */
+  function eitcFormula(x, H) {
+    if (x <= 0 || x >= H.limit) return 0;
+    if (x < H.phaseEnd) return x * H.max / H.phaseEnd;
+    if (x < H.flatEnd) return H.max;
+    return H.max - (x - H.flatEnd) * H.max / (H.limit - H.flatEnd);
+  }
+
+  /* 시행령 별표 11 근로장려금산정표 방식: 10만원 구간에서 산식이 닿는 최댓값을 1,000원 단위 올림 */
+  function eitcBracketValue(x, H) {
+    if (x <= 0 || x >= H.limit) return 0;
+    var seg = segmentOf(x, H);
+    if (seg === 'flat') return H.max;
+    var b;
+    if (seg === 'inc') {
+      if (x < 40000) b = x;
+      else if (x < 70000) b = 70000;
+      else if (x < 100000) b = 100000;
+      else if (x < 200000) b = 200000;
+      else if (x < 300000) b = 300000;
+      else b = Math.floor(x / 100000) * 100000 + 100000;
+      if (b > H.phaseEnd) b = H.phaseEnd;
+    } else {
+      b = Math.floor(x / 100000) * 100000;
+    }
+    return ceilK(eitcFormula(b, H));
+  }
+
+  /* 홑벌이는 산정표에서 저소득 구간(400만원 미만)을 단독가구와 같은 금액으로 정함 */
+  function eitcFor(x, key) {
+    var H = EITC[key];
+    if (!H) return 0;
+    if (x <= 0 || x >= H.limit) return 0;
+    if (key === 'dual' && x < DUAL_MIN_EACH * 2) return 0;
+    var v = eitcBracketValue(x, H);
+    if (key === 'singleEarner') {
+      var vs = eitcBracketValue(x, EITC.single);
+      if (vs > v) v = vs;
+    }
+    return v;
+  }
+
+  /* 자녀장려금 1명당 (제100조의29, 별표 11의2: 50만원 구간 아래 경계, 1,000원 단위 올림) */
+  function ctcPerChild(x, house) {
+    var C = CTC[house] || CTC.singleEarner;
+    if (x <= 0 || x >= C.cap) return 0;
+    if (x < C.base) return C.max;
+    var lower = Math.floor(x / 500000) * 500000;
+    if (lower < C.base) lower = C.base;
+    var v = C.max - (lower - C.base) * 500000 / C.span;
+    v = ceilK(v);
+    if (v < CTC_MIN) v = CTC_MIN;
+    if (v > C.max) v = C.max;
+    return v;
+  }
+
+  function computeCredit(inp) {
+    inp = inp || {};
+    var hKey = EITC[inp.household] ? inp.household : 'singleEarner';
+    var H = EITC[hKey];
+    var income = clampInt(inp.income, 0, 999999999999);
+    var other = clampInt(inp.other, 0, 999999999999);
+    var totalIncome = income + other;
+    var children = clampInt(inp.children, 0, 20);
+    var assets = clampInt(inp.assets, 0, 9999999999999);
+    var apply = (inp.apply === 'half1' || inp.apply === 'half2') ? inp.apply : 'normal';
+    var late = (apply === 'normal') && !!inp.late;
+    var assetBand = assets >= ASSET_LIMIT ? 'over' : (assets >= ASSET_CUT ? 'cut' : 'ok');
+    var assetFactor = assetBand === 'over' ? 0 : (assetBand === 'cut' ? 0.5 : 1);
+    var lateFactor = late ? LATE_RATE : 1;
+    var singleWithKids = (hKey === 'single' && children > 0);
+    var ctcHouse = hKey === 'single' ? 'singleEarner' : hKey;
+
+    var r = {
+      household: hKey, H: H, income: income, other: other, totalIncome: totalIncome,
+      children: children, assets: assets, apply: apply, late: late,
+      assetBand: assetBand, assetFactor: assetFactor, lateFactor: lateFactor,
+      singleWithKids: singleWithKids, ctcHouse: ctcHouse,
+      eitcStatus: 'empty', eitcSeg: 'none', eitcBase: 0, eitcAfterAsset: 0, eitcAfterLate: 0, eitcFinal: 0, eitcMin: null,
+      ctcStatus: 'none', ctcPer: 0, ctcBase: 0, ctcAfterAsset: 0, ctcAfterLate: 0, ctcFinal: 0,
+      total: 0, half1: 0, half1Payable: false, half2: 0,
+      anyEligible: false
+    };
+
+    /* ---- ① 근로장려금 ---- */
+    if (income <= 0 && other <= 0) {
+      r.eitcStatus = 'empty';
+    } else if (income <= 0) {
+      r.eitcStatus = 'noincome';
+    } else if (totalIncome >= H.limit) {
+      r.eitcStatus = 'over';
+    } else if (hKey === 'dual' && income < DUAL_MIN_EACH * 2) {
+      r.eitcStatus = 'none';
+    } else {
+      r.eitcStatus = 'ok';
+      r.eitcSeg = segmentOf(income, H);
+      r.eitcBase = eitcFor(income, hKey);
+    }
+
+    r.eitcAfterAsset = r.eitcStatus === 'ok' ? Math.round(r.eitcBase * assetFactor) : 0;
+    r.eitcAfterLate = Math.round(r.eitcAfterAsset * lateFactor);
+    if (r.eitcStatus === 'ok' && assetBand !== 'over') {
+      var v = r.eitcAfterLate;
+      if (v < MIN_PAY) { r.eitcFinal = 0; r.eitcMin = 'zero'; }
+      else if (r.eitcSeg === 'inc' && v < MIN_INC) { r.eitcFinal = MIN_INC; r.eitcMin = 'min100'; }
+      else if (r.eitcSeg === 'dec' && v < MIN_DEC) { r.eitcFinal = MIN_DEC; r.eitcMin = 'min30'; }
+      else { r.eitcFinal = v; }
+    }
+
+    /* ---- ② 자녀장려금 (홑벌이·맞벌이 / 단독+부양자녀는 한부모 홑벌이 기준) ---- */
+    if (children <= 0) {
+      r.ctcStatus = 'none';
+    } else if (income <= 0) {
+      r.ctcStatus = 'noincome';
+    } else if (totalIncome >= 70000000) {
+      r.ctcStatus = 'over';
+    } else if (ctcHouse === 'dual' && income < DUAL_MIN_EACH * 2) {
+      r.ctcStatus = 'none';
+    } else {
+      r.ctcStatus = 'ok';
+      r.ctcPer = ctcPerChild(income, ctcHouse);
+      r.ctcBase = r.ctcPer * children;
+    }
+    r.ctcAfterAsset = r.ctcStatus === 'ok' ? Math.round(r.ctcBase * assetFactor) : 0;
+    r.ctcAfterLate = Math.round(r.ctcAfterAsset * lateFactor);
+    r.ctcFinal = (r.ctcStatus === 'ok' && assetBand !== 'over') ? r.ctcAfterLate : 0;
+
+    r.total = r.eitcFinal + r.ctcFinal;
+    r.anyEligible = r.total > 0;
+    r.half1 = Math.round(r.eitcFinal * HALF_RATE);
+    r.half1Payable = r.half1 >= HALF_MIN_PAY;
+    r.half2 = (r.eitcFinal - r.half1) + r.ctcFinal;
+    return r;
+  }
+
+  /* ---------- 읽기 / 상태 ---------- */
+  var curHouse = 'singleEarner';
+  var last = null, lastInput = null;
+
+  function readInput() {
+    return {
+      household: curHouse,
+      income: digits($('i-income').value),
+      other: digits($('i-other').value),
+      children: digits($('i-children').value),
+      assets: digits($('i-assets').value),
+      apply: $('i-apply').value || 'normal',
+      late: !!$('i-late').checked
+    };
+  }
+
+  function syncHouseButtons() {
+    Array.prototype.forEach.call(document.querySelectorAll('#seg-house button[data-house]'), function (b) {
+      b.classList.toggle('active', b.getAttribute('data-house') === curHouse);
+    });
+  }
+
+  function syncApplyFields() {
+    var apply = $('i-apply').value || 'normal';
+    var lateEl = $('i-late');
+    if (apply !== 'normal') {
+      lateEl.checked = false;
+      lateEl.disabled = true;
+    } else {
+      lateEl.disabled = false;
+    }
+  }
+
+  /* ---------- 렌더 ---------- */
+  function kvRow(k, v, cls, sub) {
+    return '<div class="kv"><span class="k">' + k + '</span><span class="v' + (cls ? ' ' + cls : '') + '">' + v + (sub ? '<small class="subv">' + sub + '</small>' : '') + '</span></div>';
+  }
+  function segLabel(seg) {
+    if (seg === 'inc') return '점증구간';
+    if (seg === 'flat') return '평탄구간';
+    if (seg === 'dec') return '점감구간';
+    return '—';
+  }
+  function segRatio(H) {
+    return H.max / H.phaseEnd;
+  }
+
+  function eitcReason(r) {
+    if (r.eitcStatus === 'empty') return '총급여액 등 미입력';
+    if (r.eitcStatus === 'noincome') return '근로·사업·종교인소득 없음';
+    if (r.eitcStatus === 'over') return '총소득 ' + man(r.H.limit) + ' 이상 — 소득 기준 초과';
+    if (r.eitcStatus === 'none') return '맞벌이는 부부 각각 300만원 이상이어야 함';
+    return '';
+  }
+  function ctcReason(r) {
+    if (r.ctcStatus === 'none') return r.children <= 0 ? '부양자녀 없음' : '대상 아님';
+    if (r.ctcStatus === 'noincome') return '근로·사업·종교인소득 없음';
+    if (r.ctcStatus === 'over') return '총소득 7,000만원 이상 — 소득 기준 초과';
+    return '';
+  }
+  function eitcFormulaNote(r) {
+    var H = r.H, x = r.income;
+    if (r.eitcStatus !== 'ok') return eitcReason(r);
+    if (r.eitcSeg === 'inc') return '총급여액 등 × ' + man(H.max) + '/' + man(H.phaseEnd);
+    if (r.eitcSeg === 'flat') return '최대 ' + man(H.max) + ' (평탄)';
+    return man(H.max) + ' − (총급여액 등 − ' + man(H.flatEnd) + ') × ' + man(H.max) + '/' + man(H.limit - H.flatEnd);
+  }
+  function ctcFormulaNote(r) {
+    var C = CTC[r.ctcHouse];
+    if (r.ctcStatus !== 'ok') return ctcReason(r);
+    if (r.income < C.base) return '총급여액 등 ' + man(C.base) + ' 미만 → 1명당 100만원';
+    return '100만원 − (총급여액 등 − ' + man(C.base) + ') × 50만/' + comma(C.span / 10000) + '만';
+  }
+
+  function renderResult(r) {
+    $('res-k').textContent = '총 예상 지급액 (근로장려금 + 자녀장려금)';
+    $('res-v').textContent = won(r.total);
+    var sub = '근로장려금 ' + won(r.eitcFinal) + ' + 자녀장려금 ' + won(r.ctcFinal);
+    if (r.apply !== 'normal') sub += ' · 반기 신청(연간 기준)';
+    if (r.late) sub += ' · 기한 후 신청 95% 반영';
+    $('res-sub').textContent = sub;
+
+    var vEl = $('res-verdict');
+    var vt = '', vWarn = false;
+    if ((r.eitcStatus === 'empty' && r.ctcStatus === 'none') || (r.income <= 0 && r.other <= 0)) {
+      vt = '총급여액 등을 입력하면 자격을 판정합니다';
+      vWarn = true;
+    } else if (r.assetBand === 'over') {
+      vt = '지급 제외 — 재산 2억 4천만원 이상';
+      vWarn = true;
+    } else if (r.total <= 0) {
+      vt = '지급 대상 아님 — ' + (r.eitcStatus === 'over' ? '소득 기준 초과' : (r.eitcStatus === 'none' ? '맞벌이 요건 미충족' : (r.eitcStatus === 'noincome' ? '사업·근로소득 없음' : ctcReason(r) || '요건 확인')));
+      vWarn = true;
+    } else {
+      var parts = [];
+      if (r.assetBand === 'cut') parts.push('재산 50% 감액');
+      if (r.late) parts.push('기한 후 5% 감액');
+      if (r.ctcStatus !== 'ok' && r.children > 0 && r.ctcStatus === 'over') parts.push('자녀장려금 소득 초과');
+      if (r.eitcStatus !== 'ok' && r.ctcStatus === 'ok') parts.push('근로장려금 소득 초과');
+      if (r.singleWithKids) parts.push('한부모 홑벌이 자녀장려금');
+      if (r.apply !== 'normal') parts.push('반기 신청');
+      vt = '적격 — ' + (parts.length ? parts.join(' · ') : '전액 지급');
+    }
+    vEl.textContent = vt;
+    vEl.classList.toggle('warn', vWarn);
+
+    var aEl = $('res-alert');
+    var aCls = 'neutral', aHtml = '';
+    var cutAmt = (r.eitcBase - r.eitcAfterAsset) + (r.ctcBase - r.ctcAfterAsset);
+    var lateAmt = (r.eitcAfterAsset + r.ctcAfterAsset) - (r.eitcAfterLate + r.ctcAfterLate);
+    if (r.income <= 0 && r.other <= 0) {
+      aCls = 'warn';
+      aHtml = '부부합산 연간 총급여액 등(근로·사업·종교인소득)을 입력하면 근로장려금·자녀장려금 예상 지급액과 자격 판정을 계산합니다.';
+    } else if (r.income <= 0) {
+      aCls = 'warn';
+      aHtml = '근로·사업·종교인소득이 없으면 근로장려금·자녀장려금을 받을 수 없습니다(이자·배당 등 소득만 있는 경우).';
+    } else if (r.assetBand === 'over') {
+      aCls = 'warn';
+      aHtml = '재산 합계액 <b>' + won(r.assets) + '</b> — 2억 4천만원 이상으로 <b>지급 대상에서 제외</b>됩니다. 재산은 부채를 차감하지 않으므로 주택·승용차·전세금·예금·주식 등을 합산 기준으로 확인하세요.';
+    } else if (r.singleWithKids) {
+      aCls = 'warn';
+      aHtml = '부양자녀가 있으면 <b>단독가구가 될 수 없습니다</b>(한부모 가구는 홑벌이). 자녀장려금은 홑벌이 기준으로 계산했습니다. 가구 유형을 「홑벌이」로 바꾸면 근로장려금도 홑벌이 기준(3,200만원 미만)으로 계산됩니다.';
+    } else if (r.household === 'dual' && r.income < DUAL_MIN_EACH * 2) {
+      aCls = 'warn';
+      aHtml = '맞벌이가구는 신청인과 배우자 <b>각각</b> 총급여액 등이 300만원 이상이어야 합니다(합계 600만원 미만은 맞벌이 해당 없음). 배우자 소득이 300만원 미만이면 홑벌이·단독가구를 확인하세요.';
+    } else if (r.totalIncome >= 70000000) {
+      aCls = 'warn';
+      aHtml = '총소득 <b>' + won(r.totalIncome) + '</b> — 7,000만원 이상으로 근로장려금·자녀장려금 모두 <b>지급 대상이 아닙니다</b>.';
+    } else if (r.eitcStatus === 'over' && r.ctcStatus === 'ok') {
+      aCls = 'warn';
+      aHtml = '근로장려금은 총소득 <b>' + won(r.totalIncome) + '</b>이 ' + r.H.label + ' 기준 <b>' + man(r.H.limit) + ' 미만</b>을 넘어 지급 대상이 아닙니다. 자녀장려금(총소득 7,000만원 미만)만 계산했습니다.';
+    } else if (r.eitcStatus === 'over') {
+      aCls = 'warn';
+      aHtml = '총소득 <b>' + won(r.totalIncome) + '</b>이 ' + r.H.label + ' 기준 <b>' + man(r.H.limit) + ' 미만</b>을 넘어 지급 대상이 아닙니다.';
+    } else if (r.assetBand === 'cut') {
+      aCls = 'warn';
+      aHtml = '재산 합계액 <b>' + won(r.assets) + '</b> — 1억 7천만원 이상 2억 4천만원 미만으로 산정액의 <b>50%만 지급</b>됩니다(감액 ' + won(cutAmt) + '). 부채는 차감하지 않습니다.';
+    } else if (r.late) {
+      aCls = 'warn';
+      aHtml = '기한 후 신청 — 산정액의 <b>95%만 지급</b>됩니다(5% 감액 ' + won(lateAmt) + '). 기한 후 신청은 2027.6.1~11.30이며, 정기신청(2027.5.1~5.31)이면 전액입니다.';
+    } else if (r.apply !== 'normal') {
+      aCls = 'neutral';
+      aHtml = (r.apply === 'half1' ? '반기 상반기분 신청(2026.9.1~9.15) → 2026.12.17 지급. ' : '반기 하반기분 신청(2027.3.1~3.15) → 2027.6.30까지 정산. ') +
+        '상반기 선지급은 <b>근로장려금 연간 예상산정액의 35% = ' + won(r.half1) + '</b>' + (r.half1Payable ? '' : ' (15만원 미만이라 12월에는 지급하지 않고 정산 때 지급)') +
+        ', 나머지 <b>' + won(r.half2) + '</b>(근로장려금 잔액 + 자녀장려금 ' + won(r.ctcFinal) + ')는 2027년 6월 정산 때 지급·환수됩니다. 상반기 선지급액은 상반기 총급여를 연간 환산한 소득으로 다시 계산하므로 이 금액과 달라질 수 있습니다.';
+    } else if (r.total > 0) {
+      aCls = 'ok';
+      aHtml = '적격 — <b>근로장려금 ' + won(r.eitcFinal) + '</b>(' + (r.eitcStatus === 'ok' ? segLabel(r.eitcSeg) + ' · 산정 ' + won(r.eitcBase) : eitcReason(r)) + ') + <b>자녀장려금 ' + won(r.ctcFinal) + '</b>' +
+        (r.ctcStatus === 'ok' ? '(' + r.children + '명 × 1명당 ' + won(r.ctcPer) + ')' : '(대상 아님)') + '. 재산·기한 후 감액 없음, 정기신청(2027.5.1~5.31) 전액 지급 기준입니다.';
+    } else {
+      aHtml = '입력값을 바꾸면 예상 지급액과 자격 판정이 바로 반영됩니다.';
+    }
+    aEl.className = 'alert ' + aCls;
+    aEl.innerHTML = aHtml;
+
+    /* ---- kv 내역 ---- */
+    var kv = '';
+    kv += kvRow('가구 유형', r.H.label, '', r.singleWithKids ? '부양자녀 있음 → 자녀장려금은 한부모 홑벌이 기준' : (r.household === 'dual' ? '부부 각각 총급여액 등 300만원 이상' : (r.household === 'single' ? '배우자·부양자녀·70세 이상 직계존속 없음' : '배우자 300만원 미만 또는 한부모')));
+    kv += kvRow('부부합산 총급여액 등', won(r.income), '', '지급액 산정 기준' + (r.eitcStatus === 'ok' ? ' · ' + segLabel(r.eitcSeg) : (r.eitcStatus === 'over' ? ' · 기준 ' + man(r.H.limit) + ' 이상' : '')));
+    kv += kvRow('총소득 (요건 판정)', won(r.totalIncome), '', (r.other > 0 ? ('총급여액 등 ' + won(r.income) + ' + 가산 ' + won(r.other)) : '가산 소득 없음') + ' · 기준 ' + man(r.H.limit) + ' 미만' + (r.household === 'single' ? ' · 자녀장려금 해당 없음' : ' / 자녀장려금 7,000만원 미만'));
+    kv += kvRow('부양자녀', r.children + '명', '', r.children > 0 ? '18세 미만 · 중증장애인은 연령 제한 없음 · 1명당 최대 100만원' : '자녀장려금 대상 없음');
+    kv += kvRow('재산 합계액 (2026.6.1, 부채 미차감)', won(r.assets), r.assetBand === 'ok' ? '' : 'warn',
+      r.assetBand === 'ok' ? '1억 7천만원 미만 — 감액 없음' : (r.assetBand === 'cut' ? '1억 7천만~2억 4천만원 미만 — 50% 감액' : '2억 4천만원 이상 — 지급 제외'));
+    kv += kvRow('근로장려금 산정액', r.eitcStatus === 'ok' ? won(r.eitcBase) : '0원', '',
+      r.eitcStatus === 'ok' ? (segLabel(r.eitcSeg) + ' · ' + eitcFormulaNote(r)) : eitcReason(r));
+    kv += kvRow('자녀장려금 산정액', r.ctcStatus === 'ok' ? won(r.ctcBase) : '0원', '',
+      r.ctcStatus === 'ok' ? ('1명당 ' + won(r.ctcPer) + ' × ' + r.children + '명') : ctcReason(r));
+    kv += kvRow('④ 재산 50% 감액', r.assetBand === 'cut' ? '−' + won(cutAmt) : (r.assetBand === 'over' ? '지급 제외' : '없음'), r.assetBand === 'cut' ? 'warn' : '',
+      r.assetBand === 'cut' ? ('산정액 × 50% → 근로 ' + won(r.eitcAfterAsset) + ' · 자녀 ' + won(r.ctcAfterAsset)) : (r.assetBand === 'over' ? '재산 2억 4천만원 이상' : '재산 1억 7천만원 미만'));
+    kv += kvRow('⑤ 기한 후 신청 감액 (5%)', r.late ? '−' + won(lateAmt) : '없음', r.late ? 'warn' : '',
+      r.late ? '산정액 × 95% → 근로 ' + won(r.eitcAfterLate) + ' · 자녀 ' + won(r.ctcAfterLate) : (r.apply === 'normal' ? '정기신청 — 감액 없음' : '반기 신청 — 기한 후 감액 없음'));
+    var minTxt = '없음';
+    if (r.eitcMin === 'min100') minTxt = '10만원으로 보정';
+    else if (r.eitcMin === 'min30') minTxt = '3만원으로 보정';
+    else if (r.eitcMin === 'zero') minTxt = '1만 5천원 미만 → 0원';
+    kv += kvRow('⑥ 근로장려금 최저 지급 보정', minTxt, '', '감액 후 1만 5천원 미만 0원 · 점증 10만원·점감 3만원 미만 보정 (자녀장려금 없음)');
+    kv += kvRow('근로장려금 최종', won(r.eitcFinal), 'accent', '');
+    kv += kvRow('자녀장려금 최종', won(r.ctcFinal), 'accent', '');
+    kv += kvRow('총 예상 지급액', won(r.total), 'accent', r.apply === 'normal' ? '근로장려금 + 자녀장려금' : '연간 기준 (반기 신청)');
+    if (r.apply !== 'normal') {
+      kv += kvRow('상반기 선지급 (근로장려금 35%)', won(r.half1), 'gold', r.half1Payable ? '2026.12.17 지급 · 근로장려금만' : '15만원 미만 — 12월 미지급, 6월 정산 시 지급');
+      kv += kvRow('하반기 정산 예상 (잔액 + 자녀장려금)', won(r.half2), 'gold', '2027.6.30까지 정산 — 환수될 수 있음');
+    }
+    $('kv-main').innerHTML = kv;
+
+    $('mini1v').textContent = won(r.eitcFinal);
+    $('mini1d').textContent = r.eitcStatus === 'ok'
+      ? (segLabel(r.eitcSeg) + ' · 산정 ' + won(r.eitcBase) + ((r.assetBand === 'cut' || r.late) ? ' → 감액 후' : ''))
+      : eitcReason(r);
+
+    $('mini2v').textContent = won(r.ctcFinal);
+    $('mini2d').textContent = r.ctcStatus === 'ok'
+      ? (r.children + '명 × 1명당 ' + won(r.ctcPer))
+      : ctcReason(r);
+
+    var m3 = $('mini3v');
+    if (r.assetBand === 'cut') { m3.textContent = '50% 감액'; m3.style.color = 'var(--warn)'; }
+    else if (r.assetBand === 'over') { m3.textContent = '지급 제외'; m3.style.color = 'var(--warn)'; }
+    else { m3.textContent = r.late ? '감액 없음 · 기한 후 5%' : '감액 없음'; m3.style.color = r.late ? 'var(--warn)' : ''; }
+    $('mini3d').textContent = '재산 ' + won(r.assets) + ' · ' + (r.assetBand === 'ok' ? '1억 7천만원 미만' : (r.assetBand === 'cut' ? '1억 7천만~2억 4천만원 미만' : '2억 4천만원 이상'));
+  }
+
+  function renderCompare(r) {
+    var html = '';
+    HOUSE_ORDER.forEach(function (k) {
+      var H = EITC[k];
+      html += '<tr' + (k === r.household ? ' class="cur"' : '') + '>' +
+        '<td class="name">' + H.label + (k === r.household ? ' <em>현재 선택</em>' : '') + '</td>' +
+        '<td class="num">' + man(H.limit) + ' 미만</td>' +
+        '<td class="num">' + won(H.max) + '</td>' +
+        '<td>' + man(H.phaseEnd) + '~' + man(H.flatEnd) + '</td>' +
+        '<td class="num">' + man(H.nextLimit) + ' · ' + won(H.nextMax) + '</td>' +
+        '<td>' + (k === 'single' ? '해당 없음' : '총소득 7,000만원 미만 · 1명당 100만원') + '</td>' +
+        '</tr>';
+    });
+    $('cmp-body').innerHTML = html;
+  }
+
+  function renderSteps(r) {
+    var html = '';
+    function srow(label, desc, val) {
+      html += '<tr><td class="name">' + label + '</td><td class="calc">' + desc + '</td><td class="num">' + val + '</td></tr>';
+    }
+
+    var eitcJudge = r.eitcStatus === 'ok' ? ('근로 적격 · ' + segLabel(r.eitcSeg)) : ('근로 제외 — ' + eitcReason(r));
+    var ctcJudge = r.ctcStatus === 'ok' ? '자녀 적격' : (r.children > 0 ? ('자녀 제외 — ' + ctcReason(r)) : '자녀 없음');
+    var assetJudge = r.assetBand === 'ok' ? '재산 적격' : (r.assetBand === 'cut' ? '재산 50% 감액 구간' : '재산 2.4억 이상 제외');
+    srow('① 소득·재산 요건 판정',
+      '총소득 ' + won(r.totalIncome) + ' vs 근로 기준 ' + man(r.H.limit) + ' 미만 · 자녀 기준 7,000만원 미만<br>재산 ' + won(r.assets) + ' vs 2억 4천만원 미만(부채 미차감)',
+      eitcJudge + '<br>' + ctcJudge + '<br>' + assetJudge);
+
+    srow('② 근로장려금 구간 산식',
+      r.eitcStatus === 'ok'
+        ? (segLabel(r.eitcSeg) + ' · ' + eitcFormulaNote(r) + '<br>→ 시행령 별표 11(10만원 구간·1,000원 올림) 적용: ' + won(r.eitcBase))
+        : '해당 없음 — ' + eitcReason(r),
+      won(r.eitcBase));
+
+    srow('③ 자녀장려금 산식',
+      r.ctcStatus === 'ok'
+        ? (ctcFormulaNote(r) + ' → 1명당 ' + won(r.ctcPer) + ' × ' + r.children + '명 = ' + won(r.ctcBase) + '<br>→ 50만원 구간·1,000원 올림, 최저 506,000원 반영')
+        : '해당 없음 — ' + ctcReason(r),
+      won(r.ctcBase));
+
+    var cutE = r.eitcBase - r.eitcAfterAsset;
+    var cutC = r.ctcBase - r.ctcAfterAsset;
+    srow('④ 재산 50% 감액',
+      r.assetBand === 'cut' ? '재산 ' + won(r.assets) + ' → 1억 7천만원 이상 2억 4천만원 미만 · 산정액 × 50%'
+        : (r.assetBand === 'over' ? '재산 ' + won(r.assets) + ' → 2억 4천만원 이상 · 지급 제외' : '재산 ' + won(r.assets) + ' → 1억 7천만원 미만 · 감액 없음'),
+      '근로 −' + won(cutE) + '<br>자녀 −' + won(cutC));
+
+    var lateE = r.eitcAfterAsset - r.eitcAfterLate;
+    var lateC = r.ctcAfterAsset - r.ctcAfterLate;
+    srow('⑤ 기한 후 신청 감액 (5%)',
+      r.late ? '기한 후 신청(2027.6.1~11.30) → 산정액 × 95%' : (r.apply === 'normal' ? '정기신청(2027.5.1~5.31) → 감액 없음' : '반기 신청 → 기한 후 감액 없음'),
+      '근로 −' + won(lateE) + '<br>자녀 −' + won(lateC));
+
+    var minText = '보정 없음';
+    if (r.eitcMin === 'min100') minText = '점증구간 10만원 미만 → 10만원 보정';
+    else if (r.eitcMin === 'min30') minText = '점감구간 3만원 미만 → 3만원 보정';
+    else if (r.eitcMin === 'zero') minText = '1만 5천원 미만 → 0원';
+    srow('⑥ 근로장려금 최저 지급 보정',
+      '감액 후 금액 기준 · 1만 5천원 미만 0원 / 점증 10만원·점감 3만원 미만 보정 (제100조의7 제3항 · 자녀장려금 없음)<br>→ ' + minText,
+      won(r.eitcFinal));
+
+    srow('⑦ 최종 지급액',
+      '근로장려금 ' + won(r.eitcFinal) + ' + 자녀장려금 ' + won(r.ctcFinal) +
+      (r.apply !== 'normal' ? ('<br>반기: 상반기 선지급(근로 35%) ' + won(r.half1) + ' + 하반기 정산 예상 ' + won(r.half2)) : ''),
+      '<b>' + won(r.total) + '</b>');
+    $('step-body').innerHTML = html;
+  }
+
+  function renderFormulas(r) {
+    var F = [
+      { key: 'single', inc: '총급여액 등 × 165/400<br><em>400만원 미만</em>', flat: '165만원<br><em>400만~900만원</em>', dec: '165만원 − (총급여액 등 − 900만원) × 165/1,300<br><em>900만~2,200만원</em>' },
+      { key: 'singleEarner', inc: '총급여액 등 × 285/700<br><em>700만원 미만</em>', flat: '285만원<br><em>700만~1,400만원</em>', dec: '285만원 − (총급여액 등 − 1,400만원) × 285/1,800<br><em>1,400만~3,200만원</em>' },
+      { key: 'dual', inc: '총급여액 등 × 330/800<br><em>800만원 미만</em>', flat: '330만원<br><em>800만~1,700만원</em>', dec: '330만원 − (총급여액 등 − 1,700만원) × 330/2,700<br><em>1,700만~4,400만원</em>' }
+    ];
+    var html = '';
+    F.forEach(function (f) {
+      html += '<tr' + (f.key === r.household ? ' class="cur"' : '') + '>' +
+        '<td class="name">' + EITC[f.key].label + (f.key === r.household ? ' <em>현재 선택</em>' : '') + '</td>' +
+        '<td>' + f.inc + '</td><td>' + f.flat + '</td><td>' + f.dec + '</td></tr>';
+    });
+    $('formula-body').innerHTML = html;
+  }
+
+  function renderChecklist(r) {
+    var html = '';
+    function chk(kind, title, desc) {
+      var mark = kind === 'ok' ? '✓' : (kind === 'bad' ? '!' : 'i');
+      html += '<div class="chk ' + kind + '"><span class="m">' + mark + '</span><span class="t">' + title + '<span class="d">' + desc + '</span></span></div>';
+    }
+
+    if (r.income <= 0 && r.other <= 0) {
+      chk('', '총급여액 등을 입력하면 요건 판정과 예상 지급액을 보여 줍니다', '부부합산 연간 총급여액 등(근로·사업·종교인소득), 부양자녀 수, 가구원 합산 재산(2026.6.1 기준)을 입력하세요.');
+    } else {
+      /* 근로장려금 소득 요건 */
+      if (r.eitcStatus === 'ok') {
+        chk('ok', '근로장려금 소득 요건 충족 — 총소득 ' + won(r.totalIncome) + ' < ' + man(r.H.limit) + ' (' + r.H.label + ')', '기준까지 여유 ' + won(r.H.limit - r.totalIncome) + '. 지급액은 총급여액 등 ' + won(r.income) + '으로 ' + segLabel(r.eitcSeg) + ' 산식(' + eitcFormulaNote(r) + ')을 적용합니다. 요건은 총소득, 금액은 총급여액 등으로 따로 판정합니다.');
+      } else if (r.eitcStatus === 'over') {
+        chk('bad', '근로장려금 소득 기준 초과 — 총소득 ' + won(r.totalIncome) + ' ≥ ' + man(r.H.limit) + ' (' + r.H.label + ')', '총소득이 기준금액 이상이면 근로장려금은 지급되지 않습니다. 이자·배당·연금·기타소득이 있으면 총소득이 더 커지므로 가산액을 확인하세요.' + (r.children > 0 && r.ctcStatus === 'ok' ? ' 자녀장려금(기준 7,000만원)은 해당됩니다.' : ''));
+      } else if (r.eitcStatus === 'none') {
+        chk('bad', '맞벌이 요건 미충족 — 부부 합산 총급여액 등 ' + won(r.income), '맞벌이가구는 신청인과 배우자 각각의 총급여액 등이 300만원 이상이어야 합니다. 배우자 소득이 300만원 미만이면 홑벌이(배우자 있음)로 신청하고, 배우자·부양자녀·70세 이상 직계존속이 없으면 단독가구입니다.');
+      } else if (r.eitcStatus === 'noincome') {
+        chk('bad', '근로·사업·종교인소득 없음 — 근로장려금 대상 아님', '이자·배당 등 소득만으로는 근로장려금·자녀장려금을 신청할 수 없습니다.');
+      }
+
+      /* 자녀장려금 소득 */
+      if (r.children <= 0) {
+        chk('', '부양자녀 없음 — 자녀장려금 해당 없음 (근로장려금만 계산)', '자녀장려금은 부양자녀가 있는 홑벌이·맞벌이 가구만 대상입니다. 부양자녀가 생기면 1명당 최대 100만원(총소득 7,000만원 미만)을 추가로 받습니다.');
+      } else if (r.ctcStatus === 'ok') {
+        var C = CTC[r.ctcHouse];
+        chk('ok', '자녀장려금 적격 — 자녀 ' + r.children + '명 × 1명당 ' + won(r.ctcPer) + ' = ' + won(r.ctcBase), '총소득 ' + won(r.totalIncome) + ' < 7,000만원. ' + ctcFormulaNote(r) + '. 산정표(50만원 구간·1,000원 올림, 최저 506,000원) 기준입니다. ' + (r.household === 'single' ? '단독가구는 부양자녀가 있으면 한부모 홑벌이이므로 홑벌이 기준으로 계산했습니다. ' : '') + '연말정산·종합소득세에서 자녀세액공제를 받은 금액은 자녀장려금에서 차감됩니다.');
+      } else if (r.ctcStatus === 'over') {
+        chk('bad', '자녀장려금 소득 기준 초과 — 총소득 ' + won(r.totalIncome) + ' ≥ 7,000만원', '자녀장려금은 부부합산 총소득 7,000만원 미만일 때만 지급됩니다.');
+      } else if (r.ctcStatus === 'noincome') {
+        chk('bad', '근로·사업·종교인소득 없음 — 자녀장려금 대상 아님', '');
+      }
+    }
+
+    /* 재산 */
+    if (r.assetBand === 'ok') {
+      chk('ok', '재산 요건 충족 — ' + won(r.assets) + ' < 1억 7천만원 (감액 없음)', '1억 7천만원까지 여유 ' + won(ASSET_CUT - r.assets) + '. 재산 합계액은 2026.6.1 기준이며 부채를 차감하지 않습니다.');
+    } else if (r.assetBand === 'cut') {
+      chk('bad', '재산 50% 감액 구간 — ' + won(r.assets) + ' (1억 7천만원 이상 2억 4천만원 미만)', '근로장려금·자녀장려금 산정액의 50%만 지급됩니다. 2억 4천만원 미만이면 지급 대상은 유지되며, 2억 4천만원 이상이면 지급 제외입니다.');
+    } else {
+      chk('bad', '재산 2억 4천만원 이상 — 지급 제외 (' + won(r.assets) + ')', '재산 합계액이 2억 4천만원 이상이면 근로장려금·자녀장려금 모두 지급되지 않습니다.');
+    }
+    chk('', '재산은 부채를 차감하지 않습니다 — 주택·토지·건축물(시가표준액) · 승용자동차 · 전세금 · 예금·주식 · 회원권 · 분양권', '주택 전세금은 실제 전세금과 간주전세금(기준시가 × 55%) 중 적은 금액, 상가는 실제 전세금, 직계존비속에게 임차한 주택은 간주전세금(100%)으로 평가합니다. 승용자동차는 영업용을 제외합니다. 대출·근저당이 있어도 차감하지 않으니 합산액을 보수적으로 확인하세요.');
+
+    /* 반기 · 정기 */
+    if (r.apply === 'normal') {
+      chk('', '근로소득만 있는 가구는 반기 신청(35% 선지급) 선택 가능 — 현재 정기신청', '반기 신청은 상반기(2026.9.1~9.15 신청 → 12월 17일 지급)에 근로장려금 연간 예상산정액의 35%를 먼저 받고, 하반기(2027.3.1~3.15)→2027.6.30 정산입니다. 상반기 지급액이 15만원 미만이면 12월에 지급하지 않습니다. 사업·종교인소득이 있으면 정기신청만 가능합니다.');
+    } else if (r.apply === 'half1') {
+      chk('', '반기 신청(상반기분) — 2026.9.1~9.15 신청, 2026.12.17 지급(연간 예상산정액의 35%, 근로장려금만)', '35% = ' + won(r.half1) + (r.half1Payable ? '' : ' (15만원 미만이라 12월 미지급)') + '. 자녀장려금 ' + won(r.ctcFinal) + '은 2027년 6월 정산 때 함께 지급됩니다. 상반기분은 2025년 귀속 기준 요건으로 먼저 심사하고, 2026년 기준으로 정산해 추가 환급 또는 환수합니다.');
+    } else {
+      chk('', '반기 신청(하반기분) — 2027.3.1~3.15 신청, 2027.6.30까지 정산', '연간 산정액 ' + won(r.eitcFinal + r.ctcFinal) + ' 중 상반기 지급액(연간 근로장려금의 35% = ' + won(r.half1) + ')을 뺀 ' + won(r.half2) + '이 하반기 정산 예상액입니다. 상반기 소득이 적거나 사업·종교인소득이 새로 생기면 환수될 수 있습니다.');
+    }
+
+    /* 맞벌이 상한 · 가구 유형 */
+    if (r.household === 'dual') {
+      if (r.income >= DUAL_MIN_EACH * 2) chk('ok', '맞벌이 요건 충족 — 부부 각각 총급여액 등 300만원 이상, 합계 ' + won(r.income) + ' < ' + man(r.H.limit), '맞벌이 총소득 기준은 4,400만원 미만(2027년 귀속부터 5,200만원 미만)이고, 평탄구간은 800만~1,700만원(2027년 귀속부터 1,800만원까지)입니다.');
+      else chk('bad', '맞벌이 요건 미충족 — 합계 ' + won(r.income) + ' (부부 각각 300만원 이상 필요)', '배우자 소득이 300만원 미만이면 홑벌이 가구로 신청해야 합니다.');
+    } else if (r.household === 'singleEarner') {
+      chk('', '홑벌이 가구 — 배우자 총급여액 등 300만원 미만 또는 한부모', '부부 각각 총급여액 등이 300만원 이상이면 맞벌이로 바뀌어 총소득 기준 4,400만원·최대 330만원이 적용됩니다. 배우자·부양자녀·70세 이상 직계존속이 모두 없으면 단독가구(2,200만원·최대 165만원)입니다.');
+    } else if (!r.singleWithKids) {
+      chk('', '단독가구 — 총소득 2,200만원 미만, 최대 165만원', '배우자·18세 미만 부양자녀·70세 이상 직계존속이 모두 없는 가구입니다. 자녀장려금은 단독가구에 해당하지 않습니다.');
+    }
+
+    /* 기한 후 5% */
+    if (r.late) {
+      chk('bad', '기한 후 신청 — 산정액의 95%만 지급 (5% 감액)', '정기신청(2027.5.1~5.31)을 놓친 경우 2027.6.1~11.30까지 기한 후 신청할 수 있습니다. 신청일부터 4개월 이내에 지급되며, 반기 신청에는 기한 후 신청 제도가 없습니다.');
+    } else {
+      chk('', '정기신청(2027.5.1~5.31)이면 전액 — 기한 후 신청(2027.6.1~11.30)은 5% 감액', '정기신청분은 2027.9.30까지 지급(법정)됩니다. 정기신청을 놓치면 기한 후 신청은 95%만 지급됩니다. 지금 받는 2025년 귀속 기한 후 신청은 2026.12.1에 종료되었습니다.');
+    }
+
+    /* 국세 체납 */
+    chk('', '국세 체납이 있으면 환급할 장려금의 30% 한도로 충당 — 나머지는 지급', '충당 대상은 국세 체납액입니다. 체납액이 한도보다 크면 30%를 충당하고 70%를 받으며(예: 장려금 100만원·체납 500만원 → 30만원 충당, 70만원 지급), 체납액이 한도보다 작으면 체납액만큼만 빠집니다. 2026.2.27 이후 압류분부터 환급 장려금 중 250만원 이하는 압류할 수 없습니다.');
+
+    /* 자녀세액공제 */
+    chk('', '연말정산·종합소득세에서 받은 자녀세액공제는 자녀장려금에서 차감', '자녀장려금과 자녀세액공제는 중복 적용되지 않습니다(조세특례제한법 제100조의30 제2항). 자녀장려금을 신청하면 산출세액 한도를 반영해 국세청이 차액을 계산합니다.' + (r.children > 0 ? ' 현재 부양자녀 ' + r.children + '명이니 자녀세액공제 수령 여부를 확인하세요.' : ''));
+
+    /* 부양자녀 요건 */
+    if (r.children > 0) chk('', '부양자녀 요건 — 2026.12.31 기준 만 18세 미만 · 연간 소득금액 100만원 이하', '중증장애인은 연령 제한이 없고(같은 주소 거주 또는 질병 등 일시 퇴거), 과세기간 중 18세 미만인 날이 있으면 18세 미만으로 봅니다. 다른 거주자의 부양자녀로 신청된 경우에는 한 명만 인정됩니다.');
+    if (r.singleWithKids) chk('bad', '단독가구 + 부양자녀 — 단독가구가 될 수 없습니다 (한부모는 홑벌이)', '부양자녀가 있으면 단독가구가 아니라 홑벌이 가구입니다. 가구 유형을 「홑벌이」로 바꾸면 근로장려금도 홑벌이 기준(3,200만원 미만·최대 285만원)으로 계산됩니다.');
+
+    /* 신청 제외 */
+    chk('', '신청 제외 대상 — 전문직 사업자 · 상용근로자 월평균 500만원 이상(근로장려금) · 국적 요건 · 1가구 1인', '2026.12.31 현재 계속 근무하는 상용근로자(일용 제외)로서 월평균 근로소득 500만원 이상인 자와 그 배우자는 근로장려금(자녀장려금은 가능)을 받을 수 없고, 전문직 사업자(그 배우자 포함)·대한민국 국적이 없는 자는 신청할 수 없습니다(국적 배우자·국적 부양자녀 예외). 한 가구에서 2인 이상 신청하면 1인에게만 지급합니다.');
+
+    /* 2027년 귀속 개정 */
+    chk('', '2027년 귀속(2027년 9월 반기신청)부터 — 단독 2,600만·180만 / 홑벌이 3,700만·310만 / 맞벌이 5,200만·360만', '2026.12.2 국회 본회의를 통과한 개정안(정부 이송 2026.12.11, 공포 전, 2027.1.1 이후 개시 과세기간부터 적용)입니다. 맞벌이 평탄구간은 800만~1,800만원으로 넓어집니다. 2026년 귀속(2027년 3월·5월 신청)은 이 계산기의 현행 기준이 그대로 적용됩니다.');
+
+    /* 신청 방법 */
+    chk('', '신청 방법 — 홈택스 · 모바일 안내문(카카오톡·토스·문자) · ARS 1544-9944 · 상담 1566-3636 / 126', '안내문을 받지 못했어도 요건을 충족하면 홈택스(장려금·연말정산·기부금 → 근로·자녀장려금 → 정기 신청 → 직접입력 신청)에서 신청할 수 있습니다. 국세청은 장려금 지급과 관련해 통장사본·체크카드 등을 요구하지 않으니 보이스피싱에 주의하세요.');
+
+    $('checklist').innerHTML = html;
+  }
+
+  function buildSummary(r) {
+    if (!r || (r.income <= 0 && r.other <= 0)) return '2026 근로장려금·자녀장려금 계산기 — 총급여액 등을 입력하지 않았습니다.';
+    var lines = [];
+    lines.push('[2026 근로장려금·자녀장려금 계산기 — 2026년 귀속(2027년 신청)]');
+    lines.push('· 가구 유형: ' + r.H.label + ' / 부양자녀 ' + r.children + '명 / 재산 합계액 ' + won(r.assets) + ' (2026.6.1, 부채 미차감)');
+    lines.push('· 부부합산 총급여액 등: ' + won(r.income) + (r.other > 0 ? ' + 기타소득 ' + won(r.other) : '') + ' → 총소득 ' + won(r.totalIncome));
+    lines.push('· 근로장려금: 산정 ' + won(r.eitcBase) + ' (' + (r.eitcStatus === 'ok' ? segLabel(r.eitcSeg) : eitcReason(r)) + ') → 재산 감액 후 ' + won(r.eitcAfterAsset) + ' → 기한 후 감액 후 ' + won(r.eitcAfterLate) + ' → 최종 ' + won(r.eitcFinal));
+    lines.push('· 자녀장려금: ' + (r.ctcStatus === 'ok' ? ('1명당 ' + won(r.ctcPer) + ' × ' + r.children + '명 = ' + won(r.ctcBase) + ' → 최종 ' + won(r.ctcFinal)) : ('0원 (' + ctcReason(r) + ')')));
+    lines.push('· 신청 구분: ' + (r.apply === 'normal' ? '정기신청(2027.5.1~5.31)' : (r.apply === 'half1' ? '반기 상반기(2026.9.1~9.15 신청)' : '반기 하반기(2027.3.1~3.15 신청)')) + (r.late ? ' · 기한 후 신청(5% 감액 반영)' : ''));
+    if (r.apply !== 'normal') lines.push('· 반기: 상반기 선지급(근로장려금 35%) ' + won(r.half1) + (r.half1Payable ? '' : ' (15만원 미만 → 12월 미지급)') + ' / 하반기 정산 예상 ' + won(r.half2));
+    lines.push('· 판정: ' + (r.assetBand === 'over' ? '지급 제외(재산 2억 4천만원 이상)' : (r.total > 0 ? '적격' : '지급 대상 아님')) + (r.assetBand === 'cut' ? ' · 재산 50% 감액' : '') + (r.late ? ' · 기한 후 5% 감액' : ''));
+    lines.push('· 총 예상 지급액: ' + won(r.total));
+    lines.push('※ 2026년 귀속 현행 조세특례제한법 기준 참고용 추정 · 실제 지급 여부·금액은 국세청 심사로 확정 · 홈택스/장려금 상담센터 1566-3636');
+    return lines.join('\n');
+  }
+
+  function renderPreview() {
+    var text = last ? buildSummary(last) : '';
+    var box = $('preview-main');
+    box.textContent = text;
+    box.setAttribute('data-summary', text);
+  }
+
+  function render() {
+    syncApplyFields();
+    var inp = readInput();
+    var r = computeCredit(inp);
+    lastInput = inp;
+    last = r;
+    renderResult(r);
+    renderCompare(r);
+    renderSteps(r);
+    renderFormulas(r);
+    renderChecklist(r);
+    renderPreview();
+  }
+
+  /* ---------- 프리셋 ---------- */
+  var PRESETS = {
+    'p-single': { household: 'single', income: 12000000, other: 0, children: 0, assets: 100000000, apply: 'normal', late: false },
+    'p-hol':    { household: 'singleEarner', income: 20000000, other: 0, children: 2, assets: 100000000, apply: 'normal', late: false },
+    'p-dual':   { household: 'dual', income: 15000000, other: 0, children: 1, assets: 120000000, apply: 'normal', late: false },
+    'p-asset':  { household: 'singleEarner', income: 20000000, other: 0, children: 2, assets: 190000000, apply: 'normal', late: false }
+  };
+
+  function applyPreset(key) {
+    var c = PRESETS[key];
+    if (!c) return;
+    curHouse = c.household;
+    $('i-income').value = comma(c.income);
+    $('i-other').value = comma(c.other);
+    $('i-children').value = String(c.children);
+    $('i-assets').value = comma(c.assets);
+    $('i-apply').value = c.apply;
+    $('i-late').checked = !!c.late;
+    syncHouseButtons();
+    syncApplyFields();
+    render();
+  }
+
+  function resetAll() {
+    applyPreset('p-hol');
+  }
+
+  /* ---------- 이벤트 ---------- */
+  ['i-income', 'i-other', 'i-assets'].forEach(function (id) {
+    var el = $(id);
+    if (el) el.addEventListener('input', function () { formatMoney(this); render(); });
+  });
+  var childEl = $('i-children');
+  if (childEl) childEl.addEventListener('input', function () { this.value = this.value.replace(/[^0-9]/g, '').slice(0, 2); render(); });
+  var applyEl = $('i-apply');
+  if (applyEl) applyEl.addEventListener('change', function () { syncApplyFields(); render(); });
+  var lateEl = $('i-late');
+  if (lateEl) lateEl.addEventListener('change', function () { render(); });
+
+  Array.prototype.forEach.call(document.querySelectorAll('#seg-house button[data-house]'), function (btn) {
+    btn.addEventListener('click', function () {
+      curHouse = btn.getAttribute('data-house');
+      syncHouseButtons();
+      render();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.qbtn[data-income]'), function (btn) {
+    btn.addEventListener('click', function () {
+      $('i-income').value = comma(digits(btn.getAttribute('data-income')));
+      render();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.qbtn[data-assets]'), function (btn) {
+    btn.addEventListener('click', function () {
+      $('i-assets').value = comma(digits(btn.getAttribute('data-assets')));
+      render();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.qbtn[data-children]'), function (btn) {
+    btn.addEventListener('click', function () {
+      $('i-children').value = digits(btn.getAttribute('data-children'));
+      render();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-preset]'), function (chip) {
+    chip.addEventListener('click', function () {
+      var key = chip.getAttribute('data-preset');
+      Array.prototype.forEach.call(document.querySelectorAll('.chip[data-preset]'), function (c) { c.classList.remove('active'); });
+      if (key === 'reset') { resetAll(); }
+      else { chip.classList.add('active'); applyPreset(key); }
+    });
+  });
+
+  /* ---------- 복사·인쇄 ---------- */
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove('show'); }, 2000);
+  }
+  function selectPreview(box) {
+    var range = document.createRange();
+    range.selectNodeContents(box);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    toast('요약이 선택되었습니다. 길게 눌러 복사하세요');
+  }
+  function copyFromBox(boxId) {
+    var box = $(boxId);
+    var text = box.getAttribute('data-summary') || box.textContent;
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (ok) {
+      toast('결과 요약을 복사했습니다');
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast('결과 요약을 복사했습니다');
+      }).catch(function () { selectPreview(box); });
+    } else {
+      selectPreview(box);
+    }
+  }
+  $('copy-btn').addEventListener('click', function () { copyFromBox('preview-main'); });
+  $('print-btn').addEventListener('click', function () { window.print(); });
+
+  /* ---------- 초기화 ---------- */
+  syncHouseButtons();
+  syncApplyFields();
+  render();
+
+  /* 테스트·검증용 훅 */
+  if (typeof window !== 'undefined') {
+    window.__eitc = {
+      computeCredit: computeCredit,
+      readInput: readInput,
+      render: render,
+      applyPreset: applyPreset,
+      resetAll: resetAll,
+      buildSummary: function () { return last ? buildSummary(last) : ''; },
+      PRESETS: PRESETS,
+      EITC: EITC,
+      CTC: CTC,
+      ASSET_LIMIT: ASSET_LIMIT,
+      ASSET_CUT: ASSET_CUT,
+      CTC_MIN: CTC_MIN,
+      segmentOf: segmentOf,
+      eitcFormula: eitcFormula,
+      eitcBracketValue: eitcBracketValue,
+      eitcFor: eitcFor,
+      ctcPerChild: ctcPerChild,
+      get last() { return last; },
+      get lastInput() { return lastInput; },
+      get curHouse() { return curHouse; }
+    };
+  }
+})();
+</script>
+
+</body>
+</html>
