@@ -1618,7 +1618,8 @@
       return;
     }
     row('증여세 과세가액', comma(r.taxBaseAmount), comma(r.amount), '');
-    row('증여재산공제', '−' + comma(r.basicDed) + (r.marriageDed > 0 ? ' / 혼인 ' + comma(r.marriageDed) : ''), '−' + comma(r.sep.basic + r.sep.marriage), '');
+    var sepDed = r.sep.basic + r.sep.marriage;
+    row('증여재산공제', (r.basicDed + r.marriageDed > 0 ? '−' + comma(r.basicDed) + (r.marriageDed > 0 ? ' / 혼인 ' + comma(r.marriageDed) : '') : '0'), (sepDed > 0 ? '−' + comma(sepDed) : '0'), '');
     row('과세표준', comma(r.base), comma(r.sep.base), '');
     row('산출세액 (할증 포함)', comma(r.calcTax + r.surcharge), comma(r.sep.calcTax + r.sep.surcharge), '');
     row('납부세액공제 (§58)', r.paidCredit > 0 ? '−' + comma(r.paidCredit) : '—', '—', '');
