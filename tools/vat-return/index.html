@@ -1932,6 +1932,7 @@
     rows.push('<tr' + (cls ? ' class="' + cls + '"' : '') + '><td class="stage">' + stage + '</td><td class="name">' + name + (em ? '<em>' + em + '</em>' : '') + '</td><td class="num">' + amount + '</td></tr>');
   }
   function signed(n) { return n > 0 ? '−' + won(n) : '0원'; }
+  function neg(n) { return n > 0 ? '−' + won(n) : '0원'; }
 
   /* ---------- 과세유형 판별 렌더 ---------- */
   function renderType() {
@@ -2037,16 +2038,16 @@
     kv += kvRow('사업자 구분', r.biz === 'ind' ? '개인사업자' : '법인사업자');
     kv += kvRow('과세매출 공급가액', won(r.sales));
     kv += kvRow('매출세액 (10%)', won(r.salesTax), 'accent');
-    kv += kvRow('매입세액 합계', '−' + won(r.inputTax));
+    kv += kvRow('매입세액 합계', neg(r.inputTax));
     if (r.nonDeductible > 0) kv += kvRow('불공제 매입세액', '+' + won(r.nonDeductible) + '<small>차량·접대비 등 공제 제외(§39)</small>', 'warn');
-    kv += kvRow('공제 매입세액', '−' + won(r.deductible));
+    kv += kvRow('공제 매입세액', neg(r.deductible));
     kv += kvRow('공제 전 납부세액', r.baseTax < 0 ? '환급 ' + won(-r.baseTax) : won(r.baseTax), 'accent');
-    kv += kvRow('신용카드·현금영수증 발행세액공제', '−' + won(r.cardApplied) + '<small>' + (r.cardEligible ? '발급액 ' + won(r.cardSales) + ' × 1.3%' + (r.cardCapApplied ? ' (연 1,000만원 한도)' : '') : '대상 아님: ' + r.cardReason) + '</small>');
-    kv += kvRow('전자세금계산서 발급세액공제', '−' + won(r.einvApplied) + '<small>' + (r.einvEligible ? r.eInvoiceCount + '건 × 200원' + (r.einvCapApplied ? ' (연 100만원 한도)' : '') : '대상 아님: ' + r.einvReason) + '</small>');
-    kv += kvRow('전자신고 세액공제', '−' + won(r.efileApplied) + '<small>' + (r.efileEligible ? '홈택스 직접 전자신고 · 확정신고' : '적용 안 함: ' + r.efileReason) + '</small>');
-    kv += kvRow('세액공제 합계', '−' + won(r.creditsTotal));
+    kv += kvRow('신용카드·현금영수증 발행세액공제', neg(r.cardApplied) + '<small>' + (r.cardEligible ? '발급액 ' + won(r.cardSales) + ' × 1.3%' + (r.cardCapApplied ? ' (연 1,000만원 한도)' : '') : '대상 아님: ' + r.cardReason) + '</small>');
+    kv += kvRow('전자세금계산서 발급세액공제', neg(r.einvApplied) + '<small>' + (r.einvEligible ? r.eInvoiceCount + '건 × 200원' + (r.einvCapApplied ? ' (연 100만원 한도)' : '') : '대상 아님: ' + r.einvReason) + '</small>');
+    kv += kvRow('전자신고 세액공제', neg(r.efileApplied) + '<small>' + (r.efileEligible ? '홈택스 직접 전자신고 · 확정신고' : '적용 안 함: ' + r.efileReason) + '</small>');
+    kv += kvRow('세액공제 합계', neg(r.creditsTotal));
     kv += kvRow(r.refundBeforePrepaid > 0 ? '환급세액 (기납부 전)' : '납부할 세액', r.refundBeforePrepaid > 0 ? won(r.refundBeforePrepaid) : won(r.payableBeforePrepaid), 'accent');
-    if (r.isFinal) kv += kvRow('예정고지·예정신고 기납부세액', '−' + won(r.prepaid));
+    if (r.isFinal) kv += kvRow('예정고지·예정신고 기납부세액', neg(r.prepaid));
     kv += kvRow('차가감 납부(환급)세액', r.refund > 0 ? '환급 ' + won(r.refund) : won(r.residual), 'accent');
     kv += kvRow('신고·납부기한', due.due + '<small>' + due.kor + ' · ' + r.period.name + '</small>');
     $('g-kv').innerHTML = kv;
@@ -2060,7 +2061,7 @@
     calcRow(rows, '①', '매출세액', '과세매출 공급가액 ' + won(r.sales) + ' × 10%', won(r.salesTax));
     calcRow(rows, '②', '매입세액 합계', '세금계산서·신용카드·현금영수증 등', won(r.inputTax));
     if (r.nonDeductible > 0) calcRow(rows, '③', '불공제 매입세액', '차량·접대비 등 공제 제외(§39)', '+' + won(r.nonDeductible));
-    calcRow(rows, '④', '공제 매입세액', '매입세액 합계 − 불공제', '−' + won(r.deductible), 'sub');
+    calcRow(rows, '④', '공제 매입세액', '매입세액 합계 − 불공제', neg(r.deductible), 'sub');
     calcRow(rows, '⑤', '공제 전 납부세액', '① − ④', r.baseTax < 0 ? '환급 ' + won(-r.baseTax) : won(r.baseTax), 'sub');
     calcRow(rows, '⑥', '신용카드·현금영수증 발행세액공제',
       r.cardEligible ? ('발급액 ' + won(r.cardSales) + ' × 1.3%' + (r.cardCapApplied ? ' · 연 1,000만원 한도' : '') + (r.baseTax <= 0 ? ' · 납부세액 0 이하라 적용 불가' : '')) : '대상 아님 — ' + r.cardReason,
@@ -2069,18 +2070,18 @@
       r.einvEligible ? (r.eInvoiceCount + '건 × 200원' + (r.einvCapApplied ? ' · 연 100만원 한도' : '') + (r.baseTax <= 0 ? ' · 납부세액 0 이하라 적용 불가' : '')) : '대상 아님 — ' + r.einvReason,
       signed(r.einvApplied));
     calcRow(rows, '⑧', '전자신고 세액공제', r.efileEligible ? '홈택스 직접 전자신고 · 확정신고 5,000원' + (r.baseTax <= 0 ? ' (환급세액에 가산)' : '') : '적용 안 함 — ' + r.efileReason, signed(r.efileApplied));
-    calcRow(rows, '⑨', '세액공제 합계', r.creditExcess > 0 ? '납부세액 한도 적용 · 공제 못 하는 금액 ' + won(r.creditExcess) : '납부세액 한도 이내', '−' + won(r.creditsTotal), 'sub');
+    calcRow(rows, '⑨', '세액공제 합계', r.creditExcess > 0 ? '납부세액 한도 적용 · 공제 못 하는 금액 ' + won(r.creditExcess) : '납부세액 한도 이내', neg(r.creditsTotal), 'sub');
     if (r.refundBeforePrepaid > 0) {
       calcRow(rows, '⑩', '환급세액', '매입세액 초과 + 전자신고 세액공제', won(r.refundBeforePrepaid), 'sub');
     } else {
       calcRow(rows, '⑩', '납부할 세액', '⑤ − ⑨', won(r.payableBeforePrepaid), 'sub');
     }
-    if (r.isFinal) calcRow(rows, '⑪', '예정고지·예정신고 기납부세액', '이미 낸 세액 차감', r.prepaid > 0 ? '−' + won(r.prepaid) : '0원');
+    if (r.isFinal) calcRow(rows, '⑪', '예정고지·예정신고 기납부세액', '이미 낸 세액 차감', r.prepaid > 0 ? neg(r.prepaid) : '0원');
     calcRow(rows, '⑫', '차가감 납부(환급)세액', r.refund > 0 ? '환급세액' : (r.isFinal ? '납부할 세액 − 기납부세액' : '예정신고기간 납부세액'), r.refund > 0 ? '환급 ' + won(r.refund) : won(r.residual), 'sub');
     $('g-calc-body').innerHTML = rows.join('');
 
     $('g-foot-tax').textContent = r.refundBeforePrepaid > 0 ? '환급 ' + won(r.refundBeforePrepaid) : won(r.payableBeforePrepaid);
-    $('g-foot-prepaid').textContent = r.isFinal ? '−' + won(r.prepaid) : '—';
+    $('g-foot-prepaid').textContent = r.isFinal ? neg(r.prepaid) : '—';
     $('g-foot-net').textContent = r.refund > 0 ? '환급 ' + won(r.refund) : won(r.residual);
 
     renderGeneralPrep(r, inp);
@@ -2291,14 +2292,14 @@
     kv += kvRow('공급대가 (부가세 포함)', won(r.supply));
     if (r.months < 12) kv += kvRow('환산 공급대가 (12개월)', won(r.converted) + '<small>' + r.months + '개월 사업 → 면제 판정에만 사용</small>');
     kv += kvRow('매출세액', won(r.outputTax) + '<small>공급대가 × ' + pctStr(r.rate) + ' × 10%</small>', 'accent');
-    kv += kvRow('매입 공제 (0.5%)', '−' + won(r.allocPurchase) + '<small>수취 매입 공급대가 ' + won(r.purchaseSupply) + ' × 0.5%</small>');
-    kv += kvRow('신용카드·현금영수증 발행세액공제', '−' + won(r.allocCard) + '<small>' + (r.cardEligible ? '발급금액 ' + won(r.cardSales) + ' × 1.3%' + (r.cardCapApplied ? ' (연 1,000만원 한도)' : '') : '주로 소비자에게 공급하는 업종이 아니어서 제외') + '</small>');
-    kv += kvRow('전자세금계산서 발급세액공제', '−' + won(r.allocEinv) + '<small>' + (r.einvEligible ? r.eInvoiceCount + '건 × 200원' + (r.einvCapApplied ? ' (연 100만원 한도)' : '') : '세금계산서 발급 대상(공급대가 4,800만원 이상)이 아니라 제외') + '</small>');
-    kv += kvRow('전자신고 세액공제', '−' + won(r.allocEfile) + '<small>' + (r.efileEligible ? '홈택스 직접 전자신고 · 확정신고' : '적용 안 함: ' + r.efileReason) + '</small>');
-    kv += kvRow('공제세액 합계', '−' + won(r.creditsTotal));
+    kv += kvRow('매입 공제 (0.5%)', neg(r.allocPurchase) + '<small>수취 매입 공급대가 ' + won(r.purchaseSupply) + ' × 0.5%</small>');
+    kv += kvRow('신용카드·현금영수증 발행세액공제', neg(r.allocCard) + '<small>' + (r.cardEligible ? '발급금액 ' + won(r.cardSales) + ' × 1.3%' + (r.cardCapApplied ? ' (연 1,000만원 한도)' : '') : '주로 소비자에게 공급하는 업종이 아니어서 제외') + '</small>');
+    kv += kvRow('전자세금계산서 발급세액공제', neg(r.allocEinv) + '<small>' + (r.einvEligible ? r.eInvoiceCount + '건 × 200원' + (r.einvCapApplied ? ' (연 100만원 한도)' : '') : '세금계산서 발급 대상(공급대가 4,800만원 이상)이 아니라 제외') + '</small>');
+    kv += kvRow('전자신고 세액공제', neg(r.allocEfile) + '<small>' + (r.efileEligible ? '홈택스 직접 전자신고 · 확정신고' : '적용 안 함: ' + r.efileReason) + '</small>');
+    kv += kvRow('공제세액 합계', neg(r.creditsTotal));
     kv += kvRow('납부할 세액 (공제 후)', won(r.taxBeforePrepaid), 'accent');
-    if (r.exempt) kv += kvRow('납부의무 면제', '−' + won(r.exemptApplied) + '<small>공급대가(환산) 4,800만원 미만 — 신고는 해야 함(§69)</small>', 'accent');
-    if (r.isFinal) kv += kvRow('예정부과·예정신고 기납부세액', '−' + won(r.prepaid));
+    if (r.exempt) kv += kvRow('납부의무 면제', neg(r.exemptApplied) + '<small>공급대가(환산) 4,800만원 미만 — 신고는 해야 함(§69)</small>', 'accent');
+    if (r.isFinal) kv += kvRow('예정부과·예정신고 기납부세액', neg(r.prepaid));
     kv += kvRow('차가감 납부(환급)세액', r.refund > 0 ? '환급 ' + won(r.refund) : won(r.residual), 'accent');
     kv += kvRow('신고·납부기한', due.due + '<small>' + due.kor + ' · ' + r.period.name + '</small>');
     $('s-kv').innerHTML = kv;
@@ -2315,15 +2316,15 @@
     calcRow(rows, '④', '전자세금계산서 발급세액공제',
       r.einvEligible ? (r.eInvoiceCount + '건 × 200원' + (r.einvCapApplied ? ' · 연 100만원 한도' : '')) : '세금계산서 발급 대상 아님(공급대가 4,800만원 미만)', signed(r.allocEinv));
     calcRow(rows, '⑤', '전자신고 세액공제', r.efileEligible ? '홈택스 직접 전자신고 · 확정신고 5,000원' : '적용 안 함 — ' + r.efileReason, signed(r.allocEfile));
-    calcRow(rows, '⑥', '공제세액 합계', r.creditExcess > 0 ? '납부세액 한도 적용 · 공제 못 하는 금액 ' + won(r.creditExcess) + ' (환급 없음)' : '납부세액 한도 이내', '−' + won(r.creditsTotal), 'sub');
+    calcRow(rows, '⑥', '공제세액 합계', r.creditExcess > 0 ? '납부세액 한도 적용 · 공제 못 하는 금액 ' + won(r.creditExcess) + ' (환급 없음)' : '납부세액 한도 이내', neg(r.creditsTotal), 'sub');
     calcRow(rows, '⑦', '납부할 세액', '① − ⑥', won(r.taxBeforePrepaid), 'sub');
-    if (r.exempt) calcRow(rows, '⑧', '납부의무 면제', '공급대가(환산) ' + won(r.converted) + ' < 4,800만원 — 신고는 해야 함(§69)', '−' + won(r.exemptApplied));
-    if (r.isFinal) calcRow(rows, '⑨', '예정부과·예정신고 기납부세액', '이미 낸 세액 차감', r.prepaid > 0 ? '−' + won(r.prepaid) : '0원');
+    if (r.exempt) calcRow(rows, '⑧', '납부의무 면제', '공급대가(환산) ' + won(r.converted) + ' < 4,800만원 — 신고는 해야 함(§69)', neg(r.exemptApplied));
+    if (r.isFinal) calcRow(rows, '⑨', '예정부과·예정신고 기납부세액', '이미 낸 세액 차감', r.prepaid > 0 ? neg(r.prepaid) : '0원');
     calcRow(rows, r.exempt ? '⑩' : (r.isFinal ? '⑩' : '⑨'), '차가감 납부(환급)세액', r.refund > 0 ? '환급(차감) 세액' : '납부할 세액', r.refund > 0 ? '환급 ' + won(r.refund) : won(r.residual), 'sub');
     $('s-calc-body').innerHTML = rows.join('');
 
     $('s-foot-tax').textContent = won(r.payableAfterExempt);
-    $('s-foot-prepaid').textContent = r.isFinal ? '−' + won(r.prepaid) : '—';
+    $('s-foot-prepaid').textContent = r.isFinal ? neg(r.prepaid) : '—';
     $('s-foot-net').textContent = r.refund > 0 ? '환급 ' + won(r.refund) : won(r.residual);
 
     renderSimpleRate(r);
