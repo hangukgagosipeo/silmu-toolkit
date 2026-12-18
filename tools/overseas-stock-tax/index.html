@@ -1,0 +1,2736 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2026 해외주식 양도소득세 계산기 | 250만원 공제·22%·국내 대주주 비교</title>
+<meta name="description" content="2026년 현행 소득세법 기준으로 해외주식 양도소득세를 계산합니다. 종목별 양도·취득 금액과 결제일 환율(또는 원화 직접 입력)로 양도차익을 구하고, 연간 손익 통산(같은 해)·기본공제 250만원·20%+지방소득세 10%(22%)·신고기한(2026년 귀속 2027년 5월 1~31일)을 계산합니다. 국내 상장주식 대주주 기준(코스피 1%·코스닥 2%·코넥스 4% 또는 종목당 50억원)과 20%/25% 누진세율·1년 미만 30%·2026년 증권거래세(코스피 0.05%+농특세 0.15%)까지. 입력값은 서버로 전송되지 않습니다.">
+<meta name="keywords" content="해외주식 양도소득세 계산기, 2026 해외주식 양도소득세, 해외주식 양도소득세, 해외주식 양도세 계산기, 해외주식 양도세, 해외주식 양도소득세율, 해외주식 22%, 해외주식 20% 지방소득세 2%, 해외주식 기본공제 250만원, 양도소득 기본공제 250만원, 해외주식 손익통산, 해외주식 손실 통산, 해외주식 손실 이월, 해외주식 양도손실, 해외주식 신고기한, 해외주식 5월 신고, 2027년 5월 31일, 홈택스 해외주식 신고, 해외주식 확정신고, 해외주식 예정신고, 해외주식 환율, 결제일 환율, 기준환율, 매매기준율, 서울외국환중개, 해외주식 원화환산, 해외주식 다계좌 합산, 해외주식 수수료 필요경비, 해외주식 대주주, 국내주식 양도소득세, 국내주식 대주주, 대주주 기준, 대주주 50억원, 코스피 1%, 코스닥 2%, 코넥스 4%, 대주주 양도세율, 대주주 20% 25%, 누진공제 1500만원, 1년 미만 30%, 소액주주 비과세, 국내주식 비과세, 증권거래세 2026, 증권거래세율, 코스피 0.05%, 농어촌특별세 0.15%, 코스닥 0.20%, 코넥스 0.10%, 주식 양도소득세 예정신고, 8월 31일 예정신고, 확정신고 5월 31일, 해외상장 ETF, 해외지수 ETF 15.4%, 중소기업 해외상장주식 10%, 외국납부세액공제, 금융투자소득세 폐지, 해외주식 양도소득세 계산 방법, 해외주식 양도차익, 국내외 주식 손익통산">
+<meta name="author" content="hangukgagosipeo">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hangukgagosipeo.github.io/silmu-toolkit/tools/overseas-stock-tax/">
+<meta property="og:title" content="2026 해외주식 양도소득세 계산기 — 250만원 공제·22%·국내 대주주 비교">
+<meta property="og:description" content="종목별 양도·취득 금액과 결제일 환율로 해외주식 양도소득세(250만원 공제·22%)를 계산하고, 손익 통산·국내 대주주 기준(코스피 1%·코스닥 2%·코넥스 4% 또는 50억원)·20%/25% 누진세율·증권거래세까지 한 번에 확인합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hangukgagosipeo.github.io/silmu-toolkit/tools/overseas-stock-tax/">
+<meta property="og:site_name" content="실무·생활 무료 툴킷">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2026 해외주식 양도소득세 계산기 — 250만원 공제·22%·국내 대주주 비교">
+<meta name="twitter:description" content="해외주식 양도차익·손익 통산·기본공제 250만원·22% 세액과 국내주식 대주주 판정·20%/25% 누진세율·증권거래세를 2026년 현행 기준으로 계산합니다.">
+<meta name="theme-color" content="#0E6B4E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026 해외주식 양도소득세 계산기 (국내주식 대주주 비교)",
+  "url": "https://hangukgagosipeo.github.io/silmu-toolkit/tools/overseas-stock-tax/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "description": "2026년 현행 소득세법 기준으로 해외주식 양도소득세를 계산합니다. 종목별 양도·취득 금액과 취득·양도 시점 환율(또는 원화 직접 입력), 필요경비를 입력하면 양도차익을 구하고 같은 해 이익·손실을 통산해 기본공제 250만원을 뺀 과세표준에 20%의 양도소득세와 그 10%의 지방소득세(합계 22%)를 계산합니다. 해외주식 손실은 같은 해에만 통산되고 다음 해로 이월되지 않습니다. 국내 상장주식은 직전 사업연도 종료일 현재 지분율(코스피 1%·코스닥 2%·코넥스 4%) 또는 보유 시가총액(종목당 50억원) 기준으로 대주주를 판정하고, 대주주 양도소득세율(과세표준 3억원 이하 20%, 초과 25%에 누진공제 1,500만원, 중소기업 외 1년 미만 보유 30%)과 지방소득세 10%, 2026년 증권거래세(코스피 0.05%+농어촌특별세 0.15%, 코스닥 0.20%, 코넥스 0.10%)를 함께 계산합니다. 입력값은 서버로 전송되지 않습니다."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "해외주식 양도소득세는 얼마인가요? 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "해외주식은 1년 동안 판 종목의 이익과 손실을 모두 합쳐 양도소득금액을 구한 뒤, 기본공제 250만원을 빼고 남은 과세표준에 20%의 양도소득세와 그 10%인 지방소득세를 더해 22%를 냅니다. 예를 들어 연간 순이익이 1,000만원이면 (1,000만원 − 250만원) × 22% = 1,650,000원입니다. 양도가액은 매도 결제대금이 입금된 날, 취득가액은 매수 결제대금이 출금된 날의 기준환율(매매기준율)로 각각 원화 환산합니다. 신고는 양도한 다음 해 5월 1일부터 31일까지이며, 2026년에 판 주식은 2027년 5월 31일(월)까지 홈택스·손택스에서 확정신고합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "해외주식 손실은 다음 해로 이월해서 공제할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 해외주식 양도손실은 같은 과세기간(1월 1일~12월 31일)의 다른 해외주식 이익과만 통산하고, 다음 해로는 이월공제되지 않습니다(소득세법 제102조·제103조, 국세청 안내). 2020년 1월 1일 이후 양도분부터 국내 상장주식 대주주·비상장주식의 양도손익과도 통산할 수 있지만, 부동산 등 다른 자산의 양도소득과는 통산되지 않습니다. 2026년에는 체결일이 아니라 결제일이 기준이므로, 연말 이익과 손실을 통산하려면 한국 시간 12월 30일 밤(미국장 12월 30일장)까지 결제가 끝나는 거래여야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "해외주식 양도소득세는 언제, 어떻게 신고하나요? 250만원 이하면 신고 안 해도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "해외주식은 예정신고 없이 다음 해 5월 1일~31일 확정신고만 합니다. 2026년에 판 주식은 2027년 5월 31일(월)까지 홈택스에서 신고·납부하면 됩니다. 250만원 이하 수익은 납부할 세금이 0원이지만 양도소득이 발생했다면 신고 의무가 있습니다. 여러 증권사 계좌를 이용했다면 모든 계좌의 손익을 합산해 한 번에 신고해야 하며, 기한을 넘기면 무신고가산세 20%와 납부지연가산세(하루 0.022%)가 붙습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "국내 주식도 양도소득세를 내나요? 대주주 기준은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "국내 상장주식을 증권시장에서 파는 소액주주는 양도소득세가 비과세이고, 매도 시 증권거래세만 부과됩니다. 다만 종목별로 직전 사업연도 종료일(12월 결산법인은 전년도 12월 31일, 그날 시세가 없으면 직전 거래일 종가) 현재 보유 지분율이 코스피 1%, 코스닥 2%, 코넥스 4% 이상이거나 보유 주식 시가총액이 종목당 50억원 이상이면 대주주로 보아 1주만 팔아도 양도소득세 대상입니다. 지분율은 연중에 기준을 넘으면 그 취득일부터 대주주가 되고, 보유 시가총액 기준은 판정일에만 봅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "대주주 양도소득세율과 지방소득세는 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "대주주가 상장주식을 양도하면 과세표준(양도차익 − 기본공제 250만원) 3억원 이하에는 20%, 3억원을 넘는 부분에는 25%를 적용합니다(과세표준 × 25% − 누진공제 1,500만원). 중소기업이 아닌 법인의 주식을 1년 미만 보유하고 팔면 금액과 관계없이 30% 단일세율입니다. 여기에 지방소득세가 양도소득세의 10% 별도로 붙어 실제 부담은 20% 구간 22%, 25% 구간 27.5%, 30% 구간 33%입니다. 기본공제 250만원은 국내·국외 주식을 합산해 연 1회만 적용됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "증권거래세는 얼마이고 양도소득세와 별도인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "증권거래세는 주식을 매도할 때 별도로 부과됩니다. 2026년 1월 1일 이후 양도분부터 코스피는 거래세 0.05%와 농어촌특별세 0.15%를 합쳐 0.20%, 코스닥·K-OTC는 0.20%, 코넥스는 0.10%, 장외거래는 0.35%입니다. 대주주 여부와 관계없이 매도 시 부과되며, 양도소득세 과세 대상이면 증권거래세는 양도비(필요경비)로 포함할 수 있습니다(소득세법 시행령 제163조 제5항). 다만 소액주주가 국내 상장주식을 장내에서 팔 때는 양도소득세가 비과세됩니다."
+      }
+    }
+  ]
+}
+</script>
+<style>
+
+
+
+  :root {
+    --bg: #F6F4EF;
+    --surface: #FFFFFF;
+    --surface-2: #EFECE4;
+    --ink: #17191C;
+    --muted: #646870;
+    --line: #E2DED4;
+    --accent: #0E6B4E;
+    --accent-soft: #E5F3EE;
+    --accent-ink: #FFFFFF;
+    --gold: #9A7B33;
+    --gold-soft: #F7EFDC;
+    --warn: #B85D19;
+    --warn-soft: #FDF1E6;
+    --shadow: 0 1px 3px rgba(20, 24, 28, 0.06);
+    --shadow-lg: 0 12px 32px -18px rgba(20, 46, 38, 0.55);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121417;
+      --surface: #1B1E23;
+      --surface-2: #242830;
+      --ink: #F2F4F7;
+      --muted: #9BA1AB;
+      --line: #2C313A;
+      --accent: #2CC896;
+      --accent-soft: #132F26;
+      --accent-ink: #0B1914;
+      --gold: #D6B36A;
+      --gold-soft: #2B2417;
+      --warn: #F29D52;
+      --warn-soft: #2E2115;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 12px 32px -18px rgba(0, 0, 0, 0.8);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+  }
+  body { padding: 14px 14px calc(34px + env(safe-area-inset-bottom)); }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  [hidden] { display: none !important; }
+
+  .topnav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 7px 12px;
+    border-radius: 999px;
+  }
+  .back:hover { color: var(--accent); border-color: var(--accent); }
+  .topnav .site {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  header.hero-head {
+    padding: 2px 2px 18px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+  .kicker {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  h1 {
+    margin: 6px 0 8px;
+    font-size: clamp(21px, 5.4vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+  .lede {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    max-width: 68ch;
+  }
+  .head-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+  .tag.gold { color: var(--gold); background: var(--gold-soft); }
+
+  .modetabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .modetab {
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 10px 8px;
+    border-radius: 13px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    transition: all .15s ease;
+  }
+  .modetab .mt-s { font-size: 10.5px; font-weight: 700; opacity: .85; }
+  .modetab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: var(--shadow);
+  }
+  .modetab:hover:not(.active) { border-color: var(--accent); color: var(--accent); }
+
+  .presets {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 0 4px;
+    margin-bottom: 16px;
+  }
+  .presets::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .15s ease;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 900px) {
+    .grid.two { grid-template-columns: 0.94fr 1.06fr; align-items: start; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .card + .card { margin-top: 14px; }
+  .grid.two > .col > .card + .card { margin-top: 14px; }
+  .card h2 {
+    margin: 0 0 3px;
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .card .sub { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); }
+  .sect-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 18px 0 8px;
+  }
+  .sect-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  .field { margin-bottom: 12px; }
+  .field:last-child { margin-bottom: 0; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .hint {
+    display: block;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.45;
+    font-weight: 400;
+  }
+  .hint b { color: var(--ink); }
+  input[type="text"], input[type="date"], select {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 12px;
+    border-radius: 11px;
+    outline: none;
+    font-variant-numeric: tabular-nums;
+    -moz-appearance: textfield;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  select { font-size: 13.5px; }
+  input[type="text"] { text-align: right; }
+  input:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .money { position: relative; }
+  .money .unit {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .money input { padding-right: 32px; }
+  .money.big input { font-size: 18px; font-weight: 800; }
+
+  .limit-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 14px;
+  }
+  .limit-inline:last-child { margin-bottom: 0; }
+  .limit-inline span {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 8px;
+  }
+  .limit-inline b { color: var(--accent); }
+  .limit-inline .gold b { color: var(--gold); }
+
+  .result { box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--accent) 22%, var(--line)); }
+  .res-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .stamp {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    border-radius: 999px;
+    padding: 3px 9px;
+    white-space: nowrap;
+  }
+  .hero {
+    background: linear-gradient(155deg, var(--accent-soft) 0%, var(--surface) 78%);
+    border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--line));
+    border-radius: 15px;
+    padding: 16px;
+  }
+  .hero .k {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+  }
+  .hero .v {
+    font-size: clamp(28px, 8vw, 38px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .hero .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .verdict {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 9px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    border-radius: 999px;
+    padding: 5px 11px;
+  }
+  .verdict.warn { color: var(--warn); background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 25%, transparent); }
+
+  .kv {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 13.5px;
+  }
+  .kv:last-child { border-bottom: 0; }
+  .kv .k { color: var(--muted); }
+  .kv .v { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+  .kv .v.accent { color: var(--accent); }
+  .kv .v.gold { color: var(--gold); }
+  .kv .v.warn { color: var(--warn); }
+
+  .checklist { display: grid; gap: 7px; }
+  .chk {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .chk .m {
+    flex: 0 0 18px;
+    height: 18px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+  .chk.ok .m { background: var(--accent-soft); color: var(--accent); }
+  .chk.bad .m { background: var(--warn-soft); color: var(--warn); }
+  .chk .t { font-weight: 700; }
+  .chk .d { display: block; font-size: 11px; font-weight: 400; color: var(--muted); margin-top: 1px; }
+
+  .table-scroll { overflow-x: auto; margin: 0 -2px; }
+  table.ledger {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    min-width: 420px;
+  }
+  table.ledger th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+    padding: 0 6px 7px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  table.ledger td {
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--line);
+    font-variant-numeric: tabular-nums;
+    vertical-align: middle;
+  }
+  table.ledger tr:last-child td { border-bottom: 0; }
+  table.ledger .num { text-align: right; white-space: nowrap; }
+  table.ledger .rate { text-align: center; color: var(--muted); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  table.ledger td.name { font-weight: 700; }
+  table.ledger td.name em {
+    display: block;
+    font-style: normal;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: normal;
+  }
+  table.ledger tr.muted td { color: var(--muted); }
+  table.ledger tr.sub td { font-weight: 700; background: var(--surface-2); }
+  table.ledger tr.sub td.name { padding-left: 10px; }
+  table.ledger tr.cur td { background: var(--accent-soft); font-weight: 800; color: var(--accent); }
+  table.ledger tr.cur td.name em { color: var(--accent); }
+  .ledger-foot { margin-top: 12px; border-top: 2px solid var(--ink); padding-top: 2px; }
+  .ledger-foot .ln {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 0;
+    font-size: 13px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .ledger-foot .ln span { color: var(--muted); }
+  .ledger-foot .ln b { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .ledger-foot .ln.total { border-bottom: 0; padding-top: 9px; font-size: 15px; }
+  .ledger-foot .ln.total span { color: var(--ink); font-weight: 800; }
+  .ledger-foot .ln.total b { font-weight: 800; color: var(--accent); }
+
+  .bar {
+    display: flex;
+    height: 16px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--surface-2);
+    margin: 4px 0 10px;
+  }
+  .bar .s { height: 100%; transition: width .2s ease; }
+  .bar .net { background: var(--accent); }
+  .bar .ins { background: var(--gold); }
+  .bar .tax { background: var(--warn); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; }
+  .legend i.net { background: var(--accent); }
+  .legend i.ins { background: var(--gold); }
+  .legend i.tax { background: var(--warn); }
+  .legend b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .act {
+    display: flex;
+    gap: 11px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--bg);
+  }
+  .act + .act { margin-top: 9px; }
+  .act .ico {
+    flex: 0 0 26px;
+    height: 26px;
+    border-radius: 9px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .act.gold .ico { background: var(--gold-soft); color: var(--gold); }
+  .act.warn .ico { background: var(--warn-soft); color: var(--warn); }
+  .act .body { min-width: 0; }
+  .act .t { font-size: 13px; font-weight: 800; margin: 0 0 2px; }
+  .act .d { font-size: 12.5px; color: var(--muted); margin: 0; }
+  .act .d b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .mini-grid.three { grid-template-columns: repeat(3, 1fr); }
+  .mini {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 11px 12px;
+  }
+  .mini .k { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .mini .v {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+    letter-spacing: -0.02em;
+  }
+  .mini .d { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+
+  .alert {
+    border: 1px solid color-mix(in srgb, var(--warn) 25%, transparent);
+    background: var(--warn-soft);
+    color: var(--warn);
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+  .alert b { color: inherit; font-variant-numeric: tabular-nums; }
+  .alert.ok {
+    border-color: color-mix(in srgb, var(--accent) 25%, transparent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .alert.neutral {
+    border-color: var(--line);
+    background: var(--bg);
+    color: var(--muted);
+  }
+
+  .btn {
+    width: 100%;
+    border: 0;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 12px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn.secondary {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn-row .btn { margin-top: 12px; }
+
+  .preview-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 13px;
+    white-space: pre-wrap;
+    line-height: 1.65;
+    user-select: text;
+    -webkit-user-select: text;
+    font-variant-numeric: tabular-nums;
+    margin-top: 12px;
+  }
+  .preview-box:empty { display: none; }
+
+  .notes { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+  .notes ol, .notes ul { margin: 6px 0 0; padding-left: 18px; }
+  .notes li { margin-bottom: 5px; }
+  .notes b { color: var(--ink); font-weight: 700; }
+  .src {
+    margin-top: 12px;
+    font-size: 11.5px;
+    color: var(--muted);
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+    line-height: 1.6;
+  }
+  .src a { color: var(--muted); }
+
+  details.adv {
+    margin-top: 14px;
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+  }
+  details.adv summary {
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  details.adv summary::-webkit-details-marker { display: none; }
+  details.adv summary::after { content: "＋"; color: var(--accent); font-weight: 800; }
+  details.adv[open] summary::after { content: "−"; }
+
+  details.faq { border-bottom: 1px solid var(--line); padding: 11px 0; }
+  details.faq:last-of-type { border-bottom: 0; }
+  details.faq summary {
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 700;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after {
+    content: "+";
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 16px;
+    line-height: 1;
+    flex: 0 0 auto;
+  }
+  details.faq[open] summary::after { content: "−"; }
+  details.faq p { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+  details.faq p b { color: var(--ink); }
+
+  footer.foot {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 11.5px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    justify-content: space-between;
+  }
+  footer.foot a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--line); }
+  footer.foot a:hover { color: var(--accent); }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: var(--surface);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all .2s ease;
+    z-index: 99;
+    max-width: 88vw;
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 560px) {
+    .mini-grid.three { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 420px) {
+    .card { padding: 15px; }
+    .row-2 { grid-template-columns: 1fr; }
+    .btn-row { grid-template-columns: 1fr; }
+    .btn-row .btn + .btn { margin-top: 0; }
+    .mini-grid { grid-template-columns: 1fr; }
+    .modetab { font-size: 12.5px; padding: 9px 6px; }
+    .modetab .mt-s { font-size: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .topnav, .presets, .modetabs, .no-print, .btn, footer.foot .print-hide { display: none !important; }
+    .card { box-shadow: none; border-color: #bbb; break-inside: avoid; }
+    .grid.two { grid-template-columns: 1fr; }
+    .hero { background: #f4f6f5; }
+  }
+  /* ===== 9호(대출 이자·중도상환수수료) 추가 ===== */
+  .lbl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+  .lbl-row label { margin-bottom: 0; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--bg); flex: 0 0 auto; }
+  .seg button { font-family: inherit; border: 0; background: transparent; color: var(--muted); font-size: 11px; font-weight: 800; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+  .seg button.active { background: var(--accent); color: var(--accent-ink); }
+  .seg.full { display: flex; width: 100%; border-radius: 11px; margin-bottom: 10px; }
+  .seg.full button { flex: 1; padding: 8px 6px; font-size: 12px; }
+  .qbtns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .qbtn { font-family: inherit; font-size: 11px; font-weight: 700; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; cursor: pointer; }
+  .qbtn:hover { border-color: var(--accent); color: var(--accent); }
+  .methods { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 760px) { .methods { grid-template-columns: repeat(3, 1fr); } }
+  .method { font-family: inherit; text-align: left; background: var(--bg); border: 1px solid var(--line); border-radius: 13px; padding: 12px; color: var(--ink); cursor: pointer; transition: all .15s ease; width: 100%; }
+  .method:hover { border-color: var(--accent); }
+  .method.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: var(--shadow); }
+  .method .m-name { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12.5px; font-weight: 800; }
+  .method .m-tag { font-size: 10px; font-weight: 800; color: var(--accent); white-space: nowrap; }
+  .method .m-big { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 7px; font-variant-numeric: tabular-nums; }
+  .method .m-big small { font-size: 10.5px; font-weight: 700; color: var(--muted); letter-spacing: 0; }
+  .method .m-line { display: flex; justify-content: space-between; gap: 6px; font-size: 11.5px; color: var(--muted); padding: 4px 0; border-bottom: 1px dashed var(--line); }
+  .method .m-line:last-child { border-bottom: 0; }
+  .method .m-line b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .method .m-line.wide { flex-direction: column; gap: 1px; }
+  .method .m-line.wide b { color: var(--accent); }
+  .sched-wrap { max-height: 430px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; margin-top: 10px; }
+  .sched-wrap table.ledger { min-width: 430px; }
+  .sched-wrap table.ledger th { position: sticky; top: 0; background: var(--surface); padding-top: 8px; z-index: 1; }
+  .sched-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
+  .sched-note { font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.55; }
+  @media print {
+    .sched-wrap { max-height: none; overflow: visible; }
+    .method { break-inside: avoid; }
+  }
+
+  /* ===== 10호(전월세 전환·중개보수) 추가 ===== */
+  .chkbox { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink); margin-top: 10px; cursor: pointer; line-height: 1.45; }
+  .chkbox input[type="checkbox"] { flex: 0 0 auto; width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--accent); }
+  .chkbox > span { font-weight: 700; }
+  .chkbox > span span { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .kv .v small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+  table.ledger th.center, table.ledger td.center { text-align: center; white-space: nowrap; }
+  table.ledger td.center { color: var(--accent); font-weight: 800; font-size: 11px; }
+  @media (max-width: 420px) {
+    .seg.full button { font-size: 11px; padding: 8px 3px; }
+  }
+
+  /* ===== 11호(부동산 취득세) 추가 ===== */
+  .mini-grid.three .mini .v { font-size: 16.5px; }
+  .subblock { border: 1px dashed var(--line); border-radius: 12px; padding: 11px 12px; margin-top: 10px; background: var(--bg); }
+  .subblock .sb-t { font-size: 11.5px; font-weight: 800; color: var(--muted); margin: 0 0 6px; letter-spacing: 0.02em; }
+  .kv .v .neg { color: var(--accent); }
+  .type-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 800; color: var(--gold); background: var(--gold-soft); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  @media (max-width: 420px) {
+    .modetab { font-size: 12px; }
+    .modetab .mt-s { font-size: 9.5px; }
+  }
+
+  /* ===== 12호(실업급여·조기재취업수당) 추가 ===== */
+  table.daytable th.num, table.daytable td.num { text-align: center; }
+  table.daytable td.cur { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+  table.daytable tr.cur td { background: transparent; color: inherit; font-weight: inherit; }
+  table.daytable tr.cur td.cur { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+  @media (max-width: 420px) {
+    table.daytable { min-width: 360px; font-size: 12px; }
+  }
+
+
+  /* ===== 13호(양도소득세) 추가 ===== */
+  .date-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .period-line { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 2px; }
+  .period-line span { font-size: 11px; font-weight: 700; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; }
+  .period-line b { color: var(--accent); }
+  .period-line .gold b { color: var(--gold); }
+  .period-line .warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 30%, var(--line)); }
+  .period-line .warn b { color: var(--warn); }
+  table.ledger td.stage { white-space: nowrap; color: var(--muted); font-size: 11px; font-weight: 800; }
+  table.ledger tr.sub td { font-weight: 800; background: var(--surface-2); }
+  table.ledger tr.total td { font-weight: 800; border-top: 2px solid var(--ink); font-size: 13.5px; }
+  table.ledger tr.total td.num { color: var(--accent); }
+  table.ledger tr.cur td { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+  table.ledger tr.cur td.name em { color: var(--accent); }
+  table.ledger th.center, table.ledger td.center { text-align: center; white-space: nowrap; }
+  table.ledger td.center.cur { color: var(--accent); font-weight: 800; }
+  .badge-soft { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 800; color: var(--gold); background: var(--gold-soft); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  @media (max-width: 420px) {
+    .date-row { grid-template-columns: 1fr; }
+    table.ledger.lthd { min-width: 400px; font-size: 11.5px; }
+    table.ledger.rates { min-width: 380px; font-size: 12px; }
+  }
+
+
+  /* ===== 14호(주택 재산세) 추가 ===== */
+  select:disabled { opacity: .55; cursor: not-allowed; }
+  .chkbox { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink); margin-top: 4px; cursor: pointer; line-height: 1.45; }
+  .chkbox input[type="checkbox"] { flex: 0 0 auto; width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--accent); }
+  .chkbox > span { font-weight: 700; }
+  .chkbox > span span { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .kv .v small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+  table.ledger.cmp { min-width: 560px; }
+  table.ledger.cmp td, table.ledger.cmp th { white-space: nowrap; }
+  table.ledger.rates { min-width: 430px; }
+  table.ledger.rates td.cur, table.ledger.rates tr.cur td.special { color: var(--accent); }
+  .subblock { border: 1px dashed var(--line); border-radius: 12px; padding: 11px 12px; margin-top: 10px; background: var(--bg); }
+  .subblock .sb-t { font-size: 11.5px; font-weight: 800; color: var(--muted); margin: 0 0 6px; letter-spacing: 0.02em; }
+  @media (max-width: 420px) {
+    table.ledger.cmp { min-width: 520px; font-size: 11.5px; }
+    table.ledger.rates { min-width: 390px; font-size: 12px; }
+  }
+
+  /* ===== 15호(증여세) 추가 ===== */
+  .kv .v .warn { color: var(--warn); }
+  table.ledger.rates td.cur, table.ledger.rates tr.cur td.num { color: var(--accent); }
+  table.ledger.cmp { min-width: 520px; }
+  @media (max-width: 420px) {
+    table.ledger.cmp { min-width: 480px; font-size: 11.5px; }
+    table.ledger.rates { min-width: 390px; font-size: 12px; }
+  }
+
+  /* ===== 18호(상속세) 추가 ===== */
+  table.ledger.cmp { min-width: 540px; }
+  table.ledger.cmp td.num, table.ledger.cmp th.num { white-space: nowrap; }
+  table.ledger td.stage { white-space: nowrap; }
+  .alert b { overflow-wrap: anywhere; }
+  @media (max-width: 420px) {
+    table.ledger.cmp { min-width: 470px; font-size: 11.5px; }
+    table.ledger.rates { min-width: 390px; font-size: 12px; }
+  }
+
+  /* ===== 24호(해외주식·국내주식 양도소득세) 추가 ===== */
+  .stockrow { border: 1px dashed var(--line); border-radius: 13px; padding: 12px; margin-bottom: 10px; background: var(--bg); }
+  .stockrow .sr-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .stockrow .sr-no { flex: 0 0 auto; font-size: 10.5px; font-weight: 800; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 4px 9px; white-space: nowrap; }
+  .stockrow .sr-head input[type="text"] { flex: 1; min-width: 0; text-align: left; font-size: 13.5px; padding: 8px 10px; }
+  .stockrow .sr-del { flex: 0 0 auto; border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 9px; width: 30px; height: 30px; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .stockrow .sr-del:hover { border-color: var(--warn); color: var(--warn); }
+  .stockrow .field .sr-out { margin-top: 0; padding-top: 21px; font-weight: 700; color: var(--accent); }
+  .stockrow[hidden] { display: none !important; }
+  @media (max-width: 420px) { .stockrow { padding: 10px; } .stockrow .field .sr-out { padding-top: 0; } }
+  table.ledger td.name em { white-space: normal; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav" aria-label="상위 메뉴">
+    <a class="back" href="../../">← 실무·생활 툴킷</a>
+    <span class="site">silmu-toolkit</span>
+  </nav>
+
+  <header class="hero-head">
+    <div class="kicker">2026 현행 소득세법 · 해외주식 22% · 국내 대주주 20%/25%</div>
+    <h1>2026 해외주식 양도소득세 계산기<br>250만원 공제·손익 통산·국내 대주주 비교</h1>
+    <p class="lede">종목별 양도·취득 금액과 결제일 환율(또는 원화 직접 입력)을 넣으면 2026년 현행 기준으로 <b>해외주식 양도소득세</b>를 계산합니다. 같은 해 이익·손실을 <b>통산</b>한 뒤 기본공제 <b>250만원</b>을 빼고 <b>20% + 지방소득세 10%(합계 22%)</b>를 적용하며, <b>국내 상장주식 대주주</b> 기준(코스피 1%·코스닥 2%·코넥스 4% 또는 종목당 50억원)과 <b>대주주 양도세율(20%/25% 누진)</b>, 2026년 <b>증권거래세</b>까지 함께 계산합니다. 모든 계산은 브라우저 안에서만 처리됩니다.</p>
+    <div class="head-tags">
+      <span class="tag">해외주식 20% + 지방 2% = 22%</span>
+      <span class="tag gold">기본공제 250만원 · 손실 이월 없음</span>
+      <span class="tag">대주주 20%/25% · 1년 미만 30%</span>
+      <span class="tag gold">신고기한 2027.5.1~31</span>
+    </div>
+  </header>
+
+  <div class="presets" role="group" aria-label="상황별 예시 불러오기">
+    <button class="chip active" type="button" data-preset="p-os-100">해외 · 1억 이익</button>
+    <button class="chip" type="button" data-preset="p-os-20">해외 · 2천만 이익 (공제 전후)</button>
+    <button class="chip" type="button" data-preset="p-os-offset">해외 · 3천만 이익 + 5백만 손실 통산</button>
+    <button class="chip" type="button" data-preset="p-domestic">국내 · 대주주 5억 차익</button>
+    <button class="chip" type="button" data-preset="reset">초기화</button>
+  </div>
+
+  <div class="modetabs" role="tablist" aria-label="계산기 선택">
+    <button class="modetab active" id="tab-overseas" type="button" data-tab="overseas" role="tab" aria-selected="true">🌏 해외주식 양도소득세 <span class="mt-s">250만원 공제 · 22% · 손익 통산</span></button>
+    <button class="modetab" id="tab-domestic" type="button" data-tab="domestic" role="tab" aria-selected="false">🇰🇷 국내주식 양도소득세 <span class="mt-s">대주주 판정 · 20%/25% 누진</span></button>
+  </div>
+
+  <!-- ================= 탭 1: 해외주식 양도소득세 ================= -->
+  <div id="panel-overseas" role="tabpanel" aria-labelledby="tab-overseas">
+    <div class="grid two">
+
+      <div class="col">
+
+        <section class="card" aria-labelledby="c-input-title">
+          <h2 id="c-input-title">1. 종목별 매도 · 매수 내역</h2>
+          <p class="sub">해외주식은 지분율·보유액과 관계없이 이익을 실현한 모든 개인이 과세 대상입니다. 국내 증권사의 해외주식 계좌와 해외 증권사 계좌를 <b>모두 합산</b>해 입력하세요. 필요경비에는 매도 수수료·거래세 등 양도를 위해 직접 지출한 금액을 넣습니다(취득 수수료는 취득가액에 포함).</p>
+
+          <div class="seg full" role="group" aria-label="통화 입력 방식">
+            <button class="active" id="mode-fx" type="button" data-mode="fx" aria-pressed="true">외화 금액 + 환율 (원화 환산)</button>
+            <button id="mode-krw" type="button" data-mode="krw" aria-pressed="false">원화 금액 직접 입력</button>
+          </div>
+
+          <!-- 종목 1 -->
+          <div class="stockrow" id="r1">
+            <div class="sr-head">
+              <span class="sr-no">종목 1</span>
+              <input id="r1-name" type="text" placeholder="종목명 (예: AAPL)" aria-label="종목 1 이름" autocomplete="off" value="해외주식 A (예시)">
+              <button class="sr-del" id="r1-del" type="button" aria-label="종목 1 삭제" hidden>✕</button>
+            </div>
+            <div id="r1-fxwrap">
+              <div class="row-2">
+                <div class="field">
+                  <label for="r1-sell-fx">양도(매도) 금액 — 외화</label>
+                  <div class="money"><input id="r1-sell-fx" type="text" inputmode="numeric" value="100,000" autocomplete="off"><span class="unit">USD 등</span></div>
+                </div>
+                <div class="field">
+                  <label for="r1-sell-rate">양도 시점 환율 — 원/외화 1단위</label>
+                  <div class="money"><input id="r1-sell-rate" type="text" inputmode="decimal" value="1450" autocomplete="off"><span class="unit">원</span></div>
+                </div>
+              </div>
+              <div class="row-2" style="margin-top:10px;">
+                <div class="field">
+                  <label for="r1-buy-fx">취득(매수) 금액 — 외화</label>
+                  <div class="money"><input id="r1-buy-fx" type="text" inputmode="numeric" value="30,000" autocomplete="off"><span class="unit">USD 등</span></div>
+                </div>
+                <div class="field">
+                  <label for="r1-buy-rate">취득 시점 환율 — 원/외화 1단위</label>
+                  <div class="money"><input id="r1-buy-rate" type="text" inputmode="decimal" value="1500" autocomplete="off"><span class="unit">원</span></div>
+                </div>
+              </div>
+            </div>
+            <div id="r1-krwwrap" hidden>
+              <div class="row-2">
+                <div class="field">
+                  <label for="r1-sell-krw">양도가액 — 원</label>
+                  <div class="money"><input id="r1-sell-krw" type="text" inputmode="numeric" value="" autocomplete="off"><span class="unit">원</span></div>
+                </div>
+                <div class="field">
+                  <label for="r1-buy-krw">취득가액 — 원</label>
+                  <div class="money"><input id="r1-buy-krw" type="text" inputmode="numeric" value="" autocomplete="off"><span class="unit">원</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="row-2" style="margin-top:10px;">
+              <div class="field">
+                <label for="r1-cost">필요경비 — 원 (수수료·거래세 등)</label>
+                <div class="money"><input id="r1-cost" type="text" inputmode="numeric" value="" autocomplete="off"><span class="unit">원</span></div>
+              </div>
+              <div class="field">
+                <span class="hint sr-out" id="r1-out">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 종목 2 -->
+          <div class="stockrow" id="r2" hidden>
+            <div class="sr-head">
+              <span class="sr-no">종목 2</span>
+              <input id="r2-name" type="text" placeholder="종목명 (예: MSFT)" aria-label="종목 2 이름" autocomplete="off" value="">
+              <button class="sr-del" id="r2-del" type="button" aria-label="종목 2 삭제">✕</button>
+            </div>
+            <div id="r2-fxwrap">
+              <div class="row-2">
+                <div class="field">
+                  <label for="r2-sell-fx">양도(매도) 금액 — 외화</label>
+                  <div class="money"><input id="r2-sell-fx" type="text" inputmode="numeric" value="" autocomplete="off"><span class="unit">USD 등</span></div>
+                </div>
+                <div class="field">
+                  <label for="r2-sell-rate">양도 시점 환율 — 원/외화 1단위</label>
+                  <div class="money"><input id="r2-sell-rate" type="text" inputmode="decimal" value="" autocomplete="off"><span class="unit">원</span></div>
+                </div>
+              </div>
+              <div class="row-2" style="margin-top:10px;">
+                <div class="field">
+                  <label for="r2-buy-fx">취득(매수) 금액 — 외화</label>
+                  <div class="money"><input id="r2-buy-fx" type="text" inputmode="numeric" value="" autocomplete="off"><span class="unit">USD 등</span></div>
+                </div>
+                <div class="field">
+                  <label for="r2-buy-rate">취득 시점 환율 — 원/외화 1단위</label>
+                  <div class="money"><input id="r2-buy-rate" type="text" inputmode="decimal" value="" autocomplete="off"><span class="unit">원</span></div>
+                </div>
+              </div>
+            </div>
+            <div id="r2-krwwrap" hidden>
+              <div class="row-2">
+                <div class="field">
+                  <label for="r2-sell-krw">양도가액 — 원</label>
+                  <div class="money"><input id="r2-sell-krw" type="text" inputmode="numeric" value="" autocomplete="off"><span class="unit">원</span></div>
+                </div>
+                <div class="field">
+                  <label for="r2-buy-krw">취득가액 — 원</label>
+                  <div class="money"><input id="r2-buy-krw" type="text" inputmode="numeric" value="" autocomplete="off"><span class="unit">원</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="row-2" style="margin-top:10px;">
+              <div class="field">
+                <label for="r2-cost">필요경비 — 원 (수수료·거래세 등)</label>
+                <div class="money"><input id="r2-cost" type="text" inputmode="numeric" value="" autocomplete="off"><span class="unit">원</span></div>
+              </div>
+              <div class="field">
+                <span class="hint sr-out" id="r2-out">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 종목 3 -->
+          <div class="stockrow" id="r3" hidden>
+            <div class="sr-head">
+              <span class="sr-no">종목 3</span>
+              <input id="r3-name" type="text" placeholder="종목명 (예: NVDA)" aria-label="종목 3 이름" autocomplete="off" value="">
+              <button class="sr-del" id="r3-del" type="button" aria-label="종목 3 삭제">✕</button>
+            </div>
+            <div id="r3-fxwrap">
+              <div class="row-2">
+                <div class="field">
+                  <label for="r3-sell-fx">양도(매도) 금액 — 외화</label>
+                  <div class="money"><input id="r3-sell-fx" type="text" inputmode="numeric" value="" autocomplete="off"><span class="unit">USD 등</span></div>
+                </div>
+                <div class="field">
+                  <label for="r3-sell-rate">양도 시점 환율 — 원/외화 1단위</label>
+                  <div class="money"><input id="r3-sell-rate" type="text" inputmode="decimal" value="" autocomplete="off"><span class="unit">원</span></div>
+                </div>
+              </div>
+              <div class="row-2" style="margin-top:10px;">
+                <div class="field">
+                  <label for="r3-buy-fx">취득(매수) 금액 — 외화</label>
+                  <div class="money"><input id="r3-buy-fx" type="text" inputmode="numeric" value="" autocomplete="off"><span class="unit">USD 등</span></div>
+                </div>
+                <div class="field">
+                  <label for="r3-buy-rate">취득 시점 환율 — 원/외화 1단위</label>
+                  <div class="money"><input id="r3-buy-rate" type="text" inputmode="decimal" value="" autocomplete="off"><span class="unit">원</span></div>
+                </div>
+              </div>
+            </div>
+            <div id="r3-krwwrap" hidden>
+              <div class="row-2">
+                <div class="field">
+                  <label for="r3-sell-krw">양도가액 — 원</label>
+                  <div class="money"><input id="r3-sell-krw" type="text" inputmode="numeric" value="" autocomplete="off"><span class="unit">원</span></div>
+                </div>
+                <div class="field">
+                  <label for="r3-buy-krw">취득가액 — 원</label>
+                  <div class="money"><input id="r3-buy-krw" type="text" inputmode="numeric" value="" autocomplete="off"><span class="unit">원</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="row-2" style="margin-top:10px;">
+              <div class="field">
+                <label for="r3-cost">필요경비 — 원 (수수료·거래세 등)</label>
+                <div class="money"><input id="r3-cost" type="text" inputmode="numeric" value="" autocomplete="off"><span class="unit">원</span></div>
+              </div>
+              <div class="field">
+                <span class="hint sr-out" id="r3-out">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 종목 4 -->
+          <div class="stockrow" id="r4" hidden>
+            <div class="sr-head">
+              <span class="sr-no">종목 4</span>
+              <input id="r4-name" type="text" placeholder="종목명 (예: SCHD)" aria-label="종목 4 이름" autocomplete="off" value="">
+              <button class="sr-del" id="r4-del" type="button" aria-label="종목 4 삭제">✕</button>
+            </div>
+            <div id="r4-fxwrap">
+              <div class="row-2">
+                <div class="field">
+                  <label for="r4-sell-fx">양도(매도) 금액 — 외화</label>
+                  <div class="money"><input id="r4-sell-fx" type="text" inputmode="numeric" value="" autocomplete="off"><span class="unit">USD 등</span></div>
+                </div>
+                <div class="field">
+                  <label for="r4-sell-rate">양도 시점 환율 — 원/외화 1단위</label>
+                  <div class="money"><input id="r4-sell-rate" type="text" inputmode="decimal" value="" autocomplete="off"><span class="unit">원</span></div>
+                </div>
+              </div>
+              <div class="row-2" style="margin-top:10px;">
+                <div class="field">
+                  <label for="r4-buy-fx">취득(매수) 금액 — 외화</label>
+                  <div class="money"><input id="r4-buy-fx" type="text" inputmode="numeric" value="" autocomplete="off"><span class="unit">USD 등</span></div>
+                </div>
+                <div class="field">
+                  <label for="r4-buy-rate">취득 시점 환율 — 원/외화 1단위</label>
+                  <div class="money"><input id="r4-buy-rate" type="text" inputmode="decimal" value="" autocomplete="off"><span class="unit">원</span></div>
+                </div>
+              </div>
+            </div>
+            <div id="r4-krwwrap" hidden>
+              <div class="row-2">
+                <div class="field">
+                  <label for="r4-sell-krw">양도가액 — 원</label>
+                  <div class="money"><input id="r4-sell-krw" type="text" inputmode="numeric" value="" autocomplete="off"><span class="unit">원</span></div>
+                </div>
+                <div class="field">
+                  <label for="r4-buy-krw">취득가액 — 원</label>
+                  <div class="money"><input id="r4-buy-krw" type="text" inputmode="numeric" value="" autocomplete="off"><span class="unit">원</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="row-2" style="margin-top:10px;">
+              <div class="field">
+                <label for="r4-cost">필요경비 — 원 (수수료·거래세 등)</label>
+                <div class="money"><input id="r4-cost" type="text" inputmode="numeric" value="" autocomplete="off"><span class="unit">원</span></div>
+              </div>
+              <div class="field">
+                <span class="hint sr-out" id="r4-out">—</span>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn secondary" id="add-row" type="button">＋ 종목 추가 (최대 4종목)</button>
+
+          <div class="sect-label">기타 양도소득 · 손실 (선택)</div>
+          <div class="row-2">
+            <div class="field">
+              <label for="i-other-gain">기타 양도소득 — 원</label>
+              <div class="money"><input id="i-other-gain" type="text" inputmode="numeric" value="" autocomplete="off"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="i-other-loss">기타 양도손실 — 원</label>
+              <div class="money"><input id="i-other-loss" type="text" inputmode="numeric" value="" autocomplete="off"><span class="unit">원</span></div>
+            </div>
+          </div>
+          <span class="hint">표에 넣지 못한 다른 해외주식·다른 증권사 계좌의 손익, 같은 해 <b>국내 대주주·비상장주식</b> 양도손익을 더하거나 뺍니다(손실은 양수로 입력). 부동산 등 다른 자산의 양도소득과는 통산되지 않습니다.</span>
+
+          <div class="limit-inline" style="margin-top:12px;">
+            <span>양도가액 합계 <b id="o-sell-sum">0원</b></span>
+            <span>취득가액 합계 <b id="o-buy-sum">0원</b></span>
+            <span class="gold">통산 손익 <b id="o-net-sum">0원</b></span>
+          </div>
+          <p class="sched-note" id="o-input-note">—</p>
+        </section>
+
+        <section class="card" aria-labelledby="c-guide-title">
+          <h2 id="c-guide-title">2. 입력 기준 · 계산 가정</h2>
+          <div class="notes">
+            <ul>
+              <li><b>환율(원/외화 1단위)</b>은 <b>결제일의 기준환율(매매기준율, 서울외국환중개 고시)</b>입니다. 양도가액은 매도 결제대금이 입금되는 날, 취득가액은 매수 결제대금이 출금되는 날의 환율을 각각 적용합니다(소득세법 시행령 제178조의5, 국세청 국제세원-229). 체결일이 아닙니다. 100엔 단위로 고시된 통화(JPY)는 100으로 나눈 1단위 환율을 입력하세요(예: 100엔 = 900원 → 9).</li>
+              <li><b>원화 직접 입력</b>은 증권사가 제공하는 해외주식 양도소득 계산 내역의 원화 환산금액을 그대로 넣는 방식입니다. 외화 금액은 원 단위로 반올림해 환산합니다.</li>
+              <li><b>필요경비</b>는 매도 수수료, 해외 거래세·제세금 등 양도를 위해 직접 지출한 비용입니다. 취득 수수료는 취득가액에 포함해 입력하세요.</li>
+              <li><b>손익 통산</b>은 같은 해(1월 1일~12월 31일, 결제일 기준)의 이익과 손실만 합산합니다. <b>해외주식 손실은 다음 해로 이월되지 않습니다</b>(소득세법 제102조·제103조). 2020년 1월 1일 이후 양도분부터 국내 상장주식 대주주·비상장주식의 양도손익과도 통산할 수 있습니다.</li>
+              <li>같은 해 <b>국내·국외 주식</b>의 양도소득은 합산해 기본공제 <b>250만원을 연 1회</b>만 적용합니다(제103조①2호). 부동산 등 다른 자산과는 별도로 각각 250만원을 공제합니다.</li>
+              <li><b>해외주식은 20% 단일세율</b>(과세표준 3억원 초과 25% 같은 누진 구간 없음)이고, 중소기업기본법상 국내 중소기업이 해외에 상장한 주식은 10%입니다. 어디까지나 <b>참고용 추정</b>이며 실제 신고 전 홈택스·증권사 계산 자료·세무대리인으로 확인하세요.</li>
+            </ul>
+          </div>
+        </section>
+
+      </div>
+
+      <div class="col">
+
+        <section class="card result" aria-labelledby="res-title">
+          <div class="res-head">
+            <h2 id="res-title">해외주식 양도소득세 요약</h2>
+            <span class="stamp">2026 현행 기준</span>
+          </div>
+
+          <div class="hero">
+            <div class="k" id="res-k">총 납부세액 (양도소득세 + 지방소득세)</div>
+            <div class="v" id="res-v">—</div>
+            <div class="sub" id="res-sub">—</div>
+            <div class="verdict" id="res-verdict">—</div>
+          </div>
+
+          <div class="alert neutral" id="res-alert">종목별 양도·취득 금액과 필요경비(또는 기타 양도손익)를 입력하면 2026년 현행 기준으로 해외주식 양도소득세를 계산합니다.</div>
+
+          <div id="kv-main" style="margin-top:4px;"></div>
+
+          <div class="mini-grid three" style="margin-top:12px;">
+            <div class="mini">
+              <div class="k" id="mini1k">양도소득금액 (통산 후)</div>
+              <div class="v" id="mini1v">—</div>
+              <div class="d" id="mini1d">—</div>
+            </div>
+            <div class="mini">
+              <div class="k" id="mini2k">과세표준</div>
+              <div class="v" id="mini2v">—</div>
+              <div class="d" id="mini2d">—</div>
+            </div>
+            <div class="mini">
+              <div class="k" id="mini3k">실효세율</div>
+              <div class="v" id="mini3v">—</div>
+              <div class="d" id="mini3d">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="rows-title">
+          <h2 id="rows-title">종목별 손익 내역</h2>
+          <p class="sub">종목별 양도가액·취득가액·필요경비와 손익입니다. 환율을 반영한 원화 기준이며, 음수는 손실입니다.</p>
+          <div class="table-scroll">
+            <table class="ledger" style="min-width:640px;">
+              <thead>
+                <tr><th>종목</th><th class="num">양도가액</th><th class="num">취득가액</th><th class="num">필요경비</th><th class="num">양도차익</th><th class="num">손익 (−경비)</th></tr>
+              </thead>
+              <tbody id="rows-body">
+                <tr><td class="name">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ledger-foot">
+            <div class="ln"><span>합계 — 양도가액 · 취득가액 · 필요경비</span><b id="rows-foot-cost">—</b></div>
+            <div class="ln total"><span>손익 합계 (기타 손익 포함)</span><b id="rows-foot-net">—</b></div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="ded-title">
+          <h2 id="ded-title">기본공제 250만원 적용 전후</h2>
+          <p class="sub">같은 양도소득금액으로 기본공제 250만원을 적용하지 않았을 때와 적용했을 때를 비교합니다(해외주식 22% 기준).</p>
+          <div class="table-scroll">
+            <table class="ledger cmp" style="min-width:520px;">
+              <thead>
+                <tr><th>구분</th><th class="num">공제 미적용</th><th class="num">공제 적용</th><th class="num">차이 (절세)</th></tr>
+              </thead>
+              <tbody id="ded-body">
+                <tr><td class="name">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="sched-note">기본공제는 양도소득금액이 250만원보다 적으면 그 금액만큼만 공제되고, 남은 공제액은 다음 해로 이월되지 않습니다. 국내·국외 주식을 합산해 연 1회, 먼저 양도한 자산부터 공제합니다(소득세법 제103조②).</p>
+        </section>
+
+        <section class="card" aria-labelledby="calc-title">
+          <h2 id="calc-title">계산 과정 — 해외주식 양도소득세</h2>
+          <p class="sub">양도가액 − 취득가액 − 필요경비 → 손익 통산 → 기본공제 250만원 → 과세표준 × 20% → 지방소득세 10% 순서입니다(소득세법 제94조·제102조·제103조·제104조·제118조).</p>
+          <div class="table-scroll">
+            <table class="ledger" style="min-width:560px;">
+              <thead>
+                <tr><th>단계</th><th>항목 · 산식</th><th class="num">금액</th></tr>
+              </thead>
+              <tbody id="calc-body">
+                <tr><td class="stage">—</td><td class="name">종목별 양도·취득 금액을 입력하세요</td><td class="num">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ledger-foot">
+            <div class="ln"><span>양도소득금액 (손익 통산 후)</span><b id="foot-net">—</b></div>
+            <div class="ln"><span>양도소득 기본공제</span><b id="foot-ded">—</b></div>
+            <div class="ln"><span>과세표준</span><b id="foot-base">—</b></div>
+            <div class="ln"><span>양도소득세 (20%)</span><b id="foot-income">—</b></div>
+            <div class="ln"><span>지방소득세 (10%)</span><b id="foot-local">—</b></div>
+            <div class="ln total"><span>총 납부세액</span><b id="foot-total">—</b></div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="os-rate-title">
+          <h2 id="os-rate-title">해외주식 양도소득세율 표</h2>
+          <p class="sub">2026년 현행 기준. 해외주식은 과세표준이 커도 누진 구간 없이 20% 단일세율입니다(지방소득세 10% 별도).</p>
+          <div class="table-scroll">
+            <table class="ledger rates" style="min-width:560px;">
+              <thead>
+                <tr><th>구분</th><th class="num">양도소득세</th><th class="num">지방소득세</th><th class="num">합계</th><th>대상 · 비고</th></tr>
+              </thead>
+              <tbody>
+                <tr id="os-rate-1" class="cur"><td class="name">해외주식 (외국법인 발행 · 해외 증시 상장)<em>이 계산기</em></td><td class="num">20%</td><td class="num">2%</td><td class="num">22%</td><td>이익을 낸 모든 개인 — 지분율·보유액 무관</td></tr>
+                <tr id="os-rate-2"><td class="name">해외 상장 국내 중소기업 주식<em>예외</em></td><td class="num">10%</td><td class="num">1%</td><td class="num">11%</td><td>중소기업기본법상 국내 중소기업이 해외에 상장된 경우(참고)</td></tr>
+                <tr id="os-rate-3"><td class="name">해외 상장 ETF · DR<em>과세</em></td><td class="num">20%</td><td class="num">2%</td><td class="num">22%</td><td>미국 상장 S&amp;P500 ETF 등 — 해외주식과 동일</td></tr>
+                <tr id="os-rate-4"><td class="name">국내 상장 해외지수 ETF<em>과세 아님</em></td><td class="num">—</td><td class="num">—</td><td class="num">15.4%</td><td>매매차익을 배당소득으로 과세(원천징수) — 양도세 신고 대상 아님</td></tr>
+                <tr id="os-rate-5"><td class="name">국내 상장주식 대주주<em>탭 2</em></td><td class="num">20% / 25%</td><td class="num">10%</td><td class="num">22% / 27.5%</td><td>과세표준 3억원 이하 20%, 초과 25%(누진공제 1,500만원) — 탭 2에서 계산</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="sched-note">기본세율(6~45% 8구간)은 부동산 등 다른 자산의 양도소득에 적용되며, 해외주식(20%)과 국내 대주주 상장주식(20%/25%)에는 적용되지 않습니다. 해외주식 배당금은 양도소득이 아니라 배당소득으로 과세됩니다.</p>
+        </section>
+
+        <section class="card" aria-labelledby="tips-title">
+          <h2 id="tips-title">요건 · 점검</h2>
+          <div class="checklist" id="checklist"></div>
+
+          <div class="sect-label">이럴 때 이렇게</div>
+
+          <div class="act">
+            <div class="ico">1</div>
+            <div class="body">
+              <p class="t">해외주식 순이익 1억원 — 기본공제 후 과세표준 9,750만원 → 총 21,450,000원</p>
+              <p class="d">양도가액 145,000,000원 − 취득가액 45,000,000원 = 양도차익 100,000,000원(수수료 0원 가정). 기본공제 250만원을 빼면 과세표준 97,500,000원입니다. 양도소득세 97,500,000 × 20% = 19,500,000원, 지방소득세 1,950,000원, 합계 <b>21,450,000원</b>(실효세율 21.45%)입니다. 기본공제가 없다면 22,000,000원이므로 <b>550,000원 아낍니다</b>.</p>
+            </div>
+          </div>
+          <div class="act gold">
+            <div class="ico">2</div>
+            <div class="body">
+              <p class="t">3천만원 이익 + 5백만원 손실 통산 — 과세표준 2,250만원 → 총 4,950,000원 (통산으로 1,100,000원 절세)</p>
+              <p class="d">A 종목 30,000,000원 이익, B 종목 5,000,000원 손실을 같은 해에 확정하면 양도소득금액은 25,000,000원입니다. 기본공제 250만원 후 과세표준 22,500,000원 × 22% = <b>4,950,000원</b>. 손실을 통산하지 않았다면 6,050,000원이므로 1,100,000원 줄어듭니다. 해외주식 손실은 같은 해에만 통산되므로 연말 결제일(2026년은 한국 시간 12월 30일 밤 미국장까지) 안에 정리해야 합니다.</p>
+            </div>
+          </div>
+          <div class="act warn">
+            <div class="ico">3</div>
+            <div class="body">
+              <p class="t">2천만원 이익 — 공제 전 4,400,000원 → 공제 후 3,850,000원 / 300만원 이익이면 110,000원</p>
+              <p class="d">양도소득금액 20,000,000원이면 과세표준 17,500,000원 × 22% = <b>3,850,000원</b>(공제 미적용 4,400,000원 대비 550,000원 절세). 정확히 250만원 이익이면 과세표준 0원으로 세금은 0원이지만 신고 대상입니다. 300만원 이익이면 과세표준 500,000원 → 양도소득세 100,000원 + 지방소득세 10,000원 = <b>110,000원</b>입니다.</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 탭 2: 국내주식 양도소득세 (대주주) ================= -->
+  <div id="panel-domestic" role="tabpanel" aria-labelledby="tab-domestic" hidden>
+    <div class="grid two">
+
+      <div class="col">
+
+        <section class="card" aria-labelledby="d-input-title">
+          <h2 id="d-input-title">1. 국내주식 대주주 판정 · 양도 내역</h2>
+          <p class="sub">국내 상장주식은 <b>대주주</b>만 양도소득세를 냅니다. 대주주 여부는 종목별로 <b>양도일이 속하는 사업연도의 직전 사업연도 종료일</b> 현재 보유분으로 판정합니다(12월 결산법인이면 전년도 12월 31일, 그날 시세가 없으면 직전 거래일 종가).</p>
+
+          <div class="field">
+            <label for="d-market">시장 구분</label>
+            <select id="d-market">
+              <option value="kospi" selected>코스피 (유가증권시장) — 지분율 1% 이상 또는 50억원 이상</option>
+              <option value="kosdaq">코스닥시장 — 지분율 2% 이상 또는 50억원 이상</option>
+              <option value="konex">코넥스시장 — 지분율 4% 이상 또는 50억원 이상</option>
+            </select>
+            <span class="hint">지분율 기준과 보유 시가총액 기준 중 <b>하나만 충족해도</b> 대주주입니다. 시가총액 기준은 회사 전체 시가총액이 아니라 <b>내 보유 주식의 평가액</b>(기준일 종가 × 보유 주식 수)입니다.</span>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="d-stake">판정일 보유 지분율 — %</label>
+              <div class="money"><input id="d-stake" type="text" inputmode="decimal" value="1.2" autocomplete="off"><span class="unit">%</span></div>
+            </div>
+            <div class="field">
+              <label for="d-value">판정일 보유 주식 시가총액 — 원</label>
+              <div class="money"><input id="d-value" type="text" inputmode="numeric" value="6,000,000,000" autocomplete="off"><span class="unit">원</span></div>
+            </div>
+          </div>
+          <span class="hint">본인과 특수관계인의 지분 합계가 그 회사의 <b>최대주주</b>인 경우에만 특수관계인 지분을 합산합니다(소득세법 시행령 제157조① 단서). 판정일에는 미달했어도 연중에 새로 사서 지분율 기준을 넘으면 그 취득일부터 대주주입니다(같은 조 ⑨ — 보유액 50억원 기준은 연중 변동을 보지 않음).</span>
+
+          <div class="sect-label">양도 내역</div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="d-sale">양도가액 — 원</label>
+              <div class="money"><input id="d-sale" type="text" inputmode="numeric" value="5,000,000,000" autocomplete="off"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="d-buy">취득가액 — 원</label>
+              <div class="money"><input id="d-buy" type="text" inputmode="numeric" value="4,500,000,000" autocomplete="off"><span class="unit">원</span></div>
+            </div>
+          </div>
+          <div class="field" style="margin-top:10px;">
+            <label for="d-cost">필요경비 — 원 (매도 수수료 · 증권거래세 등)</label>
+            <div class="money"><input id="d-cost" type="text" inputmode="numeric" value="" autocomplete="off"><span class="unit">원</span></div>
+            <span class="hint">증권거래세는 양도소득세 과세 대상이면 양도비(필요경비)로 포함할 수 있습니다(시행령 제163조⑤). 아래 증권거래세 참고액을 그대로 넣어도 됩니다.</span>
+          </div>
+
+          <label class="chkbox" for="d-short">
+            <input id="d-short" type="checkbox">
+            <span>중소기업 외 법인 주식 · 1년 미만 보유
+              <span>대주주가 중소기업이 아닌 법인의 주식을 1년 미만 보유하고 양도하면 금액과 관계없이 30% 단일세율(지방소득세 포함 33%)입니다.</span>
+            </span>
+          </label>
+
+          <div class="limit-inline" style="margin-top:12px;">
+            <span>시장 <b id="d-meta-market">코스피</b></span>
+            <span>지분율 기준 <b id="d-meta-stake">1% 이상</b></span>
+            <span class="gold">보유 시가총액 기준 <b id="d-meta-value">50억원 이상</b></span>
+          </div>
+          <p class="sched-note" id="d-input-note">—</p>
+        </section>
+
+        <section class="card" aria-labelledby="d-guide-title">
+          <h2 id="d-guide-title">2. 입력 기준 · 계산 가정</h2>
+          <div class="notes">
+            <ul>
+              <li><b>대주주 판정</b>(소득세법 시행령 제157조, 2026년 현행): 코스피 1%·코스닥 2%·코넥스 4% 이상 또는 시장 공통 <b>종목당 보유 시가총액 50억원 이상</b>. 2025년 9월 정부가 50억원 유지로 정했고 2026년 10월 시행령까지 유지되고 있습니다. 종목마다 따로 판정하며, 여러 종목을 합쳐 50억원이 넘어도 한 종목이 50억원에 못 미치면 금액 기준으로는 대주주가 아닙니다.</li>
+              <li><b>판정 기준일</b>: 양도일이 속하는 사업연도의 직전 사업연도 종료일. 2026년에 파는 주식은 2025년 12월 31일 보유분, 2027년에 파는 주식은 2026년 12월 31일(한국거래소 휴장으로 2026년 12월 30일 종가) 보유분으로 봅니다.</li>
+              <li><b>양도소득세율</b>(소득세법 제104조①11호): 대주주 — 과세표준 3억원 이하 20%, 3억원 초과분 25%(누진공제 1,500만원). 중소기업 외 법인 주식을 1년 미만 보유하면 30% 단일세율. 여기에 지방소득세가 양도소득세의 10% 별도로 붙습니다(지방세법 제103조의3).</li>
+              <li><b>기본공제 250만원</b>은 '주식등' 그룹(국내 대주주·비상장주식 + 해외주식) 합산으로 연 1회입니다. 부동산 양도소득과는 별도로 각각 250만원을 공제합니다(소득세법 제103조, 국세청 2026.11.3 안내).</li>
+              <li><b>증권거래세</b>는 매도 시 대주주 여부와 관계없이 별도로 부과됩니다(2026년: 코스피 0.05% + 농어촌특별세 0.15% = 0.20%, 코스닥·K-OTC 0.20%, 코넥스 0.10%, 장외 0.35%). 이 계산기의 납부세액에는 포함하지 않고 참고액으로만 보여 줍니다.</li>
+              <li>상장주식 대주주 양도분이 대상이며 비상장주식·장외거래 소액주주·기타자산(부동산과다보유법인 주식 등)은 별도 규정을 따릅니다. <b>참고용 추정</b>이므로 실제 신고 전 홈택스·세무대리인 확인이 필요합니다.</li>
+            </ul>
+          </div>
+        </section>
+
+      </div>
+
+      <div class="col">
+
+        <section class="card result" aria-labelledby="dres-title">
+          <div class="res-head">
+            <h2 id="dres-title">국내주식 양도소득세 요약</h2>
+            <span class="stamp">2026 현행 기준</span>
+          </div>
+
+          <div class="hero">
+            <div class="k">총 납부세액 (양도소득세 + 지방소득세)</div>
+            <div class="v" id="dres-v">—</div>
+            <div class="sub" id="dres-sub">—</div>
+            <div class="verdict" id="dres-verdict">—</div>
+          </div>
+
+          <div class="alert neutral" id="dres-alert">시장·지분율·보유 주식 시가총액을 입력하면 대주주 여부를 판정하고, 대주주이면 양도소득세와 지방소득세를 계산합니다.</div>
+
+          <div id="dkv-main" style="margin-top:4px;"></div>
+
+          <div class="mini-grid three" style="margin-top:12px;">
+            <div class="mini">
+              <div class="k">대주주 판정</div>
+              <div class="v" id="dmini1v">—</div>
+              <div class="d" id="dmini1d">—</div>
+            </div>
+            <div class="mini">
+              <div class="k">과세표준</div>
+              <div class="v" id="dmini2v">—</div>
+              <div class="d" id="dmini2d">—</div>
+            </div>
+            <div class="mini">
+              <div class="k">실효세율</div>
+              <div class="v" id="dmini3v">—</div>
+              <div class="d" id="dmini3d">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="mkt-title">
+          <h2 id="mkt-title">대주주 판정 기준표 (2026)</h2>
+          <p class="sub">종목별로 지분율 기준과 보유 시가총액 기준 중 하나만 충족해도 대주주입니다(소득세법 시행령 제157조). 현재 선택한 시장 행이 강조됩니다.</p>
+          <div class="table-scroll">
+            <table class="ledger rates" style="min-width:520px;">
+              <thead>
+                <tr><th>시장</th><th class="num">지분율 기준</th><th class="num">보유 시가총액 기준</th><th>판정 시점</th></tr>
+              </thead>
+              <tbody>
+                <tr id="mkt-kospi" class="cur"><td class="name">코스피 (유가증권시장)</td><td class="num">1% 이상</td><td class="num">종목당 50억원 이상</td><td>직전 사업연도 종료일</td></tr>
+                <tr id="mkt-kosdaq"><td class="name">코스닥시장</td><td class="num">2% 이상</td><td class="num">종목당 50억원 이상</td><td>직전 사업연도 종료일</td></tr>
+                <tr id="mkt-konex"><td class="name">코넥스시장</td><td class="num">4% 이상</td><td class="num">종목당 50억원 이상</td><td>직전 사업연도 종료일</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="sched-note">비상장주식은 대주주가 아니어도 과세 대상이며 기준이 다릅니다(지분율 4% 또는 10억원 이상, 벤처기업 K-OTC 40억원). 국내 상장 ETF는 이 대주주 규정의 대상이 아닙니다.</p>
+        </section>
+
+        <section class="card" aria-labelledby="drate-title">
+          <h2 id="drate-title">대주주 양도세율표 (2026)</h2>
+          <p class="sub">지방소득세(양도소득세의 10%)를 더한 실제 부담률을 함께 표시합니다. 현재 적용 구간 행이 강조됩니다.</p>
+          <div class="table-scroll">
+            <table class="ledger rates" style="min-width:560px;">
+              <thead>
+                <tr><th>구분</th><th class="num">과세표준</th><th class="num">세율</th><th class="num">지방세 포함</th><th>비고</th></tr>
+              </thead>
+              <tbody>
+                <tr id="drate-b20"><td class="name">대주주 — 3억원 이하</td><td class="num">3억원 이하</td><td class="num">20%</td><td class="num">22%</td><td>과세표준 × 20%</td></tr>
+                <tr id="drate-b25"><td class="name">대주주 — 3억원 초과</td><td class="num">3억원 초과</td><td class="num">25%</td><td class="num">27.5%</td><td>과세표준 × 25% − 누진공제 1,500만원</td></tr>
+                <tr id="drate-short"><td class="name">대주주 — 중소기업 외 1년 미만 보유</td><td class="num">금액 무관</td><td class="num">30%</td><td class="num">33%</td><td>단일세율</td></tr>
+                <tr id="drate-exempt"><td class="name">소액주주 — 장내 매도</td><td class="num">—</td><td class="num">비과세</td><td class="num">—</td><td>증권거래세만 부과(장외 매도는 과세)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="sched-note">기본공제 250만원을 뺀 과세표준에 적용합니다. 과세표준 3억원 경계는 3억원 이하 20%, 3억원을 넘으면 초과분에 25%(과세표준 × 25% − 1,500만원).</p>
+        </section>
+
+        <section class="card" aria-labelledby="sec-title">
+          <h2 id="sec-title">증권거래세율 (2026)</h2>
+          <p class="sub">증권거래세는 매도할 때 양도소득세와 별도로 부과됩니다(2026.1.1 이후 양도분, 2025.12.29 체결분부터 적용). 현재 선택한 시장 행이 강조됩니다.</p>
+          <div class="table-scroll">
+            <table class="ledger rates" style="min-width:520px;">
+              <thead>
+                <tr><th>시장</th><th class="num">증권거래세</th><th class="num">농어촌특별세</th><th class="num">합계</th><th>비고</th></tr>
+              </thead>
+              <tbody>
+                <tr id="sec-kospi" class="cur"><td class="name">코스피 (유가증권시장)</td><td class="num">0.05%</td><td class="num">0.15%</td><td class="num">0.20%</td><td>2025년 0% → 0.05% 인상</td></tr>
+                <tr id="sec-kosdaq"><td class="name">코스닥시장</td><td class="num">0.20%</td><td class="num">—</td><td class="num">0.20%</td><td>0.15% → 0.20% 인상</td></tr>
+                <tr id="sec-konex"><td class="name">코넥스시장</td><td class="num">0.10%</td><td class="num">—</td><td class="num">0.10%</td><td>변동 없음</td></tr>
+                <tr id="sec-otc"><td class="name">장외거래 · 비상장</td><td class="num">0.35%</td><td class="num">—</td><td class="num">0.35%</td><td>참고</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="sched-note">증권거래세는 양도차익 여부와 관계없이 매도금액(양도가액)에 부과됩니다. 양도소득세 과세 대상이면 증권거래세는 양도비(필요경비)로 포함할 수 있습니다(소득세법 시행령 제163조⑤1호가목).</p>
+        </section>
+
+        <section class="card" aria-labelledby="dcalc-title">
+          <h2 id="dcalc-title">계산 과정 — 국내주식 대주주 양도소득세</h2>
+          <p class="sub">대주주 판정 → 양도차익 → 기본공제 250만원 → 과세표준 → 세율(20%/25% 누진, 1년 미만 30%) → 지방소득세 10% 순서입니다.</p>
+          <div class="table-scroll">
+            <table class="ledger" style="min-width:560px;">
+              <thead>
+                <tr><th>단계</th><th>항목 · 산식</th><th class="num">금액 · 결과</th></tr>
+              </thead>
+              <tbody id="dcalc-body">
+                <tr><td class="stage">—</td><td class="name">시장·지분율·보유 시가총액을 입력하세요</td><td class="num">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ledger-foot">
+            <div class="ln"><span>양도차익</span><b id="dfoot-gain">—</b></div>
+            <div class="ln"><span>과세표준</span><b id="dfoot-base">—</b></div>
+            <div class="ln"><span>양도소득세</span><b id="dfoot-tax">—</b></div>
+            <div class="ln"><span>지방소득세 (10%)</span><b id="dfoot-local">—</b></div>
+            <div class="ln total"><span>총 납부세액</span><b id="dfoot-total">—</b></div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="dtips-title">
+          <h2 id="dtips-title">요건 · 점검</h2>
+          <div class="checklist" id="dchecklist"></div>
+
+          <div class="sect-label">이럴 때 이렇게</div>
+
+          <div class="act">
+            <div class="ico">1</div>
+            <div class="body">
+              <p class="t">대주주 · 양도차익 5억원(1년 이상 보유) — 과세표준 4억 9,750만원 → 총 120,312,500원</p>
+              <p class="d">양도가액 50억원 − 취득가액 45억원 = 양도차익 500,000,000원. 기본공제 250만원 후 과세표준 497,500,000원(3억원 초과). 497,500,000 × 25% − 15,000,000 = 양도소득세 109,375,000원, 지방소득세 10,937,500원, 합계 <b>120,312,500원</b>(실효세율 24.06%)입니다. 증권거래세 10,000,000원(코스피 0.20%)은 별도입니다.</p>
+            </div>
+          </div>
+          <div class="act gold">
+            <div class="ico">2</div>
+            <div class="body">
+              <p class="t">과세표준 3억원 경계 — 양도차익 3억원이면 65,450,000원, 4억원이면 92,812,500원</p>
+              <p class="d">양도차익 3억원 → 과세표준 297,500,000원 ≤ 3억원 → 20%: 양도소득세 59,500,000원 + 지방소득세 5,950,000원 = <b>65,450,000원</b>. 양도차익 4억원 → 과세표준 397,500,000원 > 3억원 → 25% 누진: 397,500,000 × 25% − 15,000,000 = 양도소득세 84,375,000원 + 지방소득세 8,437,500원 = <b>92,812,500원</b>입니다.</p>
+            </div>
+          </div>
+          <div class="act warn">
+            <div class="ico">3</div>
+            <div class="body">
+              <p class="t">소액주주 — 지분율 0.5% · 보유 5억원(코스피) → 양도소득세 0원, 증권거래세만 1,000,000원</p>
+              <p class="d">지분율 0.5% &lt; 1%, 보유 시가총액 5억원 &lt; 50억원 → 소액주주. 국내 상장주식을 증권시장에서 파는 소액주주는 양도소득세가 <b>비과세</b>입니다. 매도 시 증권거래세 0.05% + 농어촌특별세 0.15% = 0.20%로 5억원 × 0.20% = <b>1,000,000원</b>이 별도로 부과됩니다. 단, 장외 매도(장외거래)는 과세 대상(중소기업 10%·그 외 20%)입니다.</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 결과 저장 ================= -->
+  <section class="card no-print" style="margin-top:14px;" aria-labelledby="save-title">
+    <h2 id="save-title">결과 저장</h2>
+    <p class="sub">현재 선택한 탭의 계산 요약을 복사해 메모·메신저에 붙이거나 인쇄·PDF로 남길 수 있습니다.</p>
+    <div class="btn-row">
+      <button class="btn" id="copy-btn" type="button">📋 결과 요약 복사</button>
+      <button class="btn secondary" id="print-btn" type="button">🖨 인쇄 / PDF</button>
+    </div>
+    <div class="preview-box" id="preview-main"></div>
+  </section>
+
+  <!-- ================= 계산 기준 ================= -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="rule-title">
+    <h2 id="rule-title">계산 기준 (2026년 현행 소득세법)</h2>
+    <div class="notes">
+      <ol>
+        <li><b>해외주식 과세대상 (소득세법 제94조①3호 다목·시행령 제157조의3)</b>: 외국법인이 발행한 주식 등(국내 증시 상장분 제외)과 내국법인이 발행했지만 해외 증권시장에 상장된 주식(국외 발행 예탁증권 포함). 미국·일본 등 해외 증시에 상장된 ETF·DR도 포함되며, 이익을 실현한 모든 개인이 지분율·보유액과 관계없이 확정신고 대상입니다. 국내 증시에 상장된 해외지수 ETF의 매매차익은 배당소득(15.4% 원천징수)으로 과세 대상이 아닙니다.</li>
+        <li><b>양도가액·취득가액·필요경비 (제118조의3·제118조의4)</b>: 실지거래가액 기준입니다. 양도가액은 매도 대금이 입금되는 날, 취득가액·필요경비는 대금이 출금되는 날의 기준환율(매매기준율) 또는 재정환율로 원화 환산합니다(시행령 제178조의5, 국세청 국제세원-229). 필요경비에는 취득가액과 양도비(매매수수료·해외 거래세 등)가 들어갑니다. 같은 종목을 여러 번 매매한 경우 선입선출법, 매매·단기투자 목적 매입자는 증권사가 적용하는 이동평균법이 인정됩니다(시행령 제162조⑤, 국세청 회신).</li>
+        <li><b>손익 통산 (제102조②)</b>: 같은 과세기간(1월 1일~12월 31일, 결제일 기준)의 양도차손을 다른 자산의 양도소득금액에서 공제합니다. 2020년 1월 1일 이후 양도분부터 해외주식과 국내 상장주식 대주주·비상장주식의 양도손익을 통산할 수 있습니다. 국내 소액주주의 장내 매매 손익(과세 대상 아님)과 부동산·파생상품 등 다른 자산의 양도소득은 통산되지 않습니다. <b>양도차손은 다음 해로 이월공제되지 않습니다</b>(국세청 안내, 울산지방법원 2025구단5186 2026.6.23. 판결 — 다른 과세기간 양도차손의 이월·소급공제 불가). 금융투자소득세 도입이 폐지되어 손실 이월공제(5년) 제도는 적용되지 않습니다.</li>
+        <li><b>양도소득 기본공제 (제103조①2호)</b>: 주식등(국내 대주주·비상장주식 + 국외주식)의 양도소득금액에서 합산해 연 250만원 1회. 양도소득금액이 250만원보다 적으면 그 금액만큼만 공제하고 남은 공제액은 이월되지 않습니다. 같은 해 감면소득이 있으면 감면 외 소득에서 먼저, 그 안에서는 먼저 양도한 자산부터 공제합니다(제103조②). 부동산 등 다른 자산 그룹과는 각각 별도로 250만원을 공제합니다(국세청 2026.11.3 안내).</li>
+        <li><b>세율 (제104조①)</b>: 국외주식 20% 단일세율(중소기업기본법상 국내 중소기업이 해외에 상장한 주식 10%). 대주주 상장주식은 과세표준 3억원 이하 20%, 3억원 초과분 25%(누진공제 1,500만원), 중소기업 외 법인 주식 1년 미만 보유 30% 단일세율. 지방소득세는 양도소득세의 10%(지방세법 제103조의3)로 실제 부담은 22%·27.5%·33%입니다. 산출세액·지방소득세는 원 단위 미만을 절사해 표시합니다.</li>
+        <li><b>대주주 기준 (시행령 제157조, 2026년 현행)</b>: 직전 사업연도 종료일 현재 본인(최대주주 그룹은 특수관계인 합산) 보유분으로 종목별 판정 — 코스피 지분율 1% 이상, 코스닥 2% 이상, 코넥스 4% 이상 또는 시장 공통 보유 주식 시가총액(기준일 종가 × 보유 주식 수) 50억원 이상. 2025년 7월 10억원 환원안이 논의됐지만 2025년 9월 15일 50억원 유지로 정리됐고 2026년 10월 1일 시행 시행령까지 그대로입니다. 직전 사업연도 종료일에는 미달했어도 연중 취득으로 지분율 기준을 넘으면 그 취득일 이후 대주주입니다(제157조⑨).</li>
+        <li><b>신고·납부기한 (제105조·제110조·제111조)</b>: 해외주식은 예정신고 없이 양도한 다음 해 5월 1일~31일 확정신고만 합니다(2026년 귀속분 2027년 5월 31일 월요일). 대주주 상장주식은 양도일이 속하는 반기의 말일부터 2개월 이내 예정신고(2026년 상반기 양도분 2026년 8월 31일, 하반기 양도분 2027년 3월 2일 — 2월 말일이 일요일이고 3월 1일이 삼일절)하고, 누진세율 대상 주식을 2회 이상 양도한 경우 등에는 다음 해 5월 1~31일 확정신고로 합산 정산합니다. 기한을 넘기면 무신고가산세 20%(부정 40%), 과소신고 10%, 납부지연가산세 하루 0.022%가 부과됩니다.</li>
+        <li><b>증권거래세 (증권거래세법 시행령 제5조, 2026년)</b>: 2026년 1월 1일 이후 양도분(2025년 12월 29일 체결분)부터 코스피 0.05%(농어촌특별세 0.15% 별도) = 0.20%, 코스닥·K-OTC 0.20%, 코넥스 0.10%, 장외거래 0.35%. 매도 시 양도차익과 관계없이 부과되고, 양도소득세 과세 대상이면 증권거래세는 양도비(필요경비)로 포함할 수 있습니다(시행령 제163조⑤1호가목).</li>
+        <li><b>그 밖의 참고</b>: 외국에서 양도소득세를 납부한 경우 외국납부세액공제(제118조의6) 또는 필요경비 산입 중 선택할 수 있습니다. 해외주식 배당금은 양도소득이 아닌 배당소득으로 과세됩니다. 양도소득은 결제일(대금 청산일, 제98조) 기준으로 연도를 가르므로 연말 거래는 결제일을 확인해야 합니다(미국 주식 T+1 — 2026년에는 한국 시간 12월 30일 밤 미국장 12월 30일장까지 결제돼야 2026년 귀속).</li>
+        <li><b>참고용 안내</b>: 2026년 12월 18일 기준 소득세법(시행 2026.7.1, 법률 제21221호)·시행령(시행 2026.12.3, 대통령령 제36878호)·증권거래세법 시행령과 국세청 안내를 반영한 추정입니다. 실제 세액은 홈택스 양도소득세 신고·증권사 양도소득 계산 자료·세무대리인 확인을 거치세요. 상담은 국세청 126.</li>
+      </ol>
+      <div class="src">근거: 「소득세법」 제94조·제98조·제102조·제103조·제104조·제105조·제110조·제111조·제118조의3~제118조의6, 「소득세법 시행령」 제157조·제162조·제163조·제178조의5, 「지방세법」 제103조의3, 「증권거래세법 시행령」 제5조, 국세청 보도참고자료(2026.5.4 양도소득세 확정신고 / 2026.11.3 주식 양도소득 기본공제 직권 환급), 국세청 「해외주식과 세금」·국제세원-229, 기획재정부(2025.9.15 대주주 기준 50억원 유지), 국가법령정보센터·서울외국환중개(매매기준율).</div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문</h2>
+
+    <details class="faq">
+      <summary>해외주식 양도소득세는 얼마인가요? 어떻게 계산하나요?</summary>
+      <p>해외주식은 1년 동안 판 종목의 이익과 손실을 모두 합쳐 양도소득금액을 구한 뒤, 기본공제 250만원을 빼고 남은 과세표준에 20%의 양도소득세와 그 10%인 지방소득세를 더해 22%를 냅니다. 예를 들어 연간 순이익이 1,000만원이면 (1,000만원 − 250만원) × 22% = 1,650,000원입니다. 양도가액은 매도 결제대금이 입금된 날, 취득가액은 매수 결제대금이 출금된 날의 기준환율(매매기준율)로 각각 원화 환산합니다. 신고는 양도한 다음 해 5월 1일부터 31일까지이며, 2026년에 판 주식은 2027년 5월 31일(월)까지 홈택스·손택스에서 확정신고합니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>해외주식 손실은 다음 해로 이월해서 공제할 수 있나요?</summary>
+      <p>아니요. 해외주식 양도손실은 같은 과세기간(1월 1일~12월 31일)의 다른 해외주식 이익과만 통산하고, 다음 해로는 이월공제되지 않습니다(소득세법 제102조·제103조, 국세청 안내). 2020년 1월 1일 이후 양도분부터 국내 상장주식 대주주·비상장주식의 양도손익과도 통산할 수 있지만, 부동산 등 다른 자산의 양도소득과는 통산되지 않습니다. 2026년에는 체결일이 아니라 결제일이 기준이므로, 연말 이익과 손실을 통산하려면 한국 시간 12월 30일 밤(미국장 12월 30일장)까지 결제가 끝나는 거래여야 합니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>해외주식 양도소득세는 언제, 어떻게 신고하나요? 250만원 이하면 신고 안 해도 되나요?</summary>
+      <p>해외주식은 예정신고 없이 다음 해 5월 1일~31일 확정신고만 합니다. 2026년에 판 주식은 2027년 5월 31일(월)까지 홈택스에서 신고·납부하면 됩니다. 250만원 이하 수익은 납부할 세금이 0원이지만 양도소득이 발생했다면 신고 의무가 있습니다. 여러 증권사 계좌를 이용했다면 모든 계좌의 손익을 합산해 한 번에 신고해야 하며, 기한을 넘기면 무신고가산세 20%와 납부지연가산세(하루 0.022%)가 붙습니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>국내 주식도 양도소득세를 내나요? 대주주 기준은 무엇인가요?</summary>
+      <p>국내 상장주식을 증권시장에서 파는 소액주주는 양도소득세가 비과세이고, 매도 시 증권거래세만 부과됩니다. 다만 종목별로 직전 사업연도 종료일(12월 결산법인은 전년도 12월 31일, 그날 시세가 없으면 직전 거래일 종가) 현재 보유 지분율이 코스피 1%, 코스닥 2%, 코넥스 4% 이상이거나 보유 주식 시가총액이 종목당 50억원 이상이면 대주주로 보아 1주만 팔아도 양도소득세 대상입니다. 지분율은 연중에 기준을 넘으면 그 취득일부터 대주주가 되고, 보유 시가총액 기준은 판정일에만 봅니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>대주주 양도소득세율과 지방소득세는 얼마인가요?</summary>
+      <p>대주주가 상장주식을 양도하면 과세표준(양도차익 − 기본공제 250만원) 3억원 이하에는 20%, 3억원을 넘는 부분에는 25%를 적용합니다(과세표준 × 25% − 누진공제 1,500만원). 중소기업이 아닌 법인의 주식을 1년 미만 보유하고 팔면 금액과 관계없이 30% 단일세율입니다. 여기에 지방소득세가 양도소득세의 10% 별도로 붙어 실제 부담은 20% 구간 22%, 25% 구간 27.5%, 30% 구간 33%입니다. 기본공제 250만원은 국내·국외 주식을 합산해 연 1회만 적용됩니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>증권거래세는 얼마이고 양도소득세와 별도인가요?</summary>
+      <p>증권거래세는 주식을 매도할 때 별도로 부과됩니다. 2026년 1월 1일 이후 양도분부터 코스피는 거래세 0.05%와 농어촌특별세 0.15%를 합쳐 0.20%, 코스닥·K-OTC는 0.20%, 코넥스는 0.10%, 장외거래는 0.35%입니다. 대주주 여부와 관계없이 매도 시 부과되며, 양도소득세 과세 대상이면 증권거래세는 양도비(필요경비)로 포함할 수 있습니다(소득세법 시행령 제163조 제5항). 다만 소액주주가 국내 상장주식을 장내에서 팔 때는 양도소득세가 비과세됩니다.</p>
+    </details>
+  </section>
+
+  <footer class="foot">
+    <span>© 실무·생활 무료 툴킷 · 입력값은 서버로 전송되지 않습니다.</span>
+    <span class="print-hide"><a href="../../">다른 도구 보기</a> · <a href="../capital-gains-tax/">양도소득세 계산기</a> · <a href="../gift-tax/">증여세 계산기</a> · <a href="../salary-net-pay/">연봉 실수령액 계산기</a> · <a href="https://www.hometax.go.kr" target="_blank" rel="noopener">국세청 홈택스</a> · <a href="../../about/">사이트 소개</a> · <a href="../../terms/">이용약관</a> · <a href="../../privacy/">개인정보처리방침</a></span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">복사되었습니다</div>
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var digits = function (v) { return Number(String(v == null ? '' : v).replace(/[^0-9]/g, '')) || 0; };
+  var num = function (v) {
+    var n = Number(String(v == null ? '' : v).replace(/,/g, '').replace(/[^0-9.]/g, ''));
+    return isFinite(n) ? n : 0;
+  };
+  var toNum = function (v) {
+    if (typeof v === 'number') return isFinite(v) ? v : 0;
+    var s = String(v == null ? '' : v).replace(/,/g, '').replace(/[^0-9.\-]/g, '');
+    var n = Number(s);
+    return isFinite(n) ? n : 0;
+  };
+  var comma = function (n) {
+    var neg = n < 0;
+    var s = String(Math.round(Math.abs(n)));
+    s = s.replace(/\B(?=(?:\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + s;
+  };
+  var won = function (n) { return comma(n) + '원'; };
+  var signWon = function (n) { return n > 0 ? '+' + won(n) : (n < 0 ? '-' + won(-n) : '0원'); };
+  var clampInt = function (v, lo, hi) {
+    var n = Math.round(Number(v));
+    if (!isFinite(n)) n = lo;
+    return Math.max(lo, Math.min(hi, n));
+  };
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  };
+  var pct2 = function (x) {
+    if (!isFinite(x) || x <= 0) return '0%';
+    var s = (Math.round(x * 10000) / 100).toFixed(2).replace(/\.?0+$/, '');
+    return s + '%';
+  };
+  var trimNum = function (x) {
+    var v = Math.round(x * 10000) / 10000;
+    if (Math.abs(v - Math.round(v)) < 1e-9) return comma(Math.round(v));
+    return String(v);
+  };
+
+  /* ---------- 입력 서식 (천 단위 콤마 + 커서 유지) ---------- */
+  function formatMoney(el) {
+    var before = el.value.slice(0, el.selectionStart == null ? 0 : el.selectionStart);
+    var caretDigits = before.replace(/[^0-9]/g, '').length;
+    var raw = el.value.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '').slice(0, 14);
+    var out = raw ? comma(Number(raw)) : '';
+    el.value = out;
+    if (document.activeElement === el) {
+      var pos = 0, seen = 0;
+      if (caretDigits > 0) {
+        for (var i = 0; i < out.length; i++) {
+          if (out.charCodeAt(i) >= 48 && out.charCodeAt(i) <= 57) {
+            seen++;
+            if (seen === caretDigits) { pos = i + 1; break; }
+          }
+        }
+        if (seen < caretDigits) pos = out.length;
+      }
+      try { el.setSelectionRange(pos, pos); } catch (e) { /* noop */ }
+    }
+  }
+  function formatDecimal(el, intMax, decMax) {
+    var v = el.value.replace(/[^0-9.]/g, '');
+    var parts = v.split('.');
+    if (parts.length > 2) v = parts[0] + '.' + parts.slice(1).join('');
+    parts = v.split('.');
+    var ip = parts[0].slice(0, intMax);
+    el.value = parts.length > 1 ? (ip + '.' + parts[1].slice(0, decMax)) : ip;
+  }
+  function formatRate(el) { formatDecimal(el, 7, 4); }
+  function formatStake(el) { formatDecimal(el, 3, 3); }
+
+  /* ---------- 상수 (2026년 현행 소득세법) ---------- */
+  var DEDUCTION = 2500000;            /* 양도소득 기본공제 (주식등 그룹 합산 연 1회) */
+  var OS_RATE = 0.20;                 /* 해외주식 양도소득세율 (단일세율) */
+  var LOCAL_RATE = 0.10;              /* 지방소득세 = 양도소득세의 10% */
+  var MAX_ROWS = 4;                   /* 종목 입력 최대 행 */
+  var MAJOR_BRACKET = 300000000;      /* 대주주 누진 구간 3억원 */
+  var PROG_DEDUCTION = 15000000;      /* 25% 구간 누진공제 1,500만원 */
+  var SHORT_RATE = 0.30;              /* 중소기업 외 1년 미만 보유 30% */
+  var CAP_THRESHOLD = 5000000000;     /* 대주주 시가총액 기준 종목당 50억원 */
+  var MARKETS = {
+    kospi: { name: '코스피(유가증권시장)', shortName: '코스피', stake: 1, tax: 0.0005, agri: 0.0015, taxLabel: '거래세 0.05% + 농어촌특별세 0.15% = 0.20%' },
+    kosdaq: { name: '코스닥시장', shortName: '코스닥', stake: 2, tax: 0.0020, agri: 0, taxLabel: '증권거래세 0.20% (농어촌특별세 없음)' },
+    konex: { name: '코넥스시장', shortName: '코넥스', stake: 4, tax: 0.0010, agri: 0, taxLabel: '증권거래세 0.10% (농어촌특별세 없음)' }
+  };
+
+  /* ---------- 계산 엔진 (순수 함수) — 탭 1 해외주식 ---------- */
+  function computeOverseas(inp) {
+    inp = inp || {};
+    var mode = inp.mode === 'krw' ? 'krw' : 'fx';
+    var srcRows = inp.rows || [];
+    var rows = [];
+    var totalSell = 0, totalBuy = 0, totalCost = 0;
+    var rowGainSum = 0, rowLossSum = 0;
+    var incomplete = 0, usedRows = 0, rawAny = false;
+
+    for (var i = 0; i < MAX_ROWS; i++) {
+      var s = srcRows[i] || {};
+      var sellFx = Math.max(0, toNum(s.sellFx));
+      var sellRate = Math.max(0, toNum(s.sellRate));
+      var buyFx = Math.max(0, toNum(s.buyFx));
+      var buyRate = Math.max(0, toNum(s.buyRate));
+      var sellKrw = Math.max(0, Math.round(toNum(s.sellKrw)));
+      var buyKrw = Math.max(0, Math.round(toNum(s.buyKrw)));
+      var cost = Math.max(0, Math.round(toNum(s.cost)));
+      var sell, buy, missingRate = false;
+      if (mode === 'fx') {
+        if (sellFx > 0 && sellRate <= 0) missingRate = true;
+        if (buyFx > 0 && buyRate <= 0) missingRate = true;
+        sell = Math.round(sellFx * sellRate);
+        buy = Math.round(buyFx * buyRate);
+      } else {
+        sell = sellKrw;
+        buy = buyKrw;
+      }
+      var gain = sell - buy;
+      var net = gain - cost;
+      var has = sell > 0 || buy > 0 || cost > 0;
+      var rawHas = sellFx > 0 || sellRate > 0 || buyFx > 0 || buyRate > 0 || sellKrw > 0 || buyKrw > 0 || cost > 0;
+      if (missingRate) incomplete++;
+      if (rawHas) rawAny = true;
+      if (has) usedRows++;
+      rows.push({
+        name: String(s.name == null ? '' : s.name),
+        sellFx: sellFx, sellRate: sellRate, buyFx: buyFx, buyRate: buyRate,
+        sellKrw: sellKrw, buyKrw: buyKrw, cost: cost,
+        sell: sell, buy: buy, gain: gain, net: net,
+        has: has, missingRate: missingRate
+      });
+      totalSell += sell; totalBuy += buy; totalCost += cost;
+      if (net > 0) rowGainSum += net; else if (net < 0) rowLossSum += -net;
+    }
+
+    var otherGain = Math.max(0, Math.round(toNum(inp.otherGain)));
+    var otherLoss = Math.max(0, Math.round(toNum(inp.otherLoss)));
+    if (otherGain > 0 || otherLoss > 0) rawAny = true;
+
+    var gainSum = rowGainSum + otherGain;   /* 통산 전 이익 합계 */
+    var lossSum = rowLossSum + otherLoss;   /* 통산 전 손실 합계 (양수) */
+    var netTotal = gainSum - lossSum;       /* 양도소득금액 (통산 후) */
+    var hasData = usedRows > 0 || otherGain > 0 || otherLoss > 0;
+
+    var deductionApplied = Math.min(DEDUCTION, Math.max(0, netTotal));
+    var taxBase = Math.max(0, netTotal - DEDUCTION);
+    var incomeTax = Math.floor(taxBase * OS_RATE + 1e-6);
+    var localTax = Math.floor(incomeTax * LOCAL_RATE + 1e-6);
+    var totalTax = incomeTax + localTax;
+    var effective = netTotal > 0 ? totalTax / netTotal : 0;
+
+    /* 기본공제 미적용 비교 */
+    var noDedBase = Math.max(0, netTotal);
+    var noDedIncome = Math.floor(noDedBase * OS_RATE + 1e-6);
+    var noDedLocal = Math.floor(noDedIncome * LOCAL_RATE + 1e-6);
+    var noDedTotal = noDedIncome + noDedLocal;
+    var deductionSaving = noDedTotal - totalTax;
+
+    /* 손실 통산 미적용 비교 (통산 전 이익에만 과세했을 때) */
+    var noLossNet = netTotal + lossSum;
+    var noLossBase = Math.max(0, noLossNet - DEDUCTION);
+    var noLossIncome = Math.floor(noLossBase * OS_RATE + 1e-6);
+    var noLossLocal = Math.floor(noLossIncome * LOCAL_RATE + 1e-6);
+    var noLossTotal = noLossIncome + noLossLocal;
+    var lossSaving = lossSum > 0 ? (noLossTotal - totalTax) : 0;
+
+    return {
+      mode: mode, rows: rows,
+      totalSell: totalSell, totalBuy: totalBuy, totalCost: totalCost,
+      otherGain: otherGain, otherLoss: otherLoss,
+      gainSum: gainSum, lossSum: lossSum, netTotal: netTotal,
+      hasData: hasData, rawAny: rawAny, incomplete: incomplete, usedRows: usedRows,
+      deductionApplied: deductionApplied, taxBase: taxBase,
+      incomeTax: incomeTax, localTax: localTax, totalTax: totalTax, effective: effective,
+      noDedBase: noDedBase, noDedIncome: noDedIncome, noDedLocal: noDedLocal, noDedTotal: noDedTotal,
+      deductionSaving: deductionSaving, noLossNet: noLossNet, noLossTotal: noLossTotal, lossSaving: lossSaving
+    };
+  }
+
+  /* ---------- 계산 엔진 (순수 함수) — 탭 2 국내주식 (대주주) ---------- */
+  function computeDomestic(inp) {
+    inp = inp || {};
+    var marketKey = MARKETS[inp.market] ? inp.market : 'kospi';
+    var mk = MARKETS[marketKey];
+    var stake = Math.max(0, toNum(inp.stake));
+    var value = Math.max(0, Math.round(toNum(inp.value)));
+    var sale = Math.max(0, Math.round(toNum(inp.sale)));
+    var buy = Math.max(0, Math.round(toNum(inp.buy)));
+    var cost = Math.max(0, Math.round(toNum(inp.cost)));
+    var shortTerm = !!inp.shortTerm;
+
+    var stakeOK = stake >= mk.stake;
+    var valueOK = value >= CAP_THRESHOLD;
+    var hasProfile = stake > 0 || value > 0;
+    var major = hasProfile ? (stakeOK || valueOK) : null;
+    var gain = sale - buy - cost;
+    var hasDeal = sale > 0 || buy > 0 || cost > 0;
+    var ready = hasProfile && hasDeal;
+    var taxable = major === true && gain > 0;
+    var deductionApplied = taxable ? Math.min(DEDUCTION, gain) : 0;
+    var taxBase = taxable ? Math.max(0, gain - DEDUCTION) : 0;
+
+    var bracket = '';
+    if (major === false) bracket = 'exempt';
+    else if (taxable && taxBase > 0) {
+      if (shortTerm) bracket = 'short';
+      else if (taxBase <= MAJOR_BRACKET) bracket = 'b20';
+      else bracket = 'b25';
+    }
+
+    var ratePct = 0, incomeTax = 0;
+    if (taxable && taxBase > 0) {
+      if (bracket === 'short') { ratePct = SHORT_RATE; incomeTax = Math.floor(taxBase * SHORT_RATE + 1e-6); }
+      else if (bracket === 'b20') { ratePct = 0.20; incomeTax = Math.floor(taxBase * 0.20 + 1e-6); }
+      else { ratePct = 0.25; incomeTax = Math.floor(taxBase * 0.25 - PROG_DEDUCTION + 1e-6); }
+      if (incomeTax < 0) incomeTax = 0;
+    }
+    var localTax = Math.floor(incomeTax * LOCAL_RATE + 1e-6);
+    var totalTax = incomeTax + localTax;
+    var effective = (taxable && gain > 0) ? totalTax / gain : 0;
+
+    var secTax = Math.floor(sale * mk.tax + 1e-6);
+    var agriTax = Math.floor(sale * mk.agri + 1e-6);
+    var secTotal = secTax + agriTax;
+
+    return {
+      market: marketKey, mk: mk, stake: stake, value: value,
+      sale: sale, buy: buy, cost: cost, shortTerm: shortTerm,
+      stakeOK: stakeOK, valueOK: valueOK, hasProfile: hasProfile, major: major,
+      gain: gain, hasDeal: hasDeal, ready: ready, taxable: taxable,
+      deductionApplied: deductionApplied, taxBase: taxBase, bracket: bracket,
+      ratePct: ratePct, incomeTax: incomeTax, localTax: localTax, totalTax: totalTax,
+      effective: effective, secTax: secTax, agriTax: agriTax, secTotal: secTotal
+    };
+  }
+
+  /* ---------- 상태 · 입력 읽기 ---------- */
+  var state = { tab: 'overseas', mode: 'fx', rowCount: 1 };
+  var ROW_FIELDS = ['name', 'sell-fx', 'sell-rate', 'buy-fx', 'buy-rate', 'sell-krw', 'buy-krw', 'cost'];
+
+  function readOverseas() {
+    var rows = [];
+    for (var i = 1; i <= state.rowCount; i++) {
+      rows.push({
+        name: $('r' + i + '-name').value,
+        sellFx: num($('r' + i + '-sell-fx').value),
+        sellRate: num($('r' + i + '-sell-rate').value),
+        buyFx: num($('r' + i + '-buy-fx').value),
+        buyRate: num($('r' + i + '-buy-rate').value),
+        sellKrw: digits($('r' + i + '-sell-krw').value),
+        buyKrw: digits($('r' + i + '-buy-krw').value),
+        cost: digits($('r' + i + '-cost').value)
+      });
+    }
+    return {
+      mode: state.mode, rows: rows,
+      otherGain: digits($('i-other-gain').value),
+      otherLoss: digits($('i-other-loss').value)
+    };
+  }
+  function readDomestic() {
+    return {
+      market: $('d-market').value,
+      stake: num($('d-stake').value),
+      value: digits($('d-value').value),
+      sale: digits($('d-sale').value),
+      buy: digits($('d-buy').value),
+      cost: digits($('d-cost').value),
+      shortTerm: $('d-short').checked
+    };
+  }
+
+  /* ---------- 렌더 보조 ---------- */
+  function kvRow(k, v, cls) {
+    return '<div class="kv"><span class="k">' + k + '</span><span class="v' + (cls ? ' ' + cls : '') + '">' + v + '</span></div>';
+  }
+  function stageChar(idx) { return String.fromCharCode(0x2460 + idx); }
+
+  /* ---------- 탭 1 렌더 ---------- */
+  function renderOverseas(r) {
+    var i;
+    for (i = 1; i <= MAX_ROWS; i++) {
+      var outEl = $('r' + i + '-out');
+      if (!outEl) continue;
+      if (i > state.rowCount) { outEl.textContent = '—'; continue; }
+      var row = r.rows[i - 1];
+      if (row.missingRate) {
+        outEl.textContent = '환율을 입력하세요 (' + ((row.sellFx > 0 && row.sellRate <= 0) ? '양도 시점' : '취득 시점') + ' 환율)';
+      } else if (row.has) {
+        outEl.textContent = '양도 ' + won(row.sell) + ' · 취득 ' + won(row.buy) + ' · ' + (row.net >= 0 ? '이익 ' : '손실 ') + won(Math.abs(row.net));
+      } else {
+        outEl.textContent = '금액을 입력하면 원화 환산 손익이 표시됩니다.';
+      }
+    }
+
+    $('o-sell-sum').textContent = won(r.totalSell);
+    $('o-buy-sum').textContent = won(r.totalBuy);
+    $('o-net-sum').textContent = won(r.netTotal);
+
+    var note;
+    if (!r.hasData && r.incomplete === 0) {
+      note = '종목별 양도·취득 금액을 입력하세요. 해외주식은 연 250만원 공제 후 20% + 지방소득세 10%(합계 22%)가 적용됩니다.';
+    } else if (r.incomplete > 0) {
+      note = '환율이 비어 있는 종목이 ' + r.incomplete + '개 있습니다 — 외화 금액에 환율(원/외화 1단위)을 곱해 원화로 환산합니다.';
+    } else {
+      note = '양도가액 ' + won(r.totalSell) + ' − 취득가액 ' + won(r.totalBuy) + ' − 필요경비 ' + won(r.totalCost)
+        + ' + 기타 손익 ' + won(r.otherGain - r.otherLoss) + ' = 양도소득금액 ' + won(r.netTotal) + '.';
+    }
+    $('o-input-note').textContent = note;
+
+    var ready = r.hasData;
+    $('res-v').textContent = ready ? won(r.totalTax) : '—';
+    $('res-sub').textContent = ready
+      ? ('양도소득세 ' + won(r.incomeTax) + ' + 지방소득세 ' + won(r.localTax) + ' · 실효세율 ' + pct2(r.effective))
+      : '양도·취득 금액을 입력하세요';
+
+    var vEl = $('res-verdict');
+    if (!ready) { vEl.textContent = '입력 대기'; vEl.className = 'verdict warn'; }
+    else if (r.netTotal <= 0) { vEl.textContent = '손실 — 과세표준 0원'; vEl.className = 'verdict warn'; }
+    else if (r.taxBase <= 0) { vEl.textContent = '기본공제 이내 — 세금 0원'; vEl.className = 'verdict'; }
+    else { vEl.textContent = '과세 — 22% 단일세율'; vEl.className = 'verdict'; }
+
+    var aEl = $('res-alert');
+    var msg = '', cls = 'alert neutral';
+    if (!r.hasData) {
+      if (r.incomplete > 0) { cls = 'alert'; msg = '외화 금액만 있고 환율이 비어 있는 종목이 ' + r.incomplete + '개 있습니다. 양도 시점·취득 시점 환율(원/외화 1단위, 결제일 기준환율)을 입력해야 원화 금액이 반영됩니다.'; }
+      else msg = '종목별 양도·취득 금액과 필요경비(또는 기타 양도손익)를 입력하면 2026년 현행 기준으로 해외주식 양도소득세를 계산합니다. 해외주식은 연 250만원 공제 후 20% + 지방소득세 10%(합계 22%)입니다.';
+    } else if (r.netTotal <= 0) {
+      msg = '통산 후 양도소득금액이 <b>' + won(r.netTotal) + '</b>(' + (r.netTotal < 0 ? '손실' : '0원') + ')이라 과세표준과 세금은 0원입니다. 해외주식 양도손실은 같은 해 이익과만 통산되고 <b>다음 해로 이월되지 않습니다</b>(소득세법 제102조·제103조).';
+      cls = 'alert';
+    } else if (r.taxBase <= 0) {
+      msg = '통산 후 양도소득금액 <b>' + won(r.netTotal) + '</b>이 기본공제 250만원 이내라 과세표준 0원, 납부세액 <b>0원</b>입니다. 다만 양도소득이 발생했다면 납부세액 0원의 확정신고 대상이며, 남은 공제액은 이월되지 않습니다.';
+      cls = 'alert neutral';
+    } else {
+      msg = '과세표준 <b>' + won(r.taxBase) + '</b> × 20% = 양도소득세 ' + won(r.incomeTax) + ' + 지방소득세 ' + won(r.localTax) + ' = 총 납부세액 <b>' + won(r.totalTax) + '</b>. 기본공제 250만원으로 <b>' + won(r.deductionSaving) + '</b> 절세(공제 미적용 세금 ' + won(r.noDedTotal) + ').';
+      if (r.lossSaving > 0) msg += ' 손실 통산으로 <b>' + won(r.lossSaving) + '</b> 절세.';
+      cls = 'alert ok';
+    }
+    if (r.incomplete > 0 && r.hasData) {
+      msg += ' <b>환율이 비어 있는 종목이 ' + r.incomplete + '개</b> 있어 그 종목은 반영되지 않았습니다.';
+      cls = 'alert';
+    }
+    aEl.className = cls;
+    aEl.innerHTML = msg;
+
+    var kv = '';
+    kv += kvRow('양도가액 합계', won(r.totalSell) + '<small>종목별 원화 환산 합계</small>');
+    kv += kvRow('취득가액 합계', won(r.totalBuy) + '<small>취득 시점 환율 적용</small>');
+    kv += kvRow('필요경비 합계', won(r.totalCost) + '<small>수수료·거래세 등</small>');
+    kv += kvRow('통산 전 이익 합계', won(r.gainSum) + '<small>이익 종목 + 기타 양도소득</small>');
+    kv += kvRow('통산 전 손실 합계', '−' + won(r.lossSum) + '<small>손실 종목 + 기타 양도손실</small>', r.lossSum > 0 ? 'warn' : '');
+    kv += kvRow('양도소득금액 (통산 후)', won(r.netTotal) + '<small>이익 − 손실 (같은 해만, 이월 없음)</small>', r.netTotal < 0 ? 'warn' : 'gold');
+    kv += kvRow('기본공제', won(r.deductionApplied) + '<small>연 250만원 한도 (남은 공제 이월 없음)</small>');
+    kv += kvRow('과세표준', won(r.taxBase) + '<small>양도소득금액 − 기본공제</small>');
+    kv += kvRow('적용 세율', '20% + 지방소득세 2% = 22%<small>해외주식 단일세율(누진 없음)</small>');
+    kv += kvRow('양도소득세 (국세)', won(r.incomeTax) + '<small>과세표준 × 20%</small>');
+    kv += kvRow('지방소득세 (10%)', won(r.localTax) + '<small>양도소득세 × 10%</small>');
+    kv += kvRow('총 납부세액', '<b>' + won(r.totalTax) + '</b><small>양도소득세 + 지방소득세</small>', 'accent');
+    kv += kvRow('실효세율', pct2(r.effective) + '<small>총 납부세액 ÷ 양도소득금액(통산 후)</small>');
+    kv += kvRow('신고 기한', '2027.5.1~31<small>2026년 귀속 · 홈택스 확정신고(예정신고 없음)</small>');
+    $('kv-main').innerHTML = kv;
+
+    $('mini1v').textContent = ready ? won(r.netTotal) : '—';
+    $('mini1d').textContent = ready ? ('통산 전 이익 ' + won(r.gainSum) + ' − 손실 ' + won(r.lossSum)) : '금액 입력 대기';
+    $('mini2v').textContent = ready ? won(r.taxBase) : '—';
+    $('mini2d').textContent = ready ? ('양도소득금액 − 기본공제 ' + won(r.deductionApplied)) : '공제 후 과세표준';
+    $('mini3v').textContent = ready ? pct2(r.effective) : '—';
+    $('mini3d').textContent = ready ? ('총 납부세액 ' + won(r.totalTax) + ' ÷ 양도소득금액') : '총 납부세액 ÷ 양도소득금액';
+
+    renderOverseasRows(r);
+    renderOverseasDeduction(r);
+    renderOverseasCalc(r);
+    renderChecklistOverseas(r);
+  }
+
+  function renderOverseasRows(r) {
+    var html = '';
+    var shown = 0;
+    for (var i = 0; i < r.rows.length; i++) {
+      var row = r.rows[i];
+      if (!row.has && !row.missingRate) continue;
+      if (i >= state.rowCount) continue;
+      shown++;
+      var nm = row.name ? esc(row.name) : ('종목 ' + (i + 1));
+      var em;
+      if (row.missingRate) em = '환율 미입력';
+      else if (r.mode === 'fx') em = '매도 ' + comma(row.sellFx) + ' × ' + trimNum(row.sellRate) + ' · 매수 ' + comma(row.buyFx) + ' × ' + trimNum(row.buyRate);
+      else em = '원화 직접 입력';
+      html += '<tr' + (row.net < 0 ? ' class="muted"' : '') + '>' +
+        '<td class="name">' + nm + '<em>' + em + '</em></td>' +
+        '<td class="num">' + won(row.sell) + '</td>' +
+        '<td class="num">' + won(row.buy) + '</td>' +
+        '<td class="num">' + won(row.cost) + '</td>' +
+        '<td class="num">' + signWon(row.gain) + '</td>' +
+        '<td class="num">' + (row.net < 0 ? '<span style="color:var(--warn);">' : '') + signWon(row.net) + (row.net < 0 ? '</span>' : '') + '</td>' +
+        '</tr>';
+    }
+    if (r.otherGain > 0) {
+      shown++;
+      html += '<tr><td class="name">기타 양도소득<em>표 외 손익</em></td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">' + signWon(r.otherGain) + '</td></tr>';
+    }
+    if (r.otherLoss > 0) {
+      shown++;
+      html += '<tr><td class="name">기타 양도손실<em>표 외 손익</em></td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num"><span style="color:var(--warn);">' + signWon(-r.otherLoss) + '</span></td></tr>';
+    }
+    if (!shown) {
+      html = '<tr><td class="name">종목을 입력하세요<em>양도·취득 금액을 넣으면 종목별 손익이 표시됩니다</em></td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>';
+    }
+    $('rows-body').innerHTML = html;
+    $('rows-foot-cost').textContent = won(r.totalSell) + ' · ' + won(r.totalBuy) + ' · ' + won(r.totalCost);
+    $('rows-foot-net').textContent = won(r.netTotal);
+  }
+
+  function renderOverseasDeduction(r) {
+    var body = '';
+    if (!r.hasData) {
+      body = '<tr><td class="name">금액을 입력하세요</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>';
+    } else {
+      var effNo = r.noDedBase > 0 ? r.noDedTotal / r.noDedBase : 0;
+      var effDiff = (effNo - r.effective) * 100;
+      var diffStr = effDiff > 0 ? ('−' + (Math.round(effDiff * 100) / 100).toFixed(2).replace(/\.?0+$/, '') + '%p') : '0%p';
+      body += '<tr><td class="name">과세표준</td><td class="num">' + won(r.noDedBase) + '</td><td class="num">' + won(r.taxBase) + '</td><td class="num">−' + won(r.deductionApplied) + '</td></tr>';
+      body += '<tr><td class="name">양도소득세 (20%)</td><td class="num">' + won(r.noDedIncome) + '</td><td class="num">' + won(r.incomeTax) + '</td><td class="num">−' + won(r.noDedIncome - r.incomeTax) + '</td></tr>';
+      body += '<tr><td class="name">지방소득세 (10%)</td><td class="num">' + won(r.noDedLocal) + '</td><td class="num">' + won(r.localTax) + '</td><td class="num">−' + won(r.noDedLocal - r.localTax) + '</td></tr>';
+      body += '<tr class="total"><td class="name">총 납부세액</td><td class="num">' + won(r.noDedTotal) + '</td><td class="num">' + won(r.totalTax) + '</td><td class="num">−' + won(r.deductionSaving) + '</td></tr>';
+      body += '<tr><td class="name">실효세율</td><td class="num">' + pct2(effNo) + '</td><td class="num">' + pct2(r.effective) + '</td><td class="num">' + diffStr + '</td></tr>';
+    }
+    $('ded-body').innerHTML = body;
+  }
+
+  function renderOverseasCalc(r) {
+    if (!r.hasData) {
+      var why = r.incomplete > 0 ? '환율을 입력해야 원화 금액이 반영됩니다' : '종목별 양도·취득 금액을 입력하세요';
+      $('calc-body').innerHTML = '<tr><td class="stage">—</td><td class="name">' + why + ' — 계산할 수 없습니다</td><td class="num">—</td></tr>';
+      $('foot-net').textContent = '—';
+      $('foot-ded').textContent = '—';
+      $('foot-base').textContent = '—';
+      $('foot-income').textContent = '—';
+      $('foot-local').textContent = '—';
+      $('foot-total').textContent = '—';
+      return;
+    }
+    var rows = [], idx = 0;
+    function add(name, em, amount, cls) {
+      rows.push('<tr' + (cls ? ' class="' + cls + '"' : '') + '><td class="stage">' + stageChar(idx++) + '</td><td class="name">' + name + '<em>' + esc(em) + '</em></td><td class="num">' + amount + '</td></tr>');
+    }
+    add('양도가액 합계', r.mode === 'fx' ? '종목별 외화 매도금액 × 양도 시점 환율 (원 단위 반올림)' : '종목별 양도가액(원) 직접 입력', won(r.totalSell));
+    add('취득가액 합계', r.mode === 'fx' ? '종목별 외화 매수금액 × 취득 시점 환율 (원 단위 반올림)' : '종목별 취득가액(원) 직접 입력', won(r.totalBuy));
+    add('필요경비 합계', '매도 수수료·거래세 등 양도비', won(r.totalCost));
+    add('양도차익 (필요경비 차감 후)', '양도가액 − 취득가액 − 필요경비 = ' + won(r.totalSell) + ' − ' + won(r.totalBuy) + ' − ' + won(r.totalCost), signWon(r.totalSell - r.totalBuy - r.totalCost));
+    add('기타 양도소득 · 손실', '기타 양도소득 ' + won(r.otherGain) + ' − 기타 양도손실 ' + won(r.otherLoss), signWon(r.otherGain - r.otherLoss));
+    add('양도소득금액 (손익 통산)', '이익 ' + won(r.gainSum) + ' − 손실 ' + won(r.lossSum) + ' (같은 해만, 이월 없음)', won(r.netTotal), r.netTotal < 0 ? 'muted' : 'sub');
+    add('양도소득 기본공제', 'min(250만원, 양도소득금액) — 국내·국외 주식 합산 연 1회', '−' + won(r.deductionApplied));
+    add('과세표준', '양도소득금액 − 기본공제', won(r.taxBase));
+    add('양도소득세 (20%)', '과세표준 × 20% (해외주식 단일세율)', won(r.incomeTax));
+    add('지방소득세 (10%)', '양도소득세 × 10% (지방세법 제103조의3)', won(r.localTax));
+    rows.push('<tr class="total"><td class="stage">' + stageChar(idx++) + '</td><td class="name">총 납부세액<em>양도소득세 + 지방소득세</em></td><td class="num">' + won(r.totalTax) + '</td></tr>');
+    $('calc-body').innerHTML = rows.join('');
+
+    $('foot-net').textContent = won(r.netTotal);
+    $('foot-ded').textContent = '−' + won(r.deductionApplied);
+    $('foot-base').textContent = won(r.taxBase);
+    $('foot-income').textContent = won(r.incomeTax);
+    $('foot-local').textContent = won(r.localTax);
+    $('foot-total').textContent = won(r.totalTax);
+  }
+
+  function renderChecklistOverseas(r) {
+    var items = [];
+    function add(cls, mark, title, desc) {
+      items.push('<div class="chk ' + cls + '"><div class="m">' + mark + '</div><div><span class="t">' + title + '</span><span class="d">' + desc + '</span></div></div>');
+    }
+    if (!r.hasData) {
+      add('bad', '✕', '양도·취득 금액을 입력하세요', '종목별 양도가액·취득가액(외화+환율 또는 원화 직접)과 필요경비(매도 수수료·거래세 등)를 입력하면 양도차익을 계산합니다. 최대 4종목까지 넣을 수 있고, 나머지는 기타 양도소득·손실로 더합니다.');
+    }
+    if (r.incomplete > 0) {
+      add('bad', '✕', '환율 미입력 종목 ' + r.incomplete + '개', '외화 금액을 입력한 종목은 양도 시점·취득 시점 환율(원/외화 1단위, 결제일 기준환율)을 함께 입력해야 원화로 반영됩니다. 100엔 단위로 고시된 통화(JPY)는 100으로 나눈 환율을 입력하세요.');
+    }
+    if (r.hasData) {
+      if (r.netTotal <= 0) {
+        add('bad', '!', '통산 후 손실 — 과세표준 0원, 세금 0원', '이익과 손실을 합치면 ' + won(-r.netTotal) + ' 손실입니다. 해외주식 양도손실은 같은 해 이익과만 통산되고 다음 해로 이월되지 않습니다(소득세법 제102조·제103조). 올해 안에 손실을 확정해 다른 이익과 통산하는 것이 절세 포인트입니다.');
+      } else if (r.taxBase <= 0) {
+        add('ok', '✓', '기본공제 250만원 이내 — 납부세액 0원', '양도소득금액 ' + won(r.netTotal) + ' ≤ 기본공제 250만원. 과세표준이 0원이라 양도소득세·지방소득세는 0원입니다. 다만 양도소득이 발생했다면 납부세액 0원으로 확정신고 대상입니다(국세청 안내). 남은 공제액은 다음 해로 이월되지 않습니다.');
+      } else {
+        add('ok', '✓', '과세표준 ' + won(r.taxBase) + ' × 22% = 총 ' + won(r.totalTax), '양도소득금액 ' + won(r.netTotal) + ' − 기본공제 ' + won(r.deductionApplied) + ' = 과세표준 ' + won(r.taxBase) + '. 양도소득세 20% ' + won(r.incomeTax) + ' + 지방소득세 10% ' + won(r.localTax) + ' = ' + won(r.totalTax) + '. 해외주식은 과세표준이 커도 20% 단일세율(누진 없음)입니다.');
+      }
+      if (r.lossSum > 0 && r.lossSaving > 0) {
+        add('ok', '✓', '손실 통산으로 ' + won(r.lossSaving) + ' 절세', '통산 전 이익 ' + won(r.gainSum) + ' − 통산 전 손실 ' + won(r.lossSum) + ' = 양도소득금액 ' + won(r.netTotal) + '. 손실을 통산하지 않았다면 세금이 ' + won(r.lossSaving) + ' 더 많았습니다. 통산은 같은 해(결제일 기준)에만 되고 다음 해로 이월되지 않습니다.');
+      }
+      if (r.deductionApplied > 0) {
+        add('ok', '✓', '기본공제 250만원 적용 — ' + won(r.deductionSaving) + ' 절세', '공제 미적용 세금 ' + won(r.noDedTotal) + ' → 공제 적용 ' + won(r.totalTax) + '. 기본공제는 국내 대주주·비상장주식과 합산해 연 1회만 적용되며(국내·국외 주식 그룹), 부동산 양도소득과는 별도 그룹으로 각각 250만원입니다(제103조).');
+      } else if (r.netTotal > 0 && r.deductionApplied < DEDUCTION) {
+        add('', '·', '기본공제 잔액 ' + won(DEDUCTION - r.deductionApplied) + ' 사용 불가', '양도소득금액보다 공제 한도가 커서 남은 공제액은 다음 해로 이월되지 않습니다(국세청 안내).');
+      }
+    }
+    add('', '·', '환율은 결제일 기준환율 — 체결일이 아님', '양도가액은 매도 결제대금 입금일, 취득가액은 매수 결제대금 출금일의 기준환율(매매기준율, 서울외국환중개 고시)로 각각 환산합니다(시행령 제178조의5·국세청 국제세원-229). 미국 주식은 T+1 결제로, 2026년에는 한국 시간 12월 30일 밤(미국장 12월 30일장)까지 체결해야 12월 31일 결제되어 2026년 귀속이 됩니다.');
+    add('', '·', '국내 증권사·해외 증권사 모든 계좌 합산', '여러 증권사 계좌의 해외주식 손익을 모두 합산해 한 번에 신고합니다. 한 곳만 신고하면 과소신고가 됩니다. 국내 상장 해외지수 ETF(배당소득 15.4%)와 해외주식 배당금은 양도소득이 아니어서 제외합니다.');
+    add('', '·', '신고 기한 2027.5.1~31 (2026년 귀속)', '해외주식은 예정신고 없이 다음 해 5월 1일~31일 홈택스·손택스에서 확정신고·납부합니다(2027년 5월 31일 월요일). 기한을 넘기면 무신고가산세 20% + 납부지연가산세 하루 0.022%가 붙습니다.');
+    add('', '·', '국내 대주주·비상장주식 손익과 통산 가능', '2020년 1월 1일 이후 양도분부터 국내 상장주식 대주주·비상장주식 양도손익과 통산해 확정신고할 수 있습니다(같은 해 한정). 국내 소액주주의 장내 매매 손익은 과세 대상이 아니어서 통산되지 않으며, 부동산·파생상품 양도소득과도 통산되지 않습니다.');
+    add('', '·', '외국납부세액공제 — 해외에서 양도세를 냈다면', '외국에서 납부한 양도소득세는 외국납부세액공제(소득세법 제118조의6) 또는 필요경비 산입 중 선택할 수 있습니다.');
+    add('', '·', '증권사 양도소득 계산 자료로 대조', '증권사가 제공하는 해외주식 양도소득 계산 내역에는 결제일 환율과 수수료가 반영되어 있습니다. 홈택스 신고 전에 대조하고, 같은 종목 반복 매매는 선입선출법 또는 증권사 이동평균법으로 취득가액을 산정합니다.');
+    add('', '·', '참고용 추정 — 실제 신고 전 확인', '2026년 현행 소득세법 기준 참고용입니다. 실제 세액은 홈택스 양도소득세 신고·세무대리인 확인을 거치세요. 상담은 국세청 126.');
+    $('checklist').innerHTML = items.join('');
+  }
+
+  /* ---------- 탭 2 렌더 ---------- */
+  function renderDomesticMeta(r) {
+    $('d-meta-market').textContent = r.mk.shortName;
+    $('d-meta-stake').textContent = r.mk.stake + '% 이상';
+    $('d-meta-value').textContent = '50억원 이상';
+    var note;
+    if (!r.hasProfile) {
+      note = '시장과 판정일 보유 지분율·보유 주식 시가총액을 입력하면 대주주 여부를 판정합니다. 기준: ' + r.mk.name + ' 지분율 ' + r.mk.stake + '% 이상 또는 종목당 50억원 이상.';
+    } else if (r.major) {
+      var why = [];
+      if (r.stakeOK) why.push('지분율 ' + trimNum(r.stake) + '% ≥ ' + r.mk.stake + '%');
+      if (r.valueOK) why.push('보유 시가총액 ' + won(r.value) + ' ≥ 50억원');
+      note = '대주주 — ' + why.join(' · ') + ' 충족. 판정 기준일은 양도일이 속하는 사업연도의 직전 사업연도 종료일입니다.';
+    } else {
+      note = '소액주주 — 지분율 ' + trimNum(r.stake) + '% < ' + r.mk.stake + '%, 보유 시가총액 ' + won(r.value) + ' < 50억원. 국내 상장주식 장내 매도는 양도소득세 비과세(증권거래세만 부과)입니다.';
+    }
+    $('d-input-note').textContent = note;
+  }
+
+  function highlightDomestic(r) {
+    var mk = r.market;
+    var all = ['kospi', 'kosdaq', 'konex'];
+    for (var i = 0; i < all.length; i++) {
+      var mEl = $('mkt-' + all[i]); if (mEl) mEl.className = (all[i] === mk) ? 'cur' : '';
+      var sEl = $('sec-' + all[i]); if (sEl) sEl.className = (all[i] === mk) ? 'cur' : '';
+    }
+    var ids = ['drate-b20', 'drate-b25', 'drate-short', 'drate-exempt'];
+    var map = { b20: 'drate-b20', b25: 'drate-b25', short: 'drate-short', exempt: 'drate-exempt' };
+    for (var k = 0; k < ids.length; k++) {
+      var e = $(ids[k]); if (e) e.className = (map[r.bracket] === ids[k]) ? 'cur' : '';
+    }
+  }
+
+  function renderDomestic(r) {
+    renderDomesticMeta(r);
+    highlightDomestic(r);
+
+    var profile = r.hasProfile;
+    var isMajor = r.major === true;
+    var v = '—', sub = '—', verdict = '—', vcls = 'verdict';
+
+    if (!profile) {
+      v = '—'; sub = '시장·지분율·보유 시가총액을 입력하세요'; verdict = '대주주 판정 대기'; vcls = 'verdict warn';
+    } else if (!isMajor) {
+      v = '0원';
+      sub = '소액주주 — 장내 매도 비과세' + (r.sale > 0 ? ' · 증권거래세 ' + won(r.secTotal) + ' 별도' : '');
+      verdict = '소액주주 — 양도소득세 비과세'; vcls = 'verdict';
+    } else if (!r.hasDeal) {
+      v = '—'; sub = '양도가액·취득가액을 입력하세요'; verdict = '대주주 — 양도 내역 입력 대기'; vcls = 'verdict warn';
+    } else if (r.gain <= 0) {
+      v = '0원'; sub = '양도차익 없음(또는 손실) · 양도소득세 0원'; verdict = '대주주 — 과세표준 없음'; vcls = 'verdict warn';
+    } else if (r.taxBase <= 0) {
+      v = '0원'; sub = '과세표준 0원 · 기본공제 250만원 이내'; verdict = '대주주 — 기본공제 이내, 세금 0원'; vcls = 'verdict';
+    } else {
+      v = won(r.totalTax);
+      sub = '양도소득세 ' + won(r.incomeTax) + ' + 지방소득세 ' + won(r.localTax) + ' · 실효세율 ' + pct2(r.effective);
+      if (r.bracket === 'short') verdict = '대주주 — 1년 미만 30% 단일세율';
+      else if (r.bracket === 'b25') verdict = '대주주 — 3억원 초과 25% 구간';
+      else verdict = '대주주 — 3억원 이하 20% 구간';
+      vcls = 'verdict';
+    }
+    $('dres-v').textContent = v;
+    $('dres-sub').textContent = sub;
+    $('dres-verdict').textContent = verdict;
+    $('dres-verdict').className = vcls;
+
+    var aEl = $('dres-alert');
+    var msg = '', cls = 'alert neutral';
+    if (!profile) {
+      msg = '시장·지분율·보유 주식 시가총액을 입력하면 대주주 여부를 판정합니다. ' + r.mk.name + '는 지분율 ' + r.mk.stake + '% 이상 또는 종목당 50억원 이상이면 대주주입니다.';
+    } else if (!isMajor) {
+      msg = '<b>소액주주</b> — 지분율 ' + trimNum(r.stake) + '% < ' + r.mk.stake + '%, 보유 시가총액 ' + won(r.value) + ' < 50억원. 국내 상장주식을 증권시장에서 파는 소액주주는 양도소득세가 <b>비과세</b>이고, 매도 시 증권거래세(' + esc(r.mk.taxLabel) + ')만 별도로 부과됩니다' + (r.sale > 0 ? ' — 이번 매도 ' + won(r.secTotal) : '') + '. 단, 장외 매도(장외거래)는 과세 대상(중소기업 10%·그 외 20%)입니다.';
+    } else if (!r.hasDeal) {
+      var why = [];
+      if (r.stakeOK) why.push('지분율 ' + trimNum(r.stake) + '% ≥ ' + r.mk.stake + '%');
+      if (r.valueOK) why.push('보유 시가총액 ' + won(r.value) + ' ≥ 50억원');
+      msg = '<b>대주주</b>로 판정되었습니다(' + why.join(' · ') + '). 양도가액·취득가액·필요경비를 입력하면 양도소득세를 계산합니다.';
+    } else if (r.gain <= 0) {
+      cls = 'alert';
+      msg = '양도차익이 <b>' + won(r.gain) + '</b>으로 0 이하입니다 — 양도소득세·지방소득세는 0원입니다. 같은 해 다른 과세대상 주식의 양도소득과 통산할 수 있으며, 다음 해로 이월되지 않습니다.';
+    } else if (r.taxBase <= 0) {
+      msg = '양도차익 ' + won(r.gain) + '은 기본공제 250만원 이내입니다 — 양도소득세 <b>0원</b>(납부세액 0원 신고). 같은 해 해외주식 양도소득이 있으면 기본공제 250만원은 합산해 한 번만 적용합니다.';
+    } else {
+      cls = 'alert ok';
+      if (r.bracket === 'short') {
+        msg = '과세표준 <b>' + won(r.taxBase) + '</b> × 30%(중소기업 외 1년 미만 보유 단일세율) = 양도소득세 ' + won(r.incomeTax) + ' + 지방소득세 ' + won(r.localTax) + ' = 총 <b>' + won(r.totalTax) + '</b>. ';
+      } else if (r.bracket === 'b25') {
+        msg = '과세표준 <b>' + won(r.taxBase) + '</b> − 3억원 초과 구간: 과세표준 × 25% − 누진공제 1,500만원 = 양도소득세 ' + won(r.incomeTax) + ' + 지방소득세 ' + won(r.localTax) + ' = 총 <b>' + won(r.totalTax) + '</b>. ';
+      } else {
+        msg = '과세표준 <b>' + won(r.taxBase) + '</b> × 20% = 양도소득세 ' + won(r.incomeTax) + ' + 지방소득세 ' + won(r.localTax) + ' = 총 <b>' + won(r.totalTax) + '</b>. ';
+      }
+      msg += '기본공제 250만원은 국내·국외 주식 합산 연 1회 — 같은 해 해외주식 양도소득이 있으면 먼저 양도한 자산부터 공제합니다(제103조②). 증권거래세 ' + won(r.secTotal) + '은 매도 시 별도입니다.';
+    }
+    aEl.className = cls;
+    aEl.innerHTML = msg;
+
+    var kv = '';
+    kv += kvRow('시장', r.mk.name);
+    kv += kvRow('판정일 보유 지분율', trimNum(r.stake) + '%<small>기준 ' + r.mk.stake + '% 이상 — ' + (r.stakeOK ? '충족' : '미달') + '</small>', r.stakeOK ? 'gold' : '');
+    kv += kvRow('판정일 보유 시가총액', won(r.value) + '<small>기준 50억원 이상 — ' + (r.valueOK ? '충족' : '미달') + '</small>', r.valueOK ? 'gold' : '');
+    if (!profile) kv += kvRow('대주주 판정', '—');
+    else if (isMajor) kv += kvRow('대주주 판정', '대주주<small>지분율·보유액 기준 중 하나 이상 충족 — 1주만 팔아도 과세</small>', 'warn');
+    else kv += kvRow('대주주 판정', '소액주주<small>국내 상장주식 장내 매도는 양도소득세 비과세</small>', 'accent');
+    kv += kvRow('양도가액', won(r.sale));
+    kv += kvRow('취득가액', won(r.buy));
+    kv += kvRow('필요경비', won(r.cost));
+    kv += kvRow('양도차익', won(r.gain), r.gain < 0 ? 'warn' : '');
+    kv += kvRow('기본공제', won(r.deductionApplied) + '<small>연 250만원 · 국내·국외 주식 합산 1회</small>');
+    kv += kvRow('과세표준', won(r.taxBase) + '<small>양도차익 − 기본공제</small>');
+    var rateText = '—';
+    if (isMajor && r.taxable && r.taxBase > 0) {
+      if (r.bracket === 'short') rateText = '30%<small>중소기업 외 1년 미만 보유 단일세율</small>';
+      else if (r.bracket === 'b25') rateText = '25%<small>과세표준 × 25% − 누진공제 1,500만원</small>';
+      else rateText = '20%<small>과세표준 3억원 이하</small>';
+    } else if (!isMajor && profile) rateText = '비과세<small>소액주주 · 장내 매도</small>';
+    kv += kvRow('적용 세율', rateText);
+    kv += kvRow('양도소득세 (국세)', won(r.incomeTax));
+    kv += kvRow('지방소득세 (10%)', won(r.localTax));
+    kv += kvRow('총 납부세액', '<b>' + won(r.totalTax) + '</b><small>양도소득세 + 지방소득세</small>', 'accent');
+    kv += kvRow('실효세율', pct2(r.effective) + '<small>총 납부세액 ÷ 양도차익</small>');
+    kv += kvRow('증권거래세 (참고 · 매도 시 별도)', won(r.secTotal) + '<small>' + esc(r.mk.taxLabel) + ' — 양도가액 기준</small>');
+    kv += kvRow('신고 기한 (2026년 양도분)', '예정: 상반기 2026.8.31 · 하반기 2027.3.2<small>확정신고 2027.5.1~31 (예정신고 2회 등 합산 정산)</small>');
+    $('dkv-main').innerHTML = kv;
+
+    $('dmini1v').textContent = !profile ? '—' : (isMajor ? '대주주' : '소액주주');
+    if (!profile) $('dmini1d').textContent = '지분율·보유액 입력 대기';
+    else if (isMajor) $('dmini1d').textContent = (r.stakeOK ? ('지분율 ' + trimNum(r.stake) + '% ≥ ' + r.mk.stake + '%') : ('보유 ' + won(r.value) + ' ≥ 50억원'));
+    else $('dmini1d').textContent = '지분율·보유액 모두 기준 미달';
+    $('dmini2v').textContent = (isMajor && r.taxable) ? won(r.taxBase) : (profile && !isMajor ? '—' : (r.hasDeal ? won(r.taxBase) : '—'));
+    $('dmini2d').textContent = isMajor ? '양도차익 − 기본공제 250만원' : (profile ? '소액주주 — 과세 없음' : '대주주 판정 후 계산');
+    $('dmini3v').textContent = (isMajor && r.taxable && r.taxBase > 0) ? pct2(r.effective) : '—';
+    $('dmini3d').textContent = '총 납부세액 ÷ 양도차익';
+
+    renderDomesticCalc(r);
+    renderChecklistDomestic(r);
+  }
+
+  function renderDomesticCalc(r) {
+    if (!r.hasProfile) {
+      $('dcalc-body').innerHTML = '<tr><td class="stage">—</td><td class="name">시장·지분율·보유 시가총액을 입력하세요 — 대주주 판정 후 계산할 수 있습니다</td><td class="num">—</td></tr>';
+      $('dfoot-gain').textContent = '—';
+      $('dfoot-base').textContent = '—';
+      $('dfoot-tax').textContent = '—';
+      $('dfoot-local').textContent = '—';
+      $('dfoot-total').textContent = '—';
+      return;
+    }
+    var rows = [], idx = 0;
+    function add(name, em, amount, cls) {
+      rows.push('<tr' + (cls ? ' class="' + cls + '"' : '') + '><td class="stage">' + stageChar(idx++) + '</td><td class="name">' + name + '<em>' + esc(em) + '</em></td><td class="num">' + amount + '</td></tr>');
+    }
+    var why = [];
+    if (r.stakeOK) why.push('지분율 ' + trimNum(r.stake) + '% ≥ ' + r.mk.stake + '%');
+    if (r.valueOK) why.push('보유 시가총액 ' + won(r.value) + ' ≥ 50억원');
+    if (r.major) add('대주주 판정', why.join(' · ') + ' 충족 (' + r.mk.name + ')', '대주주', 'sub');
+    else add('대주주 판정', '지분율 ' + trimNum(r.stake) + '% < ' + r.mk.stake + '%, 보유 시가총액 ' + won(r.value) + ' < 50억원', '소액주주 — 비과세', 'sub');
+    add('양도가액', '실지거래가액', won(r.sale));
+    add('취득가액', '실지거래가액', won(r.buy));
+    add('필요경비', '매도 수수료·증권거래세 등 양도비', won(r.cost));
+    add('양도차익', '양도가액 − 취득가액 − 필요경비', signWon(r.gain));
+    if (r.major) {
+      add('기본공제', 'min(250만원, 양도차익) — 국내·국외 주식 합산 연 1회', '−' + won(r.deductionApplied));
+      add('과세표준', '양도차익 − 기본공제', won(r.taxBase));
+      if (r.taxable && r.taxBase > 0) {
+        if (r.bracket === 'short') add('적용세율', '중소기업 외 법인 주식 · 1년 미만 보유 → 30% 단일세율', '30%');
+        else if (r.bracket === 'b25') add('적용세율', '과세표준 3억원 초과 → 25% (누진공제 1,500만원)', '25%');
+        else add('적용세율', '과세표준 3억원 이하 → 20%', '20%');
+      } else {
+        add('적용세율', '과세표준 없음(양도차익 0 이하 또는 기본공제 이내)', '0%');
+      }
+      add('양도소득세', r.bracket === 'short' ? '과세표준 × 30%' : (r.bracket === 'b25' ? '과세표준 × 25% − 15,000,000' : '과세표준 × 20%'), won(r.incomeTax));
+      add('지방소득세 (10%)', '양도소득세 × 10% (지방세법 제103조의3)', won(r.localTax));
+      rows.push('<tr class="total"><td class="stage">' + stageChar(idx++) + '</td><td class="name">총 납부세액<em>양도소득세 + 지방소득세 · 증권거래세 ' + won(r.secTotal) + ' 별도</em></td><td class="num">' + won(r.totalTax) + '</td></tr>');
+    } else {
+      rows.push('<tr class="total"><td class="stage">' + stageChar(idx++) + '</td><td class="name">양도소득세<em>소액주주 장내 매도 — 비과세 · 증권거래세 ' + won(r.secTotal) + ' 별도</em></td><td class="num">0원</td></tr>');
+    }
+    $('dcalc-body').innerHTML = rows.join('');
+
+    $('dfoot-gain').textContent = won(r.gain);
+    $('dfoot-base').textContent = r.major ? won(r.taxBase) : '—';
+    $('dfoot-tax').textContent = won(r.incomeTax);
+    $('dfoot-local').textContent = won(r.localTax);
+    $('dfoot-total').textContent = won(r.totalTax);
+  }
+
+  function renderChecklistDomestic(r) {
+    var items = [];
+    function add(cls, mark, title, desc) {
+      items.push('<div class="chk ' + cls + '"><div class="m">' + mark + '</div><div><span class="t">' + title + '</span><span class="d">' + desc + '</span></div></div>');
+    }
+    if (!r.hasProfile) {
+      add('bad', '✕', '시장·지분율·보유 주식 시가총액을 입력하세요', '대주주 여부는 종목별로 직전 사업연도 종료일 현재 보유 지분율(코스피 1%·코스닥 2%·코넥스 4%) 또는 보유 주식 시가총액(종목당 50억원)으로 판정합니다.');
+    } else if (!r.major) {
+      add('ok', '✓', '소액주주 — 국내 상장주식 장내 매도는 양도소득세 비과세', '지분율 ' + trimNum(r.stake) + '% < ' + r.mk.stake + '%, 보유 시가총액 ' + won(r.value) + ' < 50억원. 매도 시 증권거래세(' + esc(r.mk.taxLabel) + ')는 별도로 부과됩니다' + (r.sale > 0 ? (' — 이번 매도 ' + won(r.secTotal)) : '') + '. 다만 증권시장 밖(장외거래)에서 팔면 과세 대상(중소기업 10%·그 외 20%)입니다.');
+    } else {
+      var why = [];
+      if (r.stakeOK) why.push('지분율 ' + trimNum(r.stake) + '% ≥ ' + r.mk.stake + '%');
+      if (r.valueOK) why.push('보유 시가총액 ' + won(r.value) + ' ≥ 50억원');
+      add('bad', '!', '대주주 — 1주만 팔아도 양도소득세 대상', why.join(' · ') + ' 충족(' + r.mk.name + '). 대주주 여부는 양도일이 속하는 사업연도의 직전 사업연도 종료일 현재 보유분으로 판정합니다.');
+      if (!r.hasDeal) {
+        add('bad', '✕', '양도 내역을 입력하세요', '양도가액·취득가액·필요경비를 입력하면 양도차익과 양도소득세를 계산합니다.');
+      } else if (r.gain <= 0) {
+        add('bad', '!', '양도차익 0원 이하 — 양도소득세 0원', '같은 해 다른 과세대상 주식의 양도소득과 통산할 수 있으며, 양도차손은 다음 해로 이월되지 않습니다.');
+      } else if (r.taxBase <= 0) {
+        add('ok', '✓', '기본공제 250만원 이내 — 양도소득세 0원', '양도차익 ' + won(r.gain) + ' ≤ 250만원. 양도소득세·지방소득세 0원. 기본공제는 국내·국외 주식 합산 연 1회입니다.');
+      } else {
+        var taxDesc;
+        if (r.bracket === 'short') taxDesc = '과세표준 ' + won(r.taxBase) + ' × 30% = 양도소득세 ' + won(r.incomeTax) + ' + 지방소득세 ' + won(r.localTax) + ' = ' + won(r.totalTax) + '. 중소기업 외 법인 주식 1년 미만 보유 단일세율(지방세 포함 33%).';
+        else if (r.bracket === 'b25') taxDesc = '과세표준 ' + won(r.taxBase) + ' × 25% − 15,000,000 = 양도소득세 ' + won(r.incomeTax) + ' + 지방소득세 ' + won(r.localTax) + ' = ' + won(r.totalTax) + '. 과세표준 3억원 초과 — 초과분 25% 누진 구간(지방세 포함 27.5%).';
+        else taxDesc = '과세표준 ' + won(r.taxBase) + ' × 20% = 양도소득세 ' + won(r.incomeTax) + ' + 지방소득세 ' + won(r.localTax) + ' = ' + won(r.totalTax) + '. 과세표준 3억원 이하 20% 구간(지방세 포함 22%).';
+        add('ok', '✓', '과세표준 ' + won(r.taxBase) + ' → 총 ' + won(r.totalTax), taxDesc);
+      }
+    }
+    add('', '·', '판정 기준일 — 직전 사업연도 종료일', '2026년에 파는 주식은 2025년 12월 31일 보유분, 2027년에 파는 주식은 2026년 12월 31일(거래소 휴장으로 2026년 12월 30일 종가) 보유분으로 판정합니다. 연중에 새로 사서 지분율 기준을 넘으면 그 취득일부터 대주주(시행령 제157조⑨) — 보유액 50억원 기준은 연중 변동을 보지 않습니다.');
+    add('', '·', '특수관계인 합산은 최대주주 그룹만', '본인과 특수관계인의 지분 합계가 그 회사의 최대주주인 경우에만 합산합니다(시행령 제157조① 단서). 일반 주주는 본인 보유분으로 판정합니다.');
+    add('', '·', '국내·국외 주식 합산 250만원 1회', '양도소득 기본공제 250만원은 주식등 그룹(국내 대주주·비상장주식 + 해외주식) 합산 연 1회입니다. 같은 해 해외주식 양도소득이 있으면 먼저 양도한 자산부터 공제합니다(제103조②). 부동산 양도소득과는 별도로 각각 250만원을 공제합니다(국세청 2026.11.3 안내).');
+    add('', '·', '예정신고 — 반기 말일부터 2개월', '2026년 상반기(1~6월) 양도분은 2026년 8월 31일, 하반기(7~12월) 양도분은 2027년 3월 2일(2월 말일 일요일·3월 1일 삼일절)까지 예정신고·납부. 누진세율 대상 주식을 2회 이상 양도한 경우 등에는 2027년 5월 1~31일 확정신고로 합산 정산합니다.');
+    add('', '·', '증권거래세는 매도 시 별도', '2026년부터 코스피 0.05% + 농어촌특별세 0.15% = 0.20%, 코스닥·K-OTC 0.20%, 코넥스 0.10%, 장외 0.35%. 양도소득세 과세 대상이면 증권거래세는 양도비(필요경비)로 포함할 수 있습니다(시행령 제163조⑤1호가목).');
+    add('', '·', '손익 통산·이월 없음', '같은 해 해외주식·국내 대주주·비상장주식 손익과 통산할 수 있습니다(2020년 이후). 양도차손은 다음 해로 이월되지 않습니다.');
+    add('', '·', '1년 미만 30% — 중소기업 외 법인 주식', '대주주가 중소기업 외의 법인이 발행한 주식을 1년 미만 보유하고 양도하면 30% 단일세율(지방세 포함 33%)입니다. 중소기업 주식은 1년 미만에도 20%/25% 누진세율을 적용합니다.');
+    add('', '·', '가산세', '무신고 20%(부정 40%), 과소신고 10%, 납부지연가산세 하루 0.022%가 부과됩니다.');
+    add('', '·', '비상장주식·장외거래는 별도', '비상장주식은 대주주가 아니어도 과세(대주주 20%/25%, 그 외 중소기업 10%·그 외 20%). 이 계산기는 상장주식 대주주 양도분(장내)용입니다.');
+    add('', '·', '참고용 추정 — 실제 신고 전 확인', '2026년 현행 소득세법·시행령 기준 참고용입니다. 실제 세액은 홈택스 양도소득세 신고·세무대리인 확인을 거치세요. 상담은 국세청 126.');
+    $('dchecklist').innerHTML = items.join('');
+  }
+
+  /* ---------- 요약문 ---------- */
+  function buildOverseasSummary(r) {
+    var lines = [];
+    lines.push('[2026 해외주식 양도소득세 계산]');
+    if (!r || !r.hasData) {
+      if (r && r.incomplete > 0) lines.push('■ 환율이 비어 있는 종목이 ' + r.incomplete + '개 있어 계산할 수 없습니다.');
+      else lines.push('■ 양도·취득 금액을 입력하지 않았습니다.');
+      lines.push('※ 2026년 현행 소득세법 기준. 입력값은 서버로 전송되지 않습니다.');
+      return lines.join('\n');
+    }
+    lines.push('■ 양도가액 합계 ' + won(r.totalSell) + ' · 취득가액 합계 ' + won(r.totalBuy) + ' · 필요경비 ' + won(r.totalCost));
+    lines.push('■ 손익 통산 전 이익 ' + won(r.gainSum) + ' − 손실 ' + won(r.lossSum) + ' = 양도소득금액 ' + won(r.netTotal));
+    lines.push('■ 기본공제 ' + won(r.deductionApplied) + ' (한도 250만원) → 과세표준 ' + won(r.taxBase));
+    lines.push('■ 양도소득세 ' + won(r.incomeTax) + ' (20%) + 지방소득세 ' + won(r.localTax) + ' (10%) = 총 납부세액 ' + won(r.totalTax));
+    lines.push('■ 실효세율 ' + pct2(r.effective) + ' (총 납부세액 ÷ 양도소득금액)');
+    lines.push('■ 신고 기한: 2027년 5월 1일~31일 (2026년 귀속 해외주식 확정신고 — 홈택스·손택스)');
+    lines.push('※ 2026년 현행 소득세법 기준 참고용 추정. 해외주식 손실은 같은 해에만 통산되고 다음 해로 이월되지 않습니다. 입력값은 서버로 전송되지 않습니다.');
+    return lines.join('\n');
+  }
+
+  function buildDomesticSummary(r) {
+    var lines = [];
+    lines.push('[2026 국내주식 양도소득세 — 대주주]');
+    if (!r || !r.hasProfile) {
+      lines.push('■ 시장·지분율·보유 시가총액을 입력하지 않았습니다.');
+      lines.push('※ 2026년 현행 소득세법 기준. 입력값은 서버로 전송되지 않습니다.');
+      return lines.join('\n');
+    }
+    lines.push('■ 시장: ' + r.mk.name + ' · 지분율 ' + trimNum(r.stake) + '% (기준 ' + r.mk.stake + '% 이상) · 보유 시가총액 ' + won(r.value) + ' (기준 50억원 이상)');
+    lines.push('■ 대주주 판정: ' + (r.major ? '대주주' : '소액주주 — 국내 상장주식 장내 매도 비과세'));
+    if (r.major) {
+      lines.push('■ 양도가액 ' + won(r.sale) + ' − 취득가액 ' + won(r.buy) + ' − 필요경비 ' + won(r.cost) + ' = 양도차익 ' + won(r.gain));
+      lines.push('■ 기본공제 ' + won(r.deductionApplied) + ' → 과세표준 ' + won(r.taxBase));
+      lines.push('■ 양도소득세 ' + won(r.incomeTax) + ' + 지방소득세 ' + won(r.localTax) + ' = 총 납부세액 ' + won(r.totalTax) + ' · 실효세율 ' + pct2(r.effective));
+    }
+    lines.push('■ 증권거래세(참고, 매도 시 별도): ' + won(r.secTotal) + ' (' + r.mk.taxLabel + ')');
+    lines.push('■ 신고 기한(2026년 양도분): 예정 상반기 2026.8.31 · 하반기 2027.3.2 / 확정 2027.5.1~31');
+    lines.push('※ 2026년 현행 소득세법 기준 참고용 추정. 기본공제 250만원은 국내·국외 주식 합산 연 1회. 입력값은 서버로 전송되지 않습니다.');
+    return lines.join('\n');
+  }
+
+  function renderPreview() {
+    var text = state.tab === 'domestic' ? buildDomesticSummary(lastDomestic) : buildOverseasSummary(lastOverseas);
+    var box = $('preview-main');
+    box.textContent = text;
+    box.setAttribute('data-summary', text);
+  }
+
+  /* ---------- 렌더 ---------- */
+  var lastOverseas = null, lastDomestic = null;
+  function render() {
+    var ro = computeOverseas(readOverseas());
+    lastOverseas = ro;
+    renderOverseas(ro);
+    var rd = computeDomestic(readDomestic());
+    lastDomestic = rd;
+    renderDomestic(rd);
+    renderPreview();
+  }
+
+  /* ---------- 탭 · 모드 · 행 ---------- */
+  function setTab(tab) {
+    state.tab = tab === 'domestic' ? 'domestic' : 'overseas';
+    $('panel-overseas').hidden = state.tab !== 'overseas';
+    $('panel-domestic').hidden = state.tab !== 'domestic';
+    $('tab-overseas').classList.toggle('active', state.tab === 'overseas');
+    $('tab-domestic').classList.toggle('active', state.tab === 'domestic');
+    $('tab-overseas').setAttribute('aria-selected', state.tab === 'overseas' ? 'true' : 'false');
+    $('tab-domestic').setAttribute('aria-selected', state.tab === 'domestic' ? 'true' : 'false');
+    renderPreview();
+  }
+  function setMode(mode) {
+    state.mode = mode === 'krw' ? 'krw' : 'fx';
+    $('mode-fx').classList.toggle('active', state.mode === 'fx');
+    $('mode-krw').classList.toggle('active', state.mode === 'krw');
+    $('mode-fx').setAttribute('aria-pressed', state.mode === 'fx' ? 'true' : 'false');
+    $('mode-krw').setAttribute('aria-pressed', state.mode === 'krw' ? 'true' : 'false');
+    for (var i = 1; i <= MAX_ROWS; i++) {
+      $('r' + i + '-fxwrap').hidden = state.mode !== 'fx';
+      $('r' + i + '-krwwrap').hidden = state.mode !== 'krw';
+    }
+    render();
+  }
+  function syncRows() {
+    for (var i = 1; i <= MAX_ROWS; i++) {
+      $('r' + i).hidden = i > state.rowCount;
+      $('r' + i + '-del').hidden = (i === 1 || i > state.rowCount);
+    }
+    $('add-row').hidden = state.rowCount >= MAX_ROWS;
+  }
+  function clearRow(i) {
+    for (var k = 0; k < ROW_FIELDS.length; k++) $('r' + i + '-' + ROW_FIELDS[k]).value = '';
+  }
+  function copyRow(from, to) {
+    for (var k = 0; k < ROW_FIELDS.length; k++) $('r' + to + '-' + ROW_FIELDS[k]).value = $('r' + from + '-' + ROW_FIELDS[k]).value;
+  }
+  function addRow() {
+    if (state.rowCount >= MAX_ROWS) return;
+    state.rowCount++;
+    syncRows();
+    render();
+  }
+  function removeRow(idx) {
+    if (idx <= 1 || idx > state.rowCount) return;
+    for (var i = idx; i < state.rowCount; i++) copyRow(i + 1, i);
+    clearRow(state.rowCount);
+    state.rowCount--;
+    syncRows();
+    render();
+  }
+
+  /* ---------- 프리셋 ---------- */
+  var PRESETS = {
+    'p-os-100': {
+      tab: 'overseas', mode: 'fx', otherGain: 0, otherLoss: 0,
+      rows: [{ name: '해외주식 A (예시)', sellFx: 100000, sellRate: 1450, buyFx: 30000, buyRate: 1500, cost: 0 }]
+    },
+    'p-os-20': {
+      tab: 'overseas', mode: 'krw', otherGain: 0, otherLoss: 0,
+      rows: [{ name: '해외주식 A (예시)', sellKrw: 50000000, buyKrw: 30000000, cost: 0 }]
+    },
+    'p-os-offset': {
+      tab: 'overseas', mode: 'fx', otherGain: 0, otherLoss: 0,
+      rows: [
+        { name: '이익 종목 A (예시)', sellFx: 40000, sellRate: 1400, buyFx: 20000, buyRate: 1300, cost: 0 },
+        { name: '손실 종목 B (예시)', sellFx: 10000, sellRate: 1300, buyFx: 15000, buyRate: 1200, cost: 0 }
+      ]
+    },
+    'p-domestic': {
+      tab: 'domestic', mode: 'fx', otherGain: 0, otherLoss: 0, rows: null,
+      domestic: { market: 'kospi', stake: 1.2, value: 6000000000, sale: 5000000000, buy: 4500000000, cost: 0, shortTerm: false }
+    }
+  };
+
+  function applyPreset(key) {
+    var c = PRESETS[key];
+    if (!c) return;
+    var i;
+    for (i = 1; i <= MAX_ROWS; i++) clearRow(i);
+    $('i-other-gain').value = c.otherGain ? comma(c.otherGain) : '';
+    $('i-other-loss').value = c.otherLoss ? comma(c.otherLoss) : '';
+    state.rowCount = c.rows && c.rows.length ? c.rows.length : 1;
+    state.mode = c.mode === 'krw' ? 'krw' : 'fx';
+    if (c.rows) {
+      for (var j = 0; j < c.rows.length; j++) {
+        var row = c.rows[j], n = j + 1;
+        $('r' + n + '-name').value = row.name || '';
+        $('r' + n + '-sell-fx').value = row.sellFx ? comma(row.sellFx) : '';
+        $('r' + n + '-sell-rate').value = row.sellRate ? String(row.sellRate) : '';
+        $('r' + n + '-buy-fx').value = row.buyFx ? comma(row.buyFx) : '';
+        $('r' + n + '-buy-rate').value = row.buyRate ? String(row.buyRate) : '';
+        $('r' + n + '-sell-krw').value = row.sellKrw ? comma(row.sellKrw) : '';
+        $('r' + n + '-buy-krw').value = row.buyKrw ? comma(row.buyKrw) : '';
+        $('r' + n + '-cost').value = row.cost ? comma(row.cost) : '';
+      }
+    }
+    if (c.domestic) {
+      var d = c.domestic;
+      $('d-market').value = d.market;
+      $('d-stake').value = String(d.stake);
+      $('d-value').value = comma(d.value);
+      $('d-sale').value = comma(d.sale);
+      $('d-buy').value = comma(d.buy);
+      $('d-cost').value = d.cost ? comma(d.cost) : '';
+      $('d-short').checked = !!d.shortTerm;
+    }
+    $('mode-fx').classList.toggle('active', state.mode === 'fx');
+    $('mode-krw').classList.toggle('active', state.mode === 'krw');
+    $('mode-fx').setAttribute('aria-pressed', state.mode === 'fx' ? 'true' : 'false');
+    $('mode-krw').setAttribute('aria-pressed', state.mode === 'krw' ? 'true' : 'false');
+    for (i = 1; i <= MAX_ROWS; i++) {
+      $('r' + i + '-fxwrap').hidden = state.mode !== 'fx';
+      $('r' + i + '-krwwrap').hidden = state.mode !== 'krw';
+    }
+    syncRows();
+    setTab(c.tab);
+    render();
+  }
+
+  function resetAll() {
+    var i;
+    for (i = 1; i <= MAX_ROWS; i++) clearRow(i);
+    $('i-other-gain').value = '';
+    $('i-other-loss').value = '';
+    state.rowCount = 1;
+    state.mode = 'fx';
+    $('mode-fx').classList.add('active');
+    $('mode-krw').classList.remove('active');
+    $('mode-fx').setAttribute('aria-pressed', 'true');
+    $('mode-krw').setAttribute('aria-pressed', 'false');
+    for (i = 1; i <= MAX_ROWS; i++) {
+      $('r' + i + '-fxwrap').hidden = false;
+      $('r' + i + '-krwwrap').hidden = true;
+    }
+    $('d-market').value = 'kospi';
+    $('d-stake').value = '';
+    $('d-value').value = '';
+    $('d-sale').value = '';
+    $('d-buy').value = '';
+    $('d-cost').value = '';
+    $('d-short').checked = false;
+    syncRows();
+    setTab('overseas');
+    render();
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function bindMoney(id) {
+    var el = $(id);
+    if (el) el.addEventListener('input', function () { formatMoney(this); render(); });
+  }
+  function bindRate(id) {
+    var el = $(id);
+    if (el) el.addEventListener('input', function () { formatRate(this); render(); });
+  }
+  (function bindRows() {
+    for (var i = 1; i <= MAX_ROWS; i++) {
+      bindMoney('r' + i + '-sell-fx');
+      bindMoney('r' + i + '-buy-fx');
+      bindMoney('r' + i + '-sell-krw');
+      bindMoney('r' + i + '-buy-krw');
+      bindMoney('r' + i + '-cost');
+      bindRate('r' + i + '-sell-rate');
+      bindRate('r' + i + '-buy-rate');
+      (function (idx) {
+        var nameEl = $('r' + idx + '-name');
+        if (nameEl) nameEl.addEventListener('input', function () { render(); });
+        var delEl = $('r' + idx + '-del');
+        if (delEl) delEl.addEventListener('click', function () { removeRow(idx); });
+      })(i);
+    }
+  })();
+  bindMoney('i-other-gain');
+  bindMoney('i-other-loss');
+  $('add-row').addEventListener('click', addRow);
+
+  bindMoney('d-value');
+  bindMoney('d-sale');
+  bindMoney('d-buy');
+  bindMoney('d-cost');
+  (function () {
+    var st = $('d-stake');
+    if (st) st.addEventListener('input', function () { formatStake(this); render(); });
+  })();
+  $('d-market').addEventListener('change', function () { render(); });
+  $('d-short').addEventListener('change', function () { render(); });
+
+  $('tab-overseas').addEventListener('click', function () { setTab('overseas'); });
+  $('tab-domestic').addEventListener('click', function () { setTab('domestic'); });
+  $('mode-fx').addEventListener('click', function () { setMode('fx'); });
+  $('mode-krw').addEventListener('click', function () { setMode('krw'); });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-preset]'), function (chip) {
+    chip.addEventListener('click', function () {
+      var key = chip.getAttribute('data-preset');
+      Array.prototype.forEach.call(document.querySelectorAll('.chip[data-preset]'), function (c) { c.classList.remove('active'); });
+      if (key === 'reset') resetAll();
+      else { chip.classList.add('active'); applyPreset(key); }
+    });
+  });
+
+  /* ---------- 복사·인쇄 ---------- */
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove('show'); }, 2000);
+  }
+  function selectPreview(box) {
+    var range = document.createRange();
+    range.selectNodeContents(box);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    toast('요약이 선택되었습니다. 길게 눌러 복사하세요');
+  }
+  function copyFromBox(boxId) {
+    var box = $(boxId);
+    var text = box.getAttribute('data-summary') || box.textContent;
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (ok) {
+      toast('결과 요약을 복사했습니다');
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast('결과 요약을 복사했습니다');
+      }).catch(function () { selectPreview(box); });
+    } else {
+      selectPreview(box);
+    }
+  }
+  $('copy-btn').addEventListener('click', function () { copyFromBox('preview-main'); });
+  $('print-btn').addEventListener('click', function () { window.print(); });
+
+  /* ---------- 초기화 ---------- */
+  syncRows();
+  render();
+  setTab('overseas');
+
+  /* 테스트·검증용 훅 */
+  if (typeof window !== 'undefined') {
+    window.__ost = {
+      computeOverseas: computeOverseas,
+      computeDomestic: computeDomestic,
+      readOverseas: readOverseas,
+      readDomestic: readDomestic,
+      render: render,
+      applyPreset: applyPreset,
+      resetAll: resetAll,
+      setTab: setTab,
+      setMode: setMode,
+      addRow: addRow,
+      removeRow: removeRow,
+      buildSummary: function () { return state.tab === 'domestic' ? buildDomesticSummary(lastDomestic) : buildOverseasSummary(lastOverseas); },
+      PRESETS: PRESETS,
+      state: state,
+      get lastOverseas() { return lastOverseas; },
+      get lastDomestic() { return lastDomestic; },
+      DEDUCTION: DEDUCTION,
+      OS_RATE: OS_RATE,
+      CAP_THRESHOLD: CAP_THRESHOLD
+    };
+  }
+})();
+</script>
+
+</body>
+</html>
