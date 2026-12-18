@@ -1448,7 +1448,9 @@
     rowsTargets.forEach(function (v) {
       var isCur = curAnnual > 0 && Math.abs(v - curAnnual) < 1;
       var res = isCur ? r : computeAnnualSalary(v, s);
-      var label = v >= 100000000 ? (comma(Math.round(v / 10000000) / 10) + '억원') : (comma(Math.round(v / 10000)) + '만원');
+      var label;
+      if (v >= 100000000) label = String(Math.round(v / 10000000) / 10) + '억원';
+      else label = comma(Math.round(v / 10000)) + '만원';
       html += '<tr class="' + (isCur ? 'cur' : '') + '">' +
         '<td class="name">' + label + (isCur ? ' ◀ 현재' : '') + '</td>' +
         '<td class="num">' + won(res.monthlyNet) + '</td>' +
