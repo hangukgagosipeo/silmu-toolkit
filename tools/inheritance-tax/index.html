@@ -1795,11 +1795,11 @@
     /* 금융재산 */
     if (r.netFin > 0) {
       var finDesc;
-      if (r.netFin <= FIN_SMALL) finDesc = '순금융재산이 2,000만원 이하라 전액(' + won(r.netFin) + ') 공제했습니다.';
-      else if (r.netFin > FIN_MAX) finDesc = '순금융재산 ' + won(r.netFin) + ' — 20%는 ' + won(r.netFin * FIN_RATE) + '이지만 최대 2억원까지만 공제됩니다.';
-      else if (r.netFin * FIN_RATE < FIN_SMALL) finDesc = '순금융재산 ' + won(r.netFin) + ' — 20%는 ' + won(r.netFin * FIN_RATE) + '이라 2,000만원을 공제했습니다(2,000만원 초과~1억원 구간은 2,000만원 고정).';
+      if (r.netFin <= FIN_SMALL) finDesc = '순금융재산이 2,000만원 이하라 전액(' + won(r.netFin) + ')을 공제했습니다.';
+      else if (r.netFin * FIN_RATE >= FIN_MAX) finDesc = '순금융재산 ' + won(r.netFin) + '의 20%는 ' + won(r.netFin * FIN_RATE) + '이지만 최대 2억원까지만 공제됩니다.';
+      else if (r.netFin * FIN_RATE < FIN_SMALL) finDesc = '순금융재산 ' + won(r.netFin) + '의 20%는 ' + won(r.netFin * FIN_RATE) + '이라, 더 큰 2,000만원을 공제했습니다(2,000만원 초과~1억원 구간은 2,000만원 고정).';
       else finDesc = '순금융재산 ' + won(r.netFin) + '의 20% = ' + won(r.finDed) + '을 공제했습니다.';
-      addChk(ck, 'ok', '✓', '금융재산 상속공제 ' + won(r.finDed), finDesc + ' 금융채무 ' + won(r.finDebt) + '를 빼고 계산했습니다(제22조).');
+      addChk(ck, 'ok', '✓', '금융재산 상속공제 ' + won(r.finDed), finDesc + (r.finDebt > 0 ? ' 금융채무 ' + won(r.finDebt) + '를 빼고 계산했습니다(제22조).' : ' (금융채무 없음, 제22조)'));
     }
 
     /* 사전증여 */
@@ -1909,7 +1909,11 @@
       }
 
       var parts = [];
-      parts.push('상속재산 ' + won(r.gross) + (r.debt > 0 || r.funeral > 0 ? '에서 채무·장례비 ' + won(r.debt + r.funeralAllowed) + '를 빼고' : '') + (r.prior > 0 ? ' 사전증여 ' + won(r.prior) + '을 더해' : '') + ' 과세가액 <b>' + won(r.value) + '</b>입니다.');
+      if (r.debt > 0 || r.funeral > 0 || r.prior > 0) {
+        parts.push('상속재산 ' + won(r.gross) + (r.debt > 0 || r.funeral > 0 ? '에서 채무·장례비 ' + won(r.debt + r.funeralAllowed) + '를 빼고' : '') + (r.prior > 0 ? ' 사전증여 ' + won(r.prior) + '을 더해' : '') + ' 상속세 과세가액 <b>' + won(r.value) + '</b>을 계산했습니다.');
+      } else {
+        parts.push('상속재산 ' + won(r.gross) + '이 그대로 상속세 과세가액 <b>' + won(r.value) + '</b>입니다.');
+      }
       parts.push(r.spouseOnly
         ? '배우자 단독 상속이라 기초·인적공제 ' + won(r.basicTotal) + '만 적용했습니다(제21조 제2항).'
         : (r.lumpChosen
