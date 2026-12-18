@@ -1,0 +1,2200 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2026 주택임대소득 세금 계산기 | 분리과세 14%·기본공제 400만·간주임대료·종합과세 비교</title>
+<meta name="description" content="2026년 현행 소득세법 기준으로 주택임대소득 세금을 계산합니다. 부부합산 주택 수(1·2·3주택 이상)·기준시가 12억원·전세보증금으로 과세 여부를 판정하고, 월세+간주임대료((보증금−3억원)×60%×3.1%) 총수입금액 2,000만원 이하이면 분리과세(14%, 등록임대 필요경비 60%·공제 400만원 / 미등록 50%·200만원, 소형주택 임대사업자 세액감면 75%·50%·30%·20%)와 종합과세(6~45%)를 비교하며, 지방소득세 10%·농어촌특별세·미등록 가산세 0.2%·5월 신고기한까지 안내합니다. 입력값은 서버로 전송되지 않습니다.">
+<meta name="keywords" content="주택임대소득 세금 계산기, 2026 주택임대소득, 주택임대소득 분리과세, 분리과세 14%, 주택임대 종합과세 2000만원, 주택임대 필요경비 50% 60%, 등록임대사업자 400만원 200만원, 등록임대 필요경비 60%, 간주임대료 계산, 보증금 3억원 공제, 정기예금이자율 3.1%, 전세보증금 간주임대료, 3주택 이상 간주임대료, 고가주택 2주택 간주임대료 12억, 소형주택 40제곱미터 2억원, 1주택 비과세 기준시가 12억원, 소형주택 임대사업자 세액감면 75% 50% 30% 20%, 국민주택규모 85제곱미터 6억원, 사업자등록 미등록 가산세 0.2%, 주택임대소득 신고기한 5월 31일, 종합소득세 5월, 지방소득세 1.4%, 농어촌특별세 20%, 단순경비율 42.6%, 일반주택임대 701102, 고가주택임대 701101, 월세 소득세, 전세 임대소득">
+<meta name="author" content="hangukgagosipeo">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hangukgagosipeo.github.io/silmu-toolkit/tools/rental-income-tax/">
+<meta property="og:title" content="2026 주택임대소득 세금 계산기 — 분리과세 14%·기본공제 400만·간주임대료·종합과세 비교">
+<meta property="og:description" content="주택 수·기준시가·전세보증금으로 과세 여부를 판정하고, 분리과세(등록 60%·400만원 / 미등록 50%·200만원, 세액감면)와 종합과세(6~45%)를 비교합니다. 간주임대료·지방소득세·농어촌특별세·5월 신고기한까지.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hangukgagosipeo.github.io/silmu-toolkit/tools/rental-income-tax/">
+<meta property="og:site_name" content="실무·생활 무료 툴킷">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2026 주택임대소득 세금 계산기 — 분리과세 14%·기본공제 400만·간주임대료·종합과세 비교">
+<meta name="twitter:description" content="1주택 비과세 기준시가 12억원, 3주택 보증금 3억원 초과 간주임대료, 2026년 신규 고가 2주택 간주임대료, 분리과세 vs 종합과세 비교까지 계산합니다. 입력값은 서버로 전송되지 않습니다.">
+<meta name="theme-color" content="#0E6B4E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026 주택임대소득 세금 계산기 (분리과세 14%·간주임대료·종합과세 비교)",
+  "url": "https://hangukgagosipeo.github.io/silmu-toolkit/tools/rental-income-tax/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "description": "2026년 현행 소득세법 기준으로 주택임대소득 세금을 계산합니다. 부부합산 주택 수(1주택·2주택·3주택 이상)와 기준시가 12억원·국외 주택으로 과세 여부를 판정하고, 간주임대료((보증금 합계 − 3억원) × 60% × 정기예금이자율 3.1% — 3주택 이상 보증금 3억원 초과, 2026년 귀속분부터 기준시가 12억원 초과 고가주택 2주택 보증금 12억원 초과)를 계산합니다. 주택임대 총수입금액(월세 + 간주임대료) 2,000만원 이하이면 분리과세(14% — 미등록 필요경비 50%·기본공제 200만원, 등록임대주택 60%·400만원, 다른 종합소득금액 2,000만원 이하 조건)와 종합과세(기본세율 6~45% 누진)를 비교하고, 소형주택 임대사업자 세액감면(조세특례제한법 제96조 — 1호 75%·30%, 2호 이상 50%·20%), 지방소득세 10%, 농어촌특별세(감면세액의 20%), 사업자등록 미등록 가산세(수입금액의 0.2%), 다음 해 5월 31일 신고기한을 안내합니다. 입력값은 서버로 전송되지 않습니다."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "주택임대소득은 언제부터 세금이 나오나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "부부 합산 주택 수와 기준시가로 먼저 과세 여부를 가립니다(소득세법 제12조 제2호 나목, 제25조). ① 1주택은 국내 주택의 기준시가가 12억원 이하이면 월세·전세 모두 비과세이고 금액 한도가 없습니다. 다만 기준시가 12억원을 초과하는 고가주택이나 국외 주택은 1주택이어도 월세 수입이 과세됩니다(보증금은 비과세). ② 2주택은 모든 월세 수입이 과세되고, 보증금은 원칙적으로 비과세인데 2026년 귀속분부터는 두 주택 모두 기준시가 12억원을 초과하고 보증금 합계가 12억원을 넘으면 간주임대료가 과세됩니다. ③ 3주택 이상은 모든 월세 수입이 과세되고, 비소형 주택이 3채 이상이면서 보증금 합계가 3억원을 초과하면 초과분에 대해 간주임대료가 과세됩니다. 주거전용면적 40제곱미터 이하이면서 기준시가 2억원 이하인 소형주택은 2026년 12월 31일까지 간주임대료 주택 수에서 빠집니다(2026년 12월 2일 국회 의결 개정안은 이 기한을 2029년 12월 31일까지 3년 연장, 공포 전)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "분리과세와 종합과세는 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "주택임대 총수입금액(월세 + 간주임대료)이 연 2,000만원 이하이면 다른 소득과 합산하는 종합과세(기본세율 6~45%)와 주택임대소득만 14%로 떼어 과세하는 분리과세 중 유리한 방법을 선택할 수 있습니다(소득세법 제14조 제3항 제7호, 제64조의2). 2,000만원을 넘으면 분리과세를 고를 수 없고 다른 종합소득과 합산한 종합과세만 가능합니다. 여기서 2,000만원은 필요경비를 빼기 전 총수입금액 기준입니다. 분리과세를 선택하면 산출세액에 14% 단일세율을 적용하고, 여기에 지방소득세 10%(과세표준의 1.4%)가 별도로 붙습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "분리과세 필요경비율과 기본공제는 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "분리과세 주택임대소득은 총수입금액에서 필요경비(미등록 50%, 등록임대주택 60%)를 빼고, 주택임대소득을 제외한 다른 종합소득금액이 연 2,000만원 이하이면 추가로 200만원(등록임대주택은 400만원)을 차감한 금액이 과세표준이 됩니다(소득세법 제64조의2 제2항). 등록임대주택은 지방자치단체(민간임대주택법)와 세무서에 모두 등록하고 임대보증금·임대료 증가율이 5%를 넘지 않아야 합니다(시행령 제122조의2). 다른 종합소득금액이 2,000만원을 넘으면 이 200만원·400만원 공제는 없습니다. 예를 들어 월세 1,800만원, 미등록, 다른 소득이 2,000만원 이하이면 (1,800만 × 50% − 200만) × 14% = 98만원이고, 등록 장기일반 1호(감면 75% 전)라면 (1,800만 × 40% − 400만) × 14% = 44만 8,000원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "간주임대료는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "간주임대료 = (보증금 등 합계 − 3억원) × 60% × 1/365 × 정기예금이자율입니다(소득세법 제25조, 시행령 제53조). 2026년 귀속 정기예금이자율은 연 3.1%이고, 보증금이 1년 내내 같으면 (보증금 합계 − 3억원) × 60% × 3.1%로 계산합니다. 대상은 ① 3주택 이상 보유(부부 합산, 소형주택 제외)이면서 보증금 합계가 3억원을 초과하는 경우, ② 2026년 귀속분부터 2주택(기준시가 12억원 이하 주택은 주택 수에서 제외)이면서 보증금 합계가 12억원을 초과하는 경우입니다. ②는 결국 기준시가 12억원 초과 고가주택 두 채를 보유하고 두 집 보증금 합계가 12억원을 넘을 때 적용되며, 공제액은 12억원이 아니라 3억원입니다. 금융수익 차감(장부신고)은 이 계산기에서 반영하지 않았습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "등록임대사업자는 어떤 세금 혜택이 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지방자치단체와 세무서에 모두 등록하고 임대료 증가율을 5% 이하로 지킨 등록임대주택은 분리과세 필요경비율이 50%에서 60%로, 추가 공제가 200만원에서 400만원으로 늘어납니다(소득세법 제64조의2 제2항, 시행령 제122조의2). 여기에 국민주택규모(전용 85제곱미터 이하)이고 임대개시일 당시 기준시가 6억원 이하인 소형주택이면 조세특례제한법 제96조 세액감면을 받습니다 — 1호 임대는 장기일반·공공지원민간임대주택 75%, 그 밖의 등록임대주택 30%, 2호 이상은 50%·20%이고 2028년 12월 31일까지 끝나는 과세연도에 적용됩니다. 감면세액의 20%는 농어촌특별세로 냅니다. 의무임대기간(일반 4년, 장기일반 10년)을 채우지 않으면 감면세액과 60%·400만원 공제 차액을 이자상당액과 함께 추징합니다. 2026년 12월 2일 국회를 통과한 개정안은 2027년 1월 1일 이후 발생 소득부터 감면율을 호수와 관계없이 장기일반 50%·그 밖의 임대 20%로 바꾸는데, 2026년 귀속분은 현행 감면율을 적용합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "주택임대소득 신고와 가산세는 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "주택임대소득이 있으면 다음 해 5월 1일부터 5월 31일까지 종합소득세를 신고·납부합니다(소득세법 제70조). 분리과세를 선택해도 확정신고 의무는 있습니다. 과세 대상 주택임대소득이 있으면 사업개시일부터 20일 이내에 세무서에 사업자등록을 해야 하고(제168조), 등록하지 않으면 주택임대수입금액의 0.2%를 미등록 가산세로 냅니다(제81조의12 — 산출세액이 없어도 부과). 사업자등록을 한 면세사업자는 다음 해 2월 10일까지 사업장현황신고를 합니다. 기한을 넘기면 무신고가산세 20%와 납부지연가산세가 붙습니다. 홈택스의 '주택임대소득 종합·분리과세 예상세액 비교하기'에서 실제 공제를 반영한 세액을 확인할 수 있습니다. 2026년 귀속분 신고기한은 2027년 5월 31일(월)입니다."
+      }
+    }
+  ]
+}
+</script>
+<style>
+
+
+
+  :root {
+    --bg: #F6F4EF;
+    --surface: #FFFFFF;
+    --surface-2: #EFECE4;
+    --ink: #17191C;
+    --muted: #646870;
+    --line: #E2DED4;
+    --accent: #0E6B4E;
+    --accent-soft: #E5F3EE;
+    --accent-ink: #FFFFFF;
+    --gold: #9A7B33;
+    --gold-soft: #F7EFDC;
+    --warn: #B85D19;
+    --warn-soft: #FDF1E6;
+    --shadow: 0 1px 3px rgba(20, 24, 28, 0.06);
+    --shadow-lg: 0 12px 32px -18px rgba(20, 46, 38, 0.55);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121417;
+      --surface: #1B1E23;
+      --surface-2: #242830;
+      --ink: #F2F4F7;
+      --muted: #9BA1AB;
+      --line: #2C313A;
+      --accent: #2CC896;
+      --accent-soft: #132F26;
+      --accent-ink: #0B1914;
+      --gold: #D6B36A;
+      --gold-soft: #2B2417;
+      --warn: #F29D52;
+      --warn-soft: #2E2115;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 12px 32px -18px rgba(0, 0, 0, 0.8);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+  }
+  body { padding: 14px 14px calc(34px + env(safe-area-inset-bottom)); }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  [hidden] { display: none !important; }
+
+  .topnav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 7px 12px;
+    border-radius: 999px;
+  }
+  .back:hover { color: var(--accent); border-color: var(--accent); }
+  .topnav .site {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  header.hero-head {
+    padding: 2px 2px 18px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+  .kicker {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  h1 {
+    margin: 6px 0 8px;
+    font-size: clamp(21px, 5.4vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+  .lede {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    max-width: 68ch;
+  }
+  .head-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+  .tag.gold { color: var(--gold); background: var(--gold-soft); }
+
+  .modetabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .modetab {
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 10px 8px;
+    border-radius: 13px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    transition: all .15s ease;
+  }
+  .modetab .mt-s { font-size: 10.5px; font-weight: 700; opacity: .85; }
+  .modetab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: var(--shadow);
+  }
+  .modetab:hover:not(.active) { border-color: var(--accent); color: var(--accent); }
+
+  .presets {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 0 4px;
+    margin-bottom: 16px;
+  }
+  .presets::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .15s ease;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 900px) {
+    .grid.two { grid-template-columns: 0.94fr 1.06fr; align-items: start; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .card + .card { margin-top: 14px; }
+  .grid.two > .col > .card + .card { margin-top: 14px; }
+  .card h2 {
+    margin: 0 0 3px;
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .card .sub { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); }
+  .sect-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 18px 0 8px;
+  }
+  .sect-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  .field { margin-bottom: 12px; }
+  .field:last-child { margin-bottom: 0; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .hint {
+    display: block;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.45;
+    font-weight: 400;
+  }
+  .hint b { color: var(--ink); }
+  input[type="text"], input[type="date"], select {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 12px;
+    border-radius: 11px;
+    outline: none;
+    font-variant-numeric: tabular-nums;
+    -moz-appearance: textfield;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  select { font-size: 13.5px; }
+  input[type="text"] { text-align: right; }
+  input:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .money { position: relative; }
+  .money .unit {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .money input { padding-right: 32px; }
+  .money.big input { font-size: 18px; font-weight: 800; }
+
+  .limit-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 14px;
+  }
+  .limit-inline:last-child { margin-bottom: 0; }
+  .limit-inline span {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 8px;
+  }
+  .limit-inline b { color: var(--accent); }
+  .limit-inline .gold b { color: var(--gold); }
+
+  .result { box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--accent) 22%, var(--line)); }
+  .res-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .stamp {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    border-radius: 999px;
+    padding: 3px 9px;
+    white-space: nowrap;
+  }
+  .hero {
+    background: linear-gradient(155deg, var(--accent-soft) 0%, var(--surface) 78%);
+    border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--line));
+    border-radius: 15px;
+    padding: 16px;
+  }
+  .hero .k {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+  }
+  .hero .v {
+    font-size: clamp(28px, 8vw, 38px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .hero .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .verdict {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 9px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    border-radius: 999px;
+    padding: 5px 11px;
+  }
+  .verdict.warn { color: var(--warn); background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 25%, transparent); }
+
+  .kv {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 13.5px;
+  }
+  .kv:last-child { border-bottom: 0; }
+  .kv .k { color: var(--muted); }
+  .kv .v { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+  .kv .v.accent { color: var(--accent); }
+  .kv .v.gold { color: var(--gold); }
+  .kv .v.warn { color: var(--warn); }
+
+  .checklist { display: grid; gap: 7px; }
+  .chk {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .chk .m {
+    flex: 0 0 18px;
+    height: 18px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+  .chk.ok .m { background: var(--accent-soft); color: var(--accent); }
+  .chk.bad .m { background: var(--warn-soft); color: var(--warn); }
+  .chk .t { font-weight: 700; }
+  .chk .d { display: block; font-size: 11px; font-weight: 400; color: var(--muted); margin-top: 1px; }
+
+  .table-scroll { overflow-x: auto; margin: 0 -2px; }
+  table.ledger {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    min-width: 420px;
+  }
+  table.ledger th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+    padding: 0 6px 7px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  table.ledger td {
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--line);
+    font-variant-numeric: tabular-nums;
+    vertical-align: middle;
+  }
+  table.ledger tr:last-child td { border-bottom: 0; }
+  table.ledger .num { text-align: right; white-space: nowrap; }
+  table.ledger .rate { text-align: center; color: var(--muted); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  table.ledger td.name { font-weight: 700; }
+  table.ledger td.name em {
+    display: block;
+    font-style: normal;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: normal;
+  }
+  table.ledger tr.muted td { color: var(--muted); }
+  table.ledger tr.sub td { font-weight: 700; background: var(--surface-2); }
+  table.ledger tr.sub td.name { padding-left: 10px; }
+  table.ledger tr.cur td { background: var(--accent-soft); font-weight: 800; color: var(--accent); }
+  table.ledger tr.cur td.name em { color: var(--accent); }
+  .ledger-foot { margin-top: 12px; border-top: 2px solid var(--ink); padding-top: 2px; }
+  .ledger-foot .ln {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 0;
+    font-size: 13px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .ledger-foot .ln span { color: var(--muted); }
+  .ledger-foot .ln b { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .ledger-foot .ln.total { border-bottom: 0; padding-top: 9px; font-size: 15px; }
+  .ledger-foot .ln.total span { color: var(--ink); font-weight: 800; }
+  .ledger-foot .ln.total b { font-weight: 800; color: var(--accent); }
+
+  .bar {
+    display: flex;
+    height: 16px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--surface-2);
+    margin: 4px 0 10px;
+  }
+  .bar .s { height: 100%; transition: width .2s ease; }
+  .bar .net { background: var(--accent); }
+  .bar .ins { background: var(--gold); }
+  .bar .tax { background: var(--warn); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; }
+  .legend i.net { background: var(--accent); }
+  .legend i.ins { background: var(--gold); }
+  .legend i.tax { background: var(--warn); }
+  .legend b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .act {
+    display: flex;
+    gap: 11px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--bg);
+  }
+  .act + .act { margin-top: 9px; }
+  .act .ico {
+    flex: 0 0 26px;
+    height: 26px;
+    border-radius: 9px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .act.gold .ico { background: var(--gold-soft); color: var(--gold); }
+  .act.warn .ico { background: var(--warn-soft); color: var(--warn); }
+  .act .body { min-width: 0; }
+  .act .t { font-size: 13px; font-weight: 800; margin: 0 0 2px; }
+  .act .d { font-size: 12.5px; color: var(--muted); margin: 0; }
+  .act .d b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .mini-grid.three { grid-template-columns: repeat(3, 1fr); }
+  .mini {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 11px 12px;
+  }
+  .mini .k { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .mini .v {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+    letter-spacing: -0.02em;
+  }
+  .mini .d { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+
+  .alert {
+    border: 1px solid color-mix(in srgb, var(--warn) 25%, transparent);
+    background: var(--warn-soft);
+    color: var(--warn);
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+  .alert b { color: inherit; font-variant-numeric: tabular-nums; }
+  .alert.ok {
+    border-color: color-mix(in srgb, var(--accent) 25%, transparent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .alert.neutral {
+    border-color: var(--line);
+    background: var(--bg);
+    color: var(--muted);
+  }
+
+  .btn {
+    width: 100%;
+    border: 0;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 12px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn.secondary {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn-row .btn { margin-top: 12px; }
+
+  .preview-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 13px;
+    white-space: pre-wrap;
+    line-height: 1.65;
+    user-select: text;
+    -webkit-user-select: text;
+    font-variant-numeric: tabular-nums;
+    margin-top: 12px;
+  }
+  .preview-box:empty { display: none; }
+
+  .notes { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+  .notes ol, .notes ul { margin: 6px 0 0; padding-left: 18px; }
+  .notes li { margin-bottom: 5px; }
+  .notes b { color: var(--ink); font-weight: 700; }
+  .src {
+    margin-top: 12px;
+    font-size: 11.5px;
+    color: var(--muted);
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+    line-height: 1.6;
+  }
+  .src a { color: var(--muted); }
+
+  details.adv {
+    margin-top: 14px;
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+  }
+  details.adv summary {
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  details.adv summary::-webkit-details-marker { display: none; }
+  details.adv summary::after { content: "＋"; color: var(--accent); font-weight: 800; }
+  details.adv[open] summary::after { content: "−"; }
+
+  details.faq { border-bottom: 1px solid var(--line); padding: 11px 0; }
+  details.faq:last-of-type { border-bottom: 0; }
+  details.faq summary {
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 700;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after {
+    content: "+";
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 16px;
+    line-height: 1;
+    flex: 0 0 auto;
+  }
+  details.faq[open] summary::after { content: "−"; }
+  details.faq p { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+  details.faq p b { color: var(--ink); }
+
+  footer.foot {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 11.5px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    justify-content: space-between;
+  }
+  footer.foot a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--line); }
+  footer.foot a:hover { color: var(--accent); }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: var(--surface);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all .2s ease;
+    z-index: 99;
+    max-width: 88vw;
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 560px) {
+    .mini-grid.three { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 420px) {
+    .card { padding: 15px; }
+    .row-2 { grid-template-columns: 1fr; }
+    .btn-row { grid-template-columns: 1fr; }
+    .btn-row .btn + .btn { margin-top: 0; }
+    .mini-grid { grid-template-columns: 1fr; }
+    .modetab { font-size: 12.5px; padding: 9px 6px; }
+    .modetab .mt-s { font-size: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .topnav, .presets, .modetabs, .no-print, .btn, footer.foot .print-hide { display: none !important; }
+    .card { box-shadow: none; border-color: #bbb; break-inside: avoid; }
+    .grid.two { grid-template-columns: 1fr; }
+    .hero { background: #f4f6f5; }
+  }
+  /* ===== 9호(대출 이자·중도상환수수료) 추가 ===== */
+  .lbl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+  .lbl-row label { margin-bottom: 0; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--bg); flex: 0 0 auto; }
+  .seg button { font-family: inherit; border: 0; background: transparent; color: var(--muted); font-size: 11px; font-weight: 800; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+  .seg button.active { background: var(--accent); color: var(--accent-ink); }
+  .seg.full { display: flex; width: 100%; border-radius: 11px; margin-bottom: 10px; }
+  .seg.full button { flex: 1; padding: 8px 6px; font-size: 12px; }
+  .qbtns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .qbtn { font-family: inherit; font-size: 11px; font-weight: 700; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; cursor: pointer; }
+  .qbtn:hover { border-color: var(--accent); color: var(--accent); }
+  .methods { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 760px) { .methods { grid-template-columns: repeat(3, 1fr); } }
+  .method { font-family: inherit; text-align: left; background: var(--bg); border: 1px solid var(--line); border-radius: 13px; padding: 12px; color: var(--ink); cursor: pointer; transition: all .15s ease; width: 100%; }
+  .method:hover { border-color: var(--accent); }
+  .method.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: var(--shadow); }
+  .method .m-name { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12.5px; font-weight: 800; }
+  .method .m-tag { font-size: 10px; font-weight: 800; color: var(--accent); white-space: nowrap; }
+  .method .m-big { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 7px; font-variant-numeric: tabular-nums; }
+  .method .m-big small { font-size: 10.5px; font-weight: 700; color: var(--muted); letter-spacing: 0; }
+  .method .m-line { display: flex; justify-content: space-between; gap: 6px; font-size: 11.5px; color: var(--muted); padding: 4px 0; border-bottom: 1px dashed var(--line); }
+  .method .m-line:last-child { border-bottom: 0; }
+  .method .m-line b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .method .m-line.wide { flex-direction: column; gap: 1px; }
+  .method .m-line.wide b { color: var(--accent); }
+  .sched-wrap { max-height: 430px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; margin-top: 10px; }
+  .sched-wrap table.ledger { min-width: 430px; }
+  .sched-wrap table.ledger th { position: sticky; top: 0; background: var(--surface); padding-top: 8px; z-index: 1; }
+  .sched-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
+  .sched-note { font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.55; }
+  @media print {
+    .sched-wrap { max-height: none; overflow: visible; }
+    .method { break-inside: avoid; }
+  }
+
+  /* ===== 10호(전월세 전환·중개보수) 추가 ===== */
+  .chkbox { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink); margin-top: 10px; cursor: pointer; line-height: 1.45; }
+  .chkbox input[type="checkbox"] { flex: 0 0 auto; width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--accent); }
+  .chkbox > span { font-weight: 700; }
+  .chkbox > span span { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .kv .v small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+  table.ledger th.center, table.ledger td.center { text-align: center; white-space: nowrap; }
+  table.ledger td.center { color: var(--accent); font-weight: 800; font-size: 11px; }
+  @media (max-width: 420px) {
+    .seg.full button { font-size: 11px; padding: 8px 3px; }
+  }
+
+  /* ===== 11호(부동산 취득세) 추가 ===== */
+  .mini-grid.three .mini .v { font-size: 16.5px; }
+  .subblock { border: 1px dashed var(--line); border-radius: 12px; padding: 11px 12px; margin-top: 10px; background: var(--bg); }
+  .subblock .sb-t { font-size: 11.5px; font-weight: 800; color: var(--muted); margin: 0 0 6px; letter-spacing: 0.02em; }
+  .kv .v .neg { color: var(--accent); }
+  .type-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 800; color: var(--gold); background: var(--gold-soft); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  @media (max-width: 420px) {
+    .modetab { font-size: 12px; }
+    .modetab .mt-s { font-size: 9.5px; }
+  }
+
+  /* ===== 12호(실업급여·조기재취업수당) 추가 ===== */
+  table.daytable th.num, table.daytable td.num { text-align: center; }
+  table.daytable td.cur { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+  table.daytable tr.cur td { background: transparent; color: inherit; font-weight: inherit; }
+  table.daytable tr.cur td.cur { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+  @media (max-width: 420px) {
+    table.daytable { min-width: 360px; font-size: 12px; }
+  }
+
+
+  /* ===== 13호(양도소득세) 추가 ===== */
+  .date-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .period-line { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 2px; }
+  .period-line span { font-size: 11px; font-weight: 700; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; }
+  .period-line b { color: var(--accent); }
+  .period-line .gold b { color: var(--gold); }
+  .period-line .warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 30%, var(--line)); }
+  .period-line .warn b { color: var(--warn); }
+  table.ledger td.stage { white-space: nowrap; color: var(--muted); font-size: 11px; font-weight: 800; }
+  table.ledger tr.sub td { font-weight: 800; background: var(--surface-2); }
+  table.ledger tr.total td { font-weight: 800; border-top: 2px solid var(--ink); font-size: 13.5px; }
+  table.ledger tr.total td.num { color: var(--accent); }
+  table.ledger tr.cur td { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+  table.ledger tr.cur td.name em { color: var(--accent); }
+  table.ledger th.center, table.ledger td.center { text-align: center; white-space: nowrap; }
+  table.ledger td.center.cur { color: var(--accent); font-weight: 800; }
+  .badge-soft { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 800; color: var(--gold); background: var(--gold-soft); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  @media (max-width: 420px) {
+    .date-row { grid-template-columns: 1fr; }
+    table.ledger.lthd { min-width: 400px; font-size: 11.5px; }
+    table.ledger.rates { min-width: 380px; font-size: 12px; }
+  }
+
+
+  /* ===== 14호(주택 재산세) 추가 ===== */
+  select:disabled { opacity: .55; cursor: not-allowed; }
+  .chkbox { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink); margin-top: 4px; cursor: pointer; line-height: 1.45; }
+  .chkbox input[type="checkbox"] { flex: 0 0 auto; width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--accent); }
+  .chkbox > span { font-weight: 700; }
+  .chkbox > span span { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .kv .v small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+  table.ledger.cmp { min-width: 560px; }
+  table.ledger.cmp td, table.ledger.cmp th { white-space: nowrap; }
+  table.ledger.rates { min-width: 430px; }
+  table.ledger.rates td.cur, table.ledger.rates tr.cur td.special { color: var(--accent); }
+  .subblock { border: 1px dashed var(--line); border-radius: 12px; padding: 11px 12px; margin-top: 10px; background: var(--bg); }
+  .subblock .sb-t { font-size: 11.5px; font-weight: 800; color: var(--muted); margin: 0 0 6px; letter-spacing: 0.02em; }
+  @media (max-width: 420px) {
+    table.ledger.cmp { min-width: 520px; font-size: 11.5px; }
+    table.ledger.rates { min-width: 390px; font-size: 12px; }
+  }
+
+  /* ===== 15호(증여세) 추가 ===== */
+  .kv .v .warn { color: var(--warn); }
+  table.ledger.rates td.cur, table.ledger.rates tr.cur td.num { color: var(--accent); }
+  table.ledger.cmp { min-width: 520px; }
+  @media (max-width: 420px) {
+    table.ledger.cmp { min-width: 480px; font-size: 11.5px; }
+    table.ledger.rates { min-width: 390px; font-size: 12px; }
+  }
+
+  /* ===== 18호(상속세) 추가 ===== */
+  table.ledger.cmp { min-width: 540px; }
+  table.ledger.cmp td.num, table.ledger.cmp th.num { white-space: nowrap; }
+  table.ledger td.stage { white-space: nowrap; }
+  .alert b { overflow-wrap: anywhere; }
+  @media (max-width: 420px) {
+    table.ledger.cmp { min-width: 470px; font-size: 11.5px; }
+    table.ledger.rates { min-width: 390px; font-size: 12px; }
+  }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav" aria-label="상위 메뉴">
+    <a class="back" href="../../">← 실무·생활 툴킷</a>
+    <span class="site">silmu-toolkit</span>
+  </nav>
+
+  <header class="hero-head">
+    <div class="kicker">2026 현행 소득세법 · 주택임대소득</div>
+    <h1>2026 주택임대소득 세금 계산기<br>분리과세 14% · 기본공제 400만 · 간주임대료 · 종합과세 비교</h1>
+    <p class="lede">부부 합산 주택 수와 기준시가·전세보증금으로 과세 여부를 가리고, 월세와 간주임대료(보증금 − 3억원 × 60% × 3.1%)를 더한 총수입금액이 2,000만원 이하이면 분리과세(14% — 미등록 필요경비 50%·공제 200만원, 등록 60%·400만원, 소형주택 임대사업자 세액감면 75%·50%·30%·20%)와 종합과세(기본세율 6~45%)를 비교합니다. 지방소득세 10%·농어촌특별세·5월 신고기한·미등록 가산세까지 2026년 현행 기준으로 계산합니다. 모든 계산은 브라우저 안에서만 처리됩니다.</p>
+    <div class="head-tags">
+      <span class="tag">1주택 비과세 기준시가 12억원</span>
+      <span class="tag">3주택 보증금 3억원 초과 · 고가 2주택 12억원 (2026 신규)</span>
+      <span class="tag gold">분리과세 14% · 등록 60%·400만원 · 감면 75%</span>
+      <span class="tag gold">종합과세 6~45% 비교 · 지방소득세 10%</span>
+    </div>
+  </header>
+
+  <div class="presets" role="group" aria-label="상황별 예시 불러오기">
+    <button class="chip" type="button" data-preset="p-one">월세 1,000만원 · 1주택</button>
+    <button class="chip" type="button" data-preset="p-over">월세 2,500만원 · 2주택 종합과세</button>
+    <button class="chip active" type="button" data-preset="p-reg">등록임대사업자</button>
+    <button class="chip" type="button" data-preset="p-jeonse">전세 6억 · 1주택</button>
+    <button class="chip" type="button" data-preset="reset">초기화</button>
+  </div>
+
+  <div class="grid two">
+
+    <div class="col">
+
+      <section class="card" aria-labelledby="c-house-title">
+        <h2 id="c-house-title">1. 주택 수 · 기준시가 — 과세 여부 판정</h2>
+        <p class="sub">주택 수는 본인과 배우자의 주택을 합산해 셉니다(소득세법 제12조 제2호 나목, 제25조, 시행령 제8조의2).</p>
+
+        <div class="field">
+          <label for="i-houses">부부 합산 주택 수</label>
+          <select id="i-houses">
+            <option value="1">1주택</option>
+            <option value="2" selected>2주택</option>
+            <option value="3">3주택</option>
+            <option value="4">4주택</option>
+            <option value="5">5주택 이상</option>
+          </select>
+          <span class="hint">공동명의 1주택은 1채, 단독+공동명의 1채는 2채로 셉니다. 다가구주택은 원칙적으로 1채입니다.</span>
+        </div>
+
+        <div class="subblock" id="grp-1house">
+          <p class="sb-t">1주택 — 기준시가 12억원 초과 여부</p>
+          <div class="field">
+            <label for="i-high">그 주택의 기준시가 (과세기간 종료일 기준)</label>
+            <select id="i-high">
+              <option value="no" selected>12억원 이하 — 비과세</option>
+              <option value="yes">12억원 초과 — 고가주택, 월세 과세</option>
+            </select>
+            <span class="hint">1주택 비과세는 <b>기준시가</b> 12억원 초과 여부로 판정합니다(양도소득세 실지거래가액 12억원과 다름). 2023년 귀속분부터 9억원 → 12억원.</span>
+          </div>
+          <label class="chkbox" for="i-foreign">
+            <input id="i-foreign" type="checkbox">
+            <span>국외 주택이 포함되어 있음
+              <span>국외 주택의 월세 수입은 주택 수와 관계없이 과세됩니다(보증금은 비과세).</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="subblock" id="grp-2house">
+          <p class="sb-t">2주택 — 2026년부터 고가주택 간주임대료</p>
+          <label class="chkbox" for="i-bothhigh" style="margin-top:0;">
+            <input id="i-bothhigh" type="checkbox">
+            <span>두 주택 모두 기준시가 12억원 초과
+              <span>기준시가 12억원 이하 주택은 주택 수에서 빠지므로, 고가주택 두 채일 때만 보증금 간주임대료 대상이 됩니다. 두 집 보증금 합계가 <b>12억원을 초과</b>하면 (보증금 − 3억원) × 60% × 3.1%를 과세합니다(2026년 1월 1일 이후 개시 과세기간부터).</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="subblock" id="grp-3house">
+          <p class="sb-t">3주택 이상 — 소형주택 제외 (간주임대료 주택 수에서만)</p>
+          <div class="field" style="margin-bottom:0;">
+            <label for="i-small">소형주택 수 (주거전용 40㎡ 이하 · 기준시가 2억원 이하)</label>
+            <input id="i-small" type="number" min="0" max="10" step="1" value="0" inputmode="numeric" style="text-align:right;">
+            <span class="hint">소형주택은 <b>2026년 12월 31일까지</b> 간주임대료 주택 수에 넣지 않습니다(소득세법 제25조 제1항 단서). 2026년 12월 2일 국회 의결 개정안은 2029년 12월 31일까지 연장(공포 전). 소형주택의 <b>월세</b>는 그대로 과세되고, 1주택 비과세 판정에도 소형주택이 포함됩니다.</span>
+          </div>
+        </div>
+
+        <div class="limit-inline" style="margin-top:12px;">
+          <span>과세 판정 <b id="d-status">—</b></span>
+          <span class="gold">간주임대료 <b id="d-deemed">—</b></span>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="c-income-title">
+        <h2 id="c-income-title">2. 임대 수입 (연간)</h2>
+        <p class="sub">총수입금액 = 과세 대상 월세 + 간주임대료. 이 금액이 <b>2,000만원 이하</b>이면 분리과세를 고를 수 있습니다(필요경비 차감 전 기준).</p>
+
+        <div class="field">
+          <label for="i-monthly">연간 월세 수입 합계</label>
+          <div class="money big">
+            <input id="i-monthly" type="text" inputmode="numeric" value="18,000,000" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+          <span class="hint">세금을 뺀 월세 합계입니다(월 150만원 → 1,800만원). 주택임대는 부가가치세 면세라 부가세는 없습니다. <b>과세 대상</b> 월세만 넣으세요. 월 환산 <b id="d-monthly">—</b></span>
+        </div>
+
+        <div class="field" style="margin-bottom:0;">
+          <label for="i-deposit">보증금 · 전세금 합계</label>
+          <div class="money">
+            <input id="i-deposit" type="text" inputmode="numeric" value="" placeholder="예: 600,000,000" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+          <span class="hint">간주임대료 계산 대상 주택의 보증금 합계입니다(3주택 이상은 소형주택 제외, 2주택 고가주택은 두 집). <b>(보증금 − 3억원) × 60% × 3.1%</b> — 2026년 귀속 정기예금이자율 3.1%, 연중 동일 잔액·365일 가정, 금융수익 차감 미반영.</span>
+        </div>
+
+        <div class="limit-inline" style="margin-top:12px;">
+          <span>과세 월세 <b id="d-monthly-tax">—</b></span>
+          <span>간주임대료 <b id="d-deemed2">—</b></span>
+          <span class="gold">총수입금액 <b id="d-total">—</b></span>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="c-reg-title">
+        <h2 id="c-reg-title">3. 등록임대사업자 · 필요경비</h2>
+        <p class="sub">등록임대주택은 분리과세 필요경비율 <b>60%</b>·추가 공제 <b>400만원</b>(미등록 50%·200만원)이고, 요건을 갖추면 소형주택 임대사업자 세액감면을 받습니다(소득세법 제64조의2, 조세특례제한법 제96조).</p>
+
+        <label class="chkbox" for="i-registered" style="margin-top:0;">
+          <input id="i-registered" type="checkbox" checked>
+          <span>등록임대사업자 (지자체 임대사업자등록 + 세무서 사업자등록, 임대료 증가율 5% 이하)
+            <span>둘 중 하나만 등록했거나 임대료를 5% 넘게 올렸으면 등록임대주택이 아닙니다. 2020.7.11 이후 등록한 아파트 매입임대·단기임대는 제외됩니다.</span>
+          </span>
+        </label>
+
+        <div class="subblock" id="grp-reg">
+          <p class="sb-t">소형주택 임대사업자 세액감면 (조특법 제96조)</p>
+          <div class="row-2">
+            <div class="field">
+              <label for="i-regtype">임대주택 유형</label>
+              <select id="i-regtype">
+                <option value="long" selected>장기일반·공공지원민간임대주택 (의무 10년)</option>
+                <option value="short">그 밖의 등록임대주택 (종전 단기 등, 의무 4년)</option>
+                <option value="none">감면 없음 (등록 요건만 충족)</option>
+              </select>
+              <span class="hint">국민주택규모(전용 85㎡ 이하)·임대개시일 기준시가 6억원 이하·임대료 증가율 5% 이하 요건을 모두 갖춰야 감면됩니다.</span>
+            </div>
+            <div class="field">
+              <label for="i-regcount">감면 대상 임대 호수</label>
+              <select id="i-regcount">
+                <option value="1" selected>1호</option>
+                <option value="2">2호 이상</option>
+              </select>
+              <span class="hint" id="d-redrate">감면율 75% (장기일반 1호)</span>
+            </div>
+          </div>
+          <p class="sched-note">감면세액의 <b>20%</b>는 농어촌특별세로 따로 냅니다(농어촌특별세법 제5조). 2026년 12월 2일 국회 의결 개정안은 2027년 1월 1일 이후 발생 소득부터 감면율을 호수와 관계없이 장기일반 50%·그 밖의 임대 20%로 바꿉니다 — <b>2026년 귀속분은 현행 75%·50%·30%·20%</b> 적용.</p>
+        </div>
+
+        <div class="row-2" style="margin-top:12px;">
+          <div class="field">
+            <label for="i-expmode">종합과세 시 필요경비</label>
+            <select id="i-expmode">
+              <option value="simple" selected>단순경비율 (업종 선택)</option>
+              <option value="actual">실제경비 직접 입력</option>
+            </select>
+            <span class="hint">분리과세는 법정 경비율(미등록 50%·등록 60%)을 쓰고, 이 선택은 <b>종합과세 비교</b>에만 적용됩니다.</span>
+          </div>
+          <div class="field" id="grp-simple">
+            <label for="i-simple">단순경비율 업종 (2025년 귀속 고시)</label>
+            <select id="i-simple">
+              <option value="42.6" selected>701102 일반주택임대 42.6%</option>
+              <option value="37.4">701101 고가주택임대 37.4%</option>
+              <option value="61.6">701103 장기임대 공동·단독주택 61.6%</option>
+              <option value="59.2">701104 장기임대 다가구주택 59.2%</option>
+              <option value="43.4">701301 전대(주거용) 43.4%</option>
+            </select>
+            <span class="hint">국세청 고시 제2026-14호. 복식부기의무자는 기준경비율(일반주택임대 20.2% 등)을 적용해야 하며 이 계산기는 단순경비율만 지원합니다.</span>
+          </div>
+          <div class="field" id="grp-actual" hidden>
+            <label for="i-actual">실제경비 (연간)</label>
+            <div class="money">
+              <input id="i-actual" type="text" inputmode="numeric" value="" placeholder="예: 3,000,000" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint">장부 신고 시 실제 지출한 경비(수리비·대출이자·감가상각 등). 입력하지 않으면 0원입니다.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="c-other-title">
+        <h2 id="c-other-title">4. 다른 종합소득 — 종합과세 비교용</h2>
+        <p class="sub">주택임대소득을 제외한 종합소득금액입니다. 이 금액이 <b>2,000만원 이하</b>이면 분리과세 기본공제 200만원(등록 400만원)이 붙습니다(제64조의2 제2항).</p>
+
+        <div class="field">
+          <label for="i-other">주택임대소득 외 다른 종합소득금액</label>
+          <div class="money">
+            <input id="i-other" type="text" inputmode="numeric" value="40,000,000" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+          <span class="hint">근로소득만 있다면 <b>근로소득금액 = 총급여 − 근로소득공제</b>입니다(예: 총급여 5,000만원 → 공제 1,225만원 → 3,775만원). 다른 소득이 없으면 0원으로 두세요.</span>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="i-salary">총급여로 근로소득금액 계산 (선택)</label>
+            <div class="money">
+              <input id="i-salary" type="text" inputmode="numeric" value="" placeholder="예: 50,000,000" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint" id="d-salary">총급여를 넣고 아래 버튼을 누르면 근로소득금액을 위 칸에 채웁니다.</span>
+          </div>
+          <div class="field">
+            <label for="i-otherded">종합소득공제 합계 (선택)</label>
+            <div class="money">
+              <input id="i-otherded" type="text" inputmode="numeric" value="" placeholder="비우면 본인 기본공제 150만원" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint">비우면 본인 기본공제 <b>150만원</b>만 반영하고 표준세액공제 7만원을 적용합니다(국세청 단순 비교 방식). 인적공제·보험료 등이 있으면 합계를 입력하세요.</span>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top:12px;">
+          <button class="btn secondary" id="salary-btn" type="button">총급여 → 근로소득금액 적용</button>
+        </div>
+      </section>
+
+      <section class="card no-print" aria-labelledby="save-title">
+        <h2 id="save-title">결과 저장</h2>
+        <p class="sub">요약을 복사해 메일·메신저에 붙이거나 인쇄·PDF로 남길 수 있습니다.</p>
+        <div class="btn-row">
+          <button class="btn" id="copy-btn" type="button">📋 결과 요약 복사</button>
+          <button class="btn secondary" id="print-btn" type="button">🖨 인쇄 / PDF</button>
+        </div>
+        <div class="preview-box" id="preview-main"></div>
+      </section>
+
+    </div>
+
+    <div class="col">
+
+      <section class="card result" aria-labelledby="res-title">
+        <div class="res-head">
+          <h2 id="res-title">주택임대소득 세금 요약</h2>
+          <span class="stamp">2026 현행 기준</span>
+        </div>
+
+        <div class="hero">
+          <div class="k" id="res-k">총 납부세액 (권장 방식 기준)</div>
+          <div class="v" id="res-v">—</div>
+          <div class="sub" id="res-sub">—</div>
+          <div class="verdict" id="res-verdict">—</div>
+        </div>
+
+        <div class="alert neutral" id="res-alert">주택 수와 월세·보증금을 입력하면 2026년 현행 소득세법 기준으로 주택임대소득 세금을 계산합니다.</div>
+
+        <div id="kv-main" style="margin-top:4px;"></div>
+
+        <div class="mini-grid three" style="margin-top:12px;">
+          <div class="mini">
+            <div class="k">과세표준 (분리과세)</div>
+            <div class="v" id="mini-base">—</div>
+            <div class="d" id="mini-base-d">수입 − 필요경비 − 기본공제</div>
+          </div>
+          <div class="mini">
+            <div class="k">소득세 (결정세액)</div>
+            <div class="v" id="mini-tax">—</div>
+            <div class="d" id="mini-tax-d">산출세액 − 세액감면</div>
+          </div>
+          <div class="mini">
+            <div class="k">총 부담 · 실효세율</div>
+            <div class="v" id="mini-total">—</div>
+            <div class="d" id="mini-total-d">소득세 + 지방소득세 + 농어촌특별세</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="cmp-title">
+        <h2 id="cmp-title">분리과세 vs 종합과세 비교</h2>
+        <p class="sub">총수입금액 2,000만원 이하면 둘 중 유리한 방법을 고를 수 있습니다(소득세법 제64조의2). 다른 종합소득에 대한 세금은 어느 방식이든 같으므로, <b>임대소득 때문에 늘어나는 부담</b>만 비교합니다.</p>
+        <div class="table-scroll">
+          <table class="ledger cmp">
+            <thead>
+              <tr><th>구분</th><th class="num" id="cmp-h-split">분리과세 (14%)</th><th class="num" id="cmp-h-comp">종합과세 (6~45%)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="name">총수입금액 (월세 + 간주임대료)</td><td class="num" id="cmp-s-income">—</td><td class="num" id="cmp-c-income">—</td></tr>
+              <tr><td class="name">필요경비</td><td class="num" id="cmp-s-exp">—</td><td class="num" id="cmp-c-exp">—</td></tr>
+              <tr><td class="name">공제금액 · 소득공제</td><td class="num" id="cmp-s-ded">—</td><td class="num" id="cmp-c-ded">—</td></tr>
+              <tr><td class="name" id="cmp-base-label">과세표준 (소득금액)</td><td class="num" id="cmp-s-base">—</td><td class="num" id="cmp-c-base">—</td></tr>
+              <tr><td class="name">세율</td><td class="num">14%</td><td class="num" id="cmp-c-rate">—</td></tr>
+              <tr><td class="name">산출세액</td><td class="num" id="cmp-s-calc">—</td><td class="num" id="cmp-c-calc">—</td></tr>
+              <tr><td class="name">세액감면 (조특법 §96)</td><td class="num" id="cmp-s-red">—</td><td class="num" id="cmp-c-red">—</td></tr>
+              <tr><td class="name">표준세액공제</td><td class="num">—</td><td class="num" id="cmp-c-credit">—</td></tr>
+              <tr><td class="name">임대분 소득세</td><td class="num" id="cmp-s-final">—</td><td class="num" id="cmp-c-final">—</td></tr>
+              <tr><td class="name">지방소득세 (10%)</td><td class="num" id="cmp-s-local">—</td><td class="num" id="cmp-c-local">—</td></tr>
+              <tr><td class="name">농어촌특별세 (감면세액의 20%)</td><td class="num" id="cmp-s-farm">—</td><td class="num" id="cmp-c-farm">—</td></tr>
+              <tr class="total" id="cmp-total-row"><td class="name">임대소득 총 부담</td><td class="num" id="cmp-s-total">—</td><td class="num" id="cmp-c-total">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sched-note" id="cmp-note">—</p>
+      </section>
+
+      <section class="card" aria-labelledby="calc-title">
+        <h2 id="calc-title">계산 과정 — 분리과세 기준</h2>
+        <p class="sub">총수입금액부터 총 부담까지 단계별 산출 근거입니다. 종합과세 세액은 위 비교표에 있습니다.</p>
+        <div class="table-scroll">
+          <table class="ledger">
+            <thead>
+              <tr><th>단계</th><th>항목</th><th class="num">금액</th></tr>
+            </thead>
+            <tbody id="calc-body">
+              <tr><td class="stage">—</td><td class="name">주택 수와 임대 수입을 입력하세요</td><td class="num">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ledger-foot">
+          <div class="ln"><span>총수입금액</span><b id="foot-income">—</b></div>
+          <div class="ln"><span>분리과세 과세표준</span><b id="foot-base">—</b></div>
+          <div class="ln"><span>소득세 (결정세액)</span><b id="foot-tax">—</b></div>
+          <div class="ln total"><span>총 부담 (지방소득세·농특세 포함)</span><b id="foot-total">—</b></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="table-title">
+        <h2 id="table-title">주택 수별 과세 여부 (2026)</h2>
+        <p class="sub">부부 합산 주택 수 기준입니다. 현재 조건의 행이 강조됩니다.</p>
+        <div class="table-scroll">
+          <table class="ledger">
+            <thead>
+              <tr><th>부부 합산 주택 수</th><th>월세 수입</th><th>보증금 · 전세금</th></tr>
+            </thead>
+            <tbody>
+              <tr id="vr-1"><td class="name">1주택</td><td>기준시가 12억원 이하(국내): <b>비과세</b><br>12억원 초과 고가·국외 주택: 과세</td><td>비과세</td></tr>
+              <tr id="vr-2"><td class="name">2주택</td><td>전액 과세</td><td>원칙 비과세<br>2026년부터 두 채 모두 기준시가 12억원 초과이고 보증금 합계 <b>12억원 초과</b>면 간주임대료 과세</td></tr>
+              <tr id="vr-3"><td class="name">3주택 이상</td><td>전액 과세</td><td>비소형 3채 이상 &amp; 보증금 합계 <b>3억원 초과</b>면 간주임대료 과세<br>소형주택(40㎡ 이하·2억원 이하)은 2026.12.31까지 제외</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sched-note" id="vr-note">간주임대료 = (보증금 합계 − 3억원) × 60% × 1/365 × 정기예금이자율(2026년 귀속 3.1%). 소형주택 제외는 간주임대료 판정에만 적용되고, 1주택 비과세 판정에는 소형주택도 주택 수에 포함됩니다(서면-2025-소득-3140).</p>
+      </section>
+
+      <section class="card" aria-labelledby="rate-title">
+        <h2 id="rate-title">종합소득세 기본세율표 (2026)</h2>
+        <p class="sub">종합과세를 선택하면 다른 소득과 합산한 과세표준에 8단계 누진세율(6~45%)을 적용합니다(소득세법 제55조). 분리과세는 14% 단일세율 + 지방소득세 1.4%입니다.</p>
+        <div class="table-scroll">
+          <table class="ledger rates">
+            <thead>
+              <tr><th>과세표준</th><th class="num">세율</th><th class="num">누진공제액</th><th class="num">산출세액</th></tr>
+            </thead>
+            <tbody>
+              <tr id="rate-0"><td class="name">1,400만원 이하</td><td class="num">6%</td><td class="num">없음</td><td class="num">과세표준 × 6%</td></tr>
+              <tr id="rate-1"><td class="name">1,400만원 초과 ~ 5,000만원 이하</td><td class="num">15%</td><td class="num">126만원</td><td class="num">과세표준 × 15% − 126만원</td></tr>
+              <tr id="rate-2"><td class="name">5,000만원 초과 ~ 8,800만원 이하</td><td class="num">24%</td><td class="num">576만원</td><td class="num">과세표준 × 24% − 576만원</td></tr>
+              <tr id="rate-3"><td class="name">8,800만원 초과 ~ 1억 5,000만원 이하</td><td class="num">35%</td><td class="num">1,544만원</td><td class="num">과세표준 × 35% − 1,544만원</td></tr>
+              <tr id="rate-4"><td class="name">1억 5,000만원 초과 ~ 3억원 이하</td><td class="num">38%</td><td class="num">1,994만원</td><td class="num">과세표준 × 38% − 1,994만원</td></tr>
+              <tr id="rate-5"><td class="name">3억원 초과 ~ 5억원 이하</td><td class="num">40%</td><td class="num">2,594만원</td><td class="num">과세표준 × 40% − 2,594만원</td></tr>
+              <tr id="rate-6"><td class="name">5억원 초과 ~ 10억원 이하</td><td class="num">42%</td><td class="num">3,594만원</td><td class="num">과세표준 × 42% − 3,594만원</td></tr>
+              <tr id="rate-7"><td class="name">10억원 초과</td><td class="num">45%</td><td class="num">6,594만원</td><td class="num">과세표준 × 45% − 6,594만원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sched-note" id="rate-note">종합과세를 선택하면 합산 과세표준이 속한 구간 행이 강조됩니다. 표준세액공제 7만원은 산출세액에서 뺍니다(다른 세액공제가 없을 때).</p>
+      </section>
+
+      <section class="card" aria-labelledby="tips-title">
+        <h2 id="tips-title">요건·점검</h2>
+        <div class="checklist" id="checklist"></div>
+
+        <div class="sect-label">이럴 때 이렇게</div>
+
+        <div class="act">
+          <div class="ico">1</div>
+          <div class="body">
+            <p class="t">같은 월세 1,800만원 — 미등록 138만 6,000원 vs 등록 장기일반(1호) 42만 8,400원</p>
+            <p class="d">2주택, 다른 종합소득금액 4,000만원인 직장인이라면 다른 소득이 2,000만원을 넘어 분리과세 기본공제(200만·400만원)는 붙지 않습니다. 미등록이면 필요경비 50%로 과세표준 900만원 → 14% = 126만원 + 지방소득세 12만 6,000원 = <b>138만 6,000원</b>입니다. 같은 조건에서 등록임대사업자(장기일반민간임대주택 1호, 국민주택규모·기준시가 6억원 이하)라면 필요경비 60%로 과세표준이 720만원으로 줄고, 산출세액 100만 8,000원에서 <b>75% 감면(75만 6,000원)</b>을 빼 소득세 25만 2,000원 + 지방소득세 2만 5,200원 + 농어촌특별세 15만 1,200원(감면세액의 20%) = <b>42만 8,400원</b>입니다. 등록의무기간(장기일반 10년)을 못 채우면 감면세액과 60%·400만원 차액을 이자와 함께 추징합니다. 다른 종합소득이 없으면 종합과세가 더 유리할 수 있으니 계산기에서 두 방식을 함께 비교하세요.</p>
+          </div>
+        </div>
+        <div class="act gold">
+          <div class="ico">2</div>
+          <div class="body">
+            <p class="t">2026년 신규 — 기준시가 12억원 초과 2채, 전세 보증금 13억원이면 간주임대료 1,860만원</p>
+            <p class="d">월세 없이 전세만 주던 2주택자는 2025년 귀속까지 세금이 0원이었습니다. 2026년 귀속분부터는 두 주택 모두 기준시가 12억원을 초과하고 보증금 합계가 12억원을 넘으면 간주임대료가 과세됩니다. (13억 − 3억) × 60% × 3.1% = <b>1,860만원</b>이 총수입금액입니다. 다른 소득이 없는 미등록 임대인이면 분리과세 (1,860만 × 50% − 200만) × 14% = 102만 2,000원 + 지방소득세 10만 2,200원 = <b>112만 4,200원</b>이고, 종합과세(단순경비율 42.6%, 본인 기본공제 150만원·표준세액공제 7만원 가정)는 <b>52만 8,642원</b>으로 더 적습니다. 보증금 합계가 정확히 12억원이면 과세되지 않습니다.</p>
+          </div>
+        </div>
+        <div class="act warn">
+          <div class="ico">3</div>
+          <div class="body">
+            <p class="t">총수입금액 2,000만원 경계 — 2,000만원은 분리과세를 고를 수 있고, 1원만 넘으면 종합과세만</p>
+            <p class="d">월세 2,000만원(미등록, 다른 소득 없음)은 분리과세를 선택할 수 있어 (2,000만 × 50% − 200만) × 14% = 112만원 + 지방소득세 11만 2,000원 = <b>123만 2,000원</b>, 종합과세(단순경비율 42.6%, 본인 기본공제 150만원·표준세액공제 7만원 가정)는 52만 8,800원 + 지방소득세 5만 2,880원 = <b>58만 1,680원</b>으로 종합과세가 유리합니다. 그런데 1원이라도 넘으면(2,000만 1원) 분리과세 선택권이 사라지고 기본공제 200만원도 붙지 않아 종합과세만 가능합니다. 선을 넘기 전에 12월 말 계약·월세 조정을 검토하세요.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ================= 계산 기준 ================= -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="rule-title">
+    <h2 id="rule-title">계산 기준 (2026년 현행)</h2>
+    <div class="notes">
+      <ol>
+        <li><b>비과세 · 과세대상</b>: 「소득세법」 제12조 제2호 나목 — 1개의 주택을 소유하는 자의 주택임대소득(제99조 기준시가 <b>12억원</b> 초과 주택 및 국외 주택의 임대소득 제외). 제25조 제1항 — 3주택 이상 보유하고 보증금 합계 <b>3억원 초과</b>, 또는 2주택(기준시가 12억원 이하 주택은 주택 수에서 제외) 보유하고 보증금 합계가 <b>12억원 초과</b>(시행령 제53조 제1항, 2026.1.1 이후 과세기간부터)면 간주임대료 과세. 소형주택(주거전용 40㎡ 이하·기준시가 2억원 이하)은 <b>2026.12.31까지</b> 간주임대료 주택 수에서 제외(2026.12.2 국회 의결 개정안은 2029.12.31까지 연장, 공포 전). 주택 수는 부부 합산(제8조의2 제3항).</li>
+        <li><b>간주임대료</b>: 시행령 제53조 제3항·제4항 — (보증금 등 합계 − 3억원) × 60% × 1/365(윤년 366) × 정기예금이자율. <b>2026년 귀속 3.1%</b>(시행규칙 제23조, 2025년 귀속도 3.1%). 연중 보증금이 일정한 경우로 가정해 (보증금 − 3억원) × 60% × 3.1%로 계산하며, 장부신고 시 차감하는 금융수익(수입이자·할인료·배당금)은 반영하지 않았습니다.</li>
+        <li><b>분리과세 선택</b>: 「소득세법」 제14조 제3항 제7호·제64조의2 — 해당 과세기간 주택임대 총수입금액(월세 + 간주임대료)이 <b>2,000만원 이하</b>이면 종합과세와 분리과세 중 선택. 2,000만원을 넘으면 종합과세만 가능합니다. 다른 종합소득금액이 3,000만원·6,000만원 이하라는 별도 조건은 현행법에 없습니다(계획서 기재와 달라 법령대로 반영).</li>
+        <li><b>분리과세 계산</b>: 제64조의2 제2항 — 사업소득금액 = 총수입금액 − 필요경비(<b>미등록 50% / 등록임대주택 60%</b>) − 추가 공제(주택임대 외 종합소득금액이 <b>2,000만원 이하</b>일 때 <b>미등록 200만원 / 등록 400만원</b>). 산출세액 = 과세표준 × <b>14%</b>. 등록임대주택은 지자체(민간임대주택법) 등록 + 세무서 사업자등록 + 임대료 증가율 5% 이하(시행령 제122조의2). 등록임대 요건으로 60%·400만원을 적용받고 10년 이상 임대하지 않으면 차액과 이자상당 가액을 추징합니다(제64조의2 제3항).</li>
+        <li><b>소형주택 임대사업자 세액감면</b>: 「조세특례제한법」 제96조 — 2028.12.31 이전에 끝나는 과세연도까지, 국민주택규모(전용 85㎡ 이하)·임대개시일 기준시가 6억원 이하·임대료 증가율 5% 이하인 등록임대주택을 4년(장기일반·공공지원민간임대주택은 10년) 이상 임대하면 <b>1호 30%(장기일반 75%) / 2호 이상 20%(장기일반 50%)</b> 감면. 감면세액의 <b>20%</b>는 농어촌특별세(농어촌특별세법 제5조). 의무기간 미충족 시 감면세액 추징. 2026.12.2 국회 의결 개정안(의안 2223419, 공포 전)은 2027.1.1 이후 발생 소득분부터 호수와 관계없이 장기일반 50%·그 밖의 임대 20%로 개편 — 2026년 귀속분은 현행 감면율을 적용합니다.</li>
+        <li><b>종합과세 비교</b>: 주택임대소득금액(총수입금액 − 단순경비율 또는 실제경비)을 다른 종합소득금액과 합산해 기본세율(1,400만원 이하 6% ~ 10억원 초과 45%, 누진공제 126만~6,594만원)을 적용합니다. 단순경비율은 국세청 고시 제2026-14호(2025년 귀속) — 일반주택임대(701102) 42.6%, 고가주택임대(701101) 37.4%, 장기임대 공동·단독(701103) 61.6%, 장기임대 다가구(701104) 59.2%, 전대(주거용, 701301) 43.4%. 다른 종합소득의 소득공제는 비우면 <b>본인 기본공제 150만원</b>만, 세액공제는 <b>표준세액공제 7만원</b>만 반영합니다(국세청 단순 비교 방식 — 인적공제·보험료·근로소득세액공제 등은 실제와 다를 수 있음). 종합과세의 세액감면은 산출세액 × (감면대상 임대소득 ÷ 종합소득금액) × 감면율로 안분했습니다(조특법 시행규칙 별지 제60호의16 작성방법).</li>
+        <li><b>지방소득세 · 농어촌특별세</b>: 분리과세 주택임대소득의 개인지방소득세는 과세표준의 1.4% = 소득세 결정세액의 10%(지방세법 제93조). 종합과세도 소득세의 10%입니다. 농어촌특별세는 <b>세액감면액의 20%</b>에만 붙으며, 감면이 없으면 0원입니다(국세청 분리과세 결정세액 계산서 작성방법).</li>
+        <li><b>사업자등록 · 가산세</b>: 제168조 — 과세 대상 주택임대소득이 있으면 사업개시일부터 20일 이내 세무서 사업자등록. 미등록 시 사업개시일부터 등록신청일 직전일까지의 주택임대수입금액의 <b>0.2%</b> 가산세(제81조의12, 산출세액이 없어도 부과). 면세사업자 사업장현황신고는 다음 해 <b>2월 10일</b>까지, 종합소득세 신고·납부는 다음 해 <b>5월 1일~5월 31일</b>(제70조 — 분리과세를 선택해도 확정신고 의무 있음). <b>2026년 귀속분 신고기한은 2027년 5월 31일(월)</b>입니다.</li>
+        <li><b>세액 끝수</b>: 원 미만은 반올림했습니다(국세청 예시 계산 방식 — 예: 산출세액 216,526원). 실제 신고서의 10원 단위 절사와 1~9원 차이가 날 수 있습니다.</li>
+        <li><b>이 계산기가 반영하지 않은 것</b>: 보증금 변동에 따른 적수 계산(연중 동일 잔액 가정), 장부신고 금융수익 차감, 공동명의·공동사업장 안분, 상가·오피스텔 등 비주거용 임대(별도 사업소득), 2주택 초과·소형주택 혼합 시 비소형 2채에 대한 고가 2주택 간주임대료 특례(별도 검토), 최저한세, 연금·보험료 등 세부 소득공제·세액공제, 중간예납, 2027년 이후 개정 사항. 참고용 추정이며 법률·세무 자문이 아닙니다. 실제 신고는 홈택스의 '주택임대소득 종합·분리과세 예상세액 비교하기' 또는 세무대리인의 확인을 받으세요.</li>
+      </ol>
+      <div class="src">
+        근거: 「소득세법」(법률 제21221호, 2025.12.23 일부개정, 2026.7.1 시행) 제12조·제14조·제25조·제47조·제55조·제64조의2·제70조·제81조의12·제168조, 같은 법 시행령 제8조의2·제53조·제122조의2, 같은 법 시행규칙 제23조, 「조세특례제한법」 제96조·시행령 제96조·시행규칙 별지 제60호의16, 「지방세법」 제93조, 「농어촌특별세법」 제5조, 「국세기본법」 제5조, 국세청 주택임대소득 신고 안내·과세 개요·분리과세·간주임대료·소형주택 임대사업자 세액감면 안내(2025년 귀속), 국세청 고시 제2026-14호(2025년 귀속 경비율), 국회 본회의 의결 소득세법 일부개정법률안(대안, 의안 2223414, 2026.12.2 — 소형주택 간주임대료 제외 2029.12.31 연장·1주택 비과세 '거주자' 한정, 공포 전)·조세특례제한법 일부개정법률안(대안, 의안 2223419 — 감면율 개편, 공포 전), 법제처 국가법령정보센터.<br>
+        이 페이지는 참고용 계산기이며 법률·세무 자문이 아닙니다. 실제 세액은 홈택스 신고서 또는 세무 전문가의 확인을 받으세요.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문</h2>
+
+    <details class="faq">
+      <summary>주택임대소득은 언제부터 세금이 나오나요?</summary>
+      <p>부부 합산 주택 수와 기준시가로 먼저 과세 여부를 가립니다(소득세법 제12조 제2호 나목, 제25조). ① 1주택은 국내 주택의 기준시가가 <b>12억원 이하</b>이면 월세·전세 모두 비과세이고 금액 한도가 없습니다. 다만 기준시가 12억원을 초과하는 고가주택이나 국외 주택은 1주택이어도 월세 수입이 과세됩니다(보증금은 비과세). ② 2주택은 모든 월세 수입이 과세되고, 보증금은 원칙적으로 비과세인데 2026년 귀속분부터는 두 주택 모두 기준시가 12억원을 초과하고 보증금 합계가 12억원을 넘으면 간주임대료가 과세됩니다. ③ 3주택 이상은 모든 월세 수입이 과세되고, 비소형 주택이 3채 이상이면서 보증금 합계가 <b>3억원을 초과</b>하면 초과분에 대해 간주임대료가 과세됩니다. 주거전용면적 40제곱미터 이하이면서 기준시가 2억원 이하인 소형주택은 2026년 12월 31일까지 간주임대료 주택 수에서 빠집니다(2026년 12월 2일 국회 의결 개정안은 이 기한을 2029년 12월 31일까지 3년 연장, 공포 전).</p>
+    </details>
+
+    <details class="faq">
+      <summary>분리과세와 종합과세는 어떻게 다른가요?</summary>
+      <p>주택임대 총수입금액(월세 + 간주임대료)이 연 <b>2,000만원 이하</b>이면 다른 소득과 합산하는 종합과세(기본세율 6~45%)와 주택임대소득만 <b>14%</b>로 떼어 과세하는 분리과세 중 유리한 방법을 선택할 수 있습니다(소득세법 제14조 제3항 제7호, 제64조의2). 2,000만원을 넘으면 분리과세를 고를 수 없고 다른 종합소득과 합산한 종합과세만 가능합니다. 여기서 2,000만원은 필요경비를 빼기 전 <b>총수입금액</b> 기준입니다. 분리과세를 선택하면 산출세액에 14% 단일세율을 적용하고, 여기에 지방소득세 10%(과세표준의 1.4%)가 별도로 붙습니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>분리과세 필요경비율과 기본공제는 얼마인가요?</summary>
+      <p>분리과세 주택임대소득은 총수입금액에서 필요경비(미등록 50%, 등록임대주택 60%)를 빼고, 주택임대소득을 제외한 다른 종합소득금액이 연 2,000만원 이하이면 추가로 <b>200만원</b>(등록임대주택은 <b>400만원</b>)을 차감한 금액이 과세표준이 됩니다(소득세법 제64조의2 제2항). 등록임대주택은 지방자치단체(민간임대주택법)와 세무서에 모두 등록하고 임대보증금·임대료 증가율이 5%를 넘지 않아야 합니다(시행령 제122조의2). 다른 종합소득금액이 2,000만원을 넘으면 이 200만원·400만원 공제는 없습니다. 예를 들어 월세 1,800만원, 미등록, 다른 소득이 2,000만원 이하이면 (1,800만 × 50% − 200만) × 14% = 98만원이고, 등록 장기일반 1호(감면 75% 전)라면 (1,800만 × 40% − 400만) × 14% = 44만 8,000원입니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>간주임대료는 어떻게 계산하나요?</summary>
+      <p>간주임대료 = (보증금 등 합계 − 3억원) × 60% × 1/365 × 정기예금이자율입니다(소득세법 제25조, 시행령 제53조). 2026년 귀속 정기예금이자율은 연 <b>3.1%</b>이고, 보증금이 1년 내내 같으면 (보증금 합계 − 3억원) × 60% × 3.1%로 계산합니다. 대상은 ① 3주택 이상 보유(부부 합산, 소형주택 제외)이면서 보증금 합계가 3억원을 초과하는 경우, ② 2026년 귀속분부터 2주택(기준시가 12억원 이하 주택은 주택 수에서 제외)이면서 보증금 합계가 12억원을 초과하는 경우입니다. ②는 결국 기준시가 12억원 초과 고가주택 두 채를 보유하고 두 집 보증금 합계가 12억원을 넘을 때 적용되며, 공제액은 12억원이 아니라 3억원입니다. 금융수익 차감(장부신고)은 이 계산기에서 반영하지 않았습니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>등록임대사업자는 어떤 세금 혜택이 있나요?</summary>
+      <p>지방자치단체와 세무서에 모두 등록하고 임대료 증가율을 5% 이하로 지킨 등록임대주택은 분리과세 필요경비율이 50%에서 <b>60%</b>로, 추가 공제가 200만원에서 <b>400만원</b>으로 늘어납니다(소득세법 제64조의2 제2항, 시행령 제122조의2). 여기에 국민주택규모(전용 85제곱미터 이하)이고 임대개시일 당시 기준시가 6억원 이하인 소형주택이면 조세특례제한법 제96조 세액감면을 받습니다 — 1호 임대는 장기일반·공공지원민간임대주택 <b>75%</b>, 그 밖의 등록임대주택 <b>30%</b>, 2호 이상은 <b>50%·20%</b>이고 2028년 12월 31일까지 끝나는 과세연도에 적용됩니다. 감면세액의 20%는 농어촌특별세로 냅니다. 의무임대기간(일반 4년, 장기일반 10년)을 채우지 않으면 감면세액과 60%·400만원 공제 차액을 이자상당액과 함께 추징합니다. 2026년 12월 2일 국회를 통과한 개정안은 2027년 1월 1일 이후 발생 소득부터 감면율을 호수와 관계없이 장기일반 50%·그 밖의 임대 20%로 바꾸는데, 2026년 귀속분은 현행 감면율을 적용합니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>주택임대소득 신고와 가산세는 어떻게 되나요?</summary>
+      <p>주택임대소득이 있으면 다음 해 <b>5월 1일부터 5월 31일</b>까지 종합소득세를 신고·납부합니다(소득세법 제70조). 분리과세를 선택해도 확정신고 의무는 있습니다. 과세 대상 주택임대소득이 있으면 사업개시일부터 20일 이내에 세무서에 사업자등록을 해야 하고(제168조), 등록하지 않으면 주택임대수입금액의 <b>0.2%</b>를 미등록 가산세로 냅니다(제81조의12 — 산출세액이 없어도 부과). 사업자등록을 한 면세사업자는 다음 해 2월 10일까지 사업장현황신고를 합니다. 기한을 넘기면 무신고가산세 20%와 납부지연가산세가 붙습니다. 홈택스의 '주택임대소득 종합·분리과세 예상세액 비교하기'에서 실제 공제를 반영한 세액을 확인할 수 있습니다. 2026년 귀속분 신고기한은 2027년 5월 31일(월)입니다.</p>
+    </details>
+  </section>
+
+  <footer class="foot">
+    <span>© 실무·생활 무료 툴킷 · 입력값은 서버로 전송되지 않습니다.</span>
+    <span class="print-hide"><a href="../../">다른 도구 보기</a> · <a href="../health-insurance-premium/">건강보험료·피부양자 계산기</a> · <a href="../housing-tax-deduction/">월세 세액공제 계산기</a> · <a href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스</a> · <a href="../../about/">사이트 소개</a> · <a href="../../terms/">이용약관</a> · <a href="../../privacy/">개인정보처리방침</a></span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">복사되었습니다</div>
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var digits = function (v) { return Number(String(v == null ? '' : v).replace(/[^0-9]/g, '')) || 0; };
+  var comma = function (n) {
+    var neg = n < 0;
+    var s = String(Math.round(Math.abs(n)));
+    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + s;
+  };
+  var won = function (n) { return comma(n) + '원'; };
+  var pct3 = function (v) {
+    var s = (Math.round(v * 1000) / 1000).toFixed(3);
+    s = s.replace(/0+$/, '').replace(/\.$/, '');
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  };
+  var eok = function (n) {
+    if (n >= 100000000) return (Math.round(n / 100000000 * 100) / 100) + '억원';
+    if (n >= 10000) return comma(Math.round(n / 10000)) + '만원';
+    return comma(n) + '원';
+  };
+  var pctRate = function (v) { return (Math.round(v * 1000) / 10) + '%'; };
+
+  /* ---------- 입력 서식 (천 단위 콤마 + 커서 유지) ---------- */
+  function formatMoney(el) {
+    var before = el.value.slice(0, el.selectionStart == null ? 0 : el.selectionStart);
+    var caretDigits = before.replace(/[^0-9]/g, '').length;
+    var raw = el.value.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '').slice(0, 14);
+    var out = raw ? comma(Number(raw)) : '';
+    el.value = out;
+    if (document.activeElement === el) {
+      var pos = 0, seen = 0;
+      if (caretDigits > 0) {
+        for (var i = 0; i < out.length; i++) {
+          if (out.charCodeAt(i) >= 48 && out.charCodeAt(i) <= 57) {
+            seen++;
+            if (seen === caretDigits) { pos = i + 1; break; }
+          }
+        }
+        if (seen < caretDigits) pos = out.length;
+      }
+      try { el.setSelectionRange(pos, pos); } catch (e) { /* noop */ }
+    }
+  }
+
+  /* ---------- 상수 (2026 현행 소득세법) ---------- */
+  var BASIC_RATES = [                              /* §55 기본세율 8구간 */
+    { up: 14000000,    rate: 0.06, ded: 0,        label: '1,400만원 이하 · 6%' },
+    { up: 50000000,    rate: 0.15, ded: 1260000,  label: '1,400만원 초과 ~ 5,000만원 이하 · 15% (누진공제 126만원)' },
+    { up: 88000000,    rate: 0.24, ded: 5760000,  label: '5,000만원 초과 ~ 8,800만원 이하 · 24% (누진공제 576만원)' },
+    { up: 150000000,   rate: 0.35, ded: 15440000, label: '8,800만원 초과 ~ 1억 5,000만원 이하 · 35% (누진공제 1,544만원)' },
+    { up: 300000000,   rate: 0.38, ded: 19940000, label: '1억 5,000만원 초과 ~ 3억원 이하 · 38% (누진공제 1,994만원)' },
+    { up: 500000000,   rate: 0.40, ded: 25940000, label: '3억원 초과 ~ 5억원 이하 · 40% (누진공제 2,594만원)' },
+    { up: 1000000000,  rate: 0.42, ded: 35940000, label: '5억원 초과 ~ 10억원 이하 · 42% (누진공제 3,594만원)' },
+    { up: Infinity,    rate: 0.45, ded: 65940000, label: '10억원 초과 · 45% (누진공제 6,594만원)' }
+  ];
+  var SIMPLE_RATES = { '42.6': 0.426, '37.4': 0.374, '61.6': 0.616, '59.2': 0.592, '43.4': 0.434 };
+  var SIMPLE_LABELS = { '42.6': '일반주택임대 42.6%', '37.4': '고가주택임대 37.4%', '61.6': '장기임대 공동·단독주택 61.6%', '59.2': '장기임대 다가구주택 59.2%', '43.4': '전대(주거용) 43.4%' };
+  var HIGH_PRICE = 1200000000;        /* 1주택 비과세 기준시가 12억 (§12②나목) */
+  var DEPOSIT_GATE_2 = 1200000000;    /* 2주택 고가 간주임대료 문턱 12억 (영 §53①) */
+  var DEEM_DED = 300000000;           /* 보증금 3억 차감 (영 §53③) */
+  var DEEM_RATE = 0.60;               /* 60% */
+  var DEEM_INTEREST = 0.031;          /* 2026년 귀속 정기예금이자율 3.1% */
+  var LIMIT_20M = 20000000;           /* 분리과세 선택 · 기본공제 요건 2,000만원 */
+  var SPLIT_RATE = 0.14;              /* §64조의2 ①2가목 14% */
+  var LOCAL_RATE = 0.10;              /* 지방세법 §93 — 소득세의 10% */
+  var FARM_RATE = 0.20;               /* 농어촌특별세법 §5 — 감면세액의 20% */
+  var EXP_UNREG = 0.50;               /* 총수입금액의 50% */
+  var EXP_REG = 0.60;                 /* 등록임대주택 60% */
+  var DED_UNREG = 2000000;            /* 미등록 200만원 */
+  var DED_REG = 4000000;              /* 등록 400만원 */
+  var REDUCTION = { long: { 1: 0.75, 2: 0.50 }, short: { 1: 0.30, 2: 0.20 } };
+  var REDUCTION_LABEL = { long: { 1: '장기일반·공공지원 1호 75%', 2: '장기일반·공공지원 2호 이상 50%' }, short: { 1: '그 밖의 등록임대 1호 30%', 2: '그 밖의 등록임대 2호 이상 20%' } };
+  var PERSONAL_DED = 1500000;         /* 본인 기본공제 150만원 (§50①1) */
+  var STANDARD_CREDIT = 70000;        /* 표준세액공제 7만원 (§59의4⑨) */
+  var UNREG_PENALTY = 0.002;          /* 미등록 가산세 0.2% (§81조의12) */
+  var FILING_DEADLINE = '2027-05-31'; /* 2026년 귀속 종합소득세 신고기한 — 2027-05-31(월) */
+  var STATUS_DEADLINE = '2027-02-10'; /* 면세사업자 사업장현황신고 */
+
+  /* ---------- 세율 ---------- */
+  function bracketOf(base) {
+    for (var i = 0; i < BASIC_RATES.length; i++) {
+      if (base <= BASIC_RATES[i].up) return i;
+    }
+    return BASIC_RATES.length - 1;
+  }
+  function basicTax(base) {
+    if (!(base > 0)) return 0;
+    var b = BASIC_RATES[bracketOf(base)];
+    return Math.max(0, Math.round(base * b.rate - b.ded));
+  }
+  /* 근로소득공제 (§47) → 근로소득금액 */
+  function earnedIncome(gross) {
+    gross = Math.max(0, gross || 0);
+    if (gross <= 0) return 0;
+    var ded;
+    if (gross <= 5000000) ded = gross * 0.70;
+    else if (gross <= 15000000) ded = 3500000 + (gross - 5000000) * 0.40;
+    else if (gross <= 45000000) ded = 7500000 + (gross - 15000000) * 0.15;
+    else if (gross <= 100000000) ded = 12000000 + (gross - 45000000) * 0.05;
+    else ded = Math.min(20000000, 14750000 + (gross - 100000000) * 0.02);
+    ded = Math.floor(ded);
+    return Math.max(0, gross - ded);
+  }
+  function earnedDeduction(gross) {
+    return Math.max(0, Math.max(0, gross || 0) - earnedIncome(gross));
+  }
+
+  /* ---------- 계산 엔진 (순수 함수) ---------- */
+  function computeRental(o) {
+    o = o || {};
+    var houses = Math.max(1, Math.min(5, Math.round(o.houses || 1)));
+    var small = Math.max(0, Math.min(houses, Math.round(o.smallHouses || 0)));
+    var high1 = !!o.high1;
+    var foreign = !!o.foreign;
+    var bothHigh2 = !!o.bothHigh2;
+    var monthly = Math.max(0, o.monthly || 0);
+    var deposit = Math.max(0, o.deposit || 0);
+    var registered = !!o.registered;
+    var regType = registered && (o.regType === 'long' || o.regType === 'short') ? o.regType : 'none';
+    var regCount = (o.regCount === 2 || o.regCount === '2') ? 2 : 1;
+    var expMode = o.expMode === 'actual' ? 'actual' : 'simple';
+    var simpleCode = SIMPLE_RATES[String(o.simpleCode)] ? String(o.simpleCode) : '42.6';
+    var simpleRate = SIMPLE_RATES[simpleCode];
+    var actualExpense = Math.max(0, o.actualExpense || 0);
+    var otherIncome = Math.max(0, o.otherIncome || 0);
+    var otherDed = (o.otherDeduction == null || !isFinite(o.otherDeduction)) ? PERSONAL_DED : Math.max(0, o.otherDeduction);
+
+    var nonSmall = houses >= 3 ? Math.max(0, houses - small) : houses;
+
+    var exempt = false, exemptDetail = '';
+    var monthlyTaxable = 0, deemed = 0, deemedEligible = false, deemedLabel = '';
+
+    if (houses === 1) {
+      var oneTax = high1 || foreign;
+      if (!oneTax) {
+        exempt = true;
+        exemptDetail = '부부합산 1주택 · 국내 기준시가 12억원 이하';
+      } else {
+        monthlyTaxable = monthly;
+        exemptDetail = high1 ? '기준시가 12억원 초과 1주택' : '국외 주택';
+      }
+    } else if (houses === 2) {
+      monthlyTaxable = monthly;
+      if (bothHigh2 && deposit > DEPOSIT_GATE_2) {
+        deemedEligible = true;
+        deemed = Math.floor((deposit - DEEM_DED) * DEEM_RATE * DEEM_INTEREST + 1e-6);
+        deemedLabel = '고가주택 2채 · 보증금 합계 12억원 초과 (2026년 신규)';
+      }
+    } else {
+      monthlyTaxable = monthly;
+      if (nonSmall >= 3 && deposit > DEEM_DED) {
+        deemedEligible = true;
+        deemed = Math.floor((deposit - DEEM_DED) * DEEM_RATE * DEEM_INTEREST + 1e-6);
+        deemedLabel = '비소형 ' + nonSmall + '채 · 보증금 합계 3억원 초과';
+      }
+    }
+
+    var totalIncome = monthlyTaxable + deemed;
+    var taxable = !exempt && totalIncome > 0;
+    var status = exempt ? 'exempt' : (taxable ? 'taxable' : 'none');
+    var noneDetail = '';
+    if (status === 'none') {
+      if (houses === 1) noneDetail = '월세 수입 없음 — 1주택 보증금은 비과세';
+      else if (houses === 2) noneDetail = '월세 없음 · 보증금 합계 ' + comma(deposit) + '원은 고가 2주택 간주임대료 대상이 아님';
+      else noneDetail = '월세 없음 · 간주임대료 대상 아님 (비소형 ' + nonSmall + '채, 보증금 ' + comma(deposit) + '원)';
+    }
+
+    var out = {
+      houses: houses, small: small, nonSmall: nonSmall, high1: high1, foreign: foreign, bothHigh2: bothHigh2,
+      monthly: monthly, deposit: deposit, registered: registered, regType: regType, regCount: regCount,
+      expMode: expMode, simpleCode: simpleCode, simpleRate: simpleRate, actualExpense: actualExpense,
+      otherIncome: otherIncome, otherDed: otherDed, exempt: exempt, exemptDetail: exemptDetail,
+      noneDetail: noneDetail, deemedEligible: deemedEligible, deemedLabel: deemedLabel,
+      monthlyTaxable: monthlyTaxable, deemed: deemed, totalIncome: totalIncome,
+      taxable: taxable, status: status, recommended: 'none', heroTotal: 0, diff: 0, effRate: 0,
+      split: null, comp: null, bracketIdx: -1, unregPenalty: Math.round(totalIncome * UNREG_PENALTY)
+    };
+    if (!taxable) return out;
+
+    /* ---- 분리과세 (§64조의2) ---- */
+    var dedEligible = otherIncome <= LIMIT_20M;
+    var expRate = registered ? EXP_REG : EXP_UNREG;
+    var dedAmount = dedEligible ? (registered ? DED_REG : DED_UNREG) : 0;
+    var sExpense = Math.floor(totalIncome * expRate + 1e-6);
+    var sBase = Math.max(0, totalIncome - sExpense - dedAmount);
+    var sCalc = Math.round(sBase * SPLIT_RATE);
+    var redRate = (registered && regType !== 'none') ? REDUCTION[regType][regCount] : 0;
+    var sReduction = Math.round(sCalc * redRate);
+    var sFinal = Math.max(0, sCalc - sReduction);
+    var sLocal = Math.round(sFinal * LOCAL_RATE);
+    var sFarm = Math.round(sReduction * FARM_RATE);
+    var sTotal = sFinal + sLocal + sFarm;
+    var splitAvailable = totalIncome <= LIMIT_20M;
+    var split = {
+      available: splitAvailable, expRate: expRate, expense: sExpense, dedEligible: dedEligible, dedAmount: dedAmount,
+      base: sBase, calcTax: sCalc, redRate: redRate, reduction: sReduction, finalTax: sFinal,
+      localTax: sLocal, farmTax: sFarm, total: sTotal
+    };
+
+    /* ---- 종합과세 (§55, §64조의2①1) ---- */
+    var cExpense, cExpRate = null;
+    if (expMode === 'actual') {
+      cExpense = Math.min(totalIncome, actualExpense);
+    } else {
+      cExpRate = simpleRate;
+      cExpense = Math.floor(totalIncome * simpleRate + 1e-6);
+    }
+    var rentalIncome = Math.max(0, totalIncome - cExpense);
+    var baseOther = Math.max(0, otherIncome - otherDed);
+    var taxOther = basicTax(baseOther);
+    var creditOther = Math.min(STANDARD_CREDIT, taxOther);
+    var finalOther = Math.max(0, taxOther - creditOther);
+
+    var combinedIncome = otherIncome + rentalIncome;
+    var baseComb = Math.max(0, combinedIncome - otherDed);
+    var taxComb = basicTax(baseComb);
+    var cReduction = 0;
+    if (registered && regType !== 'none' && rentalIncome > 0 && combinedIncome > 0) {
+      cReduction = Math.round(taxComb * (rentalIncome / combinedIncome) * redRate);
+    }
+    var creditComb = Math.min(STANDARD_CREDIT, Math.max(0, taxComb - cReduction));
+    var finalComb = Math.max(0, taxComb - cReduction - creditComb);
+    var cIncrement = Math.max(0, finalComb - finalOther);
+    var cLocal = Math.round(cIncrement * LOCAL_RATE);
+    var cFarm = Math.round(cReduction * FARM_RATE);
+    var cTotal = cIncrement + cLocal + cFarm;
+    var comp = {
+      expMode: expMode, expRate: cExpRate, expense: cExpense, rentalIncome: rentalIncome,
+      otherIncome: otherIncome, ded: otherDed, otherDedDefaulted: (o.otherDeduction == null || !isFinite(o.otherDeduction)),
+      baseOther: baseOther, taxOther: taxOther, creditOther: creditOther, finalOther: finalOther,
+      combinedIncome: combinedIncome, baseComb: baseComb, calcTax: taxComb,
+      redRate: (registered && regType !== 'none') ? redRate : 0, reduction: cReduction,
+      creditComb: creditComb, finalComb: finalComb, increment: cIncrement,
+      localTax: cLocal, farmTax: cFarm, total: cTotal,
+      bracketIdx: baseComb > 0 ? bracketOf(baseComb) : -1
+    };
+
+    var recommended;
+    if (!splitAvailable) recommended = 'comp';
+    else recommended = (cTotal < sTotal) ? 'comp' : 'split';
+    var heroTotal = recommended === 'comp' ? cTotal : sTotal;
+    var diff = Math.abs(sTotal - cTotal);
+    var effRate = totalIncome > 0 ? (heroTotal / totalIncome) * 100 : 0;
+
+    out.recommended = recommended;
+    out.heroTotal = heroTotal;
+    out.diff = diff;
+    out.effRate = effRate;
+    out.splitAvailable = splitAvailable;
+    out.split = split;
+    out.comp = comp;
+    out.bracketIdx = comp.bracketIdx;
+    out.dedEligible = dedEligible;
+    out.dedAmount = dedAmount;
+    out.redRate = redRate;
+    return out;
+  }
+
+  /* ---------- 입력 읽기 ---------- */
+  var last = null;
+  function readInputs() {
+    var odRaw = $('i-otherded').value.replace(/[^0-9]/g, '');
+    return {
+      houses: Number($('i-houses').value) || 1,
+      high1: $('i-high').value === 'yes',
+      foreign: $('i-foreign').checked,
+      bothHigh2: $('i-bothhigh').checked,
+      smallHouses: Number($('i-small').value) || 0,
+      monthly: digits($('i-monthly').value),
+      deposit: digits($('i-deposit').value),
+      registered: $('i-registered').checked,
+      regType: $('i-regtype').value,
+      regCount: Number($('i-regcount').value) || 1,
+      expMode: $('i-expmode').value,
+      simpleCode: $('i-simple').value,
+      actualExpense: digits($('i-actual').value),
+      otherIncome: digits($('i-other').value),
+      otherDeduction: odRaw === '' ? null : Number(odRaw)
+    };
+  }
+
+  function syncGroups() {
+    var h = Number($('i-houses').value) || 1;
+    $('grp-1house').hidden = (h !== 1);
+    $('grp-2house').hidden = (h !== 2);
+    $('grp-3house').hidden = (h < 3);
+    $('grp-reg').hidden = !$('i-registered').checked;
+    var mode = $('i-expmode').value;
+    $('grp-simple').hidden = (mode !== 'simple');
+    $('grp-actual').hidden = (mode !== 'actual');
+  }
+
+  /* ---------- 렌더 보조 ---------- */
+  function kvRow(k, v, cls) {
+    return '<div class="kv"><span class="k">' + k + '</span><span class="v' + (cls ? ' ' + cls : '') + '">' + v + '</span></div>';
+  }
+  function addChk(arr, cls, mark, title, desc) {
+    arr.push('<div class="chk ' + cls + '"><div class="m">' + mark + '</div><div><span class="t">' + title + '</span><span class="d">' + desc + '</span></div></div>');
+  }
+
+  function renderCalc(r) {
+    var rows = [];
+    function row(stage, name, em, amount, cls) {
+      rows.push('<tr' + (cls ? ' class="' + cls + '"' : '') + '><td class="stage">' + stage + '</td><td class="name">' + name + (em ? '<em>' + em + '</em>' : '') + '</td><td class="num">' + amount + '</td></tr>');
+    }
+    var calcBody = $('calc-body');
+    if (r.status !== 'taxable') {
+      $('calc-title').textContent = '계산 과정';
+      calcBody.innerHTML = '<tr><td class="stage">—</td><td class="name">' + (r.status === 'exempt' ? '비과세 — 과세 대상 주택임대소득이 없습니다' : '과세대상 주택임대소득이 없습니다') + '</td><td class="num">0원</td></tr>';
+      $('foot-income').textContent = r.status === 'exempt' ? '0원 (비과세)' : '0원';
+      $('foot-base').textContent = '0원';
+      $('foot-tax').textContent = '0원';
+      $('foot-total').textContent = '0원';
+      return;
+    }
+    var s = r.split, c = r.comp;
+    if (r.splitAvailable) {
+      $('calc-title').textContent = '계산 과정 — 분리과세 기준';
+      row('①', '과세 대상 월세 수입', '1주택 고가 월세 등', won(r.monthlyTaxable));
+      if (r.deemed > 0) row('①', '간주임대료', r.deemedLabel + ' · (보증금 − 3억원) × 60% × 3.1%', '+' + won(r.deemed));
+      row('①', '총수입금액', '월세 + 간주임대료', won(r.totalIncome), 'sub');
+      row('②', '필요경비 (' + pctRate(s.expRate) + ')', r.registered ? '등록임대주택 — 제64조의2 제2항 단서' : '미등록 — 제64조의2 제2항 본문', '−' + won(s.expense));
+      row('③', '추가 공제', s.dedEligible ? ('다른 종합소득금액 ' + won(r.otherIncome) + ' ≤ 2,000만원 — ' + (r.registered ? '등록 400만원' : '미등록 200만원')) : '다른 종합소득금액 2,000만원 초과 — 미적용', s.dedAmount > 0 ? '−' + won(s.dedAmount) : '0원');
+      row('④', '과세표준', '총수입금액 − 필요경비 − 추가 공제', won(s.base), 'sub');
+      row('⑤', '산출세액 (14%)', '분리과세 단일세율', won(s.calcTax));
+      if (s.reduction > 0) row('⑥', '세액감면', REDUCTION_LABEL[r.regType][r.regCount] + ' — 조특법 §96', '−' + won(s.reduction));
+      row('⑦', '소득세 (결정세액)', '산출세액 − 세액감면', won(s.finalTax), 'sub');
+      row('⑧', '지방소득세 (10%)', '지방세법 §93 — 개인지방소득세', won(s.localTax));
+      if (s.reduction > 0) row('⑨', '농어촌특별세', '감면세액의 20% — 농어촌특별세법 §5', won(s.farmTax));
+      row('⑩', '총 부담', '소득세 + 지방소득세 + 농어촌특별세', won(s.total), 'total');
+      calcBody.innerHTML = rows.join('');
+      $('foot-income').textContent = won(r.totalIncome);
+      $('foot-base').textContent = won(s.base);
+      $('foot-tax').textContent = won(s.finalTax);
+      $('foot-total').textContent = won(s.total);
+    } else {
+      $('calc-title').textContent = '계산 과정 — 종합과세 기준 (총수입 2,000만원 초과)';
+      row('①', '과세 대상 월세 수입', '', won(r.monthlyTaxable));
+      if (r.deemed > 0) row('①', '간주임대료', r.deemedLabel + ' · (보증금 − 3억원) × 60% × 3.1%', '+' + won(r.deemed));
+      row('①', '총수입금액', '월세 + 간주임대료', won(r.totalIncome), 'sub');
+      row('②', '필요경비', c.expMode === 'actual' ? '실제경비 입력' : ('단순경비율 ' + pctRate(c.expRate) + ' (' + SIMPLE_LABELS[r.simpleCode] + ')'), '−' + won(c.expense));
+      row('③', '주택임대소득금액', '총수입금액 − 필요경비', won(c.rentalIncome), 'sub');
+      if (r.otherIncome > 0) row('④', '다른 종합소득금액', '근로소득금액 등', '+' + won(r.otherIncome));
+      row('⑤', '종합소득금액', '임대소득 + 다른 종합소득', won(c.combinedIncome), 'sub');
+      row('⑥', '종합소득공제', c.otherDedDefaulted ? '본인 기본공제 150만원 (입력 없음)' : '입력한 합계', '−' + won(c.ded));
+      row('⑦', '과세표준 (합산)', '종합소득금액 − 종합소득공제', won(c.baseComb), 'sub');
+      if (c.increment === 0 && c.calcTax === 0) row('⑧', '산출세액', '과세표준 없음', '0원');
+      else row('⑧', '산출세액', c.bracketIdx >= 0 ? BASIC_RATES[c.bracketIdx].label : '', won(c.calcTax));
+      if (c.reduction > 0) row('⑨', '세액감면', REDUCTION_LABEL[r.regType][r.regCount] + ' × 임대소득 ÷ 종합소득금액', '−' + won(c.reduction));
+      row('⑩', '표준세액공제', '7만원 (다른 세액공제 없음 가정)', '−' + won(c.creditComb));
+      row('⑪', '결정세액 (합산)', '산출세액 − 감면 − 표준세액공제', won(c.finalComb), 'sub');
+      row('⑫', '다른 소득만의 결정세액', '합산 전 다른 종합소득 기준', '−' + won(c.finalOther));
+      row('⑬', '임대분 소득세 증가분', '합산 결정세액 − 다른 소득만 세액', won(c.increment), 'sub');
+      row('⑭', '지방소득세 (10%)', '임대분 소득세 증가분 기준', won(c.localTax));
+      if (c.reduction > 0) row('⑮', '농어촌특별세', '감면세액의 20%', won(c.farmTax));
+      row('⑯', '총 부담', '임대소득 때문에 늘어나는 소득세 + 지방세 + 농특세', won(c.total), 'total');
+      calcBody.innerHTML = rows.join('');
+      $('foot-income').textContent = won(r.totalIncome);
+      $('foot-base').textContent = won(c.baseComb) + ' (합산)';
+      $('foot-tax').textContent = won(c.increment) + ' (증가분)';
+      $('foot-total').textContent = won(c.total);
+    }
+  }
+
+  function renderCompare(r) {
+    var ids = ['s-income', 'c-income', 's-exp', 'c-exp', 's-ded', 'c-ded', 's-base', 'c-base', 'c-rate', 's-calc', 'c-calc', 's-red', 'c-red', 'c-credit', 's-final', 'c-final', 's-local', 'c-local', 's-farm', 'c-farm', 's-total', 'c-total'];
+    function clearAll() {
+      ids.forEach(function (k) { var el = $('cmp-' + k); if (el) el.textContent = '—'; });
+      $('cmp-h-split').textContent = '분리과세 (14%)';
+      $('cmp-h-comp').textContent = '종합과세 (6~45%)';
+      $('cmp-base-label').textContent = '과세표준 (소득금액)';
+    }
+    clearAll();
+    if (r.status === 'exempt') {
+      $('cmp-note').textContent = '비과세 — ' + r.exemptDetail + '. 국내 1주택(기준시가 12억원 이하)은 월세·전세보증금 모두 비과세여서 분리과세·종합과세를 비교할 세금이 없습니다.';
+      return;
+    }
+    if (r.status === 'none') {
+      $('cmp-note').textContent = '과세대상 주택임대소득이 없습니다 — ' + r.noneDetail + '.';
+      return;
+    }
+    var s = r.split, c = r.comp;
+    $('cmp-h-comp').textContent = '종합과세 (6~45%)' + (r.recommended === 'comp' ? ' · 유리' : '');
+    $('cmp-h-split').textContent = r.splitAvailable ? ('분리과세 (14%)' + (r.recommended === 'split' ? ' · 유리' : '')) : '분리과세 — 선택 불가';
+
+    $('cmp-s-income').textContent = won(r.totalIncome);
+    $('cmp-c-income').textContent = won(r.totalIncome);
+    if (r.splitAvailable) {
+      $('cmp-s-exp').textContent = '−' + won(s.expense) + ' (' + pctRate(s.expRate) + ')';
+      $('cmp-s-ded').textContent = s.dedAmount > 0 ? ('−' + won(s.dedAmount) + ' (' + (r.registered ? '등록 400만' : '미등록 200만') + ')') : '0원';
+      $('cmp-s-base').textContent = won(s.base);
+      $('cmp-s-calc').textContent = won(s.calcTax);
+      $('cmp-s-red').textContent = s.reduction > 0 ? ('−' + won(s.reduction) + ' (' + Math.round(s.redRate * 100) + '%)') : '0원';
+      $('cmp-s-final').textContent = won(s.finalTax);
+      $('cmp-s-local').textContent = won(s.localTax);
+      $('cmp-s-farm').textContent = won(s.farmTax);
+      $('cmp-s-total').textContent = won(s.total) + (r.recommended === 'split' ? ' ✓' : '');
+    } else {
+      $('cmp-s-exp').textContent = '선택 불가';
+      $('cmp-s-ded').textContent = '선택 불가';
+      $('cmp-s-base').textContent = '선택 불가';
+      $('cmp-s-calc').textContent = '선택 불가';
+      $('cmp-s-red').textContent = '선택 불가';
+      $('cmp-s-final').textContent = '선택 불가';
+      $('cmp-s-local').textContent = '선택 불가';
+      $('cmp-s-farm').textContent = '선택 불가';
+      $('cmp-s-total').textContent = '선택 불가';
+    }
+    $('cmp-c-exp').textContent = '−' + won(c.expense) + (c.expMode === 'actual' ? ' (실제경비)' : ' (' + pctRate(c.expRate) + ')');
+    $('cmp-c-ded').textContent = '−' + won(c.ded) + (c.otherDedDefaulted ? ' (본인 기본공제)' : '');
+    $('cmp-c-base').textContent = won(c.baseComb) + (r.otherIncome > 0 ? ' (다른 소득 포함)' : '');
+    $('cmp-c-rate').textContent = c.bracketIdx >= 0 ? ((BASIC_RATES[c.bracketIdx].rate * 100) + '% 구간' + (BASIC_RATES[c.bracketIdx].ded > 0 ? ' · 누진 ' + eok(BASIC_RATES[c.bracketIdx].ded) : '')) : '과세표준 없음';
+    $('cmp-c-calc').textContent = won(c.calcTax);
+    $('cmp-c-red').textContent = c.reduction > 0 ? ('−' + won(c.reduction)) : '0원';
+    $('cmp-c-credit').textContent = '−' + won(c.creditComb);
+    $('cmp-c-final').textContent = won(c.increment) + (r.otherIncome > 0 ? ' (증가분)' : '');
+    $('cmp-c-local').textContent = won(c.localTax);
+    $('cmp-c-farm').textContent = won(c.farmTax);
+    $('cmp-c-total').textContent = won(c.total) + (r.recommended === 'comp' ? ' ✓' : '');
+
+    var note;
+    if (!r.splitAvailable) {
+      note = '총수입금액 ' + won(r.totalIncome) + '이 2,000만원을 초과해 분리과세를 고를 수 없고, 종합과세만 가능합니다. 종합과세 과세표준 ' + won(c.baseComb) + '에는 다른 종합소득금액 ' + won(r.otherIncome) + '도 포함되어 있습니다(다른 소득만의 세액 ' + won(c.finalOther) + '을 빼고 임대소득 증가분만 계산).';
+    } else if (r.recommended === 'comp') {
+      note = '종합과세가 분리과세보다 ' + won(r.diff) + ' 유리합니다' + (r.diff === 0 ? '' : '') + '. 다른 종합소득금액 ' + won(r.otherIncome) + ' 기준 합산 과세표준이 ' + won(c.baseComb) + '으로 ' + (c.bracketIdx >= 0 ? BASIC_RATES[c.bracketIdx].rate * 100 + '% 구간' : '과세표준 없음') + '에 걸려 14% 분리과세보다 세율이 낮기 때문입니다. 다른 종합소득이 적거나 없을 때 종합과세가 유리한 경우가 많습니다.';
+    } else {
+      note = '분리과세가 종합과세보다 ' + won(r.diff) + ' 유리합니다. 합산 과세표준 ' + won(c.baseComb) + '에 ' + (c.bracketIdx >= 0 ? BASIC_RATES[c.bracketIdx].rate * 100 + '% 구간' : '기본세율') + '이 적용되어 14% 단일세율보다 높기 때문입니다.';
+    }
+    $('cmp-note').textContent = note;
+  }
+
+  function renderRules(inp, r) {
+    var h = Math.min(3, r.houses);
+    for (var i = 1; i <= 3; i++) {
+      var el = $('vr-' + i);
+      if (el) el.className = (h === i) ? 'cur' : '';
+    }
+    var note = '간주임대료 = (보증금 합계 − 3억원) × 60% × 1/365 × 정기예금이자율(2026년 귀속 3.1%). 소형주택 제외는 간주임대료 판정에만 적용되고, 1주택 비과세 판정에는 소형주택도 주택 수에 포함됩니다(서면-2025-소득-3140).';
+    if (r.houses === 2 && !r.bothHigh2) note += ' 현재 2주택은 "두 주택 모두 기준시가 12억원 초과"에 체크하지 않아 보증금이 비과세로 계산됩니다.';
+    if (r.houses === 1 && r.high1) note += ' 고가주택 1주택은 월세만 과세되고 보증금은 비과세입니다.';
+    if (r.houses >= 3 && r.small > 0) note += ' 소형주택 ' + r.small + '채를 빼면 비소형 ' + r.nonSmall + '채입니다.';
+    $('vr-note').textContent = note;
+
+    for (var j = 0; j < BASIC_RATES.length; j++) {
+      var tr = $('rate-' + j);
+      if (tr) tr.className = (r.status === 'taxable' && r.bracketIdx === j) ? 'cur' : '';
+    }
+    if (r.status === 'taxable') {
+      $('rate-note').textContent = '현재 조건의 합산 과세표준 ' + won(r.comp.baseComb) + ' → ' + (r.bracketIdx >= 0 ? BASIC_RATES[r.bracketIdx].label : '과세표준 없음') + ' 구간이 강조됩니다. 분리과세는 14% 단일세율 + 지방소득세 1.4%이며, 표준세액공제 7만원은 산출세액에서 뺍니다.';
+    } else {
+      $('rate-note').textContent = '종합과세를 선택하면 합산 과세표준이 속한 구간 행이 강조됩니다. 표준세액공제 7만원은 산출세액에서 뺍니다(다른 세액공제가 없을 때).';
+    }
+  }
+
+  function renderChecklist(inp, r) {
+    var ck = [];
+    if (r.status === 'exempt') {
+      addChk(ck, 'ok', '✓', '비과세 — ' + r.exemptDetail, '국내 1주택(기준시가 12억원 이하)은 월세·전세보증금 모두 비과세이고 금액 한도가 없습니다(소득세법 제12조 제2호 나목). 다만 기준시가 12억원 초과 고가주택·국외 주택은 1주택이어도 월세가 과세되고, 배우자 명의 주택이 있으면 2주택으로 합산됩니다.');
+      addChk(ck, '', 'i', '1주택 비과세 판정에는 소형주택도 주택 수에 포함됩니다', '소형주택(전용 40㎡ 이하·기준시가 2억원 이하) 제외는 간주임대료 주택 수에만 적용됩니다(제25조 단서). 비과세 여부는 과세기간 종료일(연중 양도 시 양도일) 기준시가 12억원 초과 여부로 판정합니다.');
+      addChk(ck, '', 'i', '월세를 받지 않아도 기준시가 12억원 이하 1주택은 신고 대상이 아닙니다', '1주택자의 보증금은 간주임대료 과세 대상이 아닙니다(고가주택 1주택도 보증금은 비과세).');
+    } else if (r.status === 'none') {
+      addChk(ck, '', 'i', '과세대상 주택임대소득 없음 — ' + r.noneDetail, r.houses === 1
+        ? '1주택은 기준시가 12억원 초과이거나 국외 주택일 때만 월세가 과세되고, 보증금은 과세되지 않습니다. 월세 수입을 입력하면 계산합니다.'
+        : (r.houses === 2
+          ? '2주택 보증금은 원칙 비과세입니다. 2026년 귀속분부터 두 주택 모두 기준시가 12억원을 초과하고 보증금 합계가 12억원을 넘을 때만 간주임대료가 과세됩니다 — 조건에 해당하면 "두 주택 모두 기준시가 12억원 초과"를 체크하고 보증금 합계를 입력하세요.'
+          : '3주택 이상은 비소형 주택이 3채 이상이고 보증금 합계가 3억원을 초과할 때 간주임대료가 과세됩니다. 현재 비소형 ' + r.nonSmall + '채, 보증금 합계 ' + won(r.deposit) + '입니다. 소형주택 제외는 2026년 12월 31일까지입니다.'));
+    } else {
+      addChk(ck, 'ok', '✓', '과세 대상 — 총수입금액 ' + won(r.totalIncome), '월세 ' + won(r.monthlyTaxable) + (r.deemed > 0 ? ' + 간주임대료 ' + won(r.deemed) : '') + ' = 총수입금액 ' + won(r.totalIncome) + ' (필요경비 차감 전). 이 금액으로 분리과세 선택 가능 여부와 세액을 계산합니다.');
+      if (r.splitAvailable) {
+        addChk(ck, 'ok', '✓', '분리과세 선택 가능 — 총수입금액 2,000만원 이하', '종합과세(6~45%)와 분리과세(14%) 중 유리한 방법을 고를 수 있습니다(제64조의2). 이 계산에서는 ' + (r.recommended === 'split' ? '분리과세' : '종합과세') + '가 ' + won(r.diff) + ' 유리합니다. 분리과세를 선택해도 5월 확정신고는 해야 합니다.');
+      } else {
+        addChk(ck, 'bad', '!', '총수입금액 2,000만원 초과 — 분리과세 선택 불가, 종합과세만', '총수입금액 ' + won(r.totalIncome) + '이 2,000만원을 넘어 다른 종합소득과 합산한 종합과세만 가능합니다. 2,000만원 기준은 필요경비 차감 전 총수입금액(월세 + 간주임대료)입니다.');
+      }
+      if (r.dedEligible) {
+        addChk(ck, 'ok', '✓', '분리과세 기본공제 ' + won(r.dedAmount) + ' 적용 — 다른 종합소득금액 ' + won(r.otherIncome) + ' ≤ 2,000만원', (r.registered ? '등록임대주택 400만원' : '미등록 200만원') + '을 총수입금액에서 필요경비와 함께 차감했습니다(제64조의2 제2항). 다른 종합소득금액이 2,000만원을 넘으면 이 공제는 없습니다.');
+      } else if (r.splitAvailable) {
+        addChk(ck, 'bad', '!', '분리과세 기본공제 200만·400만원 미적용 — 다른 종합소득금액 2,000만원 초과', '다른 종합소득금액 ' + won(r.otherIncome) + '이 2,000만원을 넘어 추가 공제가 0원입니다. 총수입금액 2,000만원 이하 기준과 다른 종합소득금액 2,000만원 이하 기준은 보는 대상이 다릅니다.');
+      }
+      if (r.deemed > 0) {
+        addChk(ck, 'ok', '✓', '간주임대료 ' + won(r.deemed) + ' 과세 — ' + r.deemedLabel, '(보증금 합계 ' + won(r.deposit) + ' − 3억원) × 60% × 3.1%(2026년 귀속 정기예금이자율) = ' + won(r.deemed) + '. 연중 동일 잔액·365일 가정이며, 장부신고 시 차감하는 금융수익은 반영하지 않았습니다(시행령 제53조).');
+      } else if (r.deposit > 0) {
+        var why;
+        if (r.houses === 1) why = '1주택의 보증금은 고가주택이어도 과세되지 않습니다.';
+        else if (r.houses === 2) why = r.bothHigh2
+          ? '두 주택 모두 기준시가 12억원 초과이지만 보증금 합계 ' + won(r.deposit) + '이 12억원을 넘지 않아 간주임대료가 없습니다(정확히 12억원도 비과세).'
+          : '2주택 보증금은 원칙 비과세입니다. 두 주택 모두 기준시가 12억원을 초과하고 보증금 합계가 12억원을 넘을 때만 간주임대료가 과세됩니다(2026년 신규).';
+        else why = '비소형 주택이 ' + r.nonSmall + '채' + (r.nonSmall < 3 ? '뿐이거나 ' : '') + '보증금 합계 ' + won(r.deposit) + '이 3억원을 넘지 않아 간주임대료가 없습니다' + (r.nonSmall === 2 ? '. 비소형 2채가 모두 기준시가 12억원 초과이고 보증금 합계가 12억원을 넘으면 2026년 신규 고가 2주택 규정을 별도로 검토하세요.' : '.');
+        addChk(ck, '', 'i', '보증금 ' + won(r.deposit) + ' — 간주임대료 비과세', why);
+      }
+      if (r.registered) {
+        if (r.regType !== 'none' && r.splitAvailable) {
+          addChk(ck, 'ok', '✓', '등록임대 세액감면 ' + Math.round(r.redRate * 100) + '% (' + REDUCTION_LABEL[r.regType][r.regCount] + ') — 농어촌특별세 ' + won(r.split.farmTax), '국민주택규모(전용 85㎡ 이하)·임대개시일 기준시가 6억원 이하·임대료 증가율 5% 이하 요건을 모두 갖췄을 때 적용됩니다(조특법 §96, 2028.12.31 이전 종료 과세연도까지). 감면세액의 20%는 농어촌특별세로 냅니다. 의무임대기간(' + (r.regType === 'long' ? '장기일반 10년' : '4년') + ')을 못 채우면 감면세액을 이자상당액과 함께 추징합니다.');
+        } else if (r.regType !== 'none' && !r.splitAvailable) {
+          addChk(ck, 'ok', '✓', '등록임대 세액감면 ' + Math.round(r.redRate * 100) + '% — 종합과세 산출세액에 안분 적용', REDUCTION_LABEL[r.regType][r.regCount] + '. 감면대상 산출세액 = 산출세액 × (감면대상 임대소득 ÷ 종합소득금액), 감면세액의 20%는 농어촌특별세. 2028.12.31 이전 종료 과세연도까지 적용됩니다(조특법 §96).');
+        }
+        addChk(ck, 'ok', '✓', '등록임대주택 — 분리과세 필요경비 60% · 추가 공제 400만원(다른 종합소득 2,000만원 이하 시)', '지자체(민간임대주택법) 등록 + 세무서 사업자등록 + 임대료 증가율 5% 이하를 모두 지켜야 합니다(시행령 제122조의2). 이 요건으로 60%·400만원을 적용받고 10년 이상 임대하지 않으면 차액과 이자상당 가액을 추징합니다(제64조의2 제3항). 2020.7.11 이후 등록한 아파트 매입임대·단기임대는 제외됩니다.');
+      } else {
+        addChk(ck, '', 'i', '미등록 — 필요경비 50% · 추가 공제 200만원', '지자체 등록과 세무서 사업자등록을 모두 하고 임대료 증가율을 5% 이하로 지킨 등록임대사업자라면 60%·400만원에 세액감면(조특법 §96)까지 받을 수 있습니다. 다만 의무임대기간(4년·10년)과 임대료 상한 등 의무가 생기므로 혜택과 의무를 함께 비교하세요.');
+      }
+      if (r.recommended === 'split' || r.recommended === 'comp') {
+        addChk(ck, 'ok', '✓',
+          (r.recommended === 'split' ? '분리과세' : '종합과세') + '가 유리 — ' + won(r.diff) + ' 절감 (분리 ' + won(r.split.total) + ' vs 종합 ' + won(r.comp.total) + ')',
+          r.recommended === 'split'
+            ? '분리과세 14% + 지방소득세 10% 부담 ' + won(r.split.total) + ' < 종합과세 합산 부담 ' + won(r.comp.total) + '. 합산 과세표준 ' + won(r.comp.baseComb) + '에 적용되는 한계세율이 14%보다 높기 때문입니다.'
+            : '종합과세 합산 부담 ' + won(r.comp.total) + ' < 분리과세 부담 ' + won(r.split.total) + '. 합산 과세표준 ' + won(r.comp.baseComb) + '이 ' + (r.bracketIdx >= 0 ? Math.round(BASIC_RATES[r.bracketIdx].rate * 100) + '% 구간' : '낮은 구간') + '이라 14% 분리과세보다 유리합니다(본인 기본공제 150만원·표준세액공제 7만원 가정 — 실제 인적공제가 많으면 종합과세가 더 유리).');
+      }
+      addChk(ck, 'ok', '✓', '사업자등록 의무 — 사업개시일부터 20일 이내 (미등록 가산세 ' + won(r.unregPenalty) + ')', '과세 대상 주택임대소득이 있으면 세무서 사업자등록을 해야 합니다(제168조). 미등록 시 주택임대수입금액의 0.2%를 가산세로 냅니다(제81조의12, 산출세액이 없어도 부과) — 총수입금액 ' + won(r.totalIncome) + ' × 0.2% = ' + won(r.unregPenalty) + '. 면세사업자 사업장현황신고는 ' + STATUS_DEADLINE + '까지.');
+      addChk(ck, 'ok', '✓', '신고·납부기한 ' + FILING_DEADLINE + ' (월) — 2026년 귀속 종합소득세', '다음 해 5월 1일~5월 31일(제70조). 분리과세를 선택해도 확정신고 의무가 있습니다. 기한을 넘기면 무신고가산세 20%와 납부지연가산세가 붙습니다. 홈택스 "주택임대소득 종합·분리과세 예상세액 비교하기"에서 실제 공제를 반영한 세액을 확인하세요.');
+      if (!r.dedEligible) {
+        addChk(ck, '', 'i', '기본공제 150만원·표준세액공제 7만원은 단순 비교 가정입니다', '종합과세 비교에는 입력한 종합소득공제(비우면 본인 기본공제 150만원)와 표준세액공제 7만원만 반영했습니다. 인적공제·보험료·근로소득세액공제 등이 있으면 종합소득공제 칸에 합계를 넣어 다시 확인하세요.');
+      }
+    }
+
+    /* 공통 안내 */
+    addChk(ck, '', 'i', '건강보험료 — 주택임대소득은 사업소득으로 반영될 수 있습니다', '주택임대소득은 건강보험 소득에 반영되어 피부양자 자격이나 지역가입자 보험료에 영향을 줄 수 있습니다. <a href="../health-insurance-premium/">건강보험료·피부양자 자격 계산기</a>에서 확인하세요(공단 1577-1000).');
+    addChk(ck, '', 'i', '2026.12.2 국회 의결 개정안 — 공포 전', '① 소형주택의 간주임대료 주택 수 제외 기한을 2026.12.31 → 2029.12.31로 3년 연장(의안 2223414). ② 소형주택 임대사업자 세액감면율을 2027.1.1 이후 발생 소득부터 호수와 관계없이 장기일반 50%·그 밖의 임대 20%로 개편(의안 2223419). 2026년 귀속분은 현행 기준(제외 기한 2026.12.31, 감면 75%·50%·30%·20%)으로 계산합니다.');
+    addChk(ck, '', 'i', '이 계산기의 가정', '보증금 연중 동일 잔액·365일, 장부신고 금융수익 차감 미반영, 세액 원 미만 반올림, 종합과세는 본인 기본공제 150만원(또는 입력한 공제)과 표준세액공제 7만원만 반영. 상가·오피스텔 임대, 공동명의 안분, 2주택 초과·소형 혼합 시 고가 2주택 특례 등은 별도 검토가 필요합니다.');
+    $('checklist').innerHTML = ck.join('');
+  }
+
+  function renderPreview(inp, r) {
+    var lines = [];
+    lines.push('【2026 주택임대소득 세금 — 2026 현행 소득세법 기준】');
+    if (r.status === 'exempt') {
+      lines.push('• 비과세 — ' + r.exemptDetail);
+      lines.push('• 국내 1주택(기준시가 12억원 이하)은 월세·전세보증금 모두 비과세(금액 한도 없음).');
+      lines.push('• 보증금 합계 ' + won(r.deposit) + ' · 월세 ' + won(r.monthly));
+    } else if (r.status === 'none') {
+      lines.push('• 과세대상 주택임대소득 없음 — ' + r.noneDetail);
+      lines.push('• 부부합산 ' + r.houses + '주택' + (r.houses >= 3 ? ' (소형 ' + r.small + '채, 비소형 ' + r.nonSmall + '채)' : '') + ' · 월세 ' + won(r.monthly) + ' · 보증금 ' + won(r.deposit));
+    } else {
+      lines.push('• 부부합산 ' + r.houses + '주택' + (r.houses >= 3 ? ' (소형 ' + r.small + '채, 비소형 ' + r.nonSmall + '채)' : '') + (r.houses === 1 ? (r.high1 ? ' · 기준시가 12억원 초과' : '') + (r.foreign ? ' · 국외 주택' : '') : '') + (r.houses === 2 && r.bothHigh2 ? ' · 두 채 모두 기준시가 12억원 초과' : ''));
+      lines.push('• 과세 월세 ' + won(r.monthlyTaxable) + (r.deemed > 0 ? ' + 간주임대료 ' + won(r.deemed) + ' (' + r.deemedLabel + ')' : '') + ' = 총수입금액 ' + won(r.totalIncome));
+      lines.push('• 다른 종합소득금액 ' + won(r.otherIncome) + ' · ' + (r.registered ? ('등록임대사업자(필요경비 60%·공제 400만원' + (r.regType !== 'none' ? ', 감면 ' + Math.round(r.redRate * 100) + '%' : '') + ')') : '미등록(필요경비 50%·공제 200만원)'));
+      if (r.splitAvailable) {
+        lines.push('• 분리과세: 필요경비 −' + won(r.split.expense) + ' · 공제 −' + won(r.split.dedAmount) + ' → 과세표준 ' + won(r.split.base) + ' × 14% = ' + won(r.split.calcTax) + (r.split.reduction > 0 ? ' − 감면 ' + won(r.split.reduction) : '') + ' → 소득세 ' + won(r.split.finalTax) + ' · 지방소득세 ' + won(r.split.localTax) + ' · 농어촌특별세 ' + won(r.split.farmTax) + ' → 합계 ' + won(r.split.total));
+      } else {
+        lines.push('• 분리과세: 선택 불가 (총수입금액 2,000만원 초과)');
+      }
+      lines.push('• 종합과세: 임대소득금액 ' + won(r.comp.rentalIncome) + ' · 합산 과세표준 ' + won(r.comp.baseComb) + ' (다른 소득 ' + won(r.otherIncome) + ' 포함) → 산출세액 ' + won(r.comp.calcTax) + (r.comp.reduction > 0 ? ' − 감면 ' + won(r.comp.reduction) : '') + ' − 표준세액공제 ' + won(r.comp.creditComb) + ' → 임대분 소득세 증가 ' + won(r.comp.increment) + ' · 지방소득세 ' + won(r.comp.localTax) + ' · 농어촌특별세 ' + won(r.comp.farmTax) + ' → 합계 ' + won(r.comp.total));
+      lines.push('• 권장: ' + (r.recommended === 'split' ? '분리과세' : '종합과세') + ' — ' + won(r.heroTotal) + (r.splitAvailable && r.diff > 0 ? ' (다른 방식 대비 ' + won(r.diff) + ' 절감' : '') + ', 실효세율 ' + pct3(r.effRate) + '%)');
+      lines.push('• 미등록 가산세(사업자등록 미신청 시): 수입금액 × 0.2% = ' + won(r.unregPenalty));
+      lines.push('• 신고·납부기한: ' + FILING_DEADLINE + ' (2026년 귀속 종합소득세 5.1~5.31) · 면세사업자 사업장현황신고 ' + STATUS_DEADLINE);
+    }
+    lines.push('※ 참고용 추정 — 실제 세액은 홈택스 신고서·세무대리인 확인.');
+    var summary = lines.join('\n');
+    $('preview-main').textContent = summary;
+    $('preview-main').setAttribute('data-summary', summary);
+  }
+
+  function render() {
+    syncGroups();
+    var inp = readInputs();
+    var r = computeRental(inp);
+    last = { inp: inp, r: r };
+
+    /* 입력 옆 미리보기 */
+    $('d-status').textContent = r.status === 'exempt' ? '비과세' : (r.status === 'taxable' ? '과세' : '과세대상 없음');
+    $('d-deemed').textContent = r.deemed > 0 ? won(r.deemed) : '0원';
+    $('d-monthly').textContent = r.monthly > 0 ? won(Math.round(r.monthly / 12)) + ' / 월' : '—';
+    $('d-monthly-tax').textContent = won(r.monthlyTaxable);
+    $('d-deemed2').textContent = won(r.deemed);
+    $('d-total').textContent = won(r.totalIncome);
+    $('d-redrate').textContent = r.registered && r.regType !== 'none'
+      ? ('감면율 ' + Math.round(r.redRate * 100) + '% (' + REDUCTION_LABEL[r.regType][r.regCount] + ')')
+      : (r.registered ? '감면 없음 — 등록 요건(60%·400만원)만 적용' : '등록임대사업자를 체크하면 감면율을 계산합니다');
+
+    var v = $('res-v'), sub = $('res-sub'), verdict = $('res-verdict'), alertEl = $('res-alert'), rk = $('res-k');
+    if (r.status === 'exempt' || r.status === 'none') {
+      v.textContent = '0원';
+      rk.textContent = '총 납부세액 (주택임대소득)';
+      if (r.status === 'exempt') {
+        sub.textContent = '비과세 — ' + r.exemptDetail;
+        verdict.className = 'verdict';
+        verdict.textContent = '비과세 · 세금 0원';
+        alertEl.className = 'alert ok';
+        alertEl.innerHTML = '부부합산 1주택이고 국내 주택의 기준시가가 <b>12억원 이하</b>여서 월세·전세보증금 모두 비과세입니다(소득세법 제12조 제2호 나목, 금액 한도 없음). 기준시가 12억원 초과 고가주택·국외 주택은 1주택이어도 월세가 과세되고, 배우자 명의 주택이 있으면 2주택으로 합산됩니다.';
+      } else {
+        sub.textContent = r.noneDetail;
+        verdict.className = 'verdict';
+        verdict.textContent = '과세대상 없음';
+        alertEl.className = 'alert neutral';
+        alertEl.innerHTML = '과세대상 주택임대소득이 없습니다 — ' + r.noneDetail + '. ' + (r.houses === 2
+          ? '2주택 보증금은 원칙 비과세이고, 2026년 귀속분부터 두 주택 모두 기준시가 12억원을 초과하고 보증금 합계가 12억원을 넘을 때만 간주임대료가 과세됩니다.'
+          : (r.houses >= 3 ? '3주택 이상은 비소형 3채 이상이고 보증금 합계가 3억원을 초과할 때 간주임대료가 과세됩니다.' : '1주택 보증금은 과세되지 않습니다.'));
+      }
+    } else {
+      var s = r.split, c = r.comp;
+      var rec = r.recommended;
+      rk.textContent = '총 납부세액 (권장: ' + (rec === 'split' ? '분리과세' : '종합과세') + ' 기준)';
+      v.textContent = won(r.heroTotal);
+      sub.textContent = (rec === 'split'
+        ? ('소득세 ' + won(s.finalTax) + ' · 지방소득세 ' + won(s.localTax) + ' · 농어촌특별세 ' + won(s.farmTax) + ' · 실효세율 ' + pct3(r.effRate) + '%')
+        : ('임대분 소득세 증가 ' + won(c.increment) + ' · 지방소득세 ' + won(c.localTax) + ' · 농어촌특별세 ' + won(c.farmTax) + ' · 실효세율 ' + pct3(r.effRate) + '%'));
+      if (!r.splitAvailable) {
+        verdict.className = 'verdict warn';
+        verdict.textContent = '총수입 2,000만원 초과 — 종합과세만 가능';
+      } else if (r.diff === 0) {
+        verdict.className = 'verdict';
+        verdict.textContent = '분리과세와 종합과세 세액 같음';
+      } else {
+        verdict.className = 'verdict';
+        verdict.textContent = (rec === 'split' ? '분리과세 권장 — 종합과세보다 ' : '종합과세 권장 — 분리과세보다 ') + won(r.diff) + ' 절감';
+      }
+      var parts = [];
+      parts.push('총수입금액 <b>' + won(r.totalIncome) + '</b> = 과세 월세 ' + won(r.monthlyTaxable) + (r.deemed > 0 ? ' + 간주임대료 ' + won(r.deemed) + '(' + r.deemedLabel + ')' : '') + '.');
+      parts.push(r.splitAvailable ? '총수입금액이 2,000만원 이하여서 분리과세와 종합과세를 비교했습니다.' : '총수입금액이 2,000만원을 초과해 분리과세를 고를 수 없고 종합과세만 가능합니다.');
+      if (r.splitAvailable) parts.push('분리과세: 필요경비 ' + pctRate(s.expRate) + '(' + won(s.expense) + ')·추가 공제 ' + won(s.dedAmount) + ' → 과세표준 <b>' + won(s.base) + '</b> × 14% = ' + won(s.calcTax) + (s.reduction > 0 ? ' − 감면 ' + won(s.reduction) + '(' + Math.round(s.redRate * 100) + '%)' : '') + ' → 총 부담 <b>' + won(s.total) + '</b>.');
+      parts.push('종합과세: ' + (c.expMode === 'actual' ? '실제경비' : '단순경비율 ' + pctRate(c.expRate)) + ' 차감한 임대소득금액 ' + won(c.rentalIncome) + '을 다른 소득 ' + won(r.otherIncome) + '과 합산(과세표준 ' + won(c.baseComb) + ') → 임대분 소득세 증가 ' + won(c.increment) + ' + 지방소득세 ' + won(c.localTax) + (c.farmTax > 0 ? ' + 농특세 ' + won(c.farmTax) : '') + ' = <b>' + won(c.total) + '</b>.');
+      if (r.splitAvailable && r.diff > 0) parts.push((rec === 'split' ? '분리과세' : '종합과세') + '가 <b>' + won(r.diff) + '</b> 유리합니다.');
+      if (r.registered && r.regType !== 'none') parts.push('등록임대 세액감면 ' + Math.round(r.redRate * 100) + '%(' + REDUCTION_LABEL[r.regType][r.regCount] + ') 적용, 감면세액의 20%는 농어촌특별세.');
+      parts.push('신고·납부기한은 ' + FILING_DEADLINE + '(월), 미등록 가산세는 수입금액의 0.2%(' + won(r.unregPenalty) + ')입니다.');
+      alertEl.className = 'alert ' + (!r.splitAvailable ? 'warn' : 'ok');
+      alertEl.innerHTML = parts.join(' ');
+    }
+
+    /* kv */
+    var kv = '';
+    if (r.status === 'taxable') {
+      var s2 = r.split, c2 = r.comp;
+      kv += kvRow('과세 판정', (r.status === 'taxable' ? '과세 대상' : '') + '<small>부부합산 ' + r.houses + '주택' + (r.houses >= 3 ? ' · 소형 ' + r.small + '채 제외 비소형 ' + r.nonSmall + '채' : '') + (r.houses === 1 ? (r.high1 ? ' · 기준시가 12억원 초과' : ' · 기준시가 12억원 이하') + (r.foreign ? ' · 국외 주택' : '') : '') + (r.houses === 2 && r.bothHigh2 ? ' · 두 채 모두 기준시가 12억원 초과' : '') + '</small>', 'accent');
+      kv += kvRow('과세 대상 월세 수입', won(r.monthlyTaxable) + (r.monthly > r.monthlyTaxable ? '<small>입력 월세 ' + won(r.monthly) + ' 중 과세 대상</small>' : ''));
+      kv += kvRow('간주임대료', won(r.deemed) + '<small>' + (r.deemed > 0 ? r.deemedLabel + ' · (보증금 ' + won(r.deposit) + ' − 3억원) × 60% × 3.1%' : '해당 없음') + '</small>');
+      kv += kvRow('총수입금액', '<b>' + won(r.totalIncome) + '</b><small>월세 + 간주임대료 · ' + (r.splitAvailable ? '2,000만원 이하 → 분리과세 선택 가능' : '2,000만원 초과 → 종합과세만') + '</small>', 'accent');
+      kv += kvRow('다른 종합소득금액', won(r.otherIncome) + '<small>분리과세 기본공제: ' + (r.dedEligible ? (r.registered ? '등록 400만원 적용' : '미등록 200만원 적용') : '2,000만원 초과로 미적용') + '</small>');
+      kv += kvRow('필요경비율 · 추가 공제', (r.registered ? '60% · 400만원' : '50% · 200만원') + '<small>' + (r.registered ? '등록임대주택(지자체+세무서, 증가율 5% 이하)' : '미등록 기준') + (r.splitAvailable ? '' : ' · 분리과세 선택 불가') + '</small>');
+      if (r.splitAvailable) {
+        kv += kvRow('분리과세 과세표준', won(s2.base) + '<small>' + won(r.totalIncome) + ' − ' + won(s2.expense) + ' − ' + won(s2.dedAmount) + '</small>');
+        kv += kvRow('분리과세 산출세액 (14%)', won(s2.calcTax));
+        if (s2.reduction > 0) kv += kvRow('세액감면', '−' + won(s2.reduction) + '<small>' + REDUCTION_LABEL[r.regType][r.regCount] + '</small>');
+        kv += kvRow('분리과세 소득세 (결정세액)', won(s2.finalTax) + '<small>지방소득세 ' + won(s2.localTax) + ' · 농어촌특별세 ' + won(s2.farmTax) + '</small>');
+        kv += kvRow('분리과세 총 부담', '<b>' + won(s2.total) + '</b>' + (r.recommended === 'split' ? '<small>권장 ✓</small>' : ''), r.recommended === 'split' ? 'accent' : '');
+      }
+      kv += kvRow('종합과세 (비교)', '<b>' + won(c2.total) + '</b>' + (r.recommended === 'comp' ? '<small>권장 ✓</small>' : '') + '<small>임대소득금액 ' + won(c2.rentalIncome) + ' · 합산 과세표준 ' + won(c2.baseComb) + ' · ' + (c2.bracketIdx >= 0 ? Math.round(BASIC_RATES[c2.bracketIdx].rate * 100) + '% 구간' : '과세표준 없음') + '</small>', r.recommended === 'comp' ? 'accent' : '');
+      if (r.splitAvailable && r.diff > 0) kv += kvRow('유리한 방식', (r.recommended === 'split' ? '분리과세' : '종합과세') + ' · ' + won(r.diff) + ' 절감', 'gold');
+      kv += kvRow('실효세율', pct3(r.effRate) + '%<small>임대소득 총 부담 ÷ 총수입금액</small>');
+      kv += kvRow('미등록 가산세 (사업자등록 미신청 시)', won(r.unregPenalty) + '<small>수입금액 × 0.2% · 제81조의12</small>', 'warn');
+      kv += kvRow('신고·납부기한', FILING_DEADLINE + ' (월)<small>2026년 귀속 종합소득세 5.1~5.31 · 사업장현황신고 ' + STATUS_DEADLINE + '</small>');
+    } else if (r.status === 'exempt') {
+      kv += kvRow('과세 판정', '비과세<small>' + r.exemptDetail + '</small>', 'accent');
+      kv += kvRow('월세 수입', won(r.monthly) + '<small>기준시가 12억원 이하 1주택 — 금액 한도 없이 비과세</small>');
+      kv += kvRow('보증금 합계', won(r.deposit) + '<small>1주택 보증금은 비과세</small>');
+      kv += kvRow('총 납부세액', '<b>0원</b>', 'accent');
+    } else {
+      kv += kvRow('과세 판정', '과세대상 없음<small>' + r.noneDetail + '</small>');
+      kv += kvRow('월세 수입', won(r.monthly));
+      kv += kvRow('보증금 합계', won(r.deposit) + '<small>' + (r.deemedEligible ? '' : '간주임대료 대상 아님') + '</small>');
+      kv += kvRow('총 납부세액', '<b>0원</b>', 'accent');
+    }
+    $('kv-main').innerHTML = kv;
+
+    /* mini */
+    if (r.status === 'taxable') {
+      if (r.splitAvailable) {
+        $('mini-base').textContent = won(r.split.base);
+        $('mini-base-d').textContent = '수입 − 필요경비 − 기본공제';
+        $('mini-tax').textContent = won(r.split.finalTax);
+        $('mini-tax-d').textContent = r.split.reduction > 0 ? ('산출 ' + won(r.split.calcTax) + ' − 감면 ' + won(r.split.reduction)) : '산출세액 ' + won(r.split.calcTax) + ' (14%)';
+      } else {
+        $('mini-base').textContent = won(r.comp.baseComb);
+        $('mini-base-d').textContent = '종합과세 합산 과세표준 (다른 소득 포함)';
+        $('mini-tax').textContent = won(r.comp.increment);
+        $('mini-tax-d').textContent = '합산 결정세액 증가분 (분리과세 선택 불가)';
+      }
+      $('mini-total').textContent = won(r.heroTotal);
+      $('mini-total-d').textContent = (r.recommended === 'comp' ? '종합과세' : '분리과세') + ' 기준 · 실효세율 ' + pct3(r.effRate) + '%';
+    } else {
+      $('mini-base').textContent = '0원';
+      $('mini-base-d').textContent = '과세표준 없음';
+      $('mini-tax').textContent = '0원';
+      $('mini-tax-d').textContent = r.status === 'exempt' ? '비과세' : '과세대상 없음';
+      $('mini-total').textContent = '0원';
+      $('mini-total-d').textContent = '총 납부세액 0원';
+    }
+
+    renderCalc(r);
+    renderCompare(r);
+    renderRules(inp, r);
+    renderChecklist(inp, r);
+    renderPreview(inp, r);
+  }
+
+  /* ---------- 프리셋 ---------- */
+  var PRESETS = {
+    'p-one':    { houses: 1, high: 'no', foreign: false, bothHigh: false, small: 0, monthly: 10000000, deposit: 0, registered: false, regType: 'none', regCount: 1, expMode: 'simple', simpleCode: '42.6', actual: 0, other: 0, otherDed: '' },
+    'p-over':   { houses: 2, high: 'no', foreign: false, bothHigh: false, small: 0, monthly: 25000000, deposit: 0, registered: false, regType: 'none', regCount: 1, expMode: 'simple', simpleCode: '42.6', actual: 0, other: 0, otherDed: '' },
+    'p-reg':    { houses: 2, high: 'no', foreign: false, bothHigh: false, small: 0, monthly: 18000000, deposit: 0, registered: true, regType: 'long', regCount: 1, expMode: 'simple', simpleCode: '42.6', actual: 0, other: 40000000, otherDed: '' },
+    'p-jeonse': { houses: 1, high: 'no', foreign: false, bothHigh: false, small: 0, monthly: 0, deposit: 600000000, registered: false, regType: 'none', regCount: 1, expMode: 'simple', simpleCode: '42.6', actual: 0, other: 0, otherDed: '' }
+  };
+  function applyPreset(key) {
+    var c = PRESETS[key];
+    if (!c) return;
+    $('i-houses').value = String(c.houses);
+    $('i-high').value = c.high;
+    $('i-foreign').checked = c.foreign;
+    $('i-bothhigh').checked = c.bothHigh;
+    $('i-small').value = String(c.small);
+    $('i-monthly').value = c.monthly ? comma(c.monthly) : '';
+    $('i-deposit').value = c.deposit ? comma(c.deposit) : '';
+    $('i-registered').checked = c.registered;
+    $('i-regtype').value = c.regType;
+    $('i-regcount').value = String(c.regCount);
+    $('i-expmode').value = c.expMode;
+    $('i-simple').value = c.simpleCode;
+    $('i-actual').value = c.actual ? comma(c.actual) : '';
+    $('i-other').value = c.other ? comma(c.other) : '';
+    $('i-otherded').value = c.otherDed || '';
+    $('i-salary').value = '';
+    $('d-salary').textContent = '총급여를 넣고 아래 버튼을 누르면 근로소득금액을 위 칸에 채웁니다.';
+    syncGroups();
+    render();
+  }
+  function resetAll() {
+    $('i-houses').value = '1';
+    $('i-high').value = 'no';
+    $('i-foreign').checked = false;
+    $('i-bothhigh').checked = false;
+    $('i-small').value = '0';
+    $('i-monthly').value = '';
+    $('i-deposit').value = '';
+    $('i-registered').checked = false;
+    $('i-regtype').value = 'long';
+    $('i-regcount').value = '1';
+    $('i-expmode').value = 'simple';
+    $('i-simple').value = '42.6';
+    $('i-actual').value = '';
+    $('i-other').value = '';
+    $('i-otherded').value = '';
+    $('i-salary').value = '';
+    $('d-salary').textContent = '총급여를 넣고 아래 버튼을 누르면 근로소득금액을 위 칸에 채웁니다.';
+    syncGroups();
+    render();
+  }
+
+  /* ---------- 이벤트 ---------- */
+  ['i-monthly', 'i-deposit', 'i-actual', 'i-other', 'i-salary', 'i-otherded'].forEach(function (id) {
+    $(id).addEventListener('input', function () { formatMoney(this); render(); });
+  });
+  ['i-houses', 'i-high', 'i-regtype', 'i-regcount', 'i-expmode', 'i-simple', 'i-small'].forEach(function (id) {
+    $(id).addEventListener('input', function () { syncGroups(); render(); });
+    $(id).addEventListener('change', function () { syncGroups(); render(); });
+  });
+  ['i-foreign', 'i-bothhigh', 'i-registered'].forEach(function (id) {
+    $(id).addEventListener('change', function () { syncGroups(); render(); });
+  });
+  $('salary-btn').addEventListener('click', function () {
+    var gross = digits($('i-salary').value);
+    if (gross <= 0) { toast('총급여를 입력하세요'); return; }
+    var ded = earnedDeduction(gross);
+    var inc = earnedIncome(gross);
+    $('i-other').value = comma(inc);
+    $('d-salary').textContent = '총급여 ' + won(gross) + ' − 근로소득공제 ' + won(ded) + ' = 근로소득금액 ' + won(inc) + '을 다른 종합소득금액에 넣었습니다.';
+    render();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-preset]'), function (chip) {
+    chip.addEventListener('click', function () {
+      var key = chip.getAttribute('data-preset');
+      Array.prototype.forEach.call(document.querySelectorAll('.chip[data-preset]'), function (c) { c.classList.remove('active'); });
+      if (key === 'reset') resetAll();
+      else { chip.classList.add('active'); applyPreset(key); }
+    });
+  });
+
+  /* ---------- 복사·인쇄 ---------- */
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove('show'); }, 2000);
+  }
+  function selectPreview(box) {
+    var range = document.createRange();
+    range.selectNodeContents(box);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    toast('요약이 선택되었습니다. 길게 눌러 복사하세요');
+  }
+  function copyFromBox(boxId) {
+    var box = $(boxId);
+    var text = box.getAttribute('data-summary') || box.textContent;
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (ok) {
+      toast('결과 요약을 복사했습니다');
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast('결과 요약을 복사했습니다');
+      }).catch(function () { selectPreview(box); });
+    } else {
+      selectPreview(box);
+    }
+  }
+  $('copy-btn').addEventListener('click', function () { copyFromBox('preview-main'); });
+  $('print-btn').addEventListener('click', function () { window.print(); });
+
+  /* ---------- 초기화 ---------- */
+  render();
+
+  /* 테스트·검증용 훅 */
+  if (typeof window !== 'undefined') {
+    window.__ritx = {
+      computeRental: computeRental,
+      basicTax: basicTax,
+      bracketOf: bracketOf,
+      earnedIncome: earnedIncome,
+      earnedDeduction: earnedDeduction,
+      BASIC_RATES: BASIC_RATES,
+      SIMPLE_RATES: SIMPLE_RATES,
+      readInputs: readInputs,
+      render: render,
+      applyPreset: applyPreset,
+      resetAll: resetAll,
+      get last() { return last; }
+    };
+  }
+})();
+</script>
+
+</body>
+</html>
