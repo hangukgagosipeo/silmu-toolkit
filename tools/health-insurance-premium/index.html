@@ -2183,10 +2183,10 @@
     else verdictEl.textContent = '재산 공제 범위 내 — 재산분 0원';
 
     var parts = [];
-    parts.push('반영 소득 ' + won(r.assessedIncome) + ' ÷ 12 = 소득월액 <b>' + won(Math.round(r.incomeMonth)) + '</b>' + (r.incomeFloorApplied ? ' (28만원 이하 → 소득분 하한 20,160원)' : ' → 소득분 ' + won(Math.round(r.incomePremiumRaw)) + '원'));
-    if (r.grade.score > 0) parts.push('재산 ' + won(r.propertyBase) + ' − 1억원 = ' + won(r.afterDeduct) + ' → ' + r.grade.grade + '등급 ' + comma(r.grade.score) + '점 × 211.5원 = ' + won(Math.round(r.propertyPremiumRaw)) + '원');
+    parts.push('반영 소득 ' + won(r.assessedIncome) + ' ÷ 12 = 소득월액 <b>' + won(Math.round(r.incomeMonth)) + '</b>' + (r.incomeFloorApplied ? ' (28만원 이하 → 소득분 하한 20,160원)' : ' → 소득분 ' + won(Math.round(r.incomePremiumRaw))));
+    if (r.grade.score > 0) parts.push('재산 ' + won(r.propertyBase) + ' − 1억원 = ' + won(r.afterDeduct) + ' → ' + r.grade.grade + '등급 ' + comma(r.grade.score) + '점 × 211.5원 = ' + won(Math.round(r.propertyPremiumRaw)));
     else parts.push('재산 공제 후 금액이 0원이라 재산분 보험료는 없습니다');
-    parts.push('건강보험료 <b>' + won(r.health) + '</b>원(10원 미만 절사' + (r.maxApplied ? ' · 상한 4,591,740원 적용' : '') + ') + 장기요양보험료 ' + won(r.ltc) + '원 = 월 <b>' + won(r.monthlyTotal) + '</b>, 연간 <b>' + won(r.annual) + '</b>.');
+    parts.push('건강보험료 <b>' + won(r.health) + '</b>(10원 미만 절사' + (r.maxApplied ? ' · 상한 4,591,740원 적용' : '') + ') + 장기요양보험료 ' + won(r.ltc) + ' = 월 <b>' + won(r.monthlyTotal) + '</b>, 연간 <b>' + won(r.annual) + '</b>.');
     if (r.incomeFloorApplied && r.grade.score === 0) parts.push('소득·재산이 없어도 최저 보험료(건강보험료 20,160원)는 부과됩니다.');
     var alertEl = $('g-alert');
     alertEl.className = 'alert ok';
