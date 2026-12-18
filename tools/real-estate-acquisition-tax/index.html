@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2026 부동산 취득세 계산기 | 주택·오피스텔·상가 취득세·지방교육세·농어촌특별세·생애최초 감면</title>
+<meta name="description" content="2026년 현행 지방세법 기준으로 주택 매매 취득세(6억 이하 1%, 6~9억 선형 누진, 9억 초과 3%)와 다주택 중과(조정대상지역 2주택 8%·3주택 이상 12%), 지방교육세, 농어촌특별세(전용 85㎡ 초과), 생애최초·출산양육 감면을 계산합니다. 오피스텔·상가·토지(4.6%), 신축 원시취득(2.8%), 상속(2.8%·1가구 1주택 0.8%), 증여(3.5%·조정대상지역 3억 이상 12%)와 보유 주택 수별 세율 비교표, 국민주택채권·법무사 보수·인지세 참고 비용까지 한 화면에서. 입력값은 서버로 전송되지 않습니다.">
+<meta name="keywords" content="부동산 취득세 계산기, 주택 취득세 계산기, 2026 취득세율, 취득세 6억 9억, 취득세 누진세율, 다주택 취득세 중과, 조정대상지역 취득세 8%, 3주택 취득세 12%, 생애최초 취득세 감면, 생애최초 200만원, 출산 양육 취득세 감면 500만원, 신혼부부 취득세 감면, 지방교육세, 농어촌특별세, 85제곱미터 농특세, 취득세 85㎡, 오피스텔 취득세 4.6%, 상가 취득세, 상속 취득세 2.8%, 1가구 1주택 상속 0.8%, 증여 취득세 3.5%, 증여 취득세 12%, 신축 원시취득 2.8%, 국민주택채권, 인지세, 법무사 보수">
+<meta name="author" content="hangukgagosipeo">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://silmu-toolkit.netlify.app/tools/real-estate-acquisition-tax/">
+<meta property="og:title" content="2026 부동산 취득세 계산기 — 주택·오피스텔·상가·생애최초 감면">
+<meta property="og:description" content="6억 이하 1%, 6~9억 선형 누진, 9억 초과 3%. 다주택 중과 8%·12%, 85㎡ 초과 농어촌특별세, 생애최초·출산양육 감면, 오피스텔·상가 4.6%, 상속·증여까지 2026년 현행 기준으로 한 번에 계산합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://silmu-toolkit.netlify.app/tools/real-estate-acquisition-tax/">
+<meta property="og:site_name" content="실무·생활 무료 툴킷">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2026 부동산 취득세 계산기 — 주택·오피스텔·상가·생애최초 감면">
+<meta name="twitter:description" content="취득세·지방교육세·농어촌특별세 합계와 실효세율, 다주택 중과 비교표, 생애최초·출산양육 감면, 상속·증여 세율까지. 입력값은 서버로 전송되지 않습니다.">
+<meta name="theme-color" content="#0E6B4E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026 부동산 취득세 계산기 (주택·오피스텔·상가·상속·증여)",
+  "url": "https://silmu-toolkit.netlify.app/tools/real-estate-acquisition-tax/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "2026년 현행 지방세법 기준으로 주택 유상취득 취득세(6억원 이하 1%, 6억~9억원 선형 누진세율 (취득가액 × 2/3억원 − 3)%, 9억원 초과 3%), 다주택·법인 중과세율(조정대상지역 2주택 8%, 조정대상지역 3주택 이상·비조정대상지역 4주택 이상·법인 12%), 지방교육세, 농어촌특별세(전용면적 85㎡ 초과), 생애최초 주택구입 감면(200만원·300만원)과 출산·양육 감면(500만원)을 계산합니다. 오피스텔·상가·토지(4.6%), 신축 원시취득(2.8%), 상속(2.8%, 1가구 1주택 특례 0.8%), 증여(3.5%, 조정대상지역 시가표준액 3억원 이상 12%)도 함께 제공하며, 보유 주택 수·조정대상지역별 세율 비교표와 국민주택채권·인지세·법무사 보수 참고 비용을 안내합니다. 입력값은 서버로 전송되지 않습니다."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2026년 주택 취득세율은 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "「지방세법」 제11조 제1항 제8호에 따라 유상거래로 주택을 취득할 때 취득세율은 취득당시가액 6억원 이하 1%, 9억원 초과 3%이고, 6억원 초과 9억원 이하는 (취득당시가액 × 2 ÷ 3억원 − 3)%로 계산한 세율(소수점 다섯째 자리에서 반올림해 넷째 자리까지)을 적용합니다. 예를 들어 7억원이면 1.6667%, 7억 5,000만원이면 2%, 8억원이면 2.3333%입니다. 여기에 지방교육세(주택 유상취득은 취득세율의 10% — 1%면 0.1%, 2%면 0.2%)가 붙고, 전용면적 85㎡를 넘는 주택은 농어촌특별세 0.2%가 더해집니다. 6억원 이하이면서 85㎡ 이하인 주택의 총 부담률은 1.1%, 85㎡ 초과면 1.3%입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "다주택자·법인의 취득세 중과세율은 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "「지방세법」 제13조의2 제1항에 따라 1세대가 취득 후 보유하게 되는 주택 수와 새로 취득하는 주택이 조정대상지역에 있는지에 따라 정해집니다. 조정대상지역의 2주택과 비조정대상지역의 3주택은 8%, 조정대상지역의 3주택 이상과 비조정대상지역의 4주택 이상, 그리고 법인(지역·주택 수 무관)은 12%입니다. 비조정대상지역의 2주택은 1~3% 기본세율입니다. 다만 이사·학업·취업 등으로 종전 주택을 보유한 채 새 주택을 먼저 사고 정해진 처분기한 안에 종전 주택을 파는 일시적 2주택은 중과에서 빠집니다. 2026년 10월 1일부터 종전·신규 주택이 모두 조정대상지역이면 2년, 하나라도 비조정대상지역이면 3년 이내에 처분해야 합니다. 중과 시 지방교육세는 0.4%로 고정되고, 85㎡를 넘으면 농어촌특별세도 8% 중과는 0.6%, 12% 중과는 1.0%가 붙습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "생애최초 주택구입 취득세 감면은 얼마나 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "「지방세특례제한법」 제36조의3에 따라 취득일 현재 본인과 배우자가 모두 주택을 소유한 사실이 없고(무주택), 본인이 거주할 목적으로 취득당시가액 12억원 이하 주택을 유상거래로 취득하면(미성년자·부담부증여 제외) 2028년 12월 31일까지 취득세를 감면합니다. 일반 주택은 산출세액에서 200만원까지(산출세액이 200만원 이하면 전액 면제), 전용면적 60㎡ 이하이면서 3억원(수도권 6억원) 이하인 아파트 외 공동주택·도시형 생활주택·다가구주택의 60㎡ 이하 호수 부분, 그리고 인구감소지역 주택은 300만원까지 감면합니다. 소득 요건은 없습니다. 감면 대상 취득에는 다주택 중과세율(제13조의2)을 적용하지 않습니다. 2026년 1월 1일 이후 취득분은 상시거주 요건이 삭제된 대신 취득일부터 3년 이내에 매각·증여(배우자 지분 제외)하거나 임대 등 다른 용도로 사용하면 감면세액을 추징합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "출산·양육 취득세 감면과 신혼부부 감면은 지금도 적용되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "출산·양육 감면은 「지방세특례제한법」 제36조의5에 따라 2024년 1월 1일부터 2028년 12월 31일까지 자녀를 출산한 부모(미혼모·미혼부 포함)가 출산일 전 1년 이내부터 출산일부터 5년 이내에 취득당시가액 12억원 이하의 1가구 1주택을 취득하면 산출세액에서 최대 500만원(산출세액이 500만원 이하면 전액 면제)을 감면합니다. 자녀 1명당 먼저 감면을 신청하는 1채만 대상이며, 가족관계등록부에서 출생이 확인돼야 합니다. 반면 신혼부부를 위한 50% 경감(같은 법 제36조의2)은 2020년 12월 31일 취득분까지로 이미 종료되어 지금은 적용되지 않습니다. 생애최초 감면과 출산·양육 감면은 같은 주택에 중복 적용할 수 없어(같은 법 제180조) 감면액이 큰 쪽 하나를 선택합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "농어촌특별세는 언제 붙나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "「농어촌특별세법」 제4조에 따라 전용면적 85㎡ 이하(수도권을 제외한 도시지역이 아닌 읍·면 지역은 100㎡ 이하)인 국민주택규모 이하 주택의 취득세에는 농어촌특별세가 비과세됩니다. 85㎡를 초과하면 표준세율 구간에서는 과세표준의 0.2%(표준세율을 2%로 보고 산출한 취득세액의 10%), 8% 중과는 0.6%, 12% 중과는 1.0%가 붙습니다. 생애최초·출산양육 감면을 받으면 감면받은 취득세액의 20%도 농어촌특별세로 추가됩니다(같은 법 제5조 제1항 제1호). 예를 들어 85㎡를 넘는 주택에서 200만원을 감면받으면 40만원이 농어촌특별세에 더해집니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "오피스텔·상가·신축·상속·증여 취득세는 어떻게 다른가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "주택 유상거래(1~3% 누진)를 제외하면 세율은 정액입니다. 오피스텔(주거용·업무용 모두 지방세법상 준주택)·상가·토지·건물을 매매로 취득하면 취득세 4% + 지방교육세 0.4% + 농어촌특별세 0.2% = 4.6%입니다. 건물 신축 등 원시취득은 2.8% + 지방교육세 0.16%이고, 전용 85㎡를 넘는 주택이거나 비주택이면 농어촌특별세 0.2%가 더해져 3.16%입니다. 상속은 과세표준이 시가표준액이며 농지 외 2.8%(+0.16%), 농지 2.3%(+0.06%), 상속으로 1가구 1주택이 되면 지방세법 제15조 제1항 특례세율 0.8%(지방교육세 0.16%, 농어촌특별세 비과세)입니다. 증여는 시가인정액 기준 3.5%(+0.3%)이고, 조정대상지역에 있는 시가표준액 3억원 이상 주택을 증여받으면 12% 중과(+0.4%)가 적용됩니다. 다만 1세대 1주택자가 소유한 주택을 배우자·직계존비속이 증여받는 경우 등은 3.5%로 유지됩니다." }
+    }
+  ]
+}
+</script>
+<style>
+
+  :root {
+    --bg: #F6F4EF;
+    --surface: #FFFFFF;
+    --surface-2: #EFECE4;
+    --ink: #17191C;
+    --muted: #646870;
+    --line: #E2DED4;
+    --accent: #0E6B4E;
+    --accent-soft: #E5F3EE;
+    --accent-ink: #FFFFFF;
+    --gold: #9A7B33;
+    --gold-soft: #F7EFDC;
+    --warn: #B85D19;
+    --warn-soft: #FDF1E6;
+    --shadow: 0 1px 3px rgba(20, 24, 28, 0.06);
+    --shadow-lg: 0 12px 32px -18px rgba(20, 46, 38, 0.55);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121417;
+      --surface: #1B1E23;
+      --surface-2: #242830;
+      --ink: #F2F4F7;
+      --muted: #9BA1AB;
+      --line: #2C313A;
+      --accent: #2CC896;
+      --accent-soft: #132F26;
+      --accent-ink: #0B1914;
+      --gold: #D6B36A;
+      --gold-soft: #2B2417;
+      --warn: #F29D52;
+      --warn-soft: #2E2115;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 12px 32px -18px rgba(0, 0, 0, 0.8);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+  }
+  body { padding: 14px 14px calc(34px + env(safe-area-inset-bottom)); }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  [hidden] { display: none !important; }
+
+  .topnav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 7px 12px;
+    border-radius: 999px;
+  }
+  .back:hover { color: var(--accent); border-color: var(--accent); }
+  .topnav .site {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  header.hero-head {
+    padding: 2px 2px 18px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+  .kicker {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  h1 {
+    margin: 6px 0 8px;
+    font-size: clamp(21px, 5.4vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+  .lede {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    max-width: 68ch;
+  }
+  .head-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+  .tag.gold { color: var(--gold); background: var(--gold-soft); }
+
+  .modetabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .modetab {
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 10px 8px;
+    border-radius: 13px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    transition: all .15s ease;
+  }
+  .modetab .mt-s { font-size: 10.5px; font-weight: 700; opacity: .85; }
+  .modetab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: var(--shadow);
+  }
+  .modetab:hover:not(.active) { border-color: var(--accent); color: var(--accent); }
+
+  .presets {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 0 4px;
+    margin-bottom: 16px;
+  }
+  .presets::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .15s ease;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 900px) {
+    .grid.two { grid-template-columns: 0.94fr 1.06fr; align-items: start; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .card + .card { margin-top: 14px; }
+  .grid.two > .col > .card + .card { margin-top: 14px; }
+  .card h2 {
+    margin: 0 0 3px;
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .card .sub { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); }
+  .sect-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 18px 0 8px;
+  }
+  .sect-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  .field { margin-bottom: 12px; }
+  .field:last-child { margin-bottom: 0; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .hint {
+    display: block;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.45;
+    font-weight: 400;
+  }
+  .hint b { color: var(--ink); }
+  input[type="text"], input[type="date"], select {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 12px;
+    border-radius: 11px;
+    outline: none;
+    font-variant-numeric: tabular-nums;
+    -moz-appearance: textfield;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  select { font-size: 13.5px; }
+  input[type="text"] { text-align: right; }
+  input:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .money { position: relative; }
+  .money .unit {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .money input { padding-right: 32px; }
+  .money.big input { font-size: 18px; font-weight: 800; }
+
+  .limit-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 14px;
+  }
+  .limit-inline:last-child { margin-bottom: 0; }
+  .limit-inline span {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 8px;
+  }
+  .limit-inline b { color: var(--accent); }
+  .limit-inline .gold b { color: var(--gold); }
+
+  .result { box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--accent) 22%, var(--line)); }
+  .res-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .stamp {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    border-radius: 999px;
+    padding: 3px 9px;
+    white-space: nowrap;
+  }
+  .hero {
+    background: linear-gradient(155deg, var(--accent-soft) 0%, var(--surface) 78%);
+    border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--line));
+    border-radius: 15px;
+    padding: 16px;
+  }
+  .hero .k {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+  }
+  .hero .v {
+    font-size: clamp(28px, 8vw, 38px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .hero .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .verdict {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 9px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    border-radius: 999px;
+    padding: 5px 11px;
+  }
+  .verdict.warn { color: var(--warn); background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 25%, transparent); }
+
+  .kv {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 13.5px;
+  }
+  .kv:last-child { border-bottom: 0; }
+  .kv .k { color: var(--muted); }
+  .kv .v { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+  .kv .v.accent { color: var(--accent); }
+  .kv .v.gold { color: var(--gold); }
+  .kv .v.warn { color: var(--warn); }
+
+  .checklist { display: grid; gap: 7px; }
+  .chk {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .chk .m {
+    flex: 0 0 18px;
+    height: 18px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+  .chk.ok .m { background: var(--accent-soft); color: var(--accent); }
+  .chk.bad .m { background: var(--warn-soft); color: var(--warn); }
+  .chk .t { font-weight: 700; }
+  .chk .d { display: block; font-size: 11px; font-weight: 400; color: var(--muted); margin-top: 1px; }
+
+  .table-scroll { overflow-x: auto; margin: 0 -2px; }
+  table.ledger {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    min-width: 420px;
+  }
+  table.ledger th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+    padding: 0 6px 7px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  table.ledger td {
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--line);
+    font-variant-numeric: tabular-nums;
+    vertical-align: middle;
+  }
+  table.ledger tr:last-child td { border-bottom: 0; }
+  table.ledger .num { text-align: right; white-space: nowrap; }
+  table.ledger .rate { text-align: center; color: var(--muted); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  table.ledger td.name { font-weight: 700; }
+  table.ledger td.name em {
+    display: block;
+    font-style: normal;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: normal;
+  }
+  table.ledger tr.muted td { color: var(--muted); }
+  table.ledger tr.sub td { font-weight: 700; background: var(--surface-2); }
+  table.ledger tr.sub td.name { padding-left: 10px; }
+  table.ledger tr.cur td { background: var(--accent-soft); font-weight: 800; color: var(--accent); }
+  table.ledger tr.cur td.name em { color: var(--accent); }
+  .ledger-foot { margin-top: 12px; border-top: 2px solid var(--ink); padding-top: 2px; }
+  .ledger-foot .ln {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 0;
+    font-size: 13px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .ledger-foot .ln span { color: var(--muted); }
+  .ledger-foot .ln b { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .ledger-foot .ln.total { border-bottom: 0; padding-top: 9px; font-size: 15px; }
+  .ledger-foot .ln.total span { color: var(--ink); font-weight: 800; }
+  .ledger-foot .ln.total b { font-weight: 800; color: var(--accent); }
+
+  .bar {
+    display: flex;
+    height: 16px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--surface-2);
+    margin: 4px 0 10px;
+  }
+  .bar .s { height: 100%; transition: width .2s ease; }
+  .bar .net { background: var(--accent); }
+  .bar .ins { background: var(--gold); }
+  .bar .tax { background: var(--warn); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; }
+  .legend i.net { background: var(--accent); }
+  .legend i.ins { background: var(--gold); }
+  .legend i.tax { background: var(--warn); }
+  .legend b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .act {
+    display: flex;
+    gap: 11px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--bg);
+  }
+  .act + .act { margin-top: 9px; }
+  .act .ico {
+    flex: 0 0 26px;
+    height: 26px;
+    border-radius: 9px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .act.gold .ico { background: var(--gold-soft); color: var(--gold); }
+  .act.warn .ico { background: var(--warn-soft); color: var(--warn); }
+  .act .body { min-width: 0; }
+  .act .t { font-size: 13px; font-weight: 800; margin: 0 0 2px; }
+  .act .d { font-size: 12.5px; color: var(--muted); margin: 0; }
+  .act .d b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .mini-grid.three { grid-template-columns: repeat(3, 1fr); }
+  .mini {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 11px 12px;
+  }
+  .mini .k { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .mini .v {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+    letter-spacing: -0.02em;
+  }
+  .mini .d { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+
+  .alert {
+    border: 1px solid color-mix(in srgb, var(--warn) 25%, transparent);
+    background: var(--warn-soft);
+    color: var(--warn);
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+  .alert b { color: inherit; font-variant-numeric: tabular-nums; }
+  .alert.ok {
+    border-color: color-mix(in srgb, var(--accent) 25%, transparent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .alert.neutral {
+    border-color: var(--line);
+    background: var(--bg);
+    color: var(--muted);
+  }
+
+  .btn {
+    width: 100%;
+    border: 0;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 12px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn.secondary {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn-row .btn { margin-top: 12px; }
+
+  .preview-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 13px;
+    white-space: pre-wrap;
+    line-height: 1.65;
+    user-select: text;
+    -webkit-user-select: text;
+    font-variant-numeric: tabular-nums;
+    margin-top: 12px;
+  }
+  .preview-box:empty { display: none; }
+
+  .notes { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+  .notes ol, .notes ul { margin: 6px 0 0; padding-left: 18px; }
+  .notes li { margin-bottom: 5px; }
+  .notes b { color: var(--ink); font-weight: 700; }
+  .src {
+    margin-top: 12px;
+    font-size: 11.5px;
+    color: var(--muted);
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+    line-height: 1.6;
+  }
+  .src a { color: var(--muted); }
+
+  details.adv {
+    margin-top: 14px;
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+  }
+  details.adv summary {
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  details.adv summary::-webkit-details-marker { display: none; }
+  details.adv summary::after { content: "＋"; color: var(--accent); font-weight: 800; }
+  details.adv[open] summary::after { content: "−"; }
+
+  details.faq { border-bottom: 1px solid var(--line); padding: 11px 0; }
+  details.faq:last-of-type { border-bottom: 0; }
+  details.faq summary {
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 700;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after {
+    content: "+";
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 16px;
+    line-height: 1;
+    flex: 0 0 auto;
+  }
+  details.faq[open] summary::after { content: "−"; }
+  details.faq p { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+  details.faq p b { color: var(--ink); }
+
+  footer.foot {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 11.5px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    justify-content: space-between;
+  }
+  footer.foot a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--line); }
+  footer.foot a:hover { color: var(--accent); }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: var(--surface);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all .2s ease;
+    z-index: 99;
+    max-width: 88vw;
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 560px) {
+    .mini-grid.three { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 420px) {
+    .card { padding: 15px; }
+    .row-2 { grid-template-columns: 1fr; }
+    .btn-row { grid-template-columns: 1fr; }
+    .btn-row .btn + .btn { margin-top: 0; }
+    .mini-grid { grid-template-columns: 1fr; }
+    .modetab { font-size: 12.5px; padding: 9px 6px; }
+    .modetab .mt-s { font-size: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .topnav, .presets, .modetabs, .no-print, .btn, footer.foot .print-hide { display: none !important; }
+    .card { box-shadow: none; border-color: #bbb; break-inside: avoid; }
+    .grid.two { grid-template-columns: 1fr; }
+    .hero { background: #f4f6f5; }
+  }
+  /* ===== 9호(대출 이자·중도상환수수료) 추가 ===== */
+  .lbl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+  .lbl-row label { margin-bottom: 0; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--bg); flex: 0 0 auto; }
+  .seg button { font-family: inherit; border: 0; background: transparent; color: var(--muted); font-size: 11px; font-weight: 800; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+  .seg button.active { background: var(--accent); color: var(--accent-ink); }
+  .seg.full { display: flex; width: 100%; border-radius: 11px; margin-bottom: 10px; }
+  .seg.full button { flex: 1; padding: 8px 6px; font-size: 12px; }
+  .qbtns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .qbtn { font-family: inherit; font-size: 11px; font-weight: 700; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; cursor: pointer; }
+  .qbtn:hover { border-color: var(--accent); color: var(--accent); }
+  .methods { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 760px) { .methods { grid-template-columns: repeat(3, 1fr); } }
+  .method { font-family: inherit; text-align: left; background: var(--bg); border: 1px solid var(--line); border-radius: 13px; padding: 12px; color: var(--ink); cursor: pointer; transition: all .15s ease; width: 100%; }
+  .method:hover { border-color: var(--accent); }
+  .method.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: var(--shadow); }
+  .method .m-name { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12.5px; font-weight: 800; }
+  .method .m-tag { font-size: 10px; font-weight: 800; color: var(--accent); white-space: nowrap; }
+  .method .m-big { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 7px; font-variant-numeric: tabular-nums; }
+  .method .m-big small { font-size: 10.5px; font-weight: 700; color: var(--muted); letter-spacing: 0; }
+  .method .m-line { display: flex; justify-content: space-between; gap: 6px; font-size: 11.5px; color: var(--muted); padding: 4px 0; border-bottom: 1px dashed var(--line); }
+  .method .m-line:last-child { border-bottom: 0; }
+  .method .m-line b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .method .m-line.wide { flex-direction: column; gap: 1px; }
+  .method .m-line.wide b { color: var(--accent); }
+  .sched-wrap { max-height: 430px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; margin-top: 10px; }
+  .sched-wrap table.ledger { min-width: 430px; }
+  .sched-wrap table.ledger th { position: sticky; top: 0; background: var(--surface); padding-top: 8px; z-index: 1; }
+  .sched-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
+  .sched-note { font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.55; }
+  @media print {
+    .sched-wrap { max-height: none; overflow: visible; }
+    .method { break-inside: avoid; }
+  }
+
+  /* ===== 10호(전월세 전환·중개보수) 추가 ===== */
+  .chkbox { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink); margin-top: 10px; cursor: pointer; line-height: 1.45; }
+  .chkbox input[type="checkbox"] { flex: 0 0 auto; width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--accent); }
+  .chkbox > span { font-weight: 700; }
+  .chkbox > span span { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .kv .v small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+  table.ledger th.center, table.ledger td.center { text-align: center; white-space: nowrap; }
+  table.ledger td.center { color: var(--accent); font-weight: 800; font-size: 11px; }
+  @media (max-width: 420px) {
+    .seg.full button { font-size: 11px; padding: 8px 3px; }
+  }
+
+  /* ===== 11호(부동산 취득세) 추가 ===== */
+  .mini-grid.three .mini .v { font-size: 16.5px; }
+  .subblock { border: 1px dashed var(--line); border-radius: 12px; padding: 11px 12px; margin-top: 10px; background: var(--bg); }
+  .subblock .sb-t { font-size: 11.5px; font-weight: 800; color: var(--muted); margin: 0 0 6px; letter-spacing: 0.02em; }
+  .kv .v .neg { color: var(--accent); }
+  .type-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 800; color: var(--gold); background: var(--gold-soft); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  @media (max-width: 420px) {
+    .modetab { font-size: 12px; }
+    .modetab .mt-s { font-size: 9.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav" aria-label="상위 메뉴">
+    <a class="back" href="../../">← 실무·생활 툴킷</a>
+    <span class="site">silmu-toolkit</span>
+  </nav>
+
+  <header class="hero-head">
+    <div class="kicker">2026 현행 지방세법 · 주택 매수·다주택·오피스텔·상가 필수</div>
+    <h1>2026 부동산 취득세 계산기<br>취득세·지방교육세·농어촌특별세 · 생애최초 감면</h1>
+    <p class="lede">취득가액과 보유 주택 수·조정대상지역·전용면적을 넣으면 2026년 현행 지방세법 기준으로 취득세 본세, 지방교육세, 농어촌특별세(85㎡ 초과), 생애최초·출산양육 감면을 한 번에 계산합니다. 오피스텔·상가·토지(4.6%), 신축 원시취득, 상속(1가구 1주택 0.8% 특례 포함), 증여(조정대상지역 3억 이상 12% 중과 포함)도 함께 지원하며, 보유 주택 수별 세율 비교표와 국민주택채권·법무사 보수·인지세 참고 비용을 보여 드립니다. 모든 계산은 브라우저 안에서만 처리됩니다.</p>
+    <div class="head-tags">
+      <span class="tag">6억 이하 1% · 6~9억 선형 누진 · 9억 초과 3%</span>
+      <span class="tag">다주택 중과 8% · 12%</span>
+      <span class="tag">85㎡ 초과 농어촌특별세</span>
+      <span class="tag gold">생애최초 200·300만원 · 출산양육 500만원</span>
+    </div>
+  </header>
+
+  <div class="presets" role="group" aria-label="상황별 예시 불러오기">
+    <button class="chip active" type="button" data-preset="first">생애최초 5억 아파트</button>
+    <button class="chip" type="button" data-preset="apt75">1주택 7.5억 아파트</button>
+    <button class="chip" type="button" data-preset="two6">비조정 2주택 6억</button>
+    <button class="chip" type="button" data-preset="commercial">오피스텔·상가 4억</button>
+    <button class="chip" type="button" data-preset="reset">초기화</button>
+  </div>
+
+  <div class="modetabs" role="tablist" aria-label="계산 종류">
+    <button class="modetab active" type="button" role="tab" data-tab="house" aria-selected="true">
+      <span>1. 주택 취득세</span>
+      <span class="mt-s">매매 · 다주택 중과 · 생애최초·출산양육 감면 · 농특세</span>
+    </button>
+    <button class="modetab" type="button" role="tab" data-tab="other" aria-selected="false">
+      <span>2. 오피스텔·상가·상속·증여</span>
+      <span class="mt-s">4.6% · 신축 2.8% · 상속 0.8~2.8% · 증여 3.5~12%</span>
+    </button>
+  </div>
+
+  <!-- ================= TAB 1 : 주택 유상취득 ================= -->
+  <div id="panel-house">
+  <div class="grid two">
+
+    <div class="col">
+
+      <section class="card" aria-labelledby="h-cond-title">
+        <h2 id="h-cond-title">1. 취득가액 · 취득 유형</h2>
+        <p class="sub">매매로 주택을 취득하는 경우입니다. 취득 후 보유하게 되는 주택 수와 새 주택의 지역·면적을 고르세요.</p>
+
+        <div class="field">
+          <label for="h-amount">취득가액 (취득당시가액 · 매매가격)</label>
+          <div class="money big">
+            <input id="h-amount" type="text" inputmode="numeric" value="500,000,000" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+          <span class="hint">유상거래는 사실상의 취득가격(매매대금)이 과세표준입니다. 시가표준액이 아니라 실제 거래금액을 넣으세요.</span>
+        </div>
+
+        <div class="field">
+          <label>취득 후 세대 주택 수 (신규 취득 포함)</label>
+          <div class="seg full" role="group" aria-label="취득 후 주택 수">
+            <button type="button" class="active" data-hcount="1">1주택</button>
+            <button type="button" data-hcount="2">2주택</button>
+            <button type="button" data-hcount="3">3주택</button>
+            <button type="button" data-hcount="4">4주택↑</button>
+            <button type="button" data-hcount="corp">법인</button>
+          </div>
+          <span class="hint">같은 세대의 주택을 모두 합칩니다 — 배우자와 미혼인 30세 미만 자녀는 따로 살아도 같은 세대이고, 재산세가 주택으로 과세되는 주거용 오피스텔·분양권·입주권도 주택 수에 들어갑니다(시가표준액 1억원 이하 주택 등 제외 규정은 시행령 제28조의4). <b>법인</b>은 지역·주택 수와 무관하게 12%입니다.</span>
+        </div>
+
+        <div class="field">
+          <label>새 주택의 지역</label>
+          <div class="seg full" role="group" aria-label="조정대상지역 여부">
+            <button type="button" class="active" data-region="non">비조정대상지역</button>
+            <button type="button" data-region="adjust">조정대상지역</button>
+          </div>
+          <span class="hint">2026년 10월 기준 조정대상지역은 <b>서울 25개 자치구 전체</b>와 <b>경기 15개 지역</b>(과천·광명·성남·수원·안양 동안·용인 수지·기흥·의왕·하남·화성 동탄·구리 등)입니다. 국토교통부 고시로 수시로 바뀌므로 계약 전 최신 공고를 확인하세요.</span>
+        </div>
+
+        <label class="chkbox" for="h-transient">
+          <input type="checkbox" id="h-transient">
+          <span>일시적 2주택 (중과 배제)<br><span>1세대가 종전 주택 1채를 보유한 채 이사·학업·취업·직장이전 등으로 새 주택을 먼저 취득하고 기한 내 종전 주택을 처분하는 경우. 2026.10.1부터 종전·신규 모두 조정대상지역이면 <b>2년</b>, 하나라도 비조정이면 <b>3년</b> 이내 처분(2026.8.26 이전 계약은 종전 3년). 기한을 넘기면 차액을 60일 내 신고·납부해야 합니다.</span></span>
+        </label>
+
+        <label class="chkbox" for="h-85">
+          <input type="checkbox" id="h-85">
+          <span>전용면적 85㎡ 초과 (농어촌특별세 과세)<br><span>전용 85㎡ 이하(국민주택규모)는 농어촌특별세가 비과세입니다. 수도권을 제외한 도시지역이 아닌 읍·면 지역은 <b>100㎡ 이하</b>까지 비과세이므로, 그 지역 100㎡ 이하 주택이면 체크를 해제하세요.</span></span>
+        </label>
+      </section>
+
+      <section class="card" aria-labelledby="h-red-title">
+        <h2 id="h-red-title">2. 취득세 감면 (하나만 선택)</h2>
+        <p class="sub">생애최초·출산양육 감면은 같은 주택에 중복 적용되지 않아 큰 쪽 하나만 적용합니다(지방세특례제한법 제180조).</p>
+
+        <div class="seg full" role="group" aria-label="감면 선택">
+          <button type="button" class="active" data-reduction="none">감면 없음</button>
+          <button type="button" data-reduction="first">생애최초 감면</button>
+          <button type="button" data-reduction="birth">출산·양육 감면</button>
+        </div>
+
+        <div id="grp-first">
+          <div class="field" style="margin-top:12px;">
+            <label for="h-first-limit">생애최초 감면 한도</label>
+            <select id="h-first-limit">
+              <option value="200">200만원 — 일반 주택 (아파트·단독주택 등)</option>
+              <option value="300">300만원 — 전용 60㎡ 이하 비아파트 공동주택·도시형생활주택·다가구 60㎡ 이하 호 / 인구감소지역 주택</option>
+            </select>
+          </div>
+          <span class="hint"><b>요건</b>: 취득일 현재 본인(대한민국 국민·미성년자 제외)과 배우자가 주택을 소유한 사실이 없을 것(무주택), 본인이 거주할 목적, 취득당시가액 <b>12억원 이하</b>, 유상거래(부담부증여 제외). 소득 요건은 없습니다. 2028.12.31까지 취득분. 산출세액이 한도 이하면 전액 면제, 넘으면 한도만큼 공제하며, 감면 대상이면 다주택 중과세율(제13조의2)을 적용하지 않습니다.</span>
+        </div>
+
+        <div id="grp-birth" hidden>
+          <span class="hint" style="margin-top:12px;"><b>요건</b>: 2024.1.1~2028.12.31 사이 자녀를 출산한 부모(미혼모·미혼부 포함), 출산일 전 1년 이내~출산일부터 5년 이내 취득, 취득당시가액 <b>12억원 이하</b>, <b>1가구 1주택</b>, 가족관계등록부에서 출생 확인, 자녀 1명당 먼저 감면을 신청하는 1개 주택. 산출세액 500만원 이하면 전액 면제, 초과하면 <b>500만원 공제</b>.</span>
+        </div>
+
+        <span class="hint" style="margin-top:10px;">감면을 받은 주택은 취득일부터 <b>3년 이내</b>에 매각·증여(배우자 지분 제외)하거나 임대 등 다른 용도로 사용하면 감면세액을 추징합니다(2026.1.1 이후 취득분은 상시거주 요건 삭제). 신혼부부 전용 50% 경감(제36조의2)은 2020.12.31 취득분까지로 종료되어 현행은 생애최초·출산양육 감면만 운용됩니다. 40세 미만 300만원·주거용 오피스텔 포함 확대안은 2027.1.1 시행 예정으로 국회 심사 중이라 <b>2026년 취득분에는 적용되지 않습니다</b>.</span>
+      </section>
+
+      <section class="card no-print" aria-labelledby="save-house-title">
+        <h2 id="save-house-title">결과 저장</h2>
+        <p class="sub">요약을 복사해 메일·메신저에 붙이거나 인쇄·PDF로 남길 수 있습니다.</p>
+        <div class="btn-row">
+          <button class="btn" id="copy-btn-house" type="button">📋 결과 요약 복사</button>
+          <button class="btn secondary" id="print-btn-house" type="button">🖨 인쇄 / PDF</button>
+        </div>
+        <div class="preview-box" id="preview-house"></div>
+      </section>
+
+    </div>
+
+    <div class="col">
+
+      <section class="card result" aria-labelledby="res-house-title">
+        <div class="res-head">
+          <h2 id="res-house-title">취득세 합계 요약</h2>
+          <span class="stamp">2026 현행 기준</span>
+        </div>
+
+        <div class="hero">
+          <div class="k" id="res-house-k">총 납부 세금 (취득세 + 지방교육세 + 농어촌특별세)</div>
+          <div class="v" id="res-house-v">—</div>
+          <div class="sub" id="res-house-sub">—</div>
+          <div class="verdict" id="res-house-verdict">—</div>
+        </div>
+
+        <div class="alert neutral" id="res-house-alert">취득가액을 입력하면 취득세 합계가 계산됩니다.</div>
+
+        <div id="kv-house" style="margin-top:10px;"></div>
+
+        <div class="mini-grid three" style="margin-top:12px;">
+          <div class="mini">
+            <div class="k">적용 취득세율</div>
+            <div class="v" id="mini-house-rate">—</div>
+            <div class="d">취득세 본세 세율 (중과 포함)</div>
+          </div>
+          <div class="mini">
+            <div class="k">감면액</div>
+            <div class="v" id="mini-house-red">—</div>
+            <div class="d">취득세 산출세액에서 공제</div>
+          </div>
+          <div class="mini">
+            <div class="k">실효세율</div>
+            <div class="v" id="mini-house-eff">—</div>
+            <div class="d">총 세금 ÷ 취득가액</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="cmp-title">
+        <h2 id="cmp-title">보유 주택 수 · 조정대상지역별 세율 비교</h2>
+        <p class="sub">입력하신 취득가액과 전용면적 설정 기준, <b>감면 미적용</b> 금액입니다. 새 주택의 지역·취득 후 주택 수에 따라 이렇게 달라집니다.</p>
+        <div class="table-scroll">
+          <table class="ledger">
+            <thead>
+              <tr><th>구분</th><th class="num">취득세율</th><th class="num">취득세</th><th class="num">지방교육세</th><th class="num">농특세</th><th class="num">총 세금</th><th class="center">현재</th></tr>
+            </thead>
+            <tbody id="cmp-body"></tbody>
+          </table>
+        </div>
+        <p class="sched-note" id="cmp-note">가운데 강조된 행이 현재 입력하신 조건에 적용되는 세율입니다. 일시적 2주택(요건 충족 시)은 기본세율(2주택 · 비조정 행)을 적용합니다. 지방교육세는 중과(8%·12%)일 때 0.4%로 고정되고, 농어촌특별세는 전용 85㎡ 초과일 때만 붙습니다(1~3% 구간 0.2%, 8% 0.6%, 12% 1.0%).</p>
+      </section>
+
+      <section class="card" aria-labelledby="h-tips-title">
+        <h2 id="h-tips-title">요건·점검</h2>
+        <div class="checklist" id="checklist-house"></div>
+
+        <div class="sect-label">이럴 때 이렇게</div>
+
+        <div class="act">
+          <div class="ico">1</div>
+          <div class="body">
+            <p class="t">처음 집을 산다면 — 생애최초 감면 먼저 확인</p>
+            <p class="d">본인·배우자 무주택이고 12억원 이하 주택이면 감면 대상입니다. 5억원 아파트 기준 취득세 500만원에서 <b>200만원</b>을 빼 300만원, 지방교육세 50만원을 합쳐 총 350만원(감면 전 550만원)입니다. 산출세액이 200만원 이하인 2억원 이하 주택은 취득세·지방교육세 모두 0원이 됩니다.</p>
+          </div>
+        </div>
+        <div class="act gold">
+          <div class="ico">2</div>
+          <div class="body">
+            <p class="t">아이가 있다면 — 출산·양육 감면 500만원과 비교</p>
+            <p class="d">출산일 전 1년~후 5년 이내에 12억원 이하 1가구 1주택을 사면 산출세액에서 <b>500만원</b>까지 빠집니다. 생애최초와 요건이 겹치면 둘 중 큰 쪽 하나만 적용되므로(제180조) 보통 출산·양육 감면이 유리합니다.</p>
+          </div>
+        </div>
+        <div class="act warn">
+          <div class="ico">3</div>
+          <div class="body">
+            <p class="t">조정대상지역 2주택은 세율이 확 뛴다 — 8% vs 1~3%</p>
+            <p class="d">같은 6억원 주택이라도 비조정대상지역 2주택은 1%(660만원), 조정대상지역 2주택은 <b>8%</b>(4,800만원+지방교육세 240만원, 85㎡ 초과 시 농특세 360만원)입니다. 지역 지정 여부를 계약 전에 확인하세요.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+  </div>
+
+  <!-- ================= TAB 2 : 오피스텔·상가·신축·상속·증여 ================= -->
+  <div id="panel-other" hidden>
+  <div class="grid two">
+
+    <div class="col">
+
+      <section class="card" aria-labelledby="o-cond-title">
+        <h2 id="o-cond-title">1. 취득 유형 · 금액</h2>
+        <p class="sub">주택 유상거래(1~3% 누진) 외의 취득은 세율이 정액입니다. 유형을 고르고 금액을 입력하세요.</p>
+
+        <div class="field">
+          <label>취득 유형</label>
+          <div class="seg full" role="group" aria-label="취득 유형">
+            <button type="button" class="active" data-otype="commercial">오피스텔·상가·토지</button>
+            <button type="button" data-otype="build">신축(원시취득)</button>
+            <button type="button" data-otype="inherit">상속</button>
+            <button type="button" data-otype="gift">증여</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="o-amount" id="o-amount-label">매매가격 (취득가격)</label>
+          <div class="money big">
+            <input id="o-amount" type="text" inputmode="numeric" value="400,000,000" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+          <span class="hint" id="o-type-hint">오피스텔(주거용·업무용 모두 지방세법상 준주택)·상가·토지·건물 유상취득 = 취득세 4% + 지방교육세 0.4% + 농어촌특별세 0.2% = <b>4.6%</b>. 주거용 오피스텔은 2026년 현행 생애최초 감면 대상이 아닙니다(2027년 시행 개정안 심사 중).</span>
+        </div>
+
+        <div id="grp-o-inherit" hidden>
+          <div class="field">
+            <label for="o-inherit-type">상속 유형</label>
+            <select id="o-inherit-type">
+              <option value="general">일반 상속 (농지 외 부동산) — 2.8%</option>
+              <option value="agri">농지 상속 — 2.3%</option>
+              <option value="first">1가구 1주택 상속 특례 — 0.8% (농어촌특별세 비과세)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="grp-o-gift" hidden>
+          <div class="field">
+            <label for="o-gift-type">증여 유형</label>
+            <select id="o-gift-type">
+              <option value="general">일반 증여 — 3.5%</option>
+              <option value="heavy">조정대상지역 + 시가표준액 3억원 이상 주택 — 12% 중과</option>
+              <option value="keep">1세대 1주택자 → 배우자·직계존비속 증여 — 3.5% 유지</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="o-85-wrap">
+          <label class="chkbox" for="o-85">
+            <input type="checkbox" id="o-85">
+            <span>전용면적 85㎡ 초과 주택 (농어촌특별세 과세)<br><span>주택(신축·상속·증여)인 경우에만 해당합니다. 전용 85㎡ 이하(수도권 외 읍·면 비도시지역은 100㎡ 이하)는 농어촌특별세 비과세. 증여 12% 중과는 85㎡ 초과 시 농특세 1.0%, 그 외 0.2%입니다.</span></span>
+          </label>
+        </div>
+
+        <div class="alert neutral" id="o-detail-note" style="margin-top:12px;">오피스텔·상가·토지는 면적과 관계없이 농어촌특별세 0.2%가 붙습니다.</div>
+      </section>
+
+      <section class="card no-print" aria-labelledby="save-other-title">
+        <h2 id="save-other-title">결과 저장</h2>
+        <p class="sub">요약을 복사해 메일·메신저에 붙이거나 인쇄·PDF로 남길 수 있습니다.</p>
+        <div class="btn-row">
+          <button class="btn" id="copy-btn-other" type="button">📋 결과 요약 복사</button>
+          <button class="btn secondary" id="print-btn-other" type="button">🖨 인쇄 / PDF</button>
+        </div>
+        <div class="preview-box" id="preview-other"></div>
+      </section>
+
+    </div>
+
+    <div class="col">
+
+      <section class="card result" aria-labelledby="res-other-title">
+        <div class="res-head">
+          <h2 id="res-other-title">기타 취득세 요약</h2>
+          <span class="stamp">2026 현행 기준</span>
+        </div>
+
+        <div class="hero">
+          <div class="k" id="res-other-k">총 납부 세금 (취득세 + 지방교육세 + 농어촌특별세)</div>
+          <div class="v" id="res-other-v">—</div>
+          <div class="sub" id="res-other-sub">—</div>
+          <div class="verdict" id="res-other-verdict">—</div>
+        </div>
+
+        <div class="alert neutral" id="res-other-alert">금액을 입력하면 취득세 합계가 계산됩니다.</div>
+
+        <div id="kv-other" style="margin-top:10px;"></div>
+
+        <div class="mini-grid three" style="margin-top:12px;">
+          <div class="mini">
+            <div class="k">적용 취득세율</div>
+            <div class="v" id="mini-other-rate">—</div>
+            <div class="d">취득세 본세 세율</div>
+          </div>
+          <div class="mini">
+            <div class="k">취득세 본세</div>
+            <div class="v" id="mini-other-tax">—</div>
+            <div class="d">지방교육세·농특세 별도</div>
+          </div>
+          <div class="mini">
+            <div class="k">실효세율</div>
+            <div class="v" id="mini-other-eff">—</div>
+            <div class="d">총 세금 ÷ 과세표준</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="otype-table-title">
+        <h2 id="otype-table-title">취득 유형별 세율표 (2026)</h2>
+        <p class="sub">주택 유상거래 외 취득의 취득세·지방교육세·농어촌특별세와 합계 세율입니다.</p>
+        <div class="table-scroll">
+          <table class="ledger">
+            <thead>
+              <tr><th>구분</th><th class="num">취득세</th><th class="num">지방교육세</th><th class="num">농특세</th><th class="num">합계</th></tr>
+            </thead>
+            <tbody id="otype-table-body">
+              <tr data-orow="commercial"><td class="name">오피스텔·상가·토지·건물 매매<em>주거용·업무용 오피스텔 포함</em></td><td class="num">4.0%</td><td class="num">0.4%</td><td class="num">0.2%</td><td class="num">4.6%</td></tr>
+              <tr data-orow="build-lte"><td class="name">신축 등 원시취득 · 85㎡ 이하 주택<em>공사비·설계비·감리비 등</em></td><td class="num">2.8%</td><td class="num">0.16%</td><td class="num">비과세</td><td class="num">2.96%</td></tr>
+              <tr data-orow="build-gt"><td class="name">신축 등 원시취득 · 85㎡ 초과 주택·비주택</td><td class="num">2.8%</td><td class="num">0.16%</td><td class="num">0.2%</td><td class="num">3.16%</td></tr>
+              <tr data-orow="inherit-lte"><td class="name">상속(농지 외) · 85㎡ 이하 주택<em>과세표준 = 시가표준액</em></td><td class="num">2.8%</td><td class="num">0.16%</td><td class="num">비과세</td><td class="num">2.96%</td></tr>
+              <tr data-orow="inherit-gt"><td class="name">상속(농지 외) · 85㎡ 초과 주택·비주택</td><td class="num">2.8%</td><td class="num">0.16%</td><td class="num">0.2%</td><td class="num">3.16%</td></tr>
+              <tr data-orow="inherit-agri"><td class="name">농지 상속</td><td class="num">2.3%</td><td class="num">0.06%</td><td class="num">0.2%</td><td class="num">2.56%</td></tr>
+              <tr data-orow="inherit-first"><td class="name">1가구 1주택 상속 특례<em>지방세법 제15조 제1항 · 면적 무관</em></td><td class="num">0.8%</td><td class="num">0.16%</td><td class="num">비과세</td><td class="num">0.96%</td></tr>
+              <tr data-orow="gift-lte"><td class="name">증여 일반 · 85㎡ 이하 주택<em>과세표준 = 시가인정액</em></td><td class="num">3.5%</td><td class="num">0.3%</td><td class="num">비과세</td><td class="num">3.8%</td></tr>
+              <tr data-orow="gift-gt"><td class="name">증여 일반 · 85㎡ 초과 주택·비주택</td><td class="num">3.5%</td><td class="num">0.3%</td><td class="num">0.2%</td><td class="num">4.0%</td></tr>
+              <tr data-orow="gift-heavy-lte"><td class="name">증여 중과 · 85㎡ 이하 주택<em>조정대상지역 + 시가표준액 3억원 이상</em></td><td class="num">12.0%</td><td class="num">0.4%</td><td class="num">비과세</td><td class="num">12.4%</td></tr>
+              <tr data-orow="gift-heavy-gt"><td class="name">증여 중과 · 85㎡ 초과 주택</td><td class="num">12.0%</td><td class="num">0.4%</td><td class="num">1.0%</td><td class="num">13.4%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sched-note">증여 중과는 취득당시가액이 아니라 <b>시가표준액 3억원 이상</b>인 조정대상지역 주택에 적용됩니다(지방세법 제13조의2 제2항, 시행령 제28조의6). 1세대 1주택자가 소유한 주택을 배우자·직계존비속이 증여받는 경우 등은 3.5%가 유지됩니다.</p>
+      </section>
+
+      <section class="card" aria-labelledby="o-tips-title">
+        <h2 id="o-tips-title">요건·점검</h2>
+        <div class="checklist" id="checklist-other"></div>
+
+        <div class="sect-label">이럴 때 이렇게</div>
+
+        <div class="act">
+          <div class="ico">1</div>
+          <div class="body">
+            <p class="t">오피스텔·상가는 주택이 아니다 — 4.6% 고정</p>
+            <p class="d">주거용이어도 건축물대장상 업무시설(준주택)이면 취득세는 4% + 지방교육세 0.4% + 농어촌특별세 0.2% = <b>4.6%</b>입니다. 재산세만 주거용은 주택 세율을 적용받습니다. 2억원 오피스텔이면 총 920만원입니다.</p>
+          </div>
+        </div>
+        <div class="act gold">
+          <div class="ico">2</div>
+          <div class="body">
+            <p class="t">부모님 집을 물려받는다면 — 1가구 1주택 특례로 0.8%</p>
+            <p class="d">상속으로 그 가구가 국내에 주택 1채만 보유하게 되면 2.8%가 아니라 <b>0.8%</b>(+지방교육세 0.16%, 농특세 비과세)를 적용받습니다. 과세표준은 매매가가 아닌 <b>시가표준액</b>(공동주택가격)이고, 신고기한은 상속개시일이 속한 달 말일부터 6개월입니다.</p>
+          </div>
+        </div>
+        <div class="act warn">
+          <div class="ico">3</div>
+          <div class="body">
+            <p class="t">조정대상지역 3억 이상 주택을 증여받는다면 — 3.5%가 아니라 12%</p>
+            <p class="d">조정대상지역에서 시가표준액 3억원 이상 주택을 증여받으면 12% 중과(+지방교육세 0.4%, 85㎡ 초과 시 농특세 1.0%)가 적용됩니다. 1세대 1주택자가 배우자·직계존비속에게 증여하는 경우 등은 3.5%가 유지됩니다.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+  </div>
+
+  <!-- ================= 부대비용 ================= -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="extra-title">
+    <h2 id="extra-title">함께 드는 부대비용 (참고)</h2>
+    <p class="sub">취득세 외에 등기할 때 함께 나가는 비용입니다. 정확한 금액은 잔금일·시가표준액(공시가격)·법무사 견적에 따라 달라집니다.</p>
+    <div class="alert neutral" id="stamp-line" style="margin-top:0;margin-bottom:12px;">입력하신 취득가액 기준 예상 인지세: —</div>
+    <div class="table-scroll">
+      <table class="ledger">
+        <thead>
+          <tr><th>항목</th><th>기준</th><th class="num">금액 · 요율</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="name">인지세<em>인지세법 제3조 · 계약서 원본 1통 기준</em></td><td>부동산 소유권 이전 증서의 기재금액</td><td class="num">1천만 초과~3천만 2만 · 3천만~5천만 4만 · 5천만~1억 7만 · 1억 초과~10억 15만 · 10억 초과 35만원<br><small style="color:var(--muted);font-weight:600;">주택 1억원 이하 비과세 · 원본 2통이면 2배(보통 절반씩 부담)</small></td></tr>
+          <tr><td class="name">국민주택채권<em>주택도시기금법 시행령 별표</em></td><td>매매가가 아니라 <b>시가표준액</b>(공시가격) × 매입률</td><td class="num">주택 2천만~6억 초과 구간 1.3~3.1%<br><small style="color:var(--muted);font-weight:600;">매입 후 즉시매도 시 할인율(예시 6% 안팎, 시장 금리 따라 변동)만큼 손실</small></td></tr>
+          <tr><td class="name">법무사 보수<em>대한법무사협회 보수표 상한 이내 협의</em></td><td>매매가 구간별 기본보수 + 초과분 요율 + 부가세 10%</td><td class="num">통상 수십만~100만원 안팎<br><small style="color:var(--muted);font-weight:600;">사무소·건별 견적 확인 (셀프 등기 시 보수 0원)</small></td></tr>
+          <tr><td class="name">등기신청수수료<em>2025.8.1부터</em></td><td>부동산 1개당</td><td class="num">전자신청 1만원 · 전자표준양식 1.5만원 · 서면 1.8만원</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sect-label">국민주택채권 매입률 (주택 소유권 이전 · 시가표준액 기준)</div>
+    <div class="table-scroll">
+      <table class="ledger">
+        <thead>
+          <tr><th>시가표준액</th><th class="num">서울·광역시</th><th class="num">그 밖의 지역</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="name">2천만원 미만</td><td class="num">매입 면제</td><td class="num">매입 면제</td></tr>
+          <tr><td class="name">2천만원 이상 ~ 5천만원 미만</td><td class="num">1.3%</td><td class="num">1.3%</td></tr>
+          <tr><td class="name">5천만원 이상 ~ 1억원 미만</td><td class="num">1.9%</td><td class="num">1.4%</td></tr>
+          <tr><td class="name">1억원 이상 ~ 1억 6천만원 미만</td><td class="num">2.1%</td><td class="num">1.6%</td></tr>
+          <tr><td class="name">1억 6천만원 이상 ~ 2억 6천만원 미만</td><td class="num">2.3%</td><td class="num">1.8%</td></tr>
+          <tr><td class="name">2억 6천만원 이상 ~ 6억원 미만</td><td class="num">2.6%</td><td class="num">2.1%</td></tr>
+          <tr><td class="name">6억원 이상</td><td class="num">3.1%</td><td class="num">2.6%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sched-note">예: 시가표준액 3억 5,000만원 아파트(서울) → 3.5억 × 2.6% = 910만원 매입, 즉시매도 할인 6%면 약 54만 6,000원 부담. 채권 매입액은 만원 단위로 반올림하며, 그 밖의 지역은 특별시·광역시 외 지역입니다. 토지·건물·상속은 매입률표가 다릅니다.</p>
+  </section>
+
+  <!-- ================= 계산 기준 ================= -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="rule-title">
+    <h2 id="rule-title">계산 기준 (2026년 현행)</h2>
+    <div class="notes">
+      <ol>
+        <li><b>주택 유상취득 세율</b>: 「지방세법」 제11조 제1항 제8호. 취득당시가액 6억원 이하 <b>1%</b>, 6억원 초과 9억원 이하 <b>(취득당시가액 × 2 ÷ 3억원 − 3)%</b>(소수점 다섯째 자리에서 반올림해 넷째 자리까지 — 6.5억 1.3333%, 7억 1.6667%, 7.5억 2%, 8억 2.3333%, 8.5억 2.6667%), 9억원 초과 <b>3%</b>. 6억원·9억원 경계는 각각 1%, 3%입니다.</li>
+        <li><b>다주택·법인 중과</b>: 「지방세법」 제13조의2 제1항. 1세대가 취득 후 보유하게 되는 주택 수(신규 취득 포함)와 새 주택의 조정대상지역 여부로 정합니다 — 조정대상지역 2주택·비조정대상지역 3주택 <b>8%</b>(표준세율 4% + 중과기준세율 2% × 200%), 조정대상지역 3주택 이상·비조정대상지역 4주택 이상·법인 <b>12%</b>(+ 2% × 400%). 비조정대상지역 2주택은 1~3% 기본세율입니다. 일시적 2주택(시행령 제28조의5)은 요건 충족 시 중과 배제 — 2026.10.1부터 종전·신규 모두 조정대상지역이면 2년, 하나라도 비조정대상지역이면 3년 이내 처분(2026.8.26 이전 매매계약은 종전 3년). 조정대상지역 지정고시일 전 매매계약 체결 + 계약금 지급 사실이 입증되면 지정 전 취득으로 봅니다(제13조의2 제4항).</li>
+        <li><b>지방교육세</b>: 「지방세법」 제151조 제1항 제1호. 주택 유상취득은 취득세율 × 50% × 20% = <b>취득세율의 10%</b>(1% → 0.1%, 2% → 0.2%, 7억 1.6667% → 0.16667%). 제13조의2 중과는 (4% − 2%) × 20% = <b>0.4% 고정</b>. 정액 감면(생애최초·출산양육) 시 산출세액이 한도 이하로 전액 면제되면 감면율 100%로 지방교육세도 0원, 한도만큼 공제하는 경우에는 감면율 규정이 없어 감면 전 기준으로 계산합니다(관할 지자체 고지 방식에 따라 다를 수 있음).</li>
+        <li><b>농어촌특별세</b>: 「농어촌특별세법」 제4조·제5조 제1항 제6호. 표준세율을 2%로 보고 산출한 취득세액의 10% = 과세표준의 <b>0.2%</b>(8% 중과 0.6%, 12% 중과 1.0%). 전용면적 85㎡ 이하(수도권을 제외한 도시지역이 아닌 읍·면 지역은 100㎡ 이하) 주택은 비과세. 감면을 받으면 감면받은 취득세액의 20%가 농어촌특별세로 추가됩니다(같은 조 제1항 제1호 — 200만원 감면 시 40만원).</li>
+        <li><b>생애최초 주택구입 감면</b>: 「지방세특례제한법」 제36조의3(법률 제21738호, 2026.6.2 시행). 2028.12.31까지 취득분. 요건 — 취득일 현재 본인(대한민국 국민, 미성년자 제외)과 배우자가 주택을 소유한 사실이 없을 것, 본인 거주 목적, 취득당시가액 12억원 이하, 유상거래(부담부증여 제외). 한도 — <b>200만원</b>, 또는 <b>300만원</b>(전용 60㎡ 이하·3억원(수도권 6억원) 이하 공동주택 중 아파트 제외·도시형생활주택·호수별 전용면적이 구분된 다가구주택의 60㎡ 이하 호 / 인구감소지역 주택). 산출세액이 한도 이하면 면제, 초과 시 한도 공제. 감면 대상 취득에는 제13조의2 중과세율을 적용하지 않습니다. 공동취득 시 감면 총액은 한도까지(제2항). 2026.1.1 이후 취득분은 상시거주 요건이 삭제되고, 취득일부터 3년 이내 매각·증여(배우자 지분 제외)·임대 등 다른 용도 사용 시 추징합니다(제4항).</li>
+        <li><b>출산·양육 감면</b>: 「지방세특례제한법」 제36조의5. 2024.1.1~2028.12.31 출산 부모(미혼모·미혼부 포함), 출산일 전 1년 이내~출산일부터 5년 이내 취득, 취득당시가액 12억원 이하, 1가구 1주택, 자녀 1명당 먼저 신청하는 1개 주택. 산출세액 500만원 이하면 면제, 초과 시 <b>500만원 공제</b>. 3년 이내 매각·증여·임대 시 추징. 신혼부부 50% 경감(제36조의2)은 2020.12.31 취득분까지로 종료. 감면 중복 불가(제180조) — 큰 쪽 하나만 적용.</li>
+        <li><b>기타 취득</b>: 「지방세법」 제11조 제1항 제1~3호·제7호, 제13조의2 제2항, 제15조 제1항. 오피스텔(준주택)·상가·토지·건물 유상취득 <b>4%</b> + 지방교육세 0.4% + 농특세 0.2% = 4.6%. 신축 등 원시취득 <b>2.8%</b> + 0.16% + (85㎡ 초과 주택·비주택 0.2%) — 과세표준은 공사비·설계비·감리비 등 사실상 취득가격(제10조의4). 상속(과세표준 = 시가표준액) 농지 외 <b>2.8%</b> + 0.16% + (85㎡ 초과 0.2%), 농지 2.3% + 0.06% + 0.2%, 1가구 1주택 상속 특례(제15조 제1항 제2호 가목) <b>0.8%</b> + 지방교육세 0.16%(표준세율 2.8% 기준) + 농특세 비과세. 증여(과세표준 = 시가인정액) <b>3.5%</b> + 0.3% + (85㎡ 초과 0.2%), 조정대상지역 소재 시가표준액 3억원 이상 주택 증여 중과(제13조의2 제2항) <b>12%</b> + 0.4% + (85㎡ 초과 1.0%) — 1세대 1주택자가 소유한 주택을 배우자·직계존비속이 증여받는 경우 등은 제외.</li>
+        <li><b>신고·납부</b>: 취득세는 취득일(잔금일, 잔금 전 등기 시 등기일)부터 60일 이내, 상속은 상속개시일이 속하는 달의 말일부터 6개월 이내에 자진신고·납부합니다(지방세법 제20조). 무신고·과소신고 가산세가 최대 20%까지 붙습니다.</li>
+        <li><b>가정</b>: 세목별 10원 미만 절사, 원 단위 표시. 지자체 조례 감면(인구감소지역 25~50% 등)·고급주택 중과·법인 대도시 중과·분양권/입주권의 주택 수 산정·주택 수 제외 규정은 반영하지 않았습니다. 2026년 12월 18일 현행 법령(지방세법 법률 제21308호 2026.7.1 시행, 지방세특례제한법 법률 제21738호 2026.6.2 시행, 농어촌특별세법 법률 제21611호 2026.5.12 시행)으로 대조해 작성했습니다.</li>
+      </ol>
+      <div class="src">
+        근거: 「지방세법」 제6조·제10조의2부터 제10조의6까지·제11조·제13조의2·제15조·제20조·제151조, 같은 법 시행령 제28조의3부터 제28조의6까지·제29조(대통령령 제36736호 2026.10.1 시행), 「지방세특례제한법」 제36조의3·제36조의5·제180조·제183조(법률 제21738호 2026.6.2 시행), 「농어촌특별세법」 제4조·제5조(법률 제21611호 2026.5.12 시행), 「인지세법」 제3조·제6조, 「주택도시기금법 시행령」 별표(국민주택채권 매입률), 국토교통부 조정대상지역 고시(2025.10.16·2026.7.1), 행정안전부 「2026년 지방세제 개편안」(2026.8.26 — 국회 심사 중, 2027.1.1 시행 예정), 법제처 국가법령정보센터.<br>
+        이 페이지는 참고용 계산기이며 법률·세무 자문이 아닙니다. 실제 신고 전에는 위택스(wetax.go.kr) 모의계산과 관할 지자체 세무부서·세무사 안내를 확인하세요.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문</h2>
+
+    <details class="faq">
+      <summary>2026년 주택 취득세율은 얼마인가요?</summary>
+      <p>「지방세법」 제11조 제1항 제8호에 따라 유상거래로 주택을 취득할 때 취득세율은 취득당시가액 <b>6억원 이하 1%, 9억원 초과 3%</b>이고, 6억원 초과 9억원 이하는 <b>(취득당시가액 × 2 ÷ 3억원 − 3)%</b>로 계산한 세율(소수점 다섯째 자리에서 반올림해 넷째 자리까지)을 씁니다. 예를 들어 7억원이면 1.6667%, 7억 5,000만원이면 2%, 8억원이면 2.3333%입니다. 여기에 지방교육세(주택 유상취득은 취득세율의 10% — 1%면 0.1%, 2%면 0.2%)가 붙고, 전용면적 85㎡를 넘는 주택은 농어촌특별세 0.2%가 더해집니다. 6억원 이하이면서 85㎡ 이하인 주택의 총 부담률은 1.1%, 85㎡ 초과면 1.3%입니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>다주택자·법인의 취득세 중과세율은 어떻게 되나요?</summary>
+      <p>「지방세법」 제13조의2 제1항에 따라 1세대가 취득 후 보유하게 되는 주택 수와 새로 취득하는 주택이 조정대상지역에 있는지에 따라 정해집니다. <b>조정대상지역의 2주택</b>과 <b>비조정대상지역의 3주택</b>은 8%, <b>조정대상지역의 3주택 이상</b>과 <b>비조정대상지역의 4주택 이상</b>, 그리고 <b>법인</b>(지역·주택 수 무관)은 12%입니다. 비조정대상지역의 2주택은 1~3% 기본세율입니다. 다만 이사·학업·취업 등으로 종전 주택을 보유한 채 새 주택을 먼저 사고 정해진 처분기한 안에 종전 주택을 파는 일시적 2주택은 중과에서 빠집니다. 2026년 10월 1일부터 종전·신규 주택이 모두 조정대상지역이면 2년, 하나라도 비조정대상지역이면 3년 이내에 처분해야 합니다. 중과 시 지방교육세는 0.4%로 고정되고, 85㎡를 넘으면 농어촌특별세도 8% 중과는 0.6%, 12% 중과는 1.0%가 붙습니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>생애최초 주택구입 취득세 감면은 얼마나 되나요?</summary>
+      <p>「지방세특례제한법」 제36조의3에 따라 취득일 현재 본인과 배우자가 모두 주택을 소유한 사실이 없고(무주택), 본인이 거주할 목적으로 취득당시가액 12억원 이하 주택을 유상거래로 취득하면(미성년자·부담부증여 제외) 2028년 12월 31일까지 취득세를 감면합니다. 일반 주택은 산출세액에서 <b>200만원</b>까지(산출세액이 200만원 이하면 전액 면제), 전용면적 60㎡ 이하이면서 3억원(수도권 6억원) 이하인 아파트 외 공동주택·도시형 생활주택·다가구주택의 60㎡ 이하 호수 부분, 그리고 인구감소지역 주택은 <b>300만원</b>까지 감면합니다. 소득 요건은 없습니다. 감면 대상 취득에는 다주택 중과세율(제13조의2)을 적용하지 않습니다. 2026년 1월 1일 이후 취득분은 상시거주 요건이 삭제된 대신 취득일부터 3년 이내에 매각·증여(배우자 지분 제외)하거나 임대 등 다른 용도로 사용하면 감면세액을 추징합니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>출산·양육 취득세 감면과 신혼부부 감면은 지금도 적용되나요?</summary>
+      <p>출산·양육 감면은 「지방세특례제한법」 제36조의5에 따라 2024년 1월 1일부터 2028년 12월 31일까지 자녀를 출산한 부모(미혼모·미혼부 포함)가 출산일 전 1년 이내부터 출산일부터 5년 이내에 취득당시가액 12억원 이하의 1가구 1주택을 취득하면 산출세액에서 최대 <b>500만원</b>(산출세액이 500만원 이하면 전액 면제)을 감면합니다. 자녀 1명당 먼저 감면을 신청하는 1채만 대상이며, 가족관계등록부에서 출생이 확인돼야 합니다. 반면 신혼부부를 위한 50% 경감(같은 법 제36조의2)은 2020년 12월 31일 취득분까지로 이미 종료되어 지금은 적용되지 않습니다. 생애최초 감면과 출산·양육 감면은 같은 주택에 중복 적용할 수 없어(같은 법 제180조) 감면액이 큰 쪽 하나를 선택합니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>농어촌특별세는 언제 붙나요?</summary>
+      <p>「농어촌특별세법」 제4조에 따라 전용면적 85㎡ 이하(수도권을 제외한 도시지역이 아닌 읍·면 지역은 100㎡ 이하)인 국민주택규모 이하 주택의 취득세에는 농어촌특별세가 비과세됩니다. 85㎡를 초과하면 표준세율 구간에서는 과세표준의 <b>0.2%</b>(표준세율을 2%로 보고 산출한 취득세액의 10%), 8% 중과는 0.6%, 12% 중과는 1.0%가 붙습니다. 생애최초·출산양육 감면을 받으면 감면받은 취득세액의 20%도 농어촌특별세로 추가됩니다(같은 법 제5조 제1항 제1호). 예를 들어 85㎡를 넘는 주택에서 200만원을 감면받으면 40만원이 농어촌특별세에 더해집니다.</p>
+    </details>
+
+    <details class="faq">
+      <summary>오피스텔·상가·신축·상속·증여 취득세는 어떻게 다른가요?</summary>
+      <p>주택 유상거래(1~3% 누진)를 제외하면 세율은 정액입니다. 오피스텔(주거용·업무용 모두 지방세법상 준주택)·상가·토지·건물을 매매로 취득하면 취득세 4% + 지방교육세 0.4% + 농어촌특별세 0.2% = <b>4.6%</b>입니다. 건물 신축 등 원시취득은 2.8% + 지방교육세 0.16%이고, 전용 85㎡를 넘는 주택이거나 비주택이면 농어촌특별세 0.2%가 더해져 3.16%입니다. 상속은 과세표준이 시가표준액이며 농지 외 2.8%(+0.16%), 농지 2.3%(+0.06%), 상속으로 1가구 1주택이 되면 지방세법 제15조 제1항 특례세율 <b>0.8%</b>(지방교육세 0.16%, 농어촌특별세 비과세)입니다. 증여는 시가인정액 기준 3.5%(+0.3%)이고, 조정대상지역에 있는 시가표준액 3억원 이상 주택을 증여받으면 <b>12%</b> 중과(+0.4%)가 적용됩니다. 다만 1세대 1주택자가 소유한 주택을 배우자·직계존비속이 증여받는 경우 등은 3.5%로 유지됩니다.</p>
+    </details>
+  </section>
+
+  <footer class="foot">
+    <span>© 실무·생활 무료 툴킷 · 입력값은 서버로 전송되지 않습니다.</span>
+    <span class="print-hide"><a href="../../">다른 도구 보기</a> · <a href="../rent-and-brokerage/">전월세 전환율·중개보수 계산기</a> · <a href="../loan-repayment/">대출 이자·중도상환수수료 계산기</a> · <a href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터</a> · <a href="https://wetax.go.kr" target="_blank" rel="noopener">위택스</a> · <a href="../../about/">사이트 소개</a> · <a href="../../terms/">이용약관</a> · <a href="../../privacy/">개인정보처리방침</a></span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">복사되었습니다</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var digits = function (v) { return Number(String(v == null ? '' : v).replace(/[^0-9]/g, '')) || 0; };
+  var comma = function (n) {
+    var s = String(Math.round(n));
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  };
+  var won = function (n) { return comma(n) + '원'; };
+  var pct2 = function (n) { return (Math.round(n * 100) / 100).toFixed(2) + '%'; };
+  var fmtRate = function (n) { return String(Math.round(n * 10000) / 10000); };
+  var floor10 = function (n) { return Math.floor(n / 10 + 1e-9) * 10; };
+
+  /* ---------- 입력 서식 (천 단위 콤마 + 커서 유지) ---------- */
+  function formatMoney(el) {
+    var before = el.value.slice(0, el.selectionStart == null ? 0 : el.selectionStart);
+    var caretDigits = before.replace(/[^0-9]/g, '').length;
+    var raw = el.value.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '').slice(0, 12);
+    var out = raw ? comma(Number(raw)) : '';
+    el.value = out;
+    if (document.activeElement === el) {
+      var pos = 0, seen = 0;
+      if (caretDigits > 0) {
+        for (var i = 0; i < out.length; i++) {
+          if (out.charCodeAt(i) >= 48 && out.charCodeAt(i) <= 57) {
+            seen++;
+            if (seen === caretDigits) { pos = i + 1; break; }
+          }
+        }
+        if (seen < caretDigits) pos = out.length;
+      }
+      try { el.setSelectionRange(pos, pos); } catch (e) { /* noop */ }
+    }
+  }
+
+  /* ---------- 상수 ---------- */
+  var LIMIT_200 = 2000000, LIMIT_300 = 3000000, LIMIT_BIRTH = 5000000, PRICE_CAP = 1200000000;
+  var HC_LABEL = { '1': '1주택', '2': '2주택', '3': '3주택', '4': '4주택 이상', 'corp': '법인' };
+  var RED_LABEL = { none: '감면 없음', first: '생애최초 감면', birth: '출산·양육 감면' };
+  var O_LABEL = { commercial: '오피스텔·상가·토지', build: '신축(원시취득)', inherit: '상속', gift: '증여' };
+  var O_INHERIT_LABEL = { general: '상속(농지 외)', agri: '농지 상속', first: '1가구 1주택 상속 특례' };
+  var O_GIFT_LABEL = { general: '증여 일반', heavy: '증여 중과(조정대상지역 3억 이상)', keep: '1세대 1주택자→배우자·직계존비속 증여' };
+
+  var state = {
+    tab: 'house',
+    houseCount: '1',
+    region: 'non',
+    reduction: 'none',
+    otype: 'commercial'
+  };
+
+  /* ---------- 주택 유상취득 세율 ---------- */
+  function baseRatePct(amount) {
+    if (amount <= 0) return 0;
+    if (amount <= 600000000) return 1;
+    if (amount <= 900000000) return Math.round((amount * 2 / 300000000 - 3) * 10000) / 10000;
+    return 3;
+  }
+
+  function heavyFor(houseCount, region, transient) {
+    if (houseCount === 'corp') return 12;
+    if (houseCount === '2') return (region === 'adjust' && !transient) ? 8 : 0;
+    if (houseCount === '3') return region === 'adjust' ? 12 : 8;
+    if (houseCount === '4') return 12;
+    return 0;
+  }
+
+  function computeHouse(o) {
+    var amount = o.amount;
+    var base = baseRatePct(amount);
+    var heavy = heavyFor(o.houseCount, o.region, o.transient);
+    var firstReason = '', birthReason = '';
+    if (o.reduction === 'first') {
+      if (o.houseCount !== '1') firstReason = 'house';
+      else if (amount > PRICE_CAP) firstReason = 'price';
+    }
+    if (o.reduction === 'birth') {
+      if (o.houseCount !== '1') birthReason = 'house';
+      else if (amount > PRICE_CAP) birthReason = 'price';
+    }
+    var eligibleFirst = o.reduction === 'first' && !firstReason && amount > 0;
+    var eligibleBirth = o.reduction === 'birth' && !birthReason && amount > 0;
+    var exemptHeavy = eligibleFirst || eligibleBirth;
+    var appliedHeavy = exemptHeavy ? 0 : heavy;
+    var rate = exemptHeavy ? base : (heavy || base);
+    var tax = floor10(amount * rate / 100);
+    var reduction = 0, redType = '';
+    if (eligibleFirst) { reduction = Math.min(tax, o.firstLimit === 300 ? LIMIT_300 : LIMIT_200); redType = 'first'; }
+    if (eligibleBirth) { reduction = Math.min(tax, LIMIT_BIRTH); redType = 'birth'; }
+    var taxAfter = tax - reduction;
+    var edu;
+    if (appliedHeavy) edu = floor10(amount * 0.004);
+    else edu = floor10(tax * 0.1);
+    if (reduction > 0 && taxAfter <= 0) edu = 0;
+    var nong = 0, nongRate = 0;
+    if (o.over85 && amount > 0) {
+      nongRate = appliedHeavy === 12 ? 0.010 : (appliedHeavy === 8 ? 0.006 : 0.002);
+      nong = floor10(amount * nongRate);
+      if (reduction > 0) nong += floor10(reduction * 0.2);
+    }
+    var total = taxAfter + edu + nong;
+    var eff = amount > 0 ? total / amount * 100 : 0;
+    return {
+      amount: amount, base: base, heavy: appliedHeavy, rate: rate, tax: tax,
+      reduction: reduction, redType: redType, taxAfter: taxAfter, edu: edu,
+      nong: nong, nongRate: nongRate, total: total, eff: eff,
+      eligibleFirst: eligibleFirst, eligibleBirth: eligibleBirth,
+      firstReason: firstReason, birthReason: birthReason,
+      transientApplied: (o.houseCount === '2' && o.region === 'adjust' && !!o.transient)
+    };
+  }
+
+  /* ---------- 기타 취득 (오피스텔·상가 / 신축 / 상속 / 증여) ---------- */
+  function computeOther(o) {
+    var amount = o.amount;
+    var taxRate = 0, eduRate = 0, nongRate = 0, rowKey = 'commercial', desc = '';
+    if (o.otype === 'commercial') {
+      taxRate = 4; eduRate = 0.4; nongRate = 0.2; rowKey = 'commercial';
+      desc = '오피스텔(준주택)·상가·토지·건물 유상취득';
+    } else if (o.otype === 'build') {
+      taxRate = 2.8; eduRate = 0.16; nongRate = o.over85 ? 0.2 : 0;
+      rowKey = o.over85 ? 'build-gt' : 'build-lte';
+      desc = '건물 신축 등 원시취득' + (o.over85 ? ' · 전용 85㎡ 초과(비주택 포함)' : ' · 전용 85㎡ 이하 주택');
+    } else if (o.otype === 'inherit') {
+      if (o.inheritType === 'first') {
+        taxRate = 0.8; eduRate = 0.16; nongRate = 0; rowKey = 'inherit-first';
+        desc = '1가구 1주택 상속 특례 (농어촌특별세 비과세)';
+      } else if (o.inheritType === 'agri') {
+        taxRate = 2.3; eduRate = 0.06; nongRate = 0.2; rowKey = 'inherit-agri';
+        desc = '농지 상속';
+      } else {
+        taxRate = 2.8; eduRate = 0.16; nongRate = o.over85 ? 0.2 : 0;
+        rowKey = o.over85 ? 'inherit-gt' : 'inherit-lte';
+        desc = '상속(농지 외)' + (o.over85 ? ' · 전용 85㎡ 초과(비주택 포함)' : ' · 전용 85㎡ 이하 주택');
+      }
+    } else {
+      if (o.giftType === 'heavy') {
+        taxRate = 12; eduRate = 0.4; nongRate = o.over85 ? 1.0 : 0;
+        rowKey = o.over85 ? 'gift-heavy-gt' : 'gift-heavy-lte';
+        desc = '증여 중과 (조정대상지역 + 시가표준액 3억원 이상)';
+      } else {
+        taxRate = 3.5; eduRate = 0.3; nongRate = o.over85 ? 0.2 : 0;
+        rowKey = o.over85 ? 'gift-gt' : 'gift-lte';
+        desc = o.giftType === 'keep' ? '1세대 1주택자 → 배우자·직계존비속 증여 (3.5% 유지)' : '증여(무상취득)';
+      }
+    }
+    var tax = floor10(amount * taxRate / 100);
+    var edu = floor10(amount * eduRate / 100);
+    var nong = floor10(amount * nongRate / 100);
+    if (amount <= 0) { tax = 0; edu = 0; nong = 0; }
+    var total = tax + edu + nong;
+    var eff = amount > 0 ? total / amount * 100 : 0;
+    return { amount: amount, taxRate: taxRate, eduRate: eduRate, nongRate: nongRate, tax: tax, edu: edu, nong: nong, total: total, eff: eff, rowKey: rowKey, desc: desc };
+  }
+
+  function kvRow(k, v, cls) {
+    return '<div class="kv"><span class="k">' + k + '</span><span class="v' + (cls ? ' ' + cls : '') + '">' + v + '</span></div>';
+  }
+  function addChk(arr, kind, mark, title, desc) {
+    arr.push('<div class="chk' + (kind ? ' ' + kind : '') + '"><span class="m">' + mark + '</span><span class="t">' + title + (desc ? '<span class="d">' + desc + '</span>' : '') + '</span></div>');
+  }
+
+  /* ================= TAB 1 : 주택 ================= */
+  function readHouseInputs() {
+    return {
+      amount: digits($('h-amount').value),
+      houseCount: state.houseCount,
+      region: state.region,
+      transient: $('h-transient').checked,
+      over85: $('h-85').checked,
+      reduction: state.reduction,
+      firstLimit: Number($('h-first-limit').value) || 200
+    };
+  }
+
+  var lastHouse = null;
+
+  function renderHouse() {
+    var o = readHouseInputs();
+    var r = computeHouse(o);
+    lastHouse = { o: o, r: r };
+    var amount = o.amount;
+
+    $('res-house-v').textContent = won(r.total);
+    $('res-house-sub').textContent = '취득세 ' + won(r.taxAfter) + ' + 지방교육세 ' + won(r.edu) + ' + 농어촌특별세 ' + won(r.nong) + ' · 실효세율 ' + pct2(r.eff);
+
+    var verdict = $('res-house-verdict');
+    verdict.className = 'verdict';
+    if (amount <= 0) {
+      verdict.textContent = '취득가액을 입력하세요';
+    } else if (r.redType === 'first') {
+      verdict.textContent = '생애최초 감면 ' + won(r.reduction) + ' 공제';
+    } else if (r.redType === 'birth') {
+      verdict.textContent = '출산·양육 감면 ' + won(r.reduction) + ' 공제';
+    } else if (r.heavy === 12) {
+      verdict.textContent = '12% 중과세율 적용';
+      verdict.className = 'verdict warn';
+    } else if (r.heavy === 8) {
+      verdict.textContent = '8% 중과세율 적용';
+      verdict.className = 'verdict warn';
+    } else if (r.transientApplied) {
+      verdict.textContent = '일시적 2주택 — 기본세율 ' + fmtRate(r.rate) + '%';
+    } else {
+      verdict.textContent = '기본세율 ' + fmtRate(r.rate) + '%';
+    }
+
+    var alertEl = $('res-house-alert');
+    alertEl.className = 'alert neutral';
+    if (amount <= 0) {
+      alertEl.textContent = '취득가액을 입력하면 취득세 합계가 계산됩니다.';
+    } else if (o.reduction === 'first' && r.firstReason === 'price') {
+      alertEl.className = 'alert';
+      alertEl.innerHTML = '생애최초 감면은 취득당시가액 <b>12억원 이하</b>만 대상입니다 — 감면 없이 계산했습니다.';
+    } else if (o.reduction === 'first' && r.firstReason === 'house') {
+      alertEl.className = 'alert';
+      alertEl.innerHTML = '생애최초 감면은 취득일 현재 본인·배우자 모두 무주택(취득 후 1주택)인 경우만 대상입니다 — 감면 없이 계산했습니다.';
+    } else if (o.reduction === 'birth' && r.birthReason === 'price') {
+      alertEl.className = 'alert';
+      alertEl.innerHTML = '출산·양육 감면은 취득당시가액 <b>12억원 이하</b>만 대상입니다 — 감면 없이 계산했습니다.';
+    } else if (o.reduction === 'birth' && r.birthReason === 'house') {
+      alertEl.className = 'alert';
+      alertEl.innerHTML = '출산·양육 감면은 취득 후 <b>1가구 1주택</b>이어야 합니다 — 감면 없이 계산했습니다.';
+    } else if (r.reduction > 0 && r.taxAfter <= 0) {
+      alertEl.className = 'alert ok';
+      alertEl.innerHTML = '산출세액이 감면 한도 이하라 <b>취득세 전액 면제</b>(지방교육세도 0원)입니다. ' + (o.over85 ? '85㎡ 초과로 감면세액의 20%(' + won(floor10(r.reduction * 0.2)) + ')는 농어촌특별세로 부과됩니다. ' : '') + '취득일부터 3년 이내 매각·증여·임대 시 감면세액을 추징합니다.';
+    } else if (r.reduction > 0) {
+      alertEl.className = 'alert ok';
+      alertEl.innerHTML = (r.redType === 'first' ? '생애최초' : '출산·양육') + ' 감면 <b>' + won(r.reduction) + '</b> 공제(한도 ' + (r.redType === 'first' ? (o.firstLimit === 300 ? '300만원' : '200만원') : '500만원') + '). 취득일부터 3년 이내 매각·증여·임대(다른 용도 사용) 시 감면세액을 추징합니다.' + (o.over85 ? ' 85㎡ 초과로 감면액의 20%(' + won(floor10(r.reduction * 0.2)) + ')가 농어촌특별세에 더해집니다.' : '');
+    } else if (r.heavy === 12) {
+      alertEl.className = 'alert';
+      alertEl.innerHTML = '<b>12% 중과세율</b> 적용 — ' + (o.houseCount === 'corp' ? '법인(지역 무관)' : (o.region === 'adjust' ? '조정대상지역 ' + HC_LABEL[o.houseCount] : '비조정대상지역 4주택 이상')) + '. 일시적 2주택 요건에 해당하면 중과가 배제됩니다.';
+    } else if (r.heavy === 8) {
+      alertEl.className = 'alert';
+      alertEl.innerHTML = '<b>8% 중과세율</b> 적용 — ' + (o.region === 'adjust' ? '조정대상지역 2주택' : '비조정대상지역 3주택') + '. 일시적 2주택 요건을 갖추면 기본세율(1~3%)을 적용받을 수 있습니다.';
+    } else if (r.transientApplied) {
+      alertEl.className = 'alert ok';
+      alertEl.innerHTML = '일시적 2주택으로 중과를 배제하고 <b>1주택 기본세율 ' + fmtRate(r.rate) + '%</b>를 적용했습니다. 종전·신규 모두 조정대상지역이면 2년, 하나라도 비조정이면 3년 이내 종전 주택을 처분해야 합니다.';
+    } else {
+      alertEl.className = 'alert neutral';
+      alertEl.innerHTML = '2026년 현행 지방세법 기준 — 적용 취득세율 <b>' + fmtRate(r.rate) + '%</b>' + (o.over85 ? ' · 전용 85㎡ 초과 농어촌특별세 과세' : ' · 전용 85㎡ 이하 농어촌특별세 비과세') + '.';
+    }
+
+    /* kv */
+    var rateNote = '';
+    if (r.heavy) rateNote = '중과 ' + r.heavy + '% (표준 4% + 중과기준세율 2% × ' + (r.heavy === 12 ? '400' : '200') + ')';
+    else if (o.reduction === 'first' && heavyFor(o.houseCount, o.region, o.transient) > 0) rateNote = '생애최초 감면 시 중과세율(제13조의2) 미적용';
+    else if (r.rate > 1 && r.rate < 3) rateNote = '선형 누진 (취득가액 × 2/3억 − 3)%';
+    else if (r.redType === 'first') rateNote = '';
+    var kv = '';
+    kv += kvRow('취득가액', won(amount));
+    kv += kvRow('적용 취득세율', '<b>' + fmtRate(r.rate) + '%</b>' + (rateNote ? '<small>' + rateNote + '</small>' : ''));
+    kv += kvRow('취득세 산출세액', won(r.tax));
+    kv += kvRow('감면 (' + RED_LABEL[o.reduction] + ')', r.reduction > 0 ? '<span class="neg">−' + won(r.reduction) + '</span>' : '—');
+    kv += kvRow('취득세 납부액', '<b>' + won(r.taxAfter) + '</b>', 'accent');
+    var eduNote = r.heavy ? '중과 0.4% 고정' : (r.reduction > 0 && r.taxAfter <= 0 ? '전액 면제로 0원' : '취득세율의 10%' + (r.reduction > 0 ? ' (감면 전 기준)' : ''));
+    kv += kvRow('지방교육세', won(r.edu) + '<small>' + eduNote + '</small>');
+    var nongNote = o.over85 ? ('85㎡ 초과 ' + fmtRate(r.nongRate * 100) + '%' + (r.reduction > 0 ? ' + 감면액의 20%' : '')) : '85㎡ 이하 비과세';
+    kv += kvRow('농어촌특별세', won(r.nong) + '<small>' + nongNote + '</small>', r.nong > 0 ? 'gold' : '');
+    kv += kvRow('합계 (총 납부세액)', '<b>' + won(r.total) + '</b>', 'accent');
+    kv += kvRow('실효세율', pct2(r.eff) + '<small>취득가액 대비 총 세금</small>');
+    $('kv-house').innerHTML = kv;
+
+    $('mini-house-rate').textContent = amount > 0 ? fmtRate(r.rate) + '%' : '—';
+    $('mini-house-red').textContent = r.reduction > 0 ? won(r.reduction) : '—';
+    $('mini-house-eff').textContent = amount > 0 ? pct2(r.eff) : '—';
+
+    renderCompare(amount, o.over85);
+    renderChecklistHouse(o, r);
+    renderStampLine(amount);
+    renderPreviewHouse(o, r);
+  }
+
+  function renderCompare(amount, over85) {
+    var specs = [
+      { key: '1', label: '1주택', sub: '무주택 → 1주택 포함 · 조정 무관', heavy: 0 },
+      { key: '2n', label: '2주택 · 비조정', sub: '기본세율 (중과 아님)', heavy: 0 },
+      { key: '2a', label: '2주택 · 조정대상지역', sub: '중과 8%', heavy: 8 },
+      { key: '3n', label: '3주택 · 비조정', sub: '중과 8%', heavy: 8 },
+      { key: '3a', label: '3주택 · 조정대상지역', sub: '중과 12%', heavy: 12 },
+      { key: '4', label: '4주택 이상 · 법인', sub: '지역 무관 중과 12%', heavy: 12 }
+    ];
+    var curKey = '1';
+    if (state.houseCount === '2') curKey = (state.region === 'adjust' && !$('h-transient').checked) ? '2a' : '2n';
+    else if (state.houseCount === '3') curKey = state.region === 'adjust' ? '3a' : '3n';
+    else if (state.houseCount === '4' || state.houseCount === 'corp') curKey = '4';
+
+    var base = baseRatePct(amount);
+    var html = '';
+    specs.forEach(function (sp) {
+      if (amount <= 0) {
+        html += '<tr' + (sp.key === curKey ? ' class="cur"' : '') + '><td class="name">' + sp.label + '<em>' + sp.sub + '</em></td><td class="num">' + fmtRate(sp.heavy || base) + '%</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="center">' + (sp.key === curKey ? '현재' : '') + '</td></tr>';
+        return;
+      }
+      var rate = sp.heavy || base;
+      var tax = floor10(amount * rate / 100);
+      var edu = sp.heavy ? floor10(amount * 0.004) : floor10(tax * 0.1);
+      var nong = 0;
+      if (over85) nong = floor10(amount * (sp.heavy === 12 ? 0.010 : (sp.heavy === 8 ? 0.006 : 0.002)));
+      var total = tax + edu + nong;
+      var eff = total / amount * 100;
+      html += '<tr' + (sp.key === curKey ? ' class="cur"' : '') + '><td class="name">' + sp.label + '<em>' + sp.sub + '</em></td><td class="num">' + fmtRate(rate) + '%</td><td class="num">' + comma(tax) + '</td><td class="num">' + comma(edu) + '</td><td class="num">' + comma(nong) + '</td><td class="num">' + comma(total) + '</td><td class="center">' + (sp.key === curKey ? '현재' : '') + '</td></tr>';
+    });
+    $('cmp-body').innerHTML = html;
+  }
+
+  function renderChecklistHouse(o, r) {
+    var ck = [];
+    var amount = o.amount;
+    if (o.reduction === 'first') {
+      if (r.eligibleFirst) addChk(ck, 'ok', '✓', '생애최초 감면 적용 — ' + won(r.reduction) + ' 공제', '취득일부터 3년 이내 매각·증여·임대(다른 용도 사용) 시 감면세액 추징 · 2028.12.31까지 취득분 · 소득 요건 없음.');
+      else addChk(ck, 'bad', '!', '생애최초 감면 요건 미충족', r.firstReason === 'price' ? '취득당시가액이 12억원을 초과합니다.' : '취득 후 1주택(본인·배우자 무주택)이어야 합니다.');
+    } else if (o.reduction === 'birth') {
+      if (r.eligibleBirth) addChk(ck, 'ok', '✓', '출산·양육 감면 적용 — ' + won(r.reduction) + ' 공제', '자녀 1명당 1주택 · 출산일 전 1년~후 5년 내 취득 · 1가구 1주택 · 3년 이내 매각·증여·임대 시 추징.');
+      else addChk(ck, 'bad', '!', '출산·양육 감면 요건 미충족', r.birthReason === 'price' ? '취득당시가액이 12억원을 초과합니다.' : '취득 후 1가구 1주택이어야 합니다.');
+    } else if (amount > 0) {
+      addChk(ck, '', '·', '감면 미적용', '생애최초(200·300만원)·출산양육(500만원) 감면은 2번 카드에서 선택할 수 있습니다.');
+    }
+    if (amount > 0) {
+      if (r.heavy === 8) addChk(ck, 'bad', '!', '8% 중과세율 적용', (o.region === 'adjust' ? '조정대상지역 2주택' : '비조정대상지역 3주택') + ' 취득 · 일시적 2주택 요건 충족 시 기본세율.');
+      else if (r.heavy === 12) addChk(ck, 'bad', '!', '12% 중과세율 적용', '조정대상지역 3주택 이상 · 비조정대상지역 4주택 이상 · 법인(지역 무관).');
+      else addChk(ck, 'ok', '✓', '중과 미적용 — 기본세율 ' + fmtRate(r.rate) + '%', r.transientApplied ? '일시적 2주택으로 중과 배제.' : '1주택(무주택→1 포함) · 비조정 2주택 등.');
+      addChk(ck, o.over85 ? 'bad' : 'ok', o.over85 ? '!' : '✓', o.over85 ? '농어촌특별세 과세 — 전용 85㎡ 초과' : '농어촌특별세 비과세 — 전용 85㎡ 이하', o.over85 ? '표준세율 구간 0.2% · 8% 중과 0.6% · 12% 중과 1.0%' + (r.reduction > 0 ? ' + 감면액의 20%' : '') + '. 수도권 외 읍·면 비도시지역은 100㎡ 이하까지 비과세.' : '국민주택규모(전용 85㎡ 이하, 수도권 외 읍·면 비도시지역 100㎡ 이하)는 비과세.');
+    }
+    addChk(ck, '', '·', '신고·납부 기한: 취득일부터 60일 이내', '잔금일이 취득일(잔금 전 등기하면 등기일). 상속은 상속개시일이 속하는 달의 말일부터 6개월. 무신고·과소신고 가산세 최대 20%.');
+    addChk(ck, '', '·', '조정대상지역 2026.10 기준', '서울 25개 자치구 전체 + 경기 15개 지역(과천·광명·성남·수원·안양 동안·용인 수지·기흥·의왕·하남·화성 동탄·구리 등). 국토교통부 고시로 수시 변경.');
+    addChk(ck, '', '·', '2027.1.1 시행 개정안(국회 심사 중)', '40세 미만 생애최초 한도 300만원 · 주거용 오피스텔 포함 — 2026년 취득분에는 현행(200만원·주택) 적용.');
+    $('checklist-house').innerHTML = ck.join('');
+  }
+
+  /* ================= TAB 2 : 기타 ================= */
+  function readOtherInputs() {
+    return {
+      amount: digits($('o-amount').value),
+      otype: state.otype,
+      inheritType: $('o-inherit-type').value,
+      giftType: $('o-gift-type').value,
+      over85: $('o-85').checked
+    };
+  }
+
+  function renderOther() {
+    var o = readOtherInputs();
+    var r = computeOther(o);
+    var amount = o.amount;
+
+    $('res-other-v').textContent = won(r.total);
+    $('res-other-sub').textContent = '취득세 ' + won(r.tax) + ' + 지방교육세 ' + won(r.edu) + ' + 농어촌특별세 ' + won(r.nong) + ' · 실효세율 ' + pct2(r.eff);
+
+    var verdict = $('res-other-verdict');
+    verdict.className = 'verdict';
+    if (amount <= 0) verdict.textContent = '금액을 입력하세요';
+    else verdict.textContent = r.desc;
+
+    var alertEl = $('res-other-alert');
+    alertEl.className = 'alert neutral';
+    if (amount <= 0) {
+      alertEl.textContent = '금액을 입력하면 취득세 합계가 계산됩니다.';
+    } else if (o.otype === 'commercial') {
+      alertEl.className = 'alert neutral';
+      alertEl.innerHTML = '오피스텔·상가·토지·건물 유상취득 = 취득세 <b>4%</b> + 지방교육세 <b>0.4%</b> + 농어촌특별세 <b>0.2%</b> = <b>4.6%</b>. 주거용 오피스텔도 취득세는 4%이고, 2026년 현행 생애최초 감면 대상이 아닙니다.';
+    } else if (o.otype === 'build') {
+      alertEl.className = 'alert neutral';
+      alertEl.innerHTML = '원시취득 = 취득세 <b>2.8%</b> + 지방교육세 <b>0.16%</b>' + (o.over85 ? ' + 농어촌특별세 0.2% = 3.16%' : ' (85㎡ 이하 주택은 농어촌특별세 비과세)') + '. 토지 매입은 별도 유상취득(4%)입니다.';
+    } else if (o.otype === 'inherit') {
+      if (o.inheritType === 'first') {
+        alertEl.className = 'alert ok';
+        alertEl.innerHTML = '1가구 1주택 상속 특례 — 취득세 2.8%에서 중과기준세율 2%를 뺀 <b>0.8%</b> + 지방교육세 0.16%(표준세율 기준) + 농어촌특별세 비과세(면적 무관). 상속 후 그 가구가 국내에 주택 1채만 보유해야 합니다.';
+      } else if (o.inheritType === 'agri') {
+        alertEl.className = 'alert neutral';
+        alertEl.innerHTML = '농지 상속 = 취득세 <b>2.3%</b> + 지방교육세 0.06% + 농어촌특별세 0.2% = 2.56%. 자경 농지 등 감면 대상은 관할 지자체 확인이 필요합니다.';
+      } else {
+        alertEl.className = 'alert neutral';
+        alertEl.innerHTML = '상속(농지 외) = 취득세 <b>2.8%</b> + 지방교육세 0.16%' + (o.over85 ? ' + 농어촌특별세 0.2% = 3.16%' : ' (85㎡ 이하 주택은 농특세 비과세)') + '. 과세표준은 시가표준액(공동주택가격·개별주택가격)이고, 상속으로 1가구 1주택이 되면 0.8% 특례를 검토하세요.';
+      }
+    } else {
+      if (o.giftType === 'heavy') {
+        alertEl.className = 'alert';
+        alertEl.innerHTML = '조정대상지역 + 시가표준액 3억원 이상 주택 증여 중과 — 취득세 <b>12%</b> + 지방교육세 0.4%' + (o.over85 ? ' + 농어촌특별세 1.0% = 13.4%' : ' (85㎡ 이하 농특세 비과세)') + '. 1세대 1주택자가 배우자·직계존비속에게 증여하는 경우 등은 3.5%가 유지됩니다.';
+      } else {
+        alertEl.className = 'alert neutral';
+        alertEl.innerHTML = '증여(무상취득) = 취득세 <b>3.5%</b> + 지방교육세 0.3%' + (o.over85 ? ' + 농어촌특별세 0.2% = 4.0%' : ' (85㎡ 이하 주택은 농특세 비과세)') + '. 과세표준은 시가인정액입니다.';
+      }
+    }
+
+    var kv = '';
+    kv += kvRow('과세표준', won(amount));
+    kv += kvRow('적용 취득세율', '<b>' + fmtRate(r.taxRate) + '%</b><small>' + r.desc + '</small>');
+    kv += kvRow('취득세', won(r.tax), 'accent');
+    kv += kvRow('지방교육세', won(r.edu) + '<small>과세표준의 ' + fmtRate(r.eduRate) + '%</small>');
+    kv += kvRow('농어촌특별세', won(r.nong) + '<small>' + (r.nongRate > 0 ? '과세표준의 ' + fmtRate(r.nongRate) + '%' : '비과세') + '</small>', r.nong > 0 ? 'gold' : '');
+    kv += kvRow('합계 (총 납부세액)', '<b>' + won(r.total) + '</b>', 'accent');
+    kv += kvRow('실효세율', pct2(r.eff) + '<small>과세표준 대비 총 세금</small>');
+    $('kv-other').innerHTML = kv;
+
+    $('mini-other-rate').textContent = amount > 0 ? fmtRate(r.taxRate) + '%' : '—';
+    $('mini-other-tax').textContent = amount > 0 ? won(r.tax) : '—';
+    $('mini-other-eff').textContent = amount > 0 ? pct2(r.eff) : '—';
+
+    document.querySelectorAll('#otype-table-body tr[data-orow]').forEach(function (tr) {
+      tr.classList.toggle('cur', tr.getAttribute('data-orow') === r.rowKey);
+    });
+
+    var ck = [];
+    if (amount > 0) {
+      addChk(ck, 'ok', '✓', r.desc + ' — ' + fmtRate(r.taxRate) + '%', '총 세율 ' + fmtRate(r.total && amount > 0 ? (r.total / amount * 100) : 0) + '% (지방교육세·농특세 포함).');
+    }
+    addChk(ck, '', '·', '상속 신고기한: 상속개시일이 속하는 달의 말일부터 6개월', '취득세 과세표준은 시가표준액(공동주택가격·개별주택가격)입니다.');
+    addChk(ck, '', '·', '증여 중과는 시가표준액 3억원 이상 기준', '조정대상지역 주택이라도 시가표준액 3억원 미만이면 3.5%, 1세대 1주택자의 배우자·직계존비속 증여 등은 3.5% 유지.');
+    addChk(ck, '', '·', '오피스텔은 주택 수·생애최초 감면과 별개', '2026년 현행 생애최초 감면은 주택(지방세법 제11조 제1항 제8호)만 대상 — 주거용 오피스텔 포함은 2027년 시행 개정안 심사 중.');
+    $('checklist-other').innerHTML = ck.join('');
+
+    renderStampLine(amount);
+    renderPreviewOther(o, r);
+  }
+
+  /* ================= 인지세 참고 ================= */
+  function stampTaxFor(amount, isHouse) {
+    if (amount <= 0) return 0;
+    if (isHouse && amount <= 100000000) return 0;
+    if (amount <= 10000000) return 0;
+    if (amount <= 30000000) return 20000;
+    if (amount <= 50000000) return 40000;
+    if (amount <= 100000000) return 70000;
+    if (amount <= 1000000000) return 150000;
+    return 350000;
+  }
+  function renderStampLine() {
+    var isHouse = state.tab === 'house' || (state.tab === 'other' && state.otype !== 'commercial');
+    var amount = state.tab === 'house' ? digits($('h-amount').value) : digits($('o-amount').value);
+    var st = stampTaxFor(amount, isHouse);
+    var txt;
+    if (amount <= 0) txt = '입력하신 취득가액 기준 예상 인지세: —';
+    else if (st === 0) txt = '입력하신 과세표준(' + won(amount) + ') 기준 예상 인지세: 0원' + (isHouse && amount <= 100000000 ? ' (주택 1억원 이하 비과세)' : (amount <= 10000000 ? ' (1천만원 이하)' : ''));
+    else txt = '입력하신 과세표준(' + won(amount) + ') 기준 예상 인지세: ' + won(st) + ' (계약서 원본 1통 · 1억~10억 15만원 / 10억 초과 35만원)';
+    $('stamp-line').textContent = txt;
+  }
+
+  /* ================= 복사용 요약 ================= */
+  function renderPreviewHouse(o, r) {
+    var lines = [];
+    lines.push('【2026 부동산 취득세 계산 — 주택 유상취득】');
+    lines.push('• 취득가액 ' + won(o.amount) + ' · ' + HC_LABEL[o.houseCount] + ' · ' + (o.region === 'adjust' ? '조정대상지역' : '비조정대상지역') + (o.transient ? ' · 일시적 2주택(중과 배제)' : '') + ' · 전용 85㎡ ' + (o.over85 ? '초과(농특세 과세)' : '이하(농특세 비과세)'));
+    lines.push('• 적용 취득세율 ' + fmtRate(r.rate) + '%' + (r.heavy ? ' (중과 ' + r.heavy + '%)' : '') + ' · 취득세 산출 ' + won(r.tax));
+    if (r.reduction > 0) lines.push('• 감면(' + RED_LABEL[o.reduction] + ') −' + won(r.reduction) + ' → 취득세 납부액 ' + won(r.taxAfter));
+    lines.push('• 지방교육세 ' + won(r.edu) + ' · 농어촌특별세 ' + won(r.nong) + ' · 합계 ' + won(r.total) + ' (실효세율 ' + pct2(r.eff) + ')');
+    if (o.reduction !== 'none' && (r.firstReason || r.birthReason)) lines.push('※ 감면 요건 미충족으로 감면 미적용');
+    if (r.reduction > 0 && o.over85) lines.push('※ 85㎡ 초과 — 감면액의 20%(' + won(floor10(r.reduction * 0.2)) + ')를 농어촌특별세로 추가 부담');
+    lines.push('※ 2026년 현행 지방세법 기준, 세목별 10원 미만 절사, 참고용. 실제 세액은 관할 지자체 확인.');
+    var summary = lines.join('\n');
+    $('preview-house').textContent = summary;
+    $('preview-house').setAttribute('data-summary', summary);
+  }
+
+  function renderPreviewOther(o, r) {
+    var lines = [];
+    lines.push('【2026 부동산 취득세 계산 — ' + O_LABEL[o.otype] + '】');
+    lines.push('• 과세표준 ' + won(o.amount) + ' · ' + r.desc);
+    lines.push('• 취득세 ' + fmtRate(r.taxRate) + '% = ' + won(r.tax) + ' · 지방교육세 ' + fmtRate(r.eduRate) + '% = ' + won(r.edu) + ' · 농어촌특별세 ' + (r.nongRate > 0 ? fmtRate(r.nongRate) + '% = ' + won(r.nong) : '비과세'));
+    lines.push('• 합계 ' + won(r.total) + ' (실효세율 ' + pct2(r.eff) + ')');
+    lines.push('※ 2026년 현행 지방세법 기준, 세목별 10원 미만 절사, 참고용. 실제 세액은 관할 지자체 확인.');
+    var summary = lines.join('\n');
+    $('preview-other').textContent = summary;
+    $('preview-other').setAttribute('data-summary', summary);
+  }
+
+  /* ================= 탭·전환 ================= */
+  function renderActive() {
+    if (state.tab === 'house') renderHouse(); else renderOther();
+    renderStampLine();
+  }
+  function setTab(tab) {
+    state.tab = tab === 'other' ? 'other' : 'house';
+    document.querySelectorAll('.modetab[data-tab]').forEach(function (b) {
+      var on = b.getAttribute('data-tab') === state.tab;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $('panel-house').hidden = state.tab !== 'house';
+    $('panel-other').hidden = state.tab !== 'other';
+    renderActive();
+  }
+
+  function setHouseCount(v) {
+    state.houseCount = (v === '2' || v === '3' || v === '4' || v === 'corp') ? v : '1';
+    document.querySelectorAll('.seg button[data-hcount]').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-hcount') === state.houseCount);
+    });
+    renderHouse();
+  }
+  function setRegion(v) {
+    state.region = v === 'adjust' ? 'adjust' : 'non';
+    document.querySelectorAll('.seg button[data-region]').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-region') === state.region);
+    });
+    renderHouse();
+  }
+  function setReduction(v) {
+    state.reduction = (v === 'first' || v === 'birth') ? v : 'none';
+    document.querySelectorAll('.seg button[data-reduction]').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-reduction') === state.reduction);
+    });
+    $('grp-first').hidden = state.reduction !== 'first';
+    $('grp-birth').hidden = state.reduction !== 'birth';
+    renderHouse();
+  }
+
+  var O_HINT = {
+    commercial: '오피스텔(주거용·업무용 모두 지방세법상 준주택)·상가·토지·건물 유상취득 = 취득세 4% + 지방교육세 0.4% + 농어촌특별세 0.2% = <b>4.6%</b>. 주거용 오피스텔은 2026년 현행 생애최초 감면 대상이 아닙니다(2027년 시행 개정안 심사 중).',
+    build: '건물 신축 등 원시취득 = 취득세 2.8% + 지방교육세 0.16% + (85㎡ 초과 주택·비주택 0.2%) = <b>2.96~3.16%</b>. 과세표준은 공사비·설계비·감리비 등 사실상 취득가격이고, 토지 매입은 별도 유상취득(4%)입니다.',
+    inherit: '상속 과세표준은 <b>시가표준액</b>(아파트는 공동주택가격, 단독주택은 개별주택가격)입니다. 농지 외 2.8% + 0.16% + (85㎡ 초과 0.2%), 농지 2.3% + 0.06% + 0.2%, 상속으로 <b>1가구 1주택</b>이 되면 특례세율 0.8% + 0.16%(농특세 비과세)입니다. 신고기한은 상속개시일이 속한 달 말일부터 6개월.',
+    gift: '증여 과세표준은 <b>시가인정액</b>입니다. 일반 3.5% + 0.3% + (85㎡ 초과 0.2%), <b>조정대상지역 + 시가표준액 3억원 이상</b> 주택은 12% 중과 + 0.4% + (85㎡ 초과 1.0%). 1세대 1주택자가 배우자·직계존비속에게 증여하는 경우 등은 3.5%가 유지됩니다.'
+  };
+  var O_AMOUNT_LABEL = {
+    commercial: '매매가격 (취득가격)',
+    build: '신축 취득가격 (공사비·설계비·감리비 등)',
+    inherit: '상속 과세표준 (시가표준액 · 공시가격)',
+    gift: '증여 과세표준 (시가인정액)'
+  };
+  function setOtype(v) {
+    state.otype = (v === 'build' || v === 'inherit' || v === 'gift') ? v : 'commercial';
+    document.querySelectorAll('.seg button[data-otype]').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-otype') === state.otype);
+    });
+    $('grp-o-inherit').hidden = state.otype !== 'inherit';
+    $('grp-o-gift').hidden = state.otype !== 'gift';
+    $('o-85-wrap').hidden = state.otype === 'commercial';
+    $('o-detail-note').hidden = state.otype !== 'commercial';
+    $('o-type-hint').innerHTML = O_HINT[state.otype];
+    $('o-amount-label').textContent = O_AMOUNT_LABEL[state.otype];
+    renderOther();
+  }
+
+  /* ================= 이벤트 ================= */
+  document.querySelectorAll('.modetab[data-tab]').forEach(function (b) {
+    b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
+  });
+  document.querySelectorAll('.seg button[data-hcount]').forEach(function (b) {
+    b.addEventListener('click', function () { setHouseCount(b.getAttribute('data-hcount')); });
+  });
+  document.querySelectorAll('.seg button[data-region]').forEach(function (b) {
+    b.addEventListener('click', function () { setRegion(b.getAttribute('data-region')); });
+  });
+  document.querySelectorAll('.seg button[data-reduction]').forEach(function (b) {
+    b.addEventListener('click', function () { setReduction(b.getAttribute('data-reduction')); });
+  });
+  document.querySelectorAll('.seg button[data-otype]').forEach(function (b) {
+    b.addEventListener('click', function () { setOtype(b.getAttribute('data-otype')); });
+  });
+  $('h-amount').addEventListener('input', function () { formatMoney(this); renderHouse(); });
+  $('h-transient').addEventListener('change', renderHouse);
+  $('h-85').addEventListener('change', renderHouse);
+  $('h-first-limit').addEventListener('change', renderHouse);
+  $('o-amount').addEventListener('input', function () { formatMoney(this); renderOther(); });
+  $('o-inherit-type').addEventListener('change', renderOther);
+  $('o-gift-type').addEventListener('change', renderOther);
+  $('o-85').addEventListener('change', renderOther);
+
+  /* ================= 프리셋 ================= */
+  function setChecks(v) { $('h-transient').checked = !!v; }
+  function applyPreset(key) {
+    if (key === 'first') {
+      state.houseCount = '1'; state.region = 'non'; state.reduction = 'first';
+      setChecks(false); $('h-85').checked = false;
+      $('h-amount').value = comma(500000000);
+      setHouseCount('1'); setRegion('non');
+      $('h-first-limit').value = '200';
+      setTab('house'); setReduction('first');
+    } else if (key === 'apt75') {
+      state.houseCount = '1'; state.region = 'non'; state.reduction = 'none';
+      setChecks(false); $('h-85').checked = false;
+      $('h-amount').value = comma(750000000);
+      setHouseCount('1'); setRegion('non');
+      setTab('house'); setReduction('none');
+    } else if (key === 'two6') {
+      state.houseCount = '2'; state.region = 'non'; state.reduction = 'none';
+      setChecks(false); $('h-85').checked = false;
+      $('h-amount').value = comma(600000000);
+      setHouseCount('2'); setRegion('non');
+      setTab('house'); setReduction('none');
+    } else if (key === 'commercial') {
+      $('o-amount').value = comma(400000000);
+      $('o-85').checked = false;
+      $('o-inherit-type').value = 'general';
+      $('o-gift-type').value = 'general';
+      setTab('other'); setOtype('commercial');
+    }
+    renderActive();
+  }
+
+  function resetAll() {
+    $('h-amount').value = ''; $('o-amount').value = '';
+    setChecks(false); $('h-85').checked = false; $('o-85').checked = false;
+    $('h-first-limit').value = '200';
+    $('o-inherit-type').value = 'general'; $('o-gift-type').value = 'general';
+    state.houseCount = '1'; state.region = 'non'; state.reduction = 'none';
+    setHouseCount('1'); setRegion('non'); setReduction('none');
+    setOtype('commercial');
+    renderActive();
+  }
+
+  document.querySelectorAll('.chip[data-preset]').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var key = chip.getAttribute('data-preset');
+      document.querySelectorAll('.chip[data-preset]').forEach(function (c) { c.classList.remove('active'); });
+      if (key === 'reset') resetAll();
+      else { chip.classList.add('active'); applyPreset(key); }
+    });
+  });
+
+  /* ================= 복사·인쇄 ================= */
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove('show'); }, 2000);
+  }
+  function selectPreview(box) {
+    var range = document.createRange();
+    range.selectNodeContents(box);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    toast('요약이 선택되었습니다. 길게 눌러 복사하세요');
+  }
+  function copyFromBox(boxId) {
+    var box = $(boxId);
+    var text = box.getAttribute('data-summary') || box.textContent;
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (ok) {
+      toast('결과 요약을 복사했습니다');
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast('결과 요약을 복사했습니다');
+      }).catch(function () { selectPreview(box); });
+    } else {
+      selectPreview(box);
+    }
+  }
+  $('copy-btn-house').addEventListener('click', function () { copyFromBox('preview-house'); });
+  $('copy-btn-other').addEventListener('click', function () { copyFromBox('preview-other'); });
+  $('print-btn-house').addEventListener('click', function () { window.print(); });
+  $('print-btn-other').addEventListener('click', function () { window.print(); });
+
+  /* ================= 초기화 ================= */
+  setReduction('none');
+  setOtype('commercial');
+  setTab('house');
+  setReduction('first');
+  renderActive();
+})();
+</script>
+
+</body>
+</html>
