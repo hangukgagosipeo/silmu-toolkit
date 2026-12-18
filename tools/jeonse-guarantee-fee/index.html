@@ -944,10 +944,17 @@
   }
 
   /* ===== 27호(전세보증금 반환보증 보험료) 추가 ===== */
-  table.ledger.cmp { min-width: 600px; font-size: 12px; }
-  table.ledger.cmp td, table.ledger.cmp th { white-space: nowrap; }
+  table.ledger.cmp { min-width: 540px; font-size: 12px; }
+  table.ledger.cmp td, table.ledger.cmp th { white-space: normal; vertical-align: top; }
+  table.ledger.cmp td.num, table.ledger.cmp th.num { white-space: nowrap; vertical-align: middle; }
+  table.ledger.cmp td.name { min-width: 76px; }
+  table.ledger.cmp td.name strong { display: block; font-size: 13px; font-weight: 800; }
   table.ledger.cmp td.name em { white-space: normal; }
-  table.ledger.cmp td.status { white-space: normal; min-width: 130px; font-size: 11.5px; font-weight: 700; }
+  table.ledger.cmp td.calc { min-width: 150px; }
+  table.ledger.cmp td.calc b { display: block; font-size: 13px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+  table.ledger.cmp td.calc em { display: block; font-style: normal; font-size: 10.5px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+  table.ledger.cmp tr.cur td.calc b { color: inherit; }
+  table.ledger.cmp td.status { min-width: 88px; font-size: 11.5px; font-weight: 700; }
   table.ledger.cmp td.status em { display: block; font-style: normal; font-size: 10.5px; font-weight: 600; color: var(--muted); margin-top: 2px; }
   table.ledger.cmp td.status.ok { color: var(--accent); }
   table.ledger.cmp td.status.no { color: var(--warn); }
@@ -966,7 +973,7 @@
   table.ledger.instcmp td.name { min-width: 110px; white-space: nowrap; }
   .kv .v .neg { color: var(--accent); }
   @media (max-width: 420px) {
-    table.ledger.cmp { min-width: 560px; font-size: 11.5px; }
+    table.ledger.cmp { min-width: 520px; font-size: 11.5px; }
     table.ledger.steps { min-width: 540px; font-size: 11.5px; }
     table.ledger.hugrates { min-width: 500px; font-size: 11.5px; }
     table.ledger.instcmp { min-width: 560px; font-size: 11.5px; }
@@ -1238,7 +1245,7 @@
         <p class="sub">같은 보증금·주택가격·선순위채권으로 3사 보증료를 나란히 계산합니다. 현재 선택한 기관 행을 강조합니다.</p>
         <div class="table-scroll">
           <table class="ledger cmp">
-            <thead><tr><th>기관</th><th>산정 · 요율 구간</th><th class="num">적용 요율</th><th class="num">연 보증료</th><th class="num">총 보증료</th><th>가입 가능 여부</th></tr></thead>
+            <thead><tr><th>기관</th><th>적용 요율 · 산정</th><th class="num">연 보증료</th><th class="num">총 보증료</th><th>가입 가능 여부</th></tr></thead>
             <tbody id="cmp-body"></tbody>
           </table>
         </div>
@@ -1837,9 +1844,8 @@
       var statusDetail = x.ok ? (key === 'HF' && r.hfPref > 0 ? '우대 −' + r.hfPref + '%p 반영' : '금액 요건 충족') : (x.reasons[0] || '');
       var cls = key === r.inst ? ' class="cur"' : '';
       rows += '<tr' + cls + '>' +
-        '<td class="name">' + INST[key].shortName + '<em>' + INST[key].name + ' · ' + INST[key].product + '</em></td>' +
-        '<td>' + calc + '<em>' + rateNote + '</em></td>' +
-        '<td class="num">' + rateStr(rate) + '</td>' +
+        '<td class="name"><strong>' + INST[key].shortName + '</strong><em>' + INST[key].name + ' · ' + INST[key].product + '</em></td>' +
+        '<td class="calc"><b>' + rateStr(rate) + '</b><em>' + calc + '</em><em>' + rateNote + '</em></td>' +
         '<td class="num">' + won(annual) + '</td>' +
         '<td class="num">' + won(total) + '</td>' +
         '<td class="status ' + (x.ok ? 'ok' : 'no') + '">' + status + '<em>' + esc(statusDetail) + '</em></td>' +
