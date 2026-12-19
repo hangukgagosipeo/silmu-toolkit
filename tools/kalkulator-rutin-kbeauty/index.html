@@ -1610,7 +1610,7 @@
     flek: {
       label: 'Flek hitam & kulit kusam',
       am: 'Untuk flek dan kulit kusam: pilih <b>vitamin C</b> berformula stabil dan pakai rutin sebelum pelembap.',
-      pm: 'Untuk flek: <b>niacinamide</b>, <b>alpha arbutin</b>, atau <b>tranexamic acid</b>; retinol bisa ditambahkan setelah kulit terbiasa.',
+      pm: 'Untuk flek: <b>niacinamide</b>, <b>alpha arbutin</b>, atau <b>tranexamic acid</b>; tambahkan retinol hanya setelah kulit benar-benar toleran.',
       ing: ['vitc', 'alphaarbutin', 'niacinamide', 'retinoid'],
       blog: 'flek'
     },
@@ -1808,6 +1808,8 @@
     return '<div class="step"><div class="n">' + n + '</div><div class="body"><p class="t">' + esc(s.t) + '</p><p class="d">' + s.d + '</p>' + (s.b ? '<span class="b">' + esc(s.b) + '</span>' : '') + '</div></div>';
   }
 
+  var SENSITIVE_SKIP = { bha: 1, retinoid: 1, vitc: 1, aha: 1, teatrea: 1 };
+
   function suitableIds(r) {
     var seen = {}, out = [];
     if (r.primary) {
@@ -1816,7 +1818,10 @@
     }
     for (var c = 0; c < r.concerns.length; c++) {
       var b = CONCERNS[r.concerns[c]].ing;
-      for (var j = 0; j < b.length; j++) { if (!seen[b[j]]) { seen[b[j]] = 1; out.push(b[j]); } }
+      for (var j = 0; j < b.length; j++) {
+        if (r.primary === 'sensitif' && SENSITIVE_SKIP[b[j]]) continue;
+        if (!seen[b[j]]) { seen[b[j]] = 1; out.push(b[j]); }
+      }
     }
     return out;
   }
