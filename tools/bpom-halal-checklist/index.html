@@ -1032,7 +1032,12 @@
   .cl-item.on .pt { color: var(--accent); }
   .cl-item > span:first-of-type { flex: 1; min-width: 0; }
   @media (min-width: 760px) { .cl.two { grid-template-columns: 1fr 1fr; } }
-  table.ledger.nie-decode td.seg { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 800; letter-spacing: .04em; white-space: nowrap; }
+  table.ledger.nie-decode { min-width: 0; table-layout: fixed; font-size: 12px; }
+  table.ledger.nie-decode th { white-space: normal; }
+  table.ledger.nie-decode th:nth-child(1) { width: 25%; }
+  table.ledger.nie-decode th:nth-child(2) { width: 19%; }
+  table.ledger.nie-decode td { padding: 7px 5px; vertical-align: top; word-break: break-word; }
+  table.ledger.nie-decode td.seg { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 800; letter-spacing: .04em; white-space: normal; }
   table.ledger.nie-decode td.seg.bad { color: var(--warn); }
   table.ledger td small { display: block; font-size: 11px; font-weight: 500; color: var(--muted); margin-top: 1px; }
   table.ledger tr.cur td small { color: var(--accent); }
