@@ -2829,7 +2829,7 @@
       sub.innerHTML = 'Kedua produk sama-sama <b>' + fmtRp(c.pa) + ' per 100 ml</b>. Pilih yang isinya paling pas dengan pemakaian Anda.';
     } else {
       v.textContent = 'Produk ' + c.best + ' ' + fmtPct(c.pct) + '% lebih hemat per 100 ml';
-      sub.innerHTML = 'Per 100 ml: <b>Produk A ' + fmtRp(c.pa) + '</b> dan <b>Produk B ' + fmtRp(c.pb) + '</b>. Pada <b>' + fmtNum1(c.freq) + '× per minggu</b> dan <b>' + fmtNum1(c.use) + ' ml sekali pakai</b>: Produk A habis dalam <b>' + Math.round(c.daysA) + ' hari</b> (≈ ' + fmtNum1(c.weeksA) + ' minggu / ' + fmtNum1(c.monthsA) + ' bulan; biaya setahun <b>' + fmtRp(c.yearA) + '</b>), Produk B <b>' + Math.round(c.daysB) + ' hari</b> (≈ ' + fmtNum1(c.weeksB) + ' minggu / ' + fmtNum1(c.monthsB) + ' bulan; ' + fmtRp(c.yearB) + ').';
+      sub.innerHTML = 'Per 100 ml: <b>Produk A ' + fmtRp(c.pa) + '</b> dan <b>Produk B ' + fmtRp(c.pb) + '</b>. Pada <b>' + fmtNum1(c.freq) + '× per minggu</b> dan <b>' + fmtNum2(c.use) + ' ml sekali pakai</b>: Produk A habis dalam <b>' + Math.round(c.daysA) + ' hari</b> (≈ ' + fmtNum1(c.weeksA) + ' minggu / ' + fmtNum1(c.monthsA) + ' bulan; biaya setahun <b>' + fmtRp(c.yearA) + '</b>), Produk B <b>' + Math.round(c.daysB) + ' hari</b> (≈ ' + fmtNum1(c.weeksB) + ' minggu / ' + fmtNum1(c.monthsB) + ' bulan; ' + fmtRp(c.yearB) + ').';
     }
 
     var k = '';
@@ -2837,7 +2837,7 @@
     k += kvRow('Harga per 100 ml — Produk B', fmtRp(c.pb) + '<small>' + fmtRp(c.bp) + ' ÷ ' + fmtNum1(c.bs) + ' ml × 100</small>', c.best === 'B' ? 'accent' : '');
     k += kvRow('Selisih per 100 ml', c.best === 'same' ? 'Rp0' : fmtRp(c.diff));
     k += kvRow('Lebih hemat per 100 ml', c.best === 'same' ? 'Sama' : ('Produk ' + c.best + ' · ' + fmtPct(c.pct) + '%'), c.best === 'same' ? '' : 'accent');
-    k += kvRow('Sekali pakai per kemasan', 'A ' + fmtNum1(c.usesA) + '× · B ' + fmtNum1(c.usesB) + '×<small>' + fmtNum1(c.use) + ' ml sekali pakai</small>');
+    k += kvRow('Sekali pakai per kemasan', 'A ' + fmtNum1(c.usesA) + '× · B ' + fmtNum1(c.usesB) + '×<small>' + fmtNum2(c.use) + ' ml sekali pakai</small>');
     k += kvRow('Perkiraan habis (' + fmtNum1(c.freq) + '×/minggu)', 'A ' + Math.round(c.daysA) + ' hari (≈ ' + fmtNum1(c.weeksA) + ' mgg / ' + fmtNum1(c.monthsA) + ' bln) · B ' + Math.round(c.daysB) + ' hari (≈ ' + fmtNum1(c.weeksB) + ' mgg / ' + fmtNum1(c.monthsB) + ' bln)');
     k += kvRow('Kemasan per tahun', 'A ' + fmtNum2(c.bottlesA) + ' · B ' + fmtNum2(c.bottlesB));
     k += kvRow('Biaya per tahun', 'A ' + fmtRp(c.yearA) + ' · B ' + fmtRp(c.yearB));
@@ -2857,7 +2857,7 @@
     h += unitRow('Isi bersih', fmtNum1(c.as) + ' ml', fmtNum1(c.bs) + ' ml');
     h += unitRow('Harga per 100 ml', fmtRp(c.pa), fmtRp(c.pb), bestA, bestB);
     h += unitRow('Harga per ml', fmtRp(c.ap / c.as), fmtRp(c.bp / c.bs));
-    h += unitRow('Pemakaian sekali', fmtNum1(c.use) + ' ml', fmtNum1(c.use) + ' ml');
+    h += unitRow('Pemakaian sekali', fmtNum2(c.use) + ' ml', fmtNum2(c.use) + ' ml');
     h += unitRow('Frekuensi per minggu', fmtNum1(c.freq) + '×', fmtNum1(c.freq) + '×');
     h += unitRow('Sekali pakai per kemasan', fmtNum1(c.usesA) + '×', fmtNum1(c.usesB) + '×');
     h += unitRow('Perkiraan habis (minggu)', fmtNum1(c.weeksA) + ' minggu', fmtNum1(c.weeksB) + ' minggu');
@@ -2931,7 +2931,7 @@
         lines.push('Hasil: Produk ' + c.best + ' lebih hemat ' + fmtPct(c.pct) + '% per 100 ml (selisih ' + fmtRp(c.diff) + ' per 100 ml).');
       }
       if (c.saveBest !== 'same') lines.push('Hemat per tahun jika pilih Produk ' + c.saveBest + ': ' + fmtRp(c.save) + ' (' + fmtPct(c.savePct) + '%).');
-      lines.push('Asumsi: ' + fmtNum1(c.freq) + '× per minggu, ' + fmtNum1(c.use) + ' ml sekali pakai.');
+      lines.push('Asumsi: ' + fmtNum1(c.freq) + '× per minggu, ' + fmtNum2(c.use) + ' ml sekali pakai.');
     } else {
       lines.push('Isi harga, isi bersih, pemakaian sekali, dan frekuensi per minggu di kalkulator untuk membandingkan.');
     }
