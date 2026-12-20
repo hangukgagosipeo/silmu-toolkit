@@ -1,0 +1,2201 @@
+<!DOCTYPE html>
+<html lang="id" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Kalkulator PAO, Masa Pakai &amp; Biaya Bulanan Skincare K-Beauty</title>
+<meta name="description" content="Hitung masa pakai 1 botol skincare K-Beauty dari takaran per pemakaian dan frekuensi, cek kedaluwarsa efektif (PAO 6M/12M/24M vs EXP di kemasan), status aman habis sebelum kedaluwarsa, aturan 2 pinger tabir surya, biaya bulanan USD &amp; IDR, dan jadwal beli ulang set 1+1 Olive Young Global. Gratis, Bahasa Indonesia, diproses di browser.">
+<meta name="keywords" content="kalkulator PAO, PAO skincare, masa pakai skincare, berapa lama skincare habis, tanggal kedaluwarsa efektif, PAO 6M 12M 24M, aturan 2 pinger tabir surya, takaran sunscreen 1 ml, kalkulator biaya skincare, biaya skincare per bulan, harga per bulan skincare, olive young global 1+1, jadwal beli ulang skincare, kurs IDR USD, k-beauty, skincare korea, cek BPOM, halal kosmetik, PP 40/2026, om korea rindu indo">
+<meta name="author" content="hangukgagosipeo">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hangukgagosipeo.github.io/silmu-toolkit/tools/kalkulator-pao-skincare/">
+<meta property="og:title" content="Kalkulator PAO, Masa Pakai &amp; Biaya Bulanan Skincare K-Beauty">
+<meta property="og:description" content="Masukkan ukuran botol, takaran, tanggal buka, dan PAO/EXP → lihat masa pakai 1 botol, kedaluwarsa efektif, status aman, aturan 2 pinger, biaya bulanan, dan jadwal beli ulang 1+1.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hangukgagosipeo.github.io/silmu-toolkit/tools/kalkulator-pao-skincare/">
+<meta property="og:site_name" content="silmu-toolkit">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Kalkulator PAO, Masa Pakai &amp; Biaya Bulanan Skincare K-Beauty">
+<meta name="twitter:description" content="Hitung masa pakai 1 botol skincare, kedaluwarsa efektif (PAO vs EXP), aturan 2 pinger tabir surya, biaya bulanan USD &amp; IDR, dan jadwal beli ulang 1+1.">
+<meta name="theme-color" content="#0E6B4E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Kalkulator PAO, Masa Pakai & Biaya Bulanan Skincare K-Beauty",
+  "url": "https://hangukgagosipeo.github.io/silmu-toolkit/tools/kalkulator-pao-skincare/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "id",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "IDR"
+  },
+  "description": "Hitung masa pakai 1 botol skincare K-Beauty dari takaran per pemakaian dan frekuensi, cek tanggal kedaluwarsa efektif (PAO setelah dibuka vs EXP di kemasan), status aman habis sebelum kedaluwarsa, aturan 2 pinger tabir surya, biaya bulanan (USD & IDR), dan jadwal beli ulang set 1+1 Olive Young Global. Semua input diproses di browser."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Apa itu PAO dan bagaimana cara membacanya?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PAO (Period After Opening) adalah masa pakai setelah produk pertama dibuka. Simbolnya gambar toples terbuka dengan angka dan huruf M: 6M berarti 6 bulan, 12M berarti 12 bulan, dan 24M berarti 24 bulan setelah dibuka. PAO dihitung sejak tanggal buka, bukan dari tanggal produksi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bagaimana cara menghitung berapa hari 1 botol skincare akan habis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bagi ukuran botol (ml) dengan takaran per hari, yaitu takaran per pemakaian dikali berapa kali sehari dipakai. Contoh: serum 30 ml, 0,5 ml per pemakaian, 2 kali sehari = 1 ml per hari, sehingga 1 botol habis sekitar 30 hari. Alat ini menghitungnya otomatis."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mana yang dipakai: PAO atau tanggal kedaluwarsa (EXP) di kemasan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pakai tanggal yang lebih cepat di antara keduanya. Tanggal EXP berlaku untuk produk yang belum dibuka; setelah dibuka, PAO mulai berjalan. Alat ini memilih yang lebih awal dari PAO (tanggal buka ditambah bulan PAO) dan EXP, lalu membandingkannya dengan perkiraan tanggal botol habis."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bagaimana aturan 2 pinger untuk tabir surya?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oleskan sekitar 1 ml tabir surya untuk wajah dan leher, kira-kira sepanjang dua jari telunjuk dan tengah atau sekitar 1/4 sendok teh. Ulangi setiap 2–3 jam di luar ruangan, setelah berkeringat, atau setelah berenang. Memakai kurang dari 1 ml membuat perlindungan jauh di bawah angka SPF di label."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bagaimana cara menghitung biaya bulanan skincare?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Biaya per hari = harga per botol dibagi masa pakai dalam hari. Biaya per bulan = biaya per hari dikali 30 hari. Contoh: botol seharga US$12 tahan 50 hari, berarti US$0,24 per hari atau sekitar US$7,20 per bulan. Kalikan dengan kurs IDR/USD untuk melihat perkiraan rupiah."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kalau beli 1+1 di Olive Young Global, kapan harus beli ulang?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Kalikan masa pakai 1 botol dengan jumlah botol dalam set. Contoh: 1 botol tahan 50 hari, set 1+1 berisi 2 botol, jadi 1 set cukup untuk 100 hari dan Anda perlu membeli set baru kira-kira setiap 100 hari. Botol kedua yang belum dibuka tetap memakai tanggal EXP; PAO-nya baru dihitung sejak botol itu dibuka."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Apakah produk Korea sudah otomatis terdaftar BPOM dan bersertifikat halal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Belum tentu. Cek nomor NIE BPOM (NA/NB/NC/ND/NE + 11 digit) di cekbpom.pom.go.id, cek kemasan, label, izin edar, dan tanggal kedaluwarsa dengan Cek KLIK, lalu periksa nomor sertifikat halal 17 digit di bpjph.halal.go.id. Menurut PP 40/2026 Pasal 161 ayat (1) huruf d, kosmetik wajib bersertifikat halal paling lambat 17 Oktober 2028 — perpanjangan tenggat, bukan pembebasan."
+      }
+    }
+  ]
+}
+</script>
+<style>
+
+
+
+
+
+  :root {
+    --bg: #F6F4EF;
+    --surface: #FFFFFF;
+    --surface-2: #EFECE4;
+    --ink: #17191C;
+    --muted: #646870;
+    --line: #E2DED4;
+    --accent: #0E6B4E;
+    --accent-soft: #E5F3EE;
+    --accent-ink: #FFFFFF;
+    --gold: #9A7B33;
+    --gold-soft: #F7EFDC;
+    --warn: #B85D19;
+    --warn-soft: #FDF1E6;
+    --shadow: 0 1px 3px rgba(20, 24, 28, 0.06);
+    --shadow-lg: 0 12px 32px -18px rgba(20, 46, 38, 0.55);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121417;
+      --surface: #1B1E23;
+      --surface-2: #242830;
+      --ink: #F2F4F7;
+      --muted: #9BA1AB;
+      --line: #2C313A;
+      --accent: #2CC896;
+      --accent-soft: #132F26;
+      --accent-ink: #0B1914;
+      --gold: #D6B36A;
+      --gold-soft: #2B2417;
+      --warn: #F29D52;
+      --warn-soft: #2E2115;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 12px 32px -18px rgba(0, 0, 0, 0.8);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+  }
+  body { padding: 14px 14px calc(34px + env(safe-area-inset-bottom)); }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  [hidden] { display: none !important; }
+
+  .topnav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 7px 12px;
+    border-radius: 999px;
+  }
+  .back:hover { color: var(--accent); border-color: var(--accent); }
+  .topnav .site {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  header.hero-head {
+    padding: 2px 2px 18px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+  .kicker {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  h1 {
+    margin: 6px 0 8px;
+    font-size: clamp(21px, 5.4vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+  .lede {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    max-width: 68ch;
+  }
+  .head-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+  .tag.gold { color: var(--gold); background: var(--gold-soft); }
+
+  .modetabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .modetab {
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 10px 8px;
+    border-radius: 13px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    transition: all .15s ease;
+  }
+  .modetab .mt-s { font-size: 10.5px; font-weight: 700; opacity: .85; }
+  .modetab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: var(--shadow);
+  }
+  .modetab:hover:not(.active) { border-color: var(--accent); color: var(--accent); }
+
+  .presets {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 0 4px;
+    margin-bottom: 16px;
+  }
+  .presets::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .15s ease;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 900px) {
+    .grid.two { grid-template-columns: 0.94fr 1.06fr; align-items: start; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .card + .card { margin-top: 14px; }
+  .grid.two > .col > .card + .card { margin-top: 14px; }
+  .card h2 {
+    margin: 0 0 3px;
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .card .sub { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); }
+  .sect-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 18px 0 8px;
+  }
+  .sect-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  .field { margin-bottom: 12px; }
+  .field:last-child { margin-bottom: 0; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .hint {
+    display: block;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.45;
+    font-weight: 400;
+  }
+  .hint b { color: var(--ink); }
+  input[type="text"], input[type="date"], select {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 12px;
+    border-radius: 11px;
+    outline: none;
+    font-variant-numeric: tabular-nums;
+    -moz-appearance: textfield;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  select { font-size: 13.5px; }
+  input[type="text"] { text-align: right; }
+  input:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .money { position: relative; }
+  .money .unit {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .money input { padding-right: 32px; }
+  .money.big input { font-size: 18px; font-weight: 800; }
+
+  .limit-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 14px;
+  }
+  .limit-inline:last-child { margin-bottom: 0; }
+  .limit-inline span {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 8px;
+  }
+  .limit-inline b { color: var(--accent); }
+  .limit-inline .gold b { color: var(--gold); }
+
+  .result { box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--accent) 22%, var(--line)); }
+  .res-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .stamp {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    border-radius: 999px;
+    padding: 3px 9px;
+    white-space: nowrap;
+  }
+  .hero {
+    background: linear-gradient(155deg, var(--accent-soft) 0%, var(--surface) 78%);
+    border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--line));
+    border-radius: 15px;
+    padding: 16px;
+  }
+  .hero .k {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+  }
+  .hero .v {
+    font-size: clamp(28px, 8vw, 38px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .hero .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .verdict {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 9px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    border-radius: 999px;
+    padding: 5px 11px;
+  }
+  .verdict.warn { color: var(--warn); background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 25%, transparent); }
+
+  .kv {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 13.5px;
+  }
+  .kv:last-child { border-bottom: 0; }
+  .kv .k { color: var(--muted); }
+  .kv .v { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+  .kv .v.accent { color: var(--accent); }
+  .kv .v.gold { color: var(--gold); }
+  .kv .v.warn { color: var(--warn); }
+
+  .checklist { display: grid; gap: 7px; }
+  .chk {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .chk .m {
+    flex: 0 0 18px;
+    height: 18px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+  .chk.ok .m { background: var(--accent-soft); color: var(--accent); }
+  .chk.bad .m { background: var(--warn-soft); color: var(--warn); }
+  .chk .t { font-weight: 700; }
+  .chk .d { display: block; font-size: 11px; font-weight: 400; color: var(--muted); margin-top: 1px; }
+
+  .table-scroll { overflow-x: auto; margin: 0 -2px; }
+  table.ledger {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    min-width: 420px;
+  }
+  table.ledger th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+    padding: 0 6px 7px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  table.ledger td {
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--line);
+    font-variant-numeric: tabular-nums;
+    vertical-align: middle;
+  }
+  table.ledger tr:last-child td { border-bottom: 0; }
+  table.ledger .num { text-align: right; white-space: nowrap; }
+  table.ledger .rate { text-align: center; color: var(--muted); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  table.ledger td.name { font-weight: 700; }
+  table.ledger td.name em {
+    display: block;
+    font-style: normal;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: normal;
+  }
+  table.ledger tr.muted td { color: var(--muted); }
+  table.ledger tr.sub td { font-weight: 700; background: var(--surface-2); }
+  table.ledger tr.sub td.name { padding-left: 10px; }
+  table.ledger tr.cur td { background: var(--accent-soft); font-weight: 800; color: var(--accent); }
+  table.ledger tr.cur td.name em { color: var(--accent); }
+  .ledger-foot { margin-top: 12px; border-top: 2px solid var(--ink); padding-top: 2px; }
+  .ledger-foot .ln {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 0;
+    font-size: 13px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .ledger-foot .ln span { color: var(--muted); }
+  .ledger-foot .ln b { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .ledger-foot .ln.total { border-bottom: 0; padding-top: 9px; font-size: 15px; }
+  .ledger-foot .ln.total span { color: var(--ink); font-weight: 800; }
+  .ledger-foot .ln.total b { font-weight: 800; color: var(--accent); }
+
+  .bar {
+    display: flex;
+    height: 16px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--surface-2);
+    margin: 4px 0 10px;
+  }
+  .bar .s { height: 100%; transition: width .2s ease; }
+  .bar .net { background: var(--accent); }
+  .bar .ins { background: var(--gold); }
+  .bar .tax { background: var(--warn); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; }
+  .legend i.net { background: var(--accent); }
+  .legend i.ins { background: var(--gold); }
+  .legend i.tax { background: var(--warn); }
+  .legend b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .act {
+    display: flex;
+    gap: 11px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--bg);
+  }
+  .act + .act { margin-top: 9px; }
+  .act .ico {
+    flex: 0 0 26px;
+    height: 26px;
+    border-radius: 9px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .act.gold .ico { background: var(--gold-soft); color: var(--gold); }
+  .act.warn .ico { background: var(--warn-soft); color: var(--warn); }
+  .act .body { min-width: 0; }
+  .act .t { font-size: 13px; font-weight: 800; margin: 0 0 2px; }
+  .act .d { font-size: 12.5px; color: var(--muted); margin: 0; }
+  .act .d b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .mini-grid.three { grid-template-columns: repeat(3, 1fr); }
+  .mini {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 11px 12px;
+  }
+  .mini .k { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .mini .v {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+    letter-spacing: -0.02em;
+  }
+  .mini .d { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+
+  .alert {
+    border: 1px solid color-mix(in srgb, var(--warn) 25%, transparent);
+    background: var(--warn-soft);
+    color: var(--warn);
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+  .alert b { color: inherit; font-variant-numeric: tabular-nums; }
+  .alert.ok {
+    border-color: color-mix(in srgb, var(--accent) 25%, transparent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .alert.neutral {
+    border-color: var(--line);
+    background: var(--bg);
+    color: var(--muted);
+  }
+
+  .btn {
+    width: 100%;
+    border: 0;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 12px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn.secondary {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn-row .btn { margin-top: 12px; }
+
+  .preview-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 13px;
+    white-space: pre-wrap;
+    line-height: 1.65;
+    user-select: text;
+    -webkit-user-select: text;
+    font-variant-numeric: tabular-nums;
+    margin-top: 12px;
+  }
+  .preview-box:empty { display: none; }
+
+  .notes { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+  .notes ol, .notes ul { margin: 6px 0 0; padding-left: 18px; }
+  .notes li { margin-bottom: 5px; }
+  .notes b { color: var(--ink); font-weight: 700; }
+  .src {
+    margin-top: 12px;
+    font-size: 11.5px;
+    color: var(--muted);
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+    line-height: 1.6;
+  }
+  .src a { color: var(--muted); }
+
+  details.adv {
+    margin-top: 14px;
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+  }
+  details.adv summary {
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  details.adv summary::-webkit-details-marker { display: none; }
+  details.adv summary::after { content: "＋"; color: var(--accent); font-weight: 800; }
+  details.adv[open] summary::after { content: "−"; }
+
+  details.faq { border-bottom: 1px solid var(--line); padding: 11px 0; }
+  details.faq:last-of-type { border-bottom: 0; }
+  details.faq summary {
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 700;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after {
+    content: "+";
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 16px;
+    line-height: 1;
+    flex: 0 0 auto;
+  }
+  details.faq[open] summary::after { content: "−"; }
+  details.faq p { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+  details.faq p b { color: var(--ink); }
+
+  footer.foot {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 11.5px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    justify-content: space-between;
+  }
+  footer.foot a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--line); }
+  footer.foot a:hover { color: var(--accent); }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: var(--surface);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all .2s ease;
+    z-index: 99;
+    max-width: 88vw;
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 560px) {
+    .mini-grid.three { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 420px) {
+    .card { padding: 15px; }
+    .row-2 { grid-template-columns: 1fr; }
+    .btn-row { grid-template-columns: 1fr; }
+    .btn-row .btn + .btn { margin-top: 0; }
+    .mini-grid { grid-template-columns: 1fr; }
+    .modetab { font-size: 12.5px; padding: 9px 6px; }
+    .modetab .mt-s { font-size: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .topnav, .presets, .modetabs, .no-print, .btn, footer.foot .print-hide { display: none !important; }
+    .card { box-shadow: none; border-color: #bbb; break-inside: avoid; }
+    .grid.two { grid-template-columns: 1fr; }
+    .hero { background: #f4f6f5; }
+  }
+  .lbl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+  .lbl-row label { margin-bottom: 0; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--bg); flex: 0 0 auto; }
+  .seg button { font-family: inherit; border: 0; background: transparent; color: var(--muted); font-size: 11px; font-weight: 800; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+  .seg button.active { background: var(--accent); color: var(--accent-ink); }
+  .seg.full { display: flex; width: 100%; border-radius: 11px; margin-bottom: 10px; }
+  .seg.full button { flex: 1; padding: 8px 6px; font-size: 12px; }
+  .qbtns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .qbtn { font-family: inherit; font-size: 11px; font-weight: 700; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; cursor: pointer; }
+  .qbtn:hover { border-color: var(--accent); color: var(--accent); }
+  .methods { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 760px) { .methods { grid-template-columns: repeat(3, 1fr); } }
+  .method { font-family: inherit; text-align: left; background: var(--bg); border: 1px solid var(--line); border-radius: 13px; padding: 12px; color: var(--ink); cursor: pointer; transition: all .15s ease; width: 100%; }
+  .method:hover { border-color: var(--accent); }
+  .method.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: var(--shadow); }
+  .method .m-name { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12.5px; font-weight: 800; }
+  .method .m-tag { font-size: 10px; font-weight: 800; color: var(--accent); white-space: nowrap; }
+  .method .m-big { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 7px; font-variant-numeric: tabular-nums; }
+  .method .m-big small { font-size: 10.5px; font-weight: 700; color: var(--muted); letter-spacing: 0; }
+  .method .m-line { display: flex; justify-content: space-between; gap: 6px; font-size: 11.5px; color: var(--muted); padding: 4px 0; border-bottom: 1px dashed var(--line); }
+  .method .m-line:last-child { border-bottom: 0; }
+  .method .m-line b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .method .m-line.wide { flex-direction: column; gap: 1px; }
+  .method .m-line.wide b { color: var(--accent); }
+  .sched-wrap { max-height: 430px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; margin-top: 10px; }
+  .sched-wrap table.ledger { min-width: 430px; }
+  .sched-wrap table.ledger th { position: sticky; top: 0; background: var(--surface); padding-top: 8px; z-index: 1; }
+  .sched-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
+  .sched-note { font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.55; }
+  @media print {
+    .sched-wrap { max-height: none; overflow: visible; }
+    .method { break-inside: avoid; }
+  }
+
+  .chkbox { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink); margin-top: 10px; cursor: pointer; line-height: 1.45; }
+  .chkbox input[type="checkbox"] { flex: 0 0 auto; width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--accent); }
+  .chkbox > span { font-weight: 700; }
+  .chkbox > span span { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .kv .v small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+  table.ledger th.center, table.ledger td.center { text-align: center; white-space: nowrap; }
+  table.ledger td.center { color: var(--accent); font-weight: 800; font-size: 11px; }
+  @media (max-width: 420px) {
+    .seg.full button { font-size: 11px; padding: 8px 3px; }
+  }
+
+  .mini-grid.three .mini .v { font-size: 16.5px; }
+  .subblock { border: 1px dashed var(--line); border-radius: 12px; padding: 11px 12px; margin-top: 10px; background: var(--bg); }
+  .subblock .sb-t { font-size: 11.5px; font-weight: 800; color: var(--muted); margin: 0 0 6px; letter-spacing: 0.02em; }
+  .kv .v .neg { color: var(--accent); }
+  .type-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 800; color: var(--gold); background: var(--gold-soft); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  @media (max-width: 420px) {
+    .modetab { font-size: 12px; }
+    .modetab .mt-s { font-size: 9.5px; }
+  }
+
+  table.daytable th.num, table.daytable td.num { text-align: center; }
+  table.daytable td.cur { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+  table.daytable tr.cur td { background: transparent; color: inherit; font-weight: inherit; }
+  table.daytable tr.cur td.cur { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+  @media (max-width: 420px) {
+    table.daytable { min-width: 360px; font-size: 12px; }
+  }
+
+
+  .date-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .period-line { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 2px; }
+  .period-line span { font-size: 11px; font-weight: 700; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; }
+  .period-line b { color: var(--accent); }
+  .period-line .gold b { color: var(--gold); }
+  .period-line .warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 30%, var(--line)); }
+  .period-line .warn b { color: var(--warn); }
+  table.ledger td.stage { white-space: nowrap; color: var(--muted); font-size: 11px; font-weight: 800; }
+  table.ledger tr.sub td { font-weight: 800; background: var(--surface-2); }
+  table.ledger tr.total td { font-weight: 800; border-top: 2px solid var(--ink); font-size: 13.5px; }
+  table.ledger tr.total td.num { color: var(--accent); }
+  table.ledger tr.cur td { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+  table.ledger tr.cur td.name em { color: var(--accent); }
+  table.ledger th.center, table.ledger td.center { text-align: center; white-space: nowrap; }
+  table.ledger td.center.cur { color: var(--accent); font-weight: 800; }
+  .badge-soft { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 800; color: var(--gold); background: var(--gold-soft); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  @media (max-width: 420px) {
+    .date-row { grid-template-columns: 1fr; }
+    table.ledger.lthd { min-width: 400px; font-size: 11.5px; }
+    table.ledger.rates { min-width: 380px; font-size: 12px; }
+  }
+
+
+  select:disabled { opacity: .55; cursor: not-allowed; }
+  .chkbox { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink); margin-top: 4px; cursor: pointer; line-height: 1.45; }
+  .chkbox input[type="checkbox"] { flex: 0 0 auto; width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--accent); }
+  .chkbox > span { font-weight: 700; }
+  .chkbox > span span { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .kv .v small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+  table.ledger.cmp { min-width: 560px; }
+  table.ledger.cmp td, table.ledger.cmp th { white-space: nowrap; }
+  table.ledger.rates { min-width: 430px; }
+  table.ledger.rates td.cur, table.ledger.rates tr.cur td.special { color: var(--accent); }
+  .subblock { border: 1px dashed var(--line); border-radius: 12px; padding: 11px 12px; margin-top: 10px; background: var(--bg); }
+  .subblock .sb-t { font-size: 11.5px; font-weight: 800; color: var(--muted); margin: 0 0 6px; letter-spacing: 0.02em; }
+  @media (max-width: 420px) {
+    table.ledger.cmp { min-width: 520px; font-size: 11.5px; }
+    table.ledger.rates { min-width: 390px; font-size: 12px; }
+  }
+
+  .kv .v .warn { color: var(--warn); }
+  table.ledger.rates td.cur, table.ledger.rates tr.cur td.num { color: var(--accent); }
+  table.ledger.cmp { min-width: 520px; }
+  @media (max-width: 420px) {
+    table.ledger.cmp { min-width: 480px; font-size: 11.5px; }
+    table.ledger.rates { min-width: 390px; font-size: 12px; }
+  }
+
+  table.ledger.cmp { min-width: 540px; }
+  table.ledger.cmp td.num, table.ledger.cmp th.num { white-space: nowrap; }
+  table.ledger td.stage { white-space: nowrap; }
+  .alert b { overflow-wrap: anywhere; }
+  @media (max-width: 420px) {
+    table.ledger.cmp { min-width: 470px; font-size: 11.5px; }
+    table.ledger.rates { min-width: 390px; font-size: 12px; }
+  }
+
+  .stockrow { border: 1px dashed var(--line); border-radius: 13px; padding: 12px; margin-bottom: 10px; background: var(--bg); }
+  .stockrow .sr-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .stockrow .sr-no { flex: 0 0 auto; font-size: 10.5px; font-weight: 800; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 4px 9px; white-space: nowrap; }
+  .stockrow .sr-head input[type="text"] { flex: 1; min-width: 0; text-align: left; font-size: 13.5px; padding: 8px 10px; }
+  .stockrow .sr-del { flex: 0 0 auto; border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 9px; width: 30px; height: 30px; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .stockrow .sr-del:hover { border-color: var(--warn); color: var(--warn); }
+  .stockrow .field .sr-out { margin-top: 0; padding-top: 21px; font-weight: 700; color: var(--accent); }
+  .stockrow[hidden] { display: none !important; }
+  @media (max-width: 420px) { .stockrow { padding: 10px; } .stockrow .field .sr-out { padding-top: 0; } }
+  table.ledger td.name em { white-space: normal; }
+
+  .kwh-quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .kwh-quick button { font-family: inherit; font-size: 11.5px; font-weight: 700; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; cursor: pointer; }
+  .kwh-quick button:hover, .kwh-quick button.active { border-color: var(--accent); color: var(--accent); }
+  .kwh-quick button.active { background: var(--accent-soft); }
+  table.ledger.tiers { min-width: 600px; }
+  table.ledger.tiers td, table.ledger.tiers th { white-space: nowrap; }
+  table.ledger.tiers td.name em { white-space: normal; }
+  .kv .v .subv { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+  .tier-super-note { font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.55; }
+  @media (max-width: 420px) {
+    table.ledger.tiers { min-width: 560px; font-size: 11.5px; }
+  }
+
+  table.ledger th.cur, table.ledger td.cur { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+  table.ledger.sanjae { min-width: 520px; }
+  table.ledger.sanjae td.name { min-width: 230px; white-space: normal; }
+  table.ledger.size-cmp { min-width: 620px; }
+  table.ledger.size-cmp td { white-space: normal; vertical-align: top; }
+  table.ledger.size-cmp td.name { min-width: 150px; }
+  table.ledger.rates { min-width: 620px; }
+  @media (max-width: 420px) {
+    table.ledger.sanjae { min-width: 490px; font-size: 11.5px; }
+    table.ledger.size-cmp { min-width: 570px; font-size: 11.5px; }
+    table.ledger.rates { min-width: 560px; font-size: 11.5px; }
+  }
+
+  table.ledger.cmp { min-width: 540px; font-size: 12px; }
+  table.ledger.cmp td, table.ledger.cmp th { white-space: normal; vertical-align: top; }
+  table.ledger.cmp td.num, table.ledger.cmp th.num { white-space: nowrap; vertical-align: middle; }
+  table.ledger.cmp td.name { min-width: 76px; }
+  table.ledger.cmp td.name strong { display: block; font-size: 13px; font-weight: 800; }
+  table.ledger.cmp td.name em { white-space: normal; }
+  table.ledger.cmp td.calc { min-width: 150px; }
+  table.ledger.cmp td.calc b { display: block; font-size: 13px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+  table.ledger.cmp td.calc em { display: block; font-style: normal; font-size: 10.5px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+  table.ledger.cmp tr.cur td.calc b { color: inherit; }
+  table.ledger.cmp td.status { min-width: 88px; font-size: 11.5px; font-weight: 700; }
+  table.ledger.cmp td.status em { display: block; font-style: normal; font-size: 10.5px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+  table.ledger.cmp td.status.ok { color: var(--accent); }
+  table.ledger.cmp td.status.no { color: var(--warn); }
+  table.ledger.cmp tr.cur td.status.ok, table.ledger.cmp tr.cur td.status.no { color: inherit; }
+  table.ledger.steps { min-width: 520px; font-size: 11.5px; }
+  table.ledger.steps td { white-space: normal; vertical-align: top; }
+  table.ledger.steps td.name { min-width: 128px; }
+  table.ledger.steps td.name em { white-space: normal; }
+  table.ledger.steps td.num { white-space: normal; font-weight: 700; }
+  table.ledger.hugrates { min-width: 520px; font-size: 12px; }
+  table.ledger.hugrates td, table.ledger.hugrates th { white-space: nowrap; }
+  table.ledger.hugrates td.cellcur { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+  table.ledger.hugrates tr.cur td { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+  table.ledger.instcmp { min-width: 520px; font-size: 11.5px; }
+  table.ledger.instcmp td { white-space: normal; vertical-align: top; }
+  table.ledger.instcmp td.name { min-width: 88px; white-space: nowrap; }
+  .kv .v .neg { color: var(--accent); }
+  @media (max-width: 420px) {
+    table.ledger.cmp { min-width: 520px; font-size: 11.5px; }
+    table.ledger.steps { min-width: 540px; font-size: 11.5px; }
+    table.ledger.hugrates { min-width: 500px; font-size: 11.5px; }
+    table.ledger.instcmp { min-width: 560px; font-size: 11.5px; }
+  }
+  @media (min-width: 900px) {
+    .grid.two { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); }
+    .grid.two > .col { min-width: 0; }
+  }
+
+  table.ledger.housecmp { min-width: 480px; font-size: 11.5px; }
+  table.ledger.housecmp td, table.ledger.housecmp th { white-space: normal; vertical-align: top; }
+  table.ledger.housecmp td.num, table.ledger.housecmp th.num { white-space: nowrap; }
+  table.ledger.housecmp td.name { min-width: 78px; }
+  table.ledger.housecmp th, table.ledger.housecmp td { padding-left: 5px; padding-right: 5px; }
+  table.ledger.housecmp tr.cur td { color: var(--accent); }
+  table.ledger.housecmp tr.cur td.name { font-weight: 800; }
+  table.ledger.eitcstep { min-width: 560px; font-size: 11.5px; }
+  table.ledger.eitcstep td { white-space: normal; vertical-align: top; }
+  table.ledger.eitcstep td.name { min-width: 118px; }
+  table.ledger.eitcstep td.calc { line-height: 1.55; }
+  table.ledger.eitcstep td.num { font-weight: 700; white-space: nowrap; text-align: right; }
+  table.ledger.formulas { min-width: 560px; font-size: 11.5px; }
+  table.ledger.formulas td { white-space: normal; vertical-align: top; line-height: 1.5; }
+  table.ledger.formulas td.name { min-width: 86px; }
+  table.ledger.formulas em { font-style: normal; color: var(--muted); font-weight: 600; }
+  table.ledger.schedtable { min-width: 520px; font-size: 11.5px; }
+  table.ledger.schedtable td { white-space: normal; vertical-align: top; }
+  table.ledger.schedtable td.name { min-width: 132px; }
+  @media (max-width: 420px) {
+    table.ledger.housecmp { min-width: 460px; font-size: 11px; }
+    table.ledger.eitcstep { min-width: 540px; font-size: 11.5px; }
+    table.ledger.formulas { min-width: 540px; font-size: 11.5px; }
+    table.ledger.schedtable { min-width: 500px; font-size: 11.5px; }
+  }
+  @media (min-width: 900px) {
+    .grid.two { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); }
+    .grid.two > .col { min-width: 0; }
+  }
+
+
+  .cl { display: grid; gap: 6px; }
+  .cl-item {
+    display: flex; align-items: flex-start; gap: 9px;
+    padding: 9px 10px; border: 1px solid var(--line); border-radius: 12px;
+    background: var(--surface); cursor: pointer; font-size: 12.5px; line-height: 1.45;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .cl-item input[type="checkbox"] { flex: 0 0 auto; width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--accent); }
+  .cl-item .t { display: block; font-weight: 700; }
+  .cl-item .d { display: block; font-size: 11px; font-weight: 400; color: var(--muted); margin-top: 1px; }
+  .cl-item .pt { flex: 0 0 auto; margin-left: auto; font-size: 10.5px; font-weight: 800; color: var(--muted); padding-top: 2px; white-space: nowrap; }
+  .cl-item.on { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); background: var(--accent-soft); }
+  .cl-item.on .pt { color: var(--accent); }
+  .cl-item > span:first-of-type { flex: 1; min-width: 0; }
+  @media (min-width: 760px) { .cl.two { grid-template-columns: 1fr 1fr; } }
+  table.ledger.nie-decode { min-width: 0; table-layout: fixed; font-size: 12px; }
+  table.ledger.nie-decode th { white-space: normal; }
+  table.ledger.nie-decode th:nth-child(1) { width: 25%; }
+  table.ledger.nie-decode th:nth-child(2) { width: 19%; }
+  table.ledger.nie-decode td { padding: 7px 5px; vertical-align: top; word-break: break-word; }
+  table.ledger.nie-decode td.seg { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 800; letter-spacing: .04em; white-space: normal; }
+  table.ledger.nie-decode td.seg.bad { color: var(--warn); }
+  table.ledger td small { display: block; font-size: 11px; font-weight: 500; color: var(--muted); margin-top: 1px; }
+  table.ledger tr.cur td small { color: var(--accent); }
+  .lnk-list { display: grid; gap: 8px; margin-top: 8px; }
+  .lnk {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+    background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 12.5px; line-height: 1.45;
+  }
+  .lnk:hover { border-color: var(--accent); color: var(--accent); }
+  .lnk span.s { display: block; font-size: 11px; font-weight: 400; color: var(--muted); margin-top: 1px; }
+  .lnk .go { flex: 0 0 auto; font-weight: 800; color: var(--accent); }
+  .cfoot-note { margin-top: 10px; font-size: 11.5px; color: var(--muted); line-height: 1.6; }
+  .cfoot-note b { color: var(--ink); }
+
+
+  .quiz-q { border: 1px solid var(--line); border-radius: 13px; padding: 12px; background: var(--bg); }
+  .quiz-q + .quiz-q { margin-top: 10px; }
+  .qq-t { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 9px; font-size: 13px; font-weight: 800; line-height: 1.5; }
+  .qq-n { flex: 0 0 20px; height: 20px; border-radius: 7px; background: var(--accent-soft); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; margin-top: 1px; }
+  .qopts { display: grid; gap: 6px; }
+  .qopt { font-family: inherit; text-align: left; display: flex; align-items: flex-start; gap: 8px; width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 11px; padding: 9px 11px; font-size: 12.5px; font-weight: 600; color: var(--ink); cursor: pointer; line-height: 1.45; }
+  .qopt:hover { border-color: var(--accent); }
+  .qopt .dot { flex: 0 0 16px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--line); margin-top: 1px; background: var(--surface); }
+  .qopt[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  .qopt[aria-pressed="true"] .dot { border-color: var(--accent); box-shadow: inset 0 0 0 4px var(--accent); }
+  .steps { display: grid; gap: 8px; }
+  .step { display: flex; gap: 11px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 13px; background: var(--bg); }
+  .step .n { flex: 0 0 26px; height: 26px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; }
+  .step .body { min-width: 0; }
+  .step .t { font-size: 13px; font-weight: 800; margin: 0 0 2px; }
+  .step .d { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.55; }
+  .step .d b { color: var(--ink); }
+  .step .b { display: inline-block; margin-top: 5px; font-size: 10.5px; font-weight: 800; color: var(--gold); background: var(--gold-soft); border-radius: 999px; padding: 2px 8px; }
+  .steps-empty { font-size: 12.5px; color: var(--muted); padding: 12px; border: 1px dashed var(--line); border-radius: 12px; background: var(--bg); }
+  .alert.info { border-color: color-mix(in srgb, var(--accent) 25%, transparent); background: var(--accent-soft); color: var(--accent); }
+  table.ledger.ing { min-width: 560px; font-size: 11.5px; }
+  table.ledger.ing td, table.ledger.ing th { white-space: normal; vertical-align: top; }
+  table.ledger.ing td.name { min-width: 112px; }
+  table.ledger.ing td.for { min-width: 92px; font-weight: 600; }
+  table.ledger.ing tr.cur td { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+  table.ledger.avoid { min-width: 560px; font-size: 11.5px; }
+  table.ledger.avoid td, table.ledger.avoid th { white-space: normal; vertical-align: top; }
+  table.ledger.avoid td.name { min-width: 122px; }
+  table.ledger.avoid tr.cur td { background: var(--warn-soft); color: var(--warn); font-weight: 700; }
+  table.ledger.order { min-width: 520px; font-size: 11.5px; }
+  table.ledger.order td, table.ledger.order th { white-space: normal; vertical-align: top; }
+  table.ledger.order td.num { text-align: center; font-weight: 800; color: var(--accent); width: 46px; }
+  table.ledger.pairs { min-width: 520px; font-size: 11.5px; }
+  table.ledger.pairs td, table.ledger.pairs th { white-space: normal; vertical-align: top; }
+  table.ledger.pairs td.name { min-width: 112px; }
+  table.ledger.pairs td.rule { font-weight: 800; color: var(--accent); min-width: 86px; }
+  table.ledger.pairs tr.no td.rule { color: var(--warn); }
+  table.ledger.week { min-width: 460px; font-size: 12px; }
+  table.ledger.week td { white-space: normal; }
+  table.ledger.week td.name { min-width: 64px; white-space: nowrap; }
+  table.ledger.week tr.cur td { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+  @media (max-width: 420px) {
+    table.ledger.ing, table.ledger.avoid, table.ledger.order, table.ledger.pairs { min-width: 520px; font-size: 11px; }
+    table.ledger.week { min-width: 420px; }
+  }
+
+  /* ===== 32: K-Beauty ingredient compatibility & price per ml ===== */
+  .ing-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+  @media (min-width: 760px) { .ing-grid { grid-template-columns: repeat(4, 1fr); } }
+  .ingbtn { font-family: inherit; text-align: left; display: flex; flex-direction: column; gap: 2px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 11px; cursor: pointer; color: var(--ink); transition: all .15s ease; }
+  .ingbtn .t { font-size: 12.5px; font-weight: 800; line-height: 1.35; }
+  .ingbtn .d { font-size: 10.5px; font-weight: 500; color: var(--muted); line-height: 1.4; }
+  .ingbtn:hover { border-color: var(--accent); }
+  .ingbtn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: var(--shadow); }
+  .ingbtn[aria-pressed="true"] .d { color: var(--accent); }
+  .pick-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+  .pick-count { font-size: 12px; font-weight: 800; color: var(--muted); }
+  .pick-count b { color: var(--accent); }
+  .verdict.gold { color: var(--gold); background: var(--gold-soft); border-color: color-mix(in srgb, var(--gold) 30%, transparent); }
+  .verdict.bad { color: #A3231B; background: #FBEAE8; border-color: rgba(163, 35, 27, 0.28); }
+  .alert.gold { border-color: color-mix(in srgb, var(--gold) 30%, transparent); background: var(--gold-soft); color: var(--gold); }
+  .alert.bad { border-color: rgba(163, 35, 27, 0.28); background: #FBEAE8; color: #A3231B; }
+  @media (prefers-color-scheme: dark) {
+    .verdict.bad { color: #FF8A7A; background: #33201D; border-color: rgba(255, 138, 122, 0.32); }
+    .alert.bad { border-color: rgba(255, 138, 122, 0.32); background: #33201D; color: #FF8A7A; }
+  }
+  .subcard { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: var(--surface); }
+  .subcard + .subcard { margin-top: 12px; }
+  .subcard h3 { margin: 0 0 3px; font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
+  .subcard .sub { margin: 0 0 10px; font-size: 12px; color: var(--muted); }
+  table.ledger.paircheck { min-width: 480px; font-size: 11.5px; }
+  table.ledger.paircheck td, table.ledger.paircheck th { white-space: normal; vertical-align: top; }
+  table.ledger.paircheck td.name { min-width: 124px; }
+  table.ledger.paircheck td.lvl { white-space: nowrap; font-weight: 800; font-size: 11px; }
+  table.ledger.paircheck td.lvl.ok { color: var(--accent); }
+  table.ledger.paircheck td.lvl.warn { color: var(--gold); }
+  table.ledger.paircheck td.lvl.bad { color: #A3231B; }
+  table.ledger.paircheck tr.lvl-warn td { background: var(--gold-soft); }
+  table.ledger.paircheck tr.lvl-bad td { background: #FBEAE8; }
+  table.ledger.paircheck tr.lvl-warn td.name, table.ledger.paircheck tr.lvl-warn td.lvl { color: var(--gold); font-weight: 800; }
+  table.ledger.paircheck tr.lvl-bad td.name, table.ledger.paircheck tr.lvl-bad td.lvl { color: #A3231B; font-weight: 800; }
+  @media (prefers-color-scheme: dark) {
+    table.ledger.paircheck td.lvl.bad { color: #FF8A7A; }
+    table.ledger.paircheck tr.lvl-bad td { background: #33201D; }
+    table.ledger.paircheck tr.lvl-bad td.name, table.ledger.paircheck tr.lvl-bad td.lvl { color: #FF8A7A; }
+  }
+  .time-box { display: grid; gap: 6px; }
+  .time-row { display: flex; align-items: flex-start; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 11px; padding: 9px 10px; }
+  .time-tag { flex: 0 0 auto; font-size: 10px; font-weight: 800; letter-spacing: .04em; border-radius: 999px; padding: 3px 8px; margin-top: 1px; background: var(--accent-soft); color: var(--accent); }
+  .time-tag.pm { background: var(--gold-soft); color: var(--gold); }
+  .time-list { font-size: 12px; font-weight: 600; line-height: 1.5; color: var(--ink); }
+  table.ledger.pricebrk { min-width: 380px; font-size: 12px; }
+  table.ledger.pricebrk td, table.ledger.pricebrk th { white-space: nowrap; vertical-align: middle; }
+  table.ledger.pricebrk td.name { white-space: normal; }
+  table.ledger.pricebrk tr.total td { border-top: 2px solid var(--ink); font-weight: 800; }
+  table.ledger.pricebrk tr.total td.num { color: var(--accent); }
+  .gpick-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+  .money input { padding-right: 44px; }
+  .money .unit { right: 10px; font-size: 11px; }
+  @media (max-width: 420px) {
+    table.ledger.paircheck { min-width: 460px; font-size: 11px; }
+    table.ledger.pricebrk { min-width: 340px; font-size: 11.5px; }
+  }
+
+
+  /* ===== 33: PAO, masa pakai & biaya bulanan ===== */
+  .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+  @media (min-width: 760px) { .cat-grid { grid-template-columns: repeat(3, 1fr); } }
+  .catbtn { font-family: inherit; text-align: left; display: flex; flex-direction: column; gap: 2px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 11px; cursor: pointer; color: var(--ink); transition: all .15s ease; }
+  .catbtn .t { font-size: 12.5px; font-weight: 800; line-height: 1.35; }
+  .catbtn .d { font-size: 10.5px; font-weight: 500; color: var(--muted); line-height: 1.4; }
+  .catbtn:hover { border-color: var(--accent); }
+  .catbtn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: var(--shadow); }
+  .catbtn[aria-pressed="true"] .d { color: var(--accent); }
+  .sect-h { margin: 18px 0 8px; font-size: 13px; font-weight: 800; letter-spacing: -0.01em; }
+  .date-quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  table.ledger.pao-steps { min-width: 520px; font-size: 11.5px; }
+  table.ledger.pao-steps td { white-space: normal; vertical-align: top; }
+  table.ledger.pao-steps td.name { min-width: 118px; font-weight: 700; }
+  table.ledger.pao-steps td.calc { line-height: 1.5; color: var(--muted); }
+  table.ledger.pao-steps td.num { font-weight: 700; text-align: right; white-space: nowrap; color: var(--ink); }
+  table.ledger.cats { min-width: 520px; font-size: 11.5px; }
+  table.ledger.cats td, table.ledger.cats th { white-space: normal; vertical-align: top; }
+  table.ledger.cats td.name { min-width: 104px; font-weight: 700; }
+  table.ledger.cats tr.cur td { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+  table.ledger.paorules { min-width: 520px; font-size: 11.5px; }
+  table.ledger.paorules td, table.ledger.paorules th { white-space: normal; vertical-align: top; }
+  table.ledger.paorules td.name { min-width: 62px; font-weight: 800; }
+  table.ledger.paorules tr.cur td { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+  .kv .v .smallv { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 1px; }
+  @media (max-width: 420px) {
+    table.ledger.pao-steps, table.ledger.cats, table.ledger.paorules { min-width: 500px; font-size: 11px; }
+  }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav" aria-label="Navigasi atas">
+    <a class="back" href="../../">← Alat gratis lainnya</a>
+    <span class="site">silmu-toolkit</span>
+  </nav>
+
+  <header class="hero-head">
+    <div class="kicker">K-Beauty · PAO &amp; masa pakai · Biaya bulanan</div>
+    <h1>Kalkulator PAO, Masa Pakai &amp;<br>Biaya Bulanan Skincare K-Beauty</h1>
+    <p class="lede">Pilih <b>kategori produk</b> untuk mengisi takaran per pemakaian (tabir surya 1 ml aturan 2 pinger, serum 0,5 ml, toner 2 ml, krim 0,8 ml, pembersih 1,5 ml), lalu masukkan <b>ukuran botol</b>, frekuensi, <b>tanggal buka</b>, dan <b>PAO 6M/12M/24M</b> atau tanggal EXP. Alat ini langsung menghitung <b>masa pakai 1 botol</b>, <b>kedaluwarsa efektif</b> (yang lebih cepat antara PAO dan EXP), <b>status aman habis sebelum kedaluwarsa</b>, kecukupan <b>aturan 2 pinger</b>, <b>biaya bulanan (USD &amp; IDR)</b>, dan <b>jadwal beli ulang set 1+1 Olive Young Global</b>. Semua dihitung di browser; tidak ada data yang dikirim.</p>
+    <div class="head-tags">
+      <span class="tag">PAO 6M / 12M / 24M</span>
+      <span class="tag">Masa pakai 1 botol</span>
+      <span class="tag gold">Kedaluwarsa efektif: PAO vs EXP</span>
+      <span class="tag">Aturan 2 pinger</span>
+      <span class="tag gold">Biaya bulanan USD &amp; IDR</span>
+      <span class="tag">Jadwal beli ulang 1+1</span>
+    </div>
+  </header>
+
+  <div class="presets" role="group" aria-label="Contoh produk (isi otomatis)">
+    <button class="chip" type="button" data-preset="sunscreen">Tabir surya 50 ml (1+1 US$24)</button>
+    <button class="chip" type="button" data-preset="serum">Serum 30 ml (1+1 US$22)</button>
+    <button class="chip" type="button" data-preset="toner">Toner 150 ml</button>
+    <button class="chip" type="button" data-preset="cream">Krim 50 ml (1+1 US$28)</button>
+    <button class="chip" type="button" data-preset="cleanser">Pembersih 150 ml (1+1 US$18)</button>
+    <button class="chip" type="button" data-preset="expdekat">EXP dekat (45 hari)</button>
+    <button class="chip" type="button" data-preset="reset">Atur ulang</button>
+  </div>
+
+  <!-- ================= 1. MASA PAKAI & PAO ================= -->
+  <section class="card result" aria-labelledby="days-title">
+    <div class="res-head">
+      <h2 id="days-title">1. Masa pakai &amp; kedaluwarsa (PAO)</h2>
+      <span class="stamp">Diperbarui langsung</span>
+    </div>
+    <p class="sub">Pilih kategori untuk mengisi <b>takaran bawaan</b> dan frekuensi; keduanya tetap bisa diubah. Membiarkan <b>tanggal buka</b> kosong berarti dianggap dibuka hari ini.</p>
+
+    <div class="cat-grid" id="cat-grid" role="group" aria-label="Kategori produk">
+      <button class="catbtn" type="button" data-cat="sunscreen" aria-pressed="true"><span class="t">Tabir surya (sunscreen)</span><span class="d">1 ml per pakai · aturan 2 pinger</span></button>
+      <button class="catbtn" type="button" data-cat="serum" aria-pressed="false"><span class="t">Serum / ampul</span><span class="d">0,5 ml per pakai</span></button>
+      <button class="catbtn" type="button" data-cat="toner" aria-pressed="false"><span class="t">Toner</span><span class="d">2 ml per pakai</span></button>
+      <button class="catbtn" type="button" data-cat="cream" aria-pressed="false"><span class="t">Krim / pelembap</span><span class="d">0,8 ml per pakai</span></button>
+      <button class="catbtn" type="button" data-cat="cleanser" aria-pressed="false"><span class="t">Pembersih (cleanser)</span><span class="d">1,5 ml per pakai</span></button>
+      <button class="catbtn" type="button" data-cat="essence" aria-pressed="false"><span class="t">Esens</span><span class="d">1 ml per pakai</span></button>
+    </div>
+
+    <div class="grid two" style="margin-top:14px; align-items:start;">
+      <div class="col">
+        <div class="subcard">
+          <div class="row-2">
+            <div class="field">
+              <label for="f-peruse">Takaran per pemakaian (ml)</label>
+              <div class="money"><input type="text" id="f-peruse" inputmode="decimal" autocomplete="off" placeholder="1" value="1"><span class="unit">ml</span></div>
+              <span class="hint">Terisi otomatis dari kategori — ubah bila perlu.</span>
+            </div>
+            <div class="field">
+              <label for="f-size">Ukuran bersih botol (ml/g)</label>
+              <div class="money"><input type="text" id="f-size" inputmode="decimal" autocomplete="off" placeholder="50"><span class="unit">ml/g</span></div>
+              <span class="hint">Angka sesuai kemasan. Untuk gram, 1 g ≈ 1 ml.</span>
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="f-uses">Frekuensi pemakaian</label>
+              <select id="f-uses">
+                <option value="1" selected>1 kali sehari</option>
+                <option value="2">2 kali sehari</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-pao">PAO (masa pakai setelah dibuka)</label>
+              <select id="f-pao">
+                <option value="6">6M — 6 bulan</option>
+                <option value="12" selected>12M — 12 bulan</option>
+                <option value="24">24M — 24 bulan</option>
+              </select>
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="f-open">Tanggal buka (pertama dipakai)</label>
+              <input type="date" id="f-open">
+              <div class="date-quick">
+                <button class="qbtn" id="btn-today" type="button">Hari ini</button>
+                <button class="qbtn" id="btn-open-clear" type="button">Kosongkan (anggap hari ini)</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-exp">Tanggal EXP di kemasan (opsional)</label>
+              <input type="date" id="f-exp">
+              <span class="hint">Dipakai bila lebih cepat dari PAO.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="subcard">
+          <div class="hero">
+            <div class="k">Masa pakai 1 botol</div>
+            <div class="v" id="days-v">—</div>
+            <div class="sub" id="days-sub">Isi ukuran bersih botol untuk mulai</div>
+            <div class="verdict warn" id="days-verdict">BELUM DIISI</div>
+          </div>
+          <div class="alert neutral" id="days-alert">Isi ukuran bersih botol (ml atau g) di sebelah kiri. Kategori sudah mengisi takaran bawaan — Anda bisa mengubahnya.</div>
+          <div id="days-kv" style="margin-top:4px;"></div>
+          <div class="mini-grid three" style="margin-top:12px;">
+            <div class="mini">
+              <div class="k">Aturan 2 pinger</div>
+              <div class="v" id="mini-spf-v">—</div>
+              <div class="d" id="mini-spf-d">khusus tabir surya</div>
+            </div>
+            <div class="mini">
+              <div class="k">Kedaluwarsa efektif</div>
+              <div class="v" id="mini-exp-v">—</div>
+              <div class="d" id="mini-exp-d">PAO atau EXP</div>
+            </div>
+            <div class="mini">
+              <div class="k">Sisa waktu</div>
+              <div class="v" id="mini-left-v">—</div>
+              <div class="d" id="mini-left-d">sebelum kedaluwarsa</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sect-h">Rincian perhitungan masa pakai &amp; kedaluwarsa</h3>
+    <div class="table-scroll">
+      <table class="ledger pao-steps">
+        <thead><tr><th>Langkah</th><th>Perhitungan</th><th class="num">Hasil</th></tr></thead>
+        <tbody id="calc-body">
+          <tr><td class="name">Masa pakai</td><td class="calc">Isi ukuran botol untuk melihat rincian</td><td class="num">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="subblock">
+      <div class="sb-t">PANDUAN TAKARAN PER PEMAKAIAN</div>
+      <div class="table-scroll">
+        <table class="ledger cats">
+          <thead><tr><th>Kategori</th><th>Takaran per pakai</th><th>Catatan</th></tr></thead>
+          <tbody>
+            <tr id="catrow-sunscreen"><td class="name">Tabir surya</td><td>1 ml</td><td>Aturan 2 pinger: sepanjang dua jari telunjuk dan tengah untuk wajah dan leher (≈ 1/4 sendok teh).</td></tr>
+            <tr id="catrow-serum"><td class="name">Serum / ampul</td><td>0,5 ml</td><td>Sekitar 2–3 tetes untuk seluruh wajah.</td></tr>
+            <tr id="catrow-toner"><td class="name">Toner</td><td>2 ml</td><td>Dengan kapas atau dituang ke telapak tangan.</td></tr>
+            <tr id="catrow-cream"><td class="name">Krim / pelembap</td><td>0,8 ml</td><td>Seukuran kacang almond untuk wajah dan leher.</td></tr>
+            <tr id="catrow-cleanser"><td class="name">Pembersih (cleanser)</td><td>1,5 ml</td><td>Sekitar 1–2 tekanan pompa atau seukuran koin.</td></tr>
+            <tr id="catrow-essence"><td class="name">Esens</td><td>1 ml</td><td>Dituang ke telapak tangan lalu dioles tipis.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sched-note">Takaran di atas adalah perkiraan umum untuk produk wajah. Selalu ikuti petunjuk produsen di kemasan; angka untuk tabir surya tidak boleh dikurangi bila Anda berada di luar ruangan.</p>
+    </div>
+
+    <div class="subblock">
+      <div class="sb-t">CARA MEMBACA PAO (PERIOD AFTER OPENING)</div>
+      <div class="table-scroll">
+        <table class="ledger paorules">
+          <thead><tr><th>Kode</th><th>Arti</th><th>Umumnya untuk</th></tr></thead>
+          <tbody>
+            <tr id="paorow-6"><td class="name">6M</td><td>6 bulan setelah dibuka</td><td>Pembersih, tabir surya, produk berair atau dengan bahan aktif seperti vitamin C dan retinol.</td></tr>
+            <tr id="paorow-12"><td class="name">12M</td><td>12 bulan setelah dibuka</td><td>Kebanyakan serum, toner, krim, dan esens.</td></tr>
+            <tr id="paorow-24"><td class="name">24M</td><td>24 bulan setelah dibuka</td><td>Produk anhidrat (tanpa air): minyak wajah, bubuk, pensil alis.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sched-note">Angka PAO tercantum di kemasan pada simbol toples terbuka. Bila kemasan mencantumkan PAO berbeda, ikuti angka di kemasan. Tanggal EXP berlaku selama botol belum dibuka.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. BIAYA BULANAN ================= -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="cost-title">
+    <div class="res-head">
+      <h2 id="cost-title">2. Biaya bulanan &amp; jadwal beli ulang (Olive Young Global)</h2>
+      <span class="stamp">Diperbarui langsung</span>
+    </div>
+    <p class="sub">Masukkan <b>harga 1 set</b> yang Anda bayar (misalnya promo 1+1) dan <b>jumlah botol dalam set</b>. Biaya per bulan dihitung dari masa pakai 1 botol di bagian 1.</p>
+
+    <div class="grid two" style="margin-top:12px; align-items:start;">
+      <div class="col">
+        <div class="subcard">
+          <div class="row-2">
+            <div class="field">
+              <label for="f-price">Harga 1 set (USD)</label>
+              <div class="money"><input type="text" id="f-price" inputmode="decimal" autocomplete="off" placeholder="24.00"><span class="unit">USD</span></div>
+              <span class="hint">Total yang Anda bayar untuk 1 set, bukan per botol.</span>
+            </div>
+            <div class="field">
+              <label for="f-bottles">Isi botol dalam 1 set</label>
+              <select id="f-bottles">
+                <option value="1">1 botol — beli satuan</option>
+                <option value="2" selected>2 botol — 1+1</option>
+                <option value="3">3 botol — 2+1</option>
+                <option value="4">4 botol — 2+2</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-rate">Kurs rupiah (IDR per US$1)</label>
+            <div class="money big"><input type="text" id="f-rate" inputmode="decimal" autocomplete="off" placeholder="16000" value="16000"><span class="unit">IDR</span></div>
+            <span class="hint">Contoh awal, bukan kurs hari ini — <b>ubah sesuai kurs bank atau kartu Anda</b>.</span>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="subcard">
+          <div class="hero">
+            <div class="k">Biaya per bulan</div>
+            <div class="v" id="cost-v">—</div>
+            <div class="sub" id="cost-sub">Isi ukuran botol di bagian 1 dan harga 1 set</div>
+            <div class="verdict warn" id="cost-verdict">BELUM DIISI</div>
+          </div>
+          <div class="alert neutral" id="cost-alert">Isi harga 1 set yang Anda bayar (USD) dan jumlah botolnya. Contoh: promo 1+1 seharga US$24 → isi 24 dan pilih 2 botol.</div>
+          <div id="cost-kv" style="margin-top:4px;"></div>
+          <div class="mini-grid three" style="margin-top:12px;">
+            <div class="mini">
+              <div class="k">Harga per ml</div>
+              <div class="v" id="cmini1v">—</div>
+              <div class="d" id="cmini1d">perkiraan rupiah</div>
+            </div>
+            <div class="mini">
+              <div class="k">Biaya per tahun</div>
+              <div class="v" id="cmini2v">—</div>
+              <div class="d" id="cmini2d">365 hari</div>
+            </div>
+            <div class="mini">
+              <div class="k">1 set cukup</div>
+              <div class="v" id="cmini3v">—</div>
+              <div class="d" id="cmini3d">untuk beli ulang</div>
+            </div>
+          </div>
+          <div class="table-scroll" style="margin-top:12px;">
+            <table class="ledger pricebrk">
+              <thead><tr><th>Rincian biaya</th><th class="num">USD</th><th class="num">IDR</th></tr></thead>
+              <tbody id="cost-break">
+                <tr><td colspan="3">Isi data untuk melihat rincian biaya.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ATURAN 2 PINGER ================= -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="spf-title">
+    <h2 id="spf-title">Aturan 2 pinger &amp; cara memakai tabir surya</h2>
+    <p class="sub">Tabir surya adalah produk yang paling sering dipakai kurang dari takaran. Akibatnya perlindungan di kulit jauh lebih rendah daripada angka SPF di kemasan.</p>
+    <div class="notes">
+      <ol>
+        <li><b>Takaran 2 pinger = 1 ml.</b> Oleskan tabir surya sepanjang dua jari (telunjuk dan tengah) untuk wajah dan leher — kira-kira 1/4 sendok teh. Alat ini memakai 1 ml per pemakaian untuk kategori tabir surya.</li>
+        <li><b>Ulangi setiap 2–3 jam.</b> Terutama di luar ruangan, setelah berkeringat, atau setelah berenang. Satu kali pagi saja tidak cukup bila Anda banyak beraktivitas di luar.</li>
+        <li><b>Jangan kurangi takaran untuk menghemat.</b> Memakai 0,5 ml alih-alih 1 ml menurunkan perlindungan jauh di bawah angka SPF di label. Bila ingin lebih hemat, pilih ukuran lebih kecil atau jangan membeli terlalu banyak botol sekaligus.</li>
+        <li><b>Hitung cepat.</b> Tabir surya 50 ml dipakai 1 kali sehari (1 ml) sekitar 50 hari; bila 2 kali sehari sekitar 25 hari. Bandingkan dengan PAO di kemasan — biasanya 6M–12M.</li>
+        <li><b>Simpan dengan benar.</b> Tutup rapat, jauhkan dari panas dan sinar matahari langsung, dan jangan menyimpan botol di kamar mandi yang lembap. Hentikan produk bila warna, bau, atau teksturnya berubah.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= BPOM & HALAL ================= -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="bpom-title">
+    <h2 id="bpom-title">Sebelum membeli: cek BPOM, kedaluwarsa &amp; halal</h2>
+    <p class="sub">Masa pakai dan harga murah bukan jaminan produk aman atau sesuai aturan. Untuk kosmetik yang beredar di Indonesia, cek hal-hal ini:</p>
+    <div class="notes">
+      <ol>
+        <li><b>Nomor Izin Edar (NIE) BPOM.</b> Formatnya <b>NA/NB/NC/ND/NE + 11 digit</b> (total 13 karakter), berlaku 3 tahun dan dapat diperpanjang (PerBPOM No. 12 Tahun 2020). Cocokkan nomor dan nama produk di <a href="https://cekbpom.pom.go.id" target="_blank" rel="noopener">cekbpom.pom.go.id</a> atau aplikasi <b>BPOM Mobile / Cek BPOM</b>. Format yang benar belum membuktikan produk terdaftar — hanya hasil pencarian resmi BPOM yang menunjukkannya.</li>
+        <li><b>Cek KLIK: Kemasan, Label, Izin Edar, Kedaluwarsa.</b> Pastikan kemasan tersegel rapi, label berisi nama produk, komposisi, nama dan alamat produsen atau importir, nomor NIE, serta <b>tanggal kedaluwarsa (EXP)</b> yang jelas. Klaim produk harus objektif dan tidak menyesatkan (PerBPOM No. 18 Tahun 2024). Catat tanggal EXP dan PAO dari kemasan sebelum mengisinya di atas.</li>
+        <li><b>Label Halal Indonesia BPJPH.</b> Cari <b>logo halal segi delapan warna ungu</b> beserta <b>nomor sertifikat halal 17 digit</b>, lalu periksa di <a href="https://bpjph.halal.go.id/cari/sertifikat" target="_blank" rel="noopener">bpjph.halal.go.id → Cek Produk Halal</a>. Label halal lama (MUI) hanya boleh dipakai sampai 2 Februari 2026.</li>
+        <li><b>Tenggat wajib halal — PP 40/2026.</b> Menurut <b>PP No. 40 Tahun 2026</b> (berlaku 14 Oktober 2026) Pasal 161 ayat (1) huruf d, kewajiban bersertifikat halal untuk <b>kosmetik, produk kimiawi, dan produk rekayasa genetik diperpanjang sampai 17 Oktober 2028</b> — sebelumnya 17 Oktober 2026 menurut PP 42/2024. Ini <b>penundaan tenggat, bukan pembebasan</b>: kewajiban tetap berlaku dan sertifikat sudah bisa diajukan lebih awal.</li>
+      </ol>
+      <div class="subblock" style="margin-top:12px;">
+        <div class="sb-t">ALAT TERKAIT</div>
+        <p style="margin:0;font-size:12px;color:var(--muted);line-height:1.7;">Pakai <a href="../bpom-halal-checklist/" style="color:var(--accent);font-weight:700;">Checklist Cek BPOM &amp; Halal Kosmetik →</a> untuk membaca kode NIE, mencentang langkah pengecekan resmi, dan menghitung skor kesiapan. Untuk menyusun rutin pagi–malam, buka <a href="../kalkulator-rutin-kbeauty/" style="color:var(--accent);font-weight:700;">Kalkulator Rutin K-Beauty →</a>. Untuk cek kecocokan bahan dan harga per ml, buka <a href="../cek-kecocokan-skincare/" style="color:var(--accent);font-weight:700;">Cek Kecocokan Bahan Skincare →</a>.</p>
+      </div>
+      <div class="src">Sumber: BPOM (cekbpom.pom.go.id, BPOM Mobile, Cek KLIK) · BPJPH (bpjph.halal.go.id, Cek Produk Halal, Kep. Ka. BPJPH No. 88/2022) · PP No. 40 Tahun 2026 (LN 2026 No. 156, TLN No. 7202) · PerBPOM No. 12 Tahun 2020, No. 18 Tahun 2024, No. 33 Tahun 2018.</div>
+    </div>
+  </section>
+
+  <!-- ================= CATATAN ================= -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="note-title">
+    <h2 id="note-title">Catatan &amp; sumber</h2>
+    <div class="notes">
+      <ol>
+        <li><b>Alat bantu edukasi.</b> Hasil adalah perkiraan berdasarkan angka yang Anda masukkan. PAO dan tanggal EXP yang tercantum di kemasan masing-masing produk tetap menjadi acuan utama — ikuti petunjuk produsen.</li>
+        <li><b>PAO (Period After Opening).</b> Simbol toples terbuka dengan angka dan huruf M menunjukkan masa pakai setelah produk pertama dibuka: 6M = 6 bulan, 12M = 12 bulan, 24M = 24 bulan. PAO dihitung sejak tanggal buka, bukan dari tanggal produksi.</li>
+        <li><b>EXP berlaku sebelum dibuka.</b> Tanggal kedaluwarsa di kemasan berlaku selama botol belum dibuka. Setelah dibuka, pakai tanggal yang lebih cepat antara PAO dan EXP.</li>
+        <li><b>Perkiraan gram ≈ ml.</b> Untuk produk berukuran gram (krim, cushion), alat ini memakai perkiraan 1 g ≈ 1 ml; angka sebenarnya bisa sedikit berbeda karena massa jenis produk.</li>
+        <li><b>Harga &amp; kurs hanya perkiraan.</b> Harga, kurs, dan promo dapat berubah sewaktu-waktu. Alat ini memakai angka yang Anda masukkan dan tidak terhubung ke Olive Young Global atau bank mana pun.</li>
+        <li><b>Lebih dari sekadar tanggal.</b> Hentikan produk lebih awal bila warna, bau, atau teksturnya berubah, meskipun belum melewati PAO. Jangan menambahkan air atau bahan lain ke dalam botol.</li>
+      </ol>
+      <div class="src">Disusun dengan bantuan komputer · Diperiksa 21 Desember 2026 · Referensi umum: simbol PAO (Cosmetics Europe), panduan tabir surya American Academy of Dermatology (takaran wajah dan leher, ulangi tiap 2–3 jam), BPOM (cekbpom.pom.go.id, Cek KLIK), BPJPH (bpjph.halal.go.id), PP No. 40 Tahun 2026. Panduan umum, bukan nasihat medis.</div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="faq-title">
+    <h2 id="faq-title">Pertanyaan yang sering diajukan</h2>
+
+    <details class="faq">
+      <summary>Apa itu PAO dan bagaimana cara membacanya?</summary>
+      <p>PAO (Period After Opening) adalah masa pakai setelah produk pertama dibuka. Simbolnya gambar toples terbuka dengan angka dan huruf M: 6M berarti 6 bulan, 12M berarti 12 bulan, dan 24M berarti 24 bulan setelah dibuka. PAO dihitung sejak tanggal buka, bukan dari tanggal produksi.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Bagaimana cara menghitung berapa hari 1 botol skincare akan habis?</summary>
+      <p>Bagi ukuran botol (ml) dengan takaran per hari, yaitu takaran per pemakaian dikali berapa kali sehari dipakai. Contoh: serum 30 ml, 0,5 ml per pemakaian, 2 kali sehari = 1 ml per hari, sehingga 1 botol habis sekitar 30 hari. Alat ini menghitungnya otomatis.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Mana yang dipakai: PAO atau tanggal kedaluwarsa (EXP) di kemasan?</summary>
+      <p>Pakai tanggal yang lebih cepat di antara keduanya. Tanggal EXP berlaku untuk produk yang belum dibuka; setelah dibuka, PAO mulai berjalan. Alat ini memilih yang lebih awal dari PAO (tanggal buka ditambah bulan PAO) dan EXP, lalu membandingkannya dengan perkiraan tanggal botol habis.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Bagaimana aturan 2 pinger untuk tabir surya?</summary>
+      <p>Oleskan sekitar 1 ml tabir surya untuk wajah dan leher, kira-kira sepanjang dua jari telunjuk dan tengah atau sekitar 1/4 sendok teh. Ulangi setiap 2–3 jam di luar ruangan, setelah berkeringat, atau setelah berenang. Memakai kurang dari 1 ml membuat perlindungan jauh di bawah angka SPF di label.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Bagaimana cara menghitung biaya bulanan skincare?</summary>
+      <p>Biaya per hari = harga per botol dibagi masa pakai dalam hari. Biaya per bulan = biaya per hari dikali 30 hari. Contoh: botol seharga US$12 tahan 50 hari, berarti US$0,24 per hari atau sekitar US$7,20 per bulan. Kalikan dengan kurs IDR/USD untuk melihat perkiraan rupiah.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Kalau beli 1+1 di Olive Young Global, kapan harus beli ulang?</summary>
+      <p>Kalikan masa pakai 1 botol dengan jumlah botol dalam set. Contoh: 1 botol tahan 50 hari, set 1+1 berisi 2 botol, jadi 1 set cukup untuk 100 hari dan Anda perlu membeli set baru kira-kira setiap 100 hari. Botol kedua yang belum dibuka tetap memakai tanggal EXP; PAO-nya baru dihitung sejak botol itu dibuka.</p>
+    </details>
+
+    <details class="faq">
+      <summary>Apakah produk Korea sudah otomatis terdaftar BPOM dan bersertifikat halal?</summary>
+      <p>Belum tentu. Cek nomor NIE BPOM (NA/NB/NC/ND/NE + 11 digit) di cekbpom.pom.go.id, cek kemasan, label, izin edar, dan tanggal kedaluwarsa dengan Cek KLIK, lalu periksa nomor sertifikat halal 17 digit di bpjph.halal.go.id. Menurut PP 40/2026 Pasal 161 ayat (1) huruf d, kosmetik wajib bersertifikat halal paling lambat 17 Oktober 2028 — perpanjangan tenggat, bukan pembebasan.</p>
+    </details>
+  </section>
+
+  <!-- ================= SIMPAN HASIL ================= -->
+  <section class="card no-print" style="margin-top:14px;" aria-labelledby="save-title">
+    <h2 id="save-title">Simpan hasil</h2>
+    <p class="sub">Salin ringkasan masa pakai, kedaluwarsa, dan biaya bulanan untuk catatan atau chat — atau cetak / simpan sebagai PDF.</p>
+    <div class="btn-row">
+      <button class="btn" id="copy-btn" type="button">📋 Salin ringkasan hasil</button>
+      <button class="btn secondary" id="print-btn" type="button">🖨 Cetak / PDF</button>
+    </div>
+    <div class="preview-box" id="preview-main"></div>
+  </section>
+
+  <!-- ================= IKUTI & BACA ================= -->
+  <section class="card" style="margin-top:14px;" aria-labelledby="follow-title">
+    <h2 id="follow-title">Baca &amp; ikuti — tips K-beauty berbahasa Indonesia</h2>
+    <p class="sub">Artikel pilihan Om Korea tentang tabir surya, retinol, set skincare, dan pembersih, ditambah alat terkait.</p>
+    <div class="lnk-list">
+      <a class="lnk" href="https://om-korea-kbeauty.blogspot.com/2026/12/k-beauty-cuaca-lembap-4-produk-matahari-keringat-2026.html" target="_blank" rel="noopener">
+        <span>Artikel pilihan: <b>K-Beauty di Cuaca Lembap: 4 Produk untuk Matahari, Keringat, dan Air Keran Indonesia</b><span class="s">Rutin K-beauty versi iklim Indonesia yang lembap dan panas, termasuk cara memakai tabir surya.</span></span>
+        <span class="go">→</span>
+      </a>
+      <a class="lnk" href="https://om-korea-kbeauty.blogspot.com/2026/12/retinol-pemula-iklim-tropis-3-serum-olive-young-harga-halal.html" target="_blank" rel="noopener">
+        <span>Artikel pilihan: <b>Retinol Pemula di Iklim Tropis: APLB vs SOME BY MI vs INNISFREE — Harga per ml, Alkohol, Bahan Hewani, dan Halal</b><span class="s">Produk aktif seperti retinol biasanya ber-PAO lebih pendek — hitung masa pakainya dulu sebelum membeli.</span></span>
+        <span class="go">→</span>
+      </a>
+      <a class="lnk" href="https://om-korea-kbeauty.blogspot.com/2026/12/delapan-set-skincare-korea-olive-young-awards-2026-harga-per-ml.html" target="_blank" rel="noopener">
+        <span>Artikel pilihan: <b>Delapan Set Skincare Korea di Jendela Penghargaan Olive Young 2026 untuk Indonesia — Harga Sebenarnya per Mililiter Setelah Kupon dan Syarat Hadiah</b><span class="s">Set skincare dan harga per ml sebelum memutuskan beli set atau 1+1.</span></span>
+        <span class="go">→</span>
+      </a>
+      <a class="lnk" href="https://om-korea-kbeauty.blogspot.com/2026/12/sabun-cuci-muka-kulit-berminyak-ph-surfaktan-bpom-halal.html" target="_blank" rel="noopener">
+        <span>Artikel pilihan: <b>Sabun Cuci Muka untuk Kulit Berminyak: Arti pH Rendah, Surfaktan di INCI, Cek BPOM dan Halal</b><span class="s">Panduan memilih pembersih harian — takaran 1,5 ml per pakai sudah dihitung di alat ini.</span></span>
+        <span class="go">→</span>
+      </a>
+      <a class="lnk" href="https://om-korea-kbeauty.blogspot.com/" target="_blank" rel="noopener">
+        <span>Blog: <b>om-korea-kbeauty.blogspot.com</b><span class="s">Artikel produk &amp; perawatan kulit Korea dalam bahasa Indonesia.</span></span>
+        <span class="go">→</span>
+      </a>
+      <a class="lnk" href="https://www.facebook.com/omkorearinduindo" target="_blank" rel="noopener">
+        <span>Halaman Facebook: <b>Om Korea Rindu Indo</b><span class="s">Ikuti halaman Facebook Om Korea Rindu Indo untuk tip K-beauty dan ulasan jujur.</span></span>
+        <span class="go">→</span>
+      </a>
+      <a class="lnk" href="../bpom-halal-checklist/">
+        <span>Alat terkait: <b>Cek BPOM &amp; Halal Kosmetik</b><span class="s">Cek NIE BPOM, label, dan sertifikat halal BPJPH sebelum membeli produk Korea.</span></span>
+        <span class="go">→</span>
+      </a>
+      <a class="lnk" href="../kalkulator-rutin-kbeauty/">
+        <span>Alat terkait: <b>Kalkulator Rutin K-Beauty Berdasarkan Jenis Kulit</b><span class="s">Jawab 5 pertanyaan untuk mengenali jenis kulit dan menyusun rutin pagi &amp; malam.</span></span>
+        <span class="go">→</span>
+      </a>
+      <a class="lnk" href="../cek-kecocokan-skincare/">
+        <span>Alat terkait: <b>Cek Kecocokan Bahan Skincare &amp; Harga per ml</b><span class="s">Pilih 2–4 bahan aktif untuk cek aman/hati-hati/jangan, plus hitung harga per ml dan sisa gratis ongkir US$60.</span></span>
+        <span class="go">→</span>
+      </a>
+    </div>
+    <p class="cfoot-note">Tautan eksternal di atas membuka situs pihak lain (Blogspot, Facebook) dengan kebijakan privasi masing-masing. Halaman ini tidak memuat iklan atau pelacak pihak ketiga.</p>
+  </section>
+
+  <footer class="foot">
+    <span>© silmu-toolkit · Input diproses di browser, tidak dikirim ke server.</span>
+    <span class="print-hide"><a href="../../">Semua alat</a> · <a href="../../about/">Tentang situs</a> · <a href="../../terms/">Ketentuan layanan</a> · <a href="../../privacy/">Kebijakan privasi</a> · <a href="../bpom-halal-checklist/">Cek BPOM &amp; Halal</a> · <a href="../kalkulator-rutin-kbeauty/">Rutin K-Beauty</a> · <a href="../cek-kecocokan-skincare/">Kecocokan Bahan &amp; Harga per ml</a> · <a href="https://www.facebook.com/omkorearinduindo" target="_blank" rel="noopener">Facebook Om Korea Rindu Indo</a></span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Ringkasan disalin</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var MONTHS = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+  var MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+
+  var CAT_ORDER = ['sunscreen', 'serum', 'toner', 'cream', 'cleanser', 'essence'];
+  var CATS = {
+    sunscreen: { label: 'Tabir surya (sunscreen)', short: 'Tabir surya', perUse: 1, uses: 1 },
+    serum: { label: 'Serum / ampul', short: 'Serum / ampul', perUse: 0.5, uses: 2 },
+    toner: { label: 'Toner', short: 'Toner', perUse: 2, uses: 2 },
+    cream: { label: 'Krim / pelembap', short: 'Krim / pelembap', perUse: 0.8, uses: 2 },
+    cleanser: { label: 'Pembersih (cleanser)', short: 'Pembersih', perUse: 1.5, uses: 2 },
+    essence: { label: 'Esens', short: 'Esens', perUse: 1, uses: 2 }
+  };
+
+  var PRESETS = {
+    sunscreen: { cat: 'sunscreen', peruse: '1', size: '50', uses: '1', pao: '12', expDays: null, price: '24.00', bottles: '2', rate: '16000' },
+    serum: { cat: 'serum', peruse: '0,5', size: '30', uses: '2', pao: '6', expDays: null, price: '22.00', bottles: '2', rate: '16000' },
+    toner: { cat: 'toner', peruse: '2', size: '150', uses: '2', pao: '12', expDays: null, price: '22.00', bottles: '1', rate: '16000' },
+    cream: { cat: 'cream', peruse: '0,8', size: '50', uses: '2', pao: '12', expDays: null, price: '28.00', bottles: '2', rate: '16000' },
+    cleanser: { cat: 'cleanser', peruse: '1,5', size: '150', uses: '2', pao: '12', expDays: null, price: '18.00', bottles: '2', rate: '16000' },
+    expdekat: { cat: 'sunscreen', peruse: '1', size: '50', uses: '1', pao: '12', expDays: 45, price: '24.00', bottles: '2', rate: '16000' },
+    reset: { cat: 'sunscreen', peruse: '1', size: '', uses: '1', pao: '12', expDays: null, price: '', bottles: '2', rate: '16000' }
+  };
+
+  var activeCat = 'sunscreen';
+  var catBtns = [];
+  var chips = [];
+  var fieldIds = ['f-peruse', 'f-size', 'f-uses', 'f-pao', 'f-open', 'f-exp', 'f-price', 'f-bottles', 'f-rate'];
+
+  function $(id) { return document.getElementById(id); }
+  function val(id) { var el = $(id); return el ? el.value : ''; }
+  function setVal(id, v) { var el = $(id); if (el) el.value = v; }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c];
+    });
+  }
+
+  function kvRow(k, v, cls) {
+    return '<div class="kv"><span class="k">' + esc(k) + '</span><span class="v' + (cls ? ' ' + cls : '') + '">' + v + '</span></div>';
+  }
+
+  function groupThousands(s) {
+    var out = '', c = 0;
+    for (var i = s.length - 1; i >= 0; i--) {
+      out = s.charAt(i) + out;
+      c++;
+      if (c % 3 === 0 && i > 0) out = '.' + out;
+    }
+    return out;
+  }
+
+  function fmtNum(x, dec) {
+    if (!isFinite(x)) return '—';
+    var neg = x < 0;
+    var d = dec === undefined ? 0 : dec;
+    var fixed = Math.abs(x).toFixed(d);
+    var parts = fixed.split('.');
+    var intp = groupThousands(parts[0]);
+    var out = d > 0 ? (intp + ',' + parts[1]) : intp;
+    return (neg ? '−' : '') + out;
+  }
+
+  function fmtUSD(x, dec) { return 'US$' + fmtNum(x, dec === undefined ? 2 : dec); }
+  function fmtIDR(x) { return 'Rp' + fmtNum(Math.round(x), 0); }
+
+  function fmtQty(x) {
+    if (!isFinite(x)) return '—';
+    var r = Math.round(x * 100) / 100;
+    if (Math.abs(r - Math.round(r)) < 0.005) return fmtNum(Math.round(r), 0);
+    var d = (Math.round(r * 10) / 10 === r) ? 1 : 2;
+    return fmtNum(r, d);
+  }
+
+  function fmtDays(x) {
+    if (!isFinite(x)) return '—';
+    var r = Math.round(x * 10) / 10;
+    if (Math.abs(r - Math.round(r)) < 0.05) return fmtNum(Math.round(r), 0);
+    return fmtNum(r, 1);
+  }
+
+  function fmtWeeks(x) { return fmtNum(x / 7, 1); }
+
+  function parseNum(v) {
+    var s = String(v === null || v === undefined ? '' : v).trim().replace(/\s+/g, '');
+    if (!s) return NaN;
+    if (s.indexOf(',') !== -1) {
+      s = s.replace(/\./g, '').replace(',', '.');
+    } else if (/^\d{1,3}(\.\d{3})+$/.test(s)) {
+      s = s.replace(/\./g, '');
+    }
+    var n = Number(s);
+    return isFinite(n) ? n : NaN;
+  }
+
+  function todayDate() {
+    var d = new Date();
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function toISO(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+
+  function parseISODate(s) {
+    if (!s) return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s).trim());
+    if (!m) return null;
+    var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    var dt = new Date(y, mo - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+    return dt;
+  }
+
+  function addMonths(d, months) {
+    var y = d.getFullYear(), mo = d.getMonth() + months, day = d.getDate();
+    var ny = y + Math.floor(mo / 12);
+    var nm = ((mo % 12) + 12) % 12;
+    var last = new Date(ny, nm + 1, 0).getDate();
+    return new Date(ny, nm, Math.min(day, last));
+  }
+
+  function addDays(d, n) {
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate() + Math.round(n));
+  }
+
+  function diffDays(a, b) {
+    return Math.round((b.getTime() - a.getTime()) / 86400000);
+  }
+
+  function fmtDate(d) { return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
+  function fmtDateShort(d) { return d.getDate() + ' ' + MONTHS_SHORT[d.getMonth()] + ' ' + d.getFullYear(); }
+
+  function compute() {
+    var perUse = parseNum(val('f-peruse'));
+    var size = parseNum(val('f-size'));
+    var uses = parseNum(val('f-uses'));
+    var paoMonths = parseNum(val('f-pao'));
+    var openRaw = val('f-open');
+    var expRaw = val('f-exp');
+    var price = parseNum(val('f-price'));
+    var bottles = parseNum(val('f-bottles'));
+    var rate = parseNum(val('f-rate'));
+
+    var today = todayDate();
+    var openParsed = parseISODate(openRaw);
+    var expParsed = parseISODate(expRaw);
+    var open = openParsed || today;
+    var nBottles = bottles > 0 ? bottles : 1;
+    if (!(paoMonths > 0)) paoMonths = 12;
+
+    var base = {
+      today: today, open: open, openBlank: !openParsed,
+      openFuture: !!(openParsed && openParsed.getTime() > today.getTime()),
+      perUse: perUse, size: size, uses: uses, paoMonths: paoMonths,
+      expParsed: expParsed, price: price, bottles: nBottles, rate: rate,
+      hasPrice: price > 0, rateOk: rate > 0,
+      isSunscreen: activeCat === 'sunscreen',
+      spfOk: perUse >= 1 - 1e-9
+    };
+
+    if (!(perUse > 0) || !(size > 0) || !(uses > 0)) {
+      base.state = 'incomplete';
+      return base;
+    }
+
+    var dailyUse = perUse * uses;
+    var daysToFinish = size / dailyUse;
+    var paoEnd = addMonths(open, paoMonths);
+    var limit = paoEnd;
+    var limitSource = 'pao';
+    if (expParsed && expParsed.getTime() < paoEnd.getTime()) { limit = expParsed; limitSource = 'exp'; }
+    var expSame = !!(expParsed && expParsed.getTime() === paoEnd.getTime());
+    var shelfDays = diffDays(open, limit);
+    var daysLeftToday = diffDays(today, limit);
+    var expiredBeforeOpen = shelfDays < 0;
+    var expired = daysLeftToday < 0 || expiredBeforeOpen;
+    var marginDays = shelfDays - daysToFinish;
+    var safe = marginDays >= -1e-9 && shelfDays >= 0;
+    var tight = safe && !expired && marginDays < 7;
+    var status;
+    if (expired) status = 'expired';
+    else if (!safe) status = 'unsafe';
+    else if (tight) status = 'tight';
+    else status = 'safe';
+    var finishDate = addDays(open, Math.round(daysToFinish));
+    var finishPast = diffDays(today, finishDate) < 0;
+    var remainingAtLimit = Math.max(0, size - dailyUse * Math.max(0, shelfDays));
+    var setDays = daysToFinish * nBottles;
+    var setFinish = addDays(open, Math.round(setDays));
+    var setDaysFromToday = diffDays(today, setFinish);
+
+    var costPerBottle = base.hasPrice ? price / nBottles : NaN;
+    var costPerDay = base.hasPrice ? costPerBottle / daysToFinish : NaN;
+    var costPerMonth = base.hasPrice ? costPerDay * 30 : NaN;
+    var costPerYear = base.hasPrice ? costPerDay * 365 : NaN;
+    var costPerUse = base.hasPrice ? costPerBottle / (size / perUse) : NaN;
+    var costPerMl = base.hasPrice ? costPerBottle / size : NaN;
+
+    base.state = base.hasPrice ? (base.rateOk ? 'ok' : 'badrate') : 'noprice';
+    base.dailyUse = dailyUse;
+    base.daysToFinish = daysToFinish;
+    base.paoEnd = paoEnd;
+    base.limit = limit;
+    base.limitSource = limitSource;
+    base.expSame = expSame;
+    base.shelfDays = shelfDays;
+    base.daysLeftToday = daysLeftToday;
+    base.marginDays = marginDays;
+    base.safe = safe;
+    base.tight = tight;
+    base.status = status;
+    base.expired = expired;
+    base.expiredBeforeOpen = expiredBeforeOpen;
+    base.finishDate = finishDate;
+    base.finishPast = finishPast;
+    base.remainingAtLimit = remainingAtLimit;
+    base.setDays = setDays;
+    base.setFinish = setFinish;
+    base.setDaysFromToday = setDaysFromToday;
+    base.costPerBottle = costPerBottle;
+    base.costPerDay = costPerDay;
+    base.costPerMonth = costPerMonth;
+    base.costPerYear = costPerYear;
+    base.costPerUse = costPerUse;
+    base.costPerMl = costPerMl;
+    return base;
+  }
+
+  function updateCatUI() {
+    for (var i = 0; i < catBtns.length; i++) {
+      catBtns[i].setAttribute('aria-pressed', catBtns[i].getAttribute('data-cat') === activeCat ? 'true' : 'false');
+    }
+    for (var j = 0; j < CAT_ORDER.length; j++) {
+      var row = $('catrow-' + CAT_ORDER[j]);
+      if (row) row.className = (CAT_ORDER[j] === activeCat) ? 'cur' : '';
+    }
+  }
+
+  function updatePaoRow(paoMonths) {
+    var vals = [6, 12, 24];
+    for (var i = 0; i < vals.length; i++) {
+      var row = $('paorow-' + vals[i]);
+      if (row) row.className = (vals[i] === paoMonths) ? 'cur' : '';
+    }
+  }
+
+  function spfText(r) {
+    if (!r.isSunscreen) return { v: '—', d: 'khusus tabir surya' };
+    if (r.spfOk) return { v: '✓ ' + fmtQty(r.perUse) + ' ml', d: 'memenuhi 2 pinger (≥ 1 ml)' };
+    return { v: '✖ ' + fmtQty(r.perUse) + ' ml', d: 'kurang dari 1 ml' };
+  }
+
+  function renderDays() {
+    var r = compute();
+    updateCatUI();
+    updatePaoRow(r.paoMonths);
+
+    var dv = $('days-v'), dsub = $('days-sub'), dver = $('days-verdict'), dal = $('days-alert'), dkv = $('days-kv');
+    var spf = spfText(r);
+    var m1v = $('mini-spf-v'), m1d = $('mini-spf-d');
+    var m2v = $('mini-exp-v'), m2d = $('mini-exp-d');
+    var m3v = $('mini-left-v'), m3d = $('mini-left-d');
+    var cbody = $('calc-body');
+
+    if (r.state === 'incomplete') {
+      if (dv) dv.textContent = '—';
+      if (dsub) dsub.textContent = r.perUse > 0 ? 'Isi ukuran bersih botol untuk mulai' : 'Takaran per pemakaian harus lebih dari 0';
+      if (dver) { dver.textContent = 'BELUM DIISI'; dver.className = 'verdict warn'; }
+      if (dal) {
+        dal.className = 'alert neutral';
+        dal.innerHTML = 'Isi <b>ukuran bersih botol</b> (ml atau g) di sebelah kiri. Kategori sudah mengisi takaran bawaan — Anda bisa mengubahnya.';
+      }
+      if (dkv) dkv.innerHTML = kvRow('Takaran per hari', '—') + kvRow('Masa pakai 1 botol', '—') + kvRow('Perkiraan tanggal habis', '—') + kvRow('Kedaluwarsa efektif', '—') + kvRow('Status', '—');
+      if (m1v) m1v.textContent = spf.v;
+      if (m1d) m1d.textContent = spf.d;
+      if (m2v) m2v.textContent = '—';
+      if (m2d) m2d.textContent = 'PAO atau EXP';
+      if (m3v) m3v.textContent = '—';
+      if (m3d) m3d.textContent = 'sebelum kedaluwarsa';
+      if (cbody) cbody.innerHTML = '<tr><td class="name">Masa pakai</td><td class="calc">Isi ukuran botol untuk melihat rincian</td><td class="num">—</td></tr>';
+      return;
+    }
+
+    if (dv) dv.textContent = fmtDays(r.daysToFinish) + ' hari';
+    if (dsub) dsub.textContent = '≈ ' + fmtWeeks(r.daysToFinish) + ' minggu · ' + fmtQty(r.dailyUse) + ' ml/hari (' + fmtQty(r.perUse) + ' ml × ' + r.uses + ' kali) · habis sekitar ' + fmtDate(r.finishDate);
+
+    var vText, vCls, aCls, aHtml;
+    if (r.status === 'expired') {
+      vText = r.expiredBeforeOpen ? 'KEDALUWARSA SEBELUM DIBUKA' : 'KEDALUWARSA — JANGAN DIPAKAI';
+      vCls = 'verdict bad';
+      aCls = 'alert bad';
+      if (r.expiredBeforeOpen) {
+        aHtml = '<b>Tanggal EXP lebih awal dari tanggal buka.</b> Kedaluwarsa efektif ' + fmtDate(r.limit) + ' jatuh sebelum botol dibuka (' + fmtDate(r.open) + '). Periksa kembali tanggal di kemasan; jangan pakai produk yang sudah melewati tanggal EXP.';
+      } else {
+        aHtml = '<b>Kedaluwarsa efektif sudah lewat ' + fmtNum(Math.abs(r.daysLeftToday), 0) + ' hari.</b> Batasnya ' + fmtDate(r.limit) + ' (' + (r.limitSource === 'exp' ? 'tanggal EXP di kemasan' : 'PAO ' + r.paoMonths + 'M') + '). Jangan pakai lagi produk ini — buang sesuai petunjuk, dan mulai dari botol baru.';
+      }
+    } else if (r.status === 'unsafe') {
+      vText = 'TIDAK AKAN HABIS';
+      vCls = 'verdict bad';
+      aCls = 'alert bad';
+      aHtml = '<b>Tidak akan habis sebelum kedaluwarsa.</b> Dengan pemakaian ' + fmtQty(r.dailyUse) + ' ml/hari, botol ' + fmtQty(r.size) + ' ml baru habis sekitar ' + fmtDate(r.finishDate) + ' (masa pakai ' + fmtDays(r.daysToFinish) + ' hari), sedangkan batasnya ' + fmtDate(r.limit) + ' (' + (r.limitSource === 'exp' ? 'EXP kemasan' : 'PAO ' + r.paoMonths + 'M') + ', ' + fmtNum(r.shelfDays, 0) + ' hari sejak dibuka). Pada tanggal batas masih tersisa ≈ ' + fmtQty(r.remainingAtLimit) + ' ml. Pilih ukuran lebih kecil atau set yang lebih sedikit — <b>jangan kurangi takaran tabir surya</b>.';
+    } else if (r.status === 'tight') {
+      vText = 'PAS — MEPET KEDALUWARSA';
+      vCls = 'verdict gold';
+      aCls = 'alert gold';
+      aHtml = '<b>Masa pakai hampir sama dengan batas kedaluwarsa.</b> Botol diperkirakan habis ' + fmtDate(r.finishDate) + ', hanya ' + fmtDays(r.marginDays) + ' hari sebelum batas ' + fmtDate(r.limit) + '. Pakai rutin sesuai jadwal dan simpan dengan benar.';
+    } else {
+      vText = 'AMAN — HABIS SEBELUM KEDALUWARSA';
+      vCls = 'verdict';
+      aCls = 'alert ok';
+      aHtml = '<b>Botol akan habis ' + fmtDays(r.marginDays) + ' hari sebelum kedaluwarsa.</b> Perkiraan habis ' + fmtDate(r.finishDate) + ', batas efektif ' + fmtDate(r.limit) + ' (' + (r.limitSource === 'exp' ? 'EXP kemasan lebih cepat dari PAO' : 'PAO ' + r.paoMonths + 'M') + ').';
+    }
+    if (r.openBlank) aHtml += ' <b>Tanggal buka kosong</b> — dianggap dibuka hari ini (' + fmtDate(r.today) + ').';
+    if (r.openFuture) aHtml += ' <b>Tanggal buka ada di masa depan</b> — periksa lagi atau biarkan untuk rencana.';
+    if (r.status === 'safe' && r.finishPast) aHtml += ' Menurut perhitungan, botol ini sudah habis sekitar ' + fmtDate(r.finishDate) + ' — mungkin sudah habis atau pemakaian Anda lebih hemat dari perkiraan.';
+    if (r.expSame) aHtml += ' Tanggal EXP sama dengan tanggal PAO.';
+
+    if (dver) { dver.textContent = vText; dver.className = vCls; }
+    if (dal) { dal.className = aCls; dal.innerHTML = aHtml; }
+
+    var k = '';
+    k += kvRow('Takaran per hari', fmtQty(r.dailyUse) + ' ml/hari (' + fmtQty(r.perUse) + ' ml × ' + r.uses + ' kali)');
+    k += kvRow('Masa pakai 1 botol', fmtDays(r.daysToFinish) + ' hari · ≈ ' + fmtWeeks(r.daysToFinish) + ' minggu', 'accent');
+    k += kvRow('Perkiraan tanggal habis', fmtDate(r.finishDate) + (r.finishPast && r.status !== 'unsafe' ? ' (sudah lewat)' : ''));
+    k += kvRow('Tanggal buka', fmtDate(r.open) + (r.openBlank ? ' (dianggap hari ini)' : ''), r.openBlank ? 'gold' : '');
+    k += kvRow('Tanggal PAO (' + r.paoMonths + 'M)', fmtDate(r.paoEnd));
+    k += kvRow('EXP di kemasan', r.expParsed ? fmtDate(r.expParsed) : '— (tidak diisi)');
+    k += kvRow('Kedaluwarsa efektif', fmtDate(r.limit) + ' · ' + (r.limitSource === 'exp' ? 'EXP lebih cepat' : 'PAO ' + r.paoMonths + 'M'), r.limitSource === 'exp' ? 'warn' : '');
+    k += kvRow('Masa tersedia sejak dibuka', fmtNum(r.shelfDays, 0) + ' hari');
+    k += kvRow('Sisa waktu dari hari ini', r.daysLeftToday >= 0 ? fmtNum(r.daysLeftToday, 0) + ' hari' : 'lewat ' + fmtNum(-r.daysLeftToday, 0) + ' hari', r.daysLeftToday < 0 ? 'warn' : (r.daysLeftToday <= 14 ? 'gold' : ''));
+    k += kvRow('Selisih masa', (r.marginDays >= 0 ? '+' : '−') + fmtDays(Math.abs(r.marginDays)) + ' hari', r.marginDays < 0 ? 'warn' : (r.marginDays < 7 ? 'gold' : 'accent'));
+    k += kvRow('Aturan 2 pinger', r.isSunscreen ? (r.spfOk ? '✓ MEMENUHI (' + fmtQty(r.perUse) + ' ml ≥ 1 ml)' : '✖ KURANG (' + fmtQty(r.perUse) + ' ml < 1 ml)') : 'Bukan tabir surya (1 ml untuk tabir surya)', r.isSunscreen ? (r.spfOk ? 'accent' : 'warn') : '');
+    if (dkv) dkv.innerHTML = k;
+
+    if (m1v) m1v.textContent = spf.v;
+    if (m1d) m1d.textContent = spf.d;
+    if (m2v) m2v.textContent = fmtDateShort(r.limit);
+    if (m2d) m2d.textContent = r.limitSource === 'exp' ? 'EXP kemasan' : ('PAO ' + r.paoMonths + 'M');
+    if (m3v) m3v.textContent = r.daysLeftToday >= 0 ? fmtNum(r.daysLeftToday, 0) + ' hari' : 'Lewat ' + fmtNum(-r.daysLeftToday, 0) + ' hari';
+    if (m3d) m3d.textContent = 'sebelum kedaluwarsa';
+
+    var marginShort = r.marginDays < -1e-9 ? 'TIDAK CUKUP' : (r.marginDays < 7 ? 'PAS / MEPET' : 'AMAN');
+    var leftTxt = r.daysLeftToday < 0 ? ('lewat ' + fmtNum(-r.daysLeftToday, 0) + ' hari') : (r.expiredBeforeOpen ? 'sebelum tanggal buka' : (fmtNum(r.daysLeftToday, 0) + ' hari lagi'));
+    var rows = '';
+    rows += '<tr><td class="name">Takaran per hari</td><td class="calc">' + fmtQty(r.perUse) + ' ml × ' + r.uses + ' kali</td><td class="num">' + fmtQty(r.dailyUse) + ' ml/hari</td></tr>';
+    rows += '<tr><td class="name">Masa pakai 1 botol</td><td class="calc">' + fmtQty(r.size) + ' ml ÷ ' + fmtQty(r.dailyUse) + ' ml/hari</td><td class="num">' + fmtDays(r.daysToFinish) + ' hari (≈ ' + fmtWeeks(r.daysToFinish) + ' minggu)</td></tr>';
+    rows += '<tr><td class="name">Perkiraan habis</td><td class="calc">' + fmtDate(r.open) + ' + ' + fmtDays(r.daysToFinish) + ' hari</td><td class="num">' + fmtDate(r.finishDate) + '</td></tr>';
+    rows += '<tr><td class="name">Tanggal PAO</td><td class="calc">' + fmtDate(r.open) + ' + ' + r.paoMonths + ' bulan (' + r.paoMonths + 'M)</td><td class="num">' + fmtDate(r.paoEnd) + '</td></tr>';
+    rows += '<tr><td class="name">EXP kemasan</td><td class="calc">' + (r.expParsed ? 'Diisi dari kemasan' : 'Tidak diisi') + '</td><td class="num">' + (r.expParsed ? fmtDate(r.expParsed) : '—') + '</td></tr>';
+    rows += '<tr><td class="name">Kedaluwarsa efektif</td><td class="calc">' + (r.expParsed ? 'Yang lebih cepat: PAO vs EXP' : 'PAO saja (EXP tidak diisi)') + '</td><td class="num">' + fmtDate(r.limit) + ' (' + (r.limitSource === 'exp' ? 'EXP' : 'PAO') + ')</td></tr>';
+    rows += '<tr><td class="name">Masa tersedia sejak dibuka</td><td class="calc">' + fmtDate(r.open) + ' → ' + fmtDate(r.limit) + '</td><td class="num">' + fmtNum(r.shelfDays, 0) + ' hari</td></tr>';
+    rows += '<tr><td class="name">Selisih dengan masa pakai</td><td class="calc">' + fmtNum(r.shelfDays, 0) + ' hari − ' + fmtDays(r.daysToFinish) + ' hari</td><td class="num">' + (r.marginDays >= 0 ? '+' : '−') + fmtDays(Math.abs(r.marginDays)) + ' hari → ' + marginShort + '</td></tr>';
+    rows += '<tr><td class="name">Status per hari ini</td><td class="calc">' + fmtDate(r.today) + ' vs batas ' + fmtDate(r.limit) + ' (' + leftTxt + ')</td><td class="num">' + esc(vText) + '</td></tr>';
+    if (cbody) cbody.innerHTML = rows;
+  }
+
+  function renderCost() {
+    var r = compute();
+    var cv = $('cost-v'), csub = $('cost-sub'), cver = $('cost-verdict'), cal = $('cost-alert'), ckv = $('cost-kv');
+    var m1v = $('cmini1v'), m1d = $('cmini1d'), m2v = $('cmini2v'), m2d = $('cmini2d'), m3v = $('cmini3v'), m3d = $('cmini3d');
+    var brk = $('cost-break');
+
+    if (r.state === 'incomplete') {
+      if (cv) cv.textContent = '—';
+      if (csub) csub.textContent = 'Isi ukuran botol di bagian 1 dan harga 1 set';
+      if (cver) { cver.textContent = 'BELUM DIISI'; cver.className = 'verdict warn'; }
+      if (cal) { cal.className = 'alert neutral'; cal.innerHTML = 'Isi <b>ukuran botol</b> (bagian 1) dan <b>harga 1 set</b> (USD) untuk melihat biaya bulanan dan jadwal beli ulang.'; }
+      if (ckv) ckv.innerHTML = kvRow('Harga per botol', '—') + kvRow('Biaya per bulan (30 hari)', '—') + kvRow('1 set cukup', '—') + kvRow('Beli ulang berikutnya', '—');
+      if (m1v) m1v.textContent = '—'; if (m1d) m1d.textContent = 'perkiraan rupiah';
+      if (m2v) m2v.textContent = '—'; if (m2d) m2d.textContent = '365 hari';
+      if (m3v) m3v.textContent = '—'; if (m3d) m3d.textContent = 'untuk beli ulang';
+      if (brk) brk.innerHTML = '<tr><td colspan="3">Isi data untuk melihat rincian biaya.</td></tr>';
+      return;
+    }
+
+    if (r.state === 'noprice') {
+      if (cv) cv.textContent = '—';
+      if (csub) csub.textContent = 'Isi harga 1 set (USD)';
+      if (cver) { cver.textContent = 'BELUM DIISI'; cver.className = 'verdict warn'; }
+      if (cal) { cal.className = 'alert neutral'; cal.innerHTML = 'Isi <b>harga 1 set</b> yang Anda bayar (USD) dan jumlah botolnya. Contoh: promo 1+1 seharga US$24 → isi 24 dan pilih 2 botol.'; }
+      if (ckv) ckv.innerHTML = kvRow('Masa pakai 1 botol', fmtDays(r.daysToFinish) + ' hari · ≈ ' + fmtWeeks(r.daysToFinish) + ' minggu') + kvRow('1 set cukup', fmtDays(r.setDays) + ' hari') + kvRow('Harga per botol', '—') + kvRow('Biaya per bulan (30 hari)', '—');
+      if (m1v) m1v.textContent = '—'; if (m1d) m1d.textContent = 'perkiraan rupiah';
+      if (m2v) m2v.textContent = '—'; if (m2d) m2d.textContent = '365 hari';
+      if (m3v) m3v.textContent = fmtDays(r.setDays) + ' hari'; if (m3d) m3d.textContent = '≈ ' + fmtWeeks(r.setDays) + ' minggu · ' + r.bottles + ' botol';
+      if (brk) brk.innerHTML = '<tr><td colspan="3">Isi harga 1 set untuk melihat rincian biaya.</td></tr>';
+      return;
+    }
+
+    var rateOk = r.rateOk;
+    if (cv) cv.textContent = fmtUSD(r.costPerMonth, 2);
+    if (csub) csub.textContent = (rateOk ? '≈ ' + fmtIDR(r.costPerMonth * r.rate) + ' per bulan' : 'Kurs belum valid') + ' · ' + fmtDays(r.daysToFinish) + ' hari per botol';
+    if (cver) {
+      if (!rateOk) { cver.textContent = 'KURS TIDAK VALID'; cver.className = 'verdict warn'; }
+      else { cver.textContent = 'BELI ULANG TIAP ' + fmtDays(r.setDays) + ' HARI'; cver.className = (r.status === 'expired' || r.status === 'unsafe') ? 'verdict bad' : 'verdict'; }
+    }
+
+    var aCls = 'alert ok', aHtml;
+    if (!rateOk) {
+      aCls = 'alert';
+      aHtml = 'Kurs rupiah harus lebih dari 0. Perkiraan IDR di bawah belum dihitung — isi <b>kurs (IDR per US$1)</b> untuk melihat rupiah.';
+    } else if (r.status === 'unsafe' || r.status === 'expired') {
+      aCls = 'alert gold';
+      aHtml = '<b>Perhatian:</b> menurut bagian 1, botol ini tidak akan habis sebelum kedaluwarsa (atau sudah kedaluwarsa). Biaya di atas dihitung dari masa pakai; bila sebagian isi terbuang, biaya nyata per bulan bisa lebih tinggi. Pilih ukuran lebih kecil atau kurangi jumlah botol dalam set.';
+    } else {
+      aHtml = '<b>1 set berisi ' + r.bottles + ' botol cukup untuk ' + fmtDays(r.setDays) + ' hari (≈ ' + fmtWeeks(r.setDays) + ' minggu).</b> Beli 1 set lagi kira-kira setiap ' + fmtDays(r.setDays) + ' hari — berikutnya sekitar ' + fmtDate(r.setFinish) + (r.setDaysFromToday >= 0 ? ' (' + fmtNum(r.setDaysFromToday, 0) + ' hari lagi)' : ' (sudah lewat ' + fmtNum(-r.setDaysFromToday, 0) + ' hari)') + '.';
+    }
+    if (r.openBlank) aHtml += ' Tanggal buka kosong — dianggap dibuka hari ini.';
+    if (cal) { cal.className = aCls; cal.innerHTML = aHtml; }
+
+    var k = '';
+    k += kvRow('Harga 1 set (' + r.bottles + ' botol)', fmtUSD(r.price, 2) + (rateOk ? ' · ' + fmtIDR(r.price * r.rate) : ''));
+    k += kvRow('Harga per botol', fmtUSD(r.costPerBottle, 2) + (rateOk ? ' · ' + fmtIDR(r.costPerBottle * r.rate) : ''), 'accent');
+    k += kvRow('Harga per ml', fmtUSD(r.costPerMl, 2) + (rateOk ? ' · ' + fmtIDR(r.costPerMl * r.rate) : ''));
+    k += kvRow('Biaya per pemakaian', fmtUSD(r.costPerUse, 2) + (rateOk ? ' · ' + fmtIDR(r.costPerUse * r.rate) : ''));
+    k += kvRow('Biaya per hari', fmtUSD(r.costPerDay, 2) + (rateOk ? ' · ' + fmtIDR(r.costPerDay * r.rate) : ''));
+    k += kvRow('Biaya per bulan (30 hari)', fmtUSD(r.costPerMonth, 2) + (rateOk ? ' · ' + fmtIDR(r.costPerMonth * r.rate) : ''), 'accent');
+    k += kvRow('Biaya per tahun (365 hari)', fmtUSD(r.costPerYear, 2) + (rateOk ? ' · ' + fmtIDR(r.costPerYear * r.rate) : ''));
+    k += kvRow('Masa pakai 1 botol', fmtDays(r.daysToFinish) + ' hari');
+    k += kvRow('1 set cukup', fmtDays(r.setDays) + ' hari · ≈ ' + fmtWeeks(r.setDays) + ' minggu', 'gold');
+    k += kvRow('Beli ulang berikutnya', fmtDate(r.setFinish) + (r.setDaysFromToday >= 0 ? ' · ' + fmtNum(r.setDaysFromToday, 0) + ' hari lagi' : ' · sudah lewat ' + fmtNum(-r.setDaysFromToday, 0) + ' hari'), r.setDaysFromToday >= 0 ? 'accent' : 'warn');
+    k += kvRow('Kurs dipakai', rateOk ? fmtIDR(r.rate) + ' per US$1' : '—');
+    if (ckv) ckv.innerHTML = k;
+
+    if (m1v) m1v.textContent = fmtUSD(r.costPerMl, 2);
+    if (m1d) m1d.textContent = rateOk ? fmtIDR(r.costPerMl * r.rate) + ' per ml' : 'kurs belum valid';
+    if (m2v) m2v.textContent = fmtUSD(r.costPerYear, 2);
+    if (m2d) m2d.textContent = rateOk ? fmtIDR(r.costPerYear * r.rate) + ' per tahun' : '365 hari';
+    if (m3v) m3v.textContent = fmtDays(r.setDays) + ' hari';
+    if (m3d) m3d.textContent = '≈ ' + fmtWeeks(r.setDays) + ' minggu · ' + r.bottles + ' botol';
+
+    var rows = '';
+    rows += '<tr><td class="name">Harga 1 set (' + r.bottles + ' botol)</td><td class="num">' + fmtUSD(r.price, 2) + '</td><td class="num">' + (rateOk ? fmtIDR(r.price * r.rate) : '—') + '</td></tr>';
+    rows += '<tr><td class="name">Harga per botol</td><td class="num">' + fmtUSD(r.costPerBottle, 2) + '</td><td class="num">' + (rateOk ? fmtIDR(r.costPerBottle * r.rate) : '—') + '</td></tr>';
+    rows += '<tr><td class="name">Harga per ml</td><td class="num">' + fmtUSD(r.costPerMl, 2) + '</td><td class="num">' + (rateOk ? fmtIDR(r.costPerMl * r.rate) : '—') + '</td></tr>';
+    rows += '<tr><td class="name">Biaya per pemakaian</td><td class="num">' + fmtUSD(r.costPerUse, 2) + '</td><td class="num">' + (rateOk ? fmtIDR(r.costPerUse * r.rate) : '—') + '</td></tr>';
+    rows += '<tr><td class="name">Biaya per hari</td><td class="num">' + fmtUSD(r.costPerDay, 2) + '</td><td class="num">' + (rateOk ? fmtIDR(r.costPerDay * r.rate) : '—') + '</td></tr>';
+    rows += '<tr class="total"><td class="name">Biaya per bulan (30 hari)</td><td class="num">' + fmtUSD(r.costPerMonth, 2) + '</td><td class="num">' + (rateOk ? fmtIDR(r.costPerMonth * r.rate) : '—') + '</td></tr>';
+    rows += '<tr><td class="name">Biaya per tahun (365 hari)</td><td class="num">' + fmtUSD(r.costPerYear, 2) + '</td><td class="num">' + (rateOk ? fmtIDR(r.costPerYear * r.rate) : '—') + '</td></tr>';
+    if (brk) brk.innerHTML = rows;
+  }
+
+  function renderAll() {
+    renderDays();
+    renderCost();
+  }
+
+  function buildSummary() {
+    renderAll();
+    var r = compute();
+    var lines = [];
+    lines.push('KALKULATOR PAO, MASA PAKAI & BIAYA BULANAN SKINCARE K-BEAUTY');
+    lines.push('Tanggal: ' + fmtDate(todayDate()));
+    lines.push('');
+    lines.push('1) MASA PAKAI & KEDALUWARSA (PAO)');
+    lines.push('Kategori: ' + CATS[activeCat].label);
+    if (r.state === 'incomplete') {
+      lines.push('Belum diisi — isi takaran per pemakaian dan ukuran botol.');
+    } else {
+      var statusTxt = r.status === 'expired' ? 'KEDALUWARSA' : (r.status === 'unsafe' ? 'TIDAK AKAN HABIS SEBELUM KEDALUWARSA' : (r.status === 'tight' ? 'PAS — MEPET KEDALUWARSA' : 'AMAN — HABIS SEBELUM KEDALUWARSA'));
+      lines.push('Takaran: ' + fmtQty(r.perUse) + ' ml per pemakaian × ' + r.uses + ' kali sehari = ' + fmtQty(r.dailyUse) + ' ml/hari');
+      lines.push('Ukuran botol: ' + fmtQty(r.size) + ' ml/g');
+      lines.push('Masa pakai 1 botol: ' + fmtDays(r.daysToFinish) + ' hari (≈ ' + fmtWeeks(r.daysToFinish) + ' minggu) — habis sekitar ' + fmtDate(r.finishDate));
+      lines.push('Tanggal buka: ' + fmtDate(r.open) + (r.openBlank ? ' (dianggap hari ini)' : ''));
+      lines.push('PAO: ' + r.paoMonths + 'M → ' + fmtDate(r.paoEnd));
+      lines.push('EXP kemasan: ' + (r.expParsed ? fmtDate(r.expParsed) : '—'));
+      lines.push('Kedaluwarsa efektif: ' + fmtDate(r.limit) + ' (' + (r.limitSource === 'exp' ? 'EXP lebih cepat' : 'PAO ' + r.paoMonths + 'M') + ')');
+      lines.push('Masa tersedia sejak dibuka: ' + fmtNum(r.shelfDays, 0) + ' hari · sisa dari hari ini: ' + (r.daysLeftToday >= 0 ? fmtNum(r.daysLeftToday, 0) + ' hari' : 'lewat ' + fmtNum(-r.daysLeftToday, 0) + ' hari'));
+      lines.push('Status: ' + statusTxt + ' (selisih ' + (r.marginDays >= 0 ? '+' : '−') + fmtDays(Math.abs(r.marginDays)) + ' hari)');
+      if (r.isSunscreen) lines.push('Aturan 2 pinger: ' + (r.spfOk ? 'MEMENUHI (' + fmtQty(r.perUse) + ' ml ≥ 1 ml)' : 'KURANG (' + fmtQty(r.perUse) + ' ml < 1 ml)'));
+      else lines.push('Aturan 2 pinger: bukan tabir surya (1 ml per pemakaian untuk tabir surya)');
+    }
+    lines.push('');
+    lines.push('2) BIAYA BULANAN & JADWAL BELI ULANG');
+    if (r.state === 'incomplete' || r.state === 'noprice') {
+      lines.push('Belum diisi — isi ukuran botol di bagian 1, lalu harga 1 set (USD) dan jumlah botol.');
+    } else {
+      var rk = r.rateOk;
+      lines.push('Harga 1 set (' + r.bottles + ' botol): ' + fmtUSD(r.price, 2) + (rk ? ' = ' + fmtIDR(r.price * r.rate) : ''));
+      lines.push('Harga per botol: ' + fmtUSD(r.costPerBottle, 2) + (rk ? ' = ' + fmtIDR(r.costPerBottle * r.rate) : ''));
+      lines.push('Harga per ml: ' + fmtUSD(r.costPerMl, 2) + (rk ? ' = ' + fmtIDR(r.costPerMl * r.rate) : ''));
+      lines.push('Biaya per hari: ' + fmtUSD(r.costPerDay, 2) + (rk ? ' = ' + fmtIDR(r.costPerDay * r.rate) : ''));
+      lines.push('Biaya per bulan (30 hari): ' + fmtUSD(r.costPerMonth, 2) + (rk ? ' = ' + fmtIDR(r.costPerMonth * r.rate) : ''));
+      lines.push('Biaya per tahun (365 hari): ' + fmtUSD(r.costPerYear, 2) + (rk ? ' = ' + fmtIDR(r.costPerYear * r.rate) : ''));
+      lines.push('1 set (' + r.bottles + ' botol) cukup: ' + fmtDays(r.setDays) + ' hari (≈ ' + fmtWeeks(r.setDays) + ' minggu)');
+      lines.push('Beli ulang berikutnya: ' + fmtDate(r.setFinish));
+      lines.push('Kurs: ' + (rk ? fmtIDR(r.rate) + ' per US$1' : 'belum valid'));
+    }
+    lines.push('');
+    lines.push('Penting: PAO dan tanggal EXP yang tercantum di kemasan adalah acuan utama. Hentikan produk bila warna, bau, atau teksturnya berubah.');
+    lines.push('Cek BPOM di cekbpom.pom.go.id dan sertifikat halal BPJPH di bpjph.halal.go.id. PP 40/2026: wajib halal kosmetik paling lambat 17 Oktober 2028.');
+    lines.push('Alat: silmu-toolkit — Kalkulator PAO, Masa Pakai & Biaya Bulanan Skincare K-Beauty.');
+    return lines.join('\n');
+  }
+
+  function showToast(msg) {
+    var tEl = $('toast');
+    if (!tEl) return;
+    tEl.textContent = msg;
+    tEl.classList.add('show');
+    setTimeout(function () { tEl.classList.remove('show'); }, 1800);
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    if (ta.select) ta.select();
+    if (ta.setSelectionRange) ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    showToast(ok ? 'Ringkasan disalin' : 'Salin manual dari kotak di bawah');
+  }
+
+  function copySummary() {
+    var text = buildSummary();
+    var pv = $('preview-main');
+    if (pv) pv.textContent = text;
+    if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        navigator.clipboard.writeText(text).then(function () { showToast('Ringkasan disalin'); }, function () { fallbackCopy(text); });
+        return;
+      } catch (e) { /* lanjut ke fallback */ }
+    }
+    fallbackCopy(text);
+  }
+
+  function clearChips() {
+    for (var i = 0; i < chips.length; i++) chips[i].classList.remove('active');
+  }
+
+  function applyCat(cat) {
+    if (!CATS[cat]) return;
+    activeCat = cat;
+    setVal('f-peruse', String(CATS[cat].perUse).replace('.', ','));
+    setVal('f-uses', String(CATS[cat].uses));
+    renderAll();
+  }
+
+  function applyPreset(name) {
+    var p = PRESETS[name];
+    if (!p) return;
+    activeCat = p.cat;
+    setVal('f-peruse', p.peruse);
+    setVal('f-size', p.size);
+    setVal('f-uses', p.uses);
+    setVal('f-pao', p.pao);
+    setVal('f-open', '');
+    setVal('f-exp', (p.expDays === null || p.expDays === undefined) ? '' : toISO(addDays(todayDate(), p.expDays)));
+    setVal('f-price', p.price);
+    setVal('f-bottles', p.bottles);
+    setVal('f-rate', p.rate);
+    for (var i = 0; i < chips.length; i++) {
+      if (name !== 'reset' && chips[i].getAttribute('data-preset') === name) chips[i].classList.add('active');
+      else chips[i].classList.remove('active');
+    }
+    renderAll();
+  }
+
+  function init() {
+    catBtns = document.querySelectorAll('.catbtn');
+    for (var i = 0; i < catBtns.length; i++) {
+      (function (btn) {
+        btn.addEventListener('click', function () {
+          applyCat(btn.getAttribute('data-cat'));
+          clearChips();
+        });
+      })(catBtns[i]);
+    }
+
+    chips = document.querySelectorAll('.chip[data-preset]');
+    for (var c = 0; c < chips.length; c++) {
+      (function (chip) {
+        chip.addEventListener('click', function () { applyPreset(chip.getAttribute('data-preset')); });
+      })(chips[c]);
+    }
+
+    for (var f = 0; f < fieldIds.length; f++) {
+      var el = $(fieldIds[f]);
+      if (!el) continue;
+      (function (inp) {
+        inp.addEventListener('input', function () { clearChips(); renderAll(); });
+        inp.addEventListener('change', function () { clearChips(); renderAll(); });
+      })(el);
+    }
+
+    var bt = $('btn-today');
+    if (bt) bt.addEventListener('click', function () { setVal('f-open', toISO(todayDate())); clearChips(); renderAll(); });
+    var bc = $('btn-open-clear');
+    if (bc) bc.addEventListener('click', function () { setVal('f-open', ''); clearChips(); renderAll(); });
+
+    var copyBtn = $('copy-btn');
+    if (copyBtn) copyBtn.addEventListener('click', copySummary);
+    var printBtn = $('print-btn');
+    if (printBtn) printBtn.addEventListener('click', function () { if (typeof window !== 'undefined' && window.print) window.print(); });
+
+    renderAll();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
