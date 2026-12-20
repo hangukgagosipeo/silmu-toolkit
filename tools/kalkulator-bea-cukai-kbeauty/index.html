@@ -2154,6 +2154,14 @@
 
   function fmtCur(x, c) { return c === 'USD' ? fmtUsd(x) : fmtKrw(x); }
 
+  function fmtRate(x) {
+    if (!isFinite(x)) return '—';
+    var r = Math.round(x * 100) / 100;
+    var parts = String(r).split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return 'Rp' + parts[0] + (parts[1] ? ',' + parts[1] : '');
+  }
+
   function fieldVal(id) {
     var el = $(id);
     return el ? el.value : '';
@@ -2426,16 +2434,16 @@
       subline = 'Biaya per pcs <b>' + fmtRp(c.perPcs) + '</b> untuk ' + fmtNum1(c.qty) + ' pcs. Isi harga toko lokal per pcs untuk membandingkan hemat atau tidaknya.';
     }
     vEl.textContent = headline;
-    sub.innerHTML = subline + ' Total pungutan impor <b>' + fmtRp(b.total) + '</b> = ' + fmtPct(b.total / b.cif * 100) + '% dari nilai pabean.';
+    sub.innerHTML = subline + ' Total pungutan impor <b>' + fmtRp(b.total) + '</b> = ' + fmtPct(b.total / b.cif * 100) + '% dari nilai pabean (setiap jenis pungutan dibulatkan ke atas ke Rp1.000)' + (b.cif < 10000 ? ' — untuk nilai sangat kecil, pembulatan minimum Rp1.000 membuat persentase tampak besar.' : '.');
 
     var k = '';
-    k += kvRow('Kurs pajak', fmtRp(c.rate) + ' per 1 ' + c.cur + '<small>KMK 60/MK/EF.2/2026 (16–22 Des 2026): US$1 = Rp18.397 · KRW1 = Rp13,91 — ubah sesuai pekan</small>');
+    k += kvRow('Kurs pajak', fmtRate(c.rate) + ' per 1 ' + c.cur + '<small>KMK 60/MK/EF.2/2026 (16–22 Des 2026): US$1 = Rp18.397 · KRW1 = Rp13,91 — ubah sesuai pekan</small>');
     k += kvRow('Nilai pabean (CIF)', fmtRp(b.cif) + '<small>(' + fmtCur(c.fob, c.cur) + ' + ongkir ' + fmtCur(c.ship, c.cur) + ' + asuransi ' + fmtCur(c.ins, c.cur) + ') × kurs</small>');
     k += kvRow('Tarif yang dipakai', esc(t.label) + '<small>FOB ≈ ' + fmtUsd(b.fobUsd) + ' · rentang ' + bandShort(b.band) + ' · diberitahukan dengan CN</small>');
     k += kvRow('Bea Masuk' + (t.bmRate ? ' (' + Math.round(t.bmRate * 100) + '%)' : ''), fmtRp(b.bm) + (t.bmRate ? '<small>' + fmtPct(t.bmRate * 100) + '% × nilai pabean</small>' : '<small>dibebaskan untuk FOB ≤ US$3</small>'));
     k += kvRow('PPN (efektif 11%)', fmtRp(b.ppn) + '<small>11% × (nilai pabean + BM) — tarif 12% dengan DPP 11/12</small>');
     k += kvRow('PPh Pasal 22' + (t.pphRate ? ' (5%)' : ''), b.pph > 0 ? (fmtRp(b.pph) + '<small>5% × (nilai pabean + BM)</small>') : ('Dikecualikan<small>tidak dipungut untuk barang ini</small>'));
-    k += kvRow('Total pungutan impor', fmtRp(b.total) + '<small>' + fmtPct(b.total / b.cif * 100) + '% dari nilai pabean</small>', 'accent');
+    k += kvRow('Total pungutan impor', fmtRp(b.total) + '<small>' + fmtPct(b.total / b.cif * 100) + '% dari nilai pabean · pembulatan ke atas ke Rp1.000</small>', 'accent');
     k += kvRow('Total biaya impor', fmtRp(c.totalImpor) + '<small>barang + ongkir + asuransi + pungutan</small>');
     k += kvRow('Biaya impor per pcs', fmtRp(c.perPcs) + '<small>' + fmtNum1(c.qty) + ' pcs</small>', c.best === 'impor' ? 'accent' : (c.best === 'lokal' ? 'warn' : ''));
     if (c.hasLocal) {
@@ -2544,7 +2552,7 @@
     L.push('3) KALKULATOR IMPOR VS LOKAL');
     if (c.ok) {
       var b = c.base;
-      L.push('- Kurs pajak: ' + fmtRp(c.rate) + ' per 1 ' + c.cur);
+      L.push('- Kurs pajak: ' + fmtRate(c.rate) + ' per 1 ' + c.cur);
       L.push('- Nilai pabean (CIF): ' + fmtRp(b.cif) + ' (' + fmtCur(c.fob, c.cur) + ' + ongkir ' + fmtCur(c.ship, c.cur) + ' + asuransi ' + fmtCur(c.ins, c.cur) + ')');
       L.push('- Tarif: ' + b.tariff.label + ' · FOB ≈ ' + fmtUsd(b.fobUsd));
       L.push('- Bea Masuk: ' + fmtRp(b.bm) + ' · PPN efektif 11%: ' + fmtRp(b.ppn) + ' · PPh Pasal 22: ' + (b.pph ? fmtRp(b.pph) : 'dikecualikan'));
