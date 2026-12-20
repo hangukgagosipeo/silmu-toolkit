@@ -1888,7 +1888,7 @@
       mini: 'Bilas air',
       miniD: 'pagi & malam',
       why: 'Anda tidak memakai sunscreen atau makeup, jadi tidak ada lapisan minyak yang perlu dilarutkan. Satu pembersih lembut atau bilas air sudah cukup.',
-      how: 'Pagi: bilas dengan air hangat. Malam: gel pembersih asam lemah 30–60 detik, lalu bilas tuntas.',
+      how: 'Pagi: bilas dengan air hangat. Malam: pembersih lembut (pH 5,5–6,5) 30–60 detik, lalu bilas tuntas.',
       watch: 'Bila kulit masih terasa licin setelah mencuci, bilas lebih lama atau ganti ke gel pembersih pH rendah — bukan menambah langkah minyak.'
     },
     oil: {
@@ -1964,24 +1964,24 @@
       'Ratalkan ke seluruh wajah dengan gerakan melingkar <b>30–60 detik</b>, fokus di T-zone, hidung, dan sisa makeup.',
       'Tambahkan sedikit air hangat, pijat lagi <b>20–30 detik</b> sampai minyak berubah <b>putih susu</b> (emulsifikasi).',
       'Bilas dengan air hangat sampai tidak terasa licin.',
-      'Lanjut ke <b>pembersih kedua</b> (gel asam lemah): busakan 30–60 detik, bilas tuntas, keringkan dengan tepukan lembut, lalu lanjut skincare.'
+      'Lanjut ke <b>pembersih kedua</b> ({SECOND}): busakan 30–60 detik, bilas tuntas, keringkan dengan tepukan lembut, lalu lanjut skincare.'
     ],
     balm: [
       'Ambil cleansing balm <b>seukuran biji kacang</b> dengan spatula kering — tangan dan wajah dalam keadaan kering.',
       'Ratalkan ke seluruh wajah dengan gerakan melingkar <b>30–60 detik</b>, fokus di T-zone, hidung, dan sisa makeup.',
       'Tambahkan sedikit air hangat, pijat lagi <b>20–30 detik</b> sampai balm berubah <b>putih susu</b> (emulsifikasi).',
       'Bilas dengan air hangat sampai tidak terasa licin.',
-      'Lanjut ke <b>pembersih kedua</b> (gel asam lemah): busakan 30–60 detik, bilas tuntas, keringkan dengan tepukan lembut, lalu lanjut skincare.'
+      'Lanjut ke <b>pembersih kedua</b> ({SECOND}): busakan 30–60 detik, bilas tuntas, keringkan dengan tepukan lembut, lalu lanjut skincare.'
     ],
     micellar: [
       'Tekan kapas berisi micellar water ke wajah <b>10–15 detik</b>, lalu usap lembut searah tanpa digosok.',
       'Ulangi dengan kapas baru <b>2–3 kali</b> sampai kapas bersih — terutama di mata dan T-zone.',
       'Bilas wajah dengan air hangat (walaupun label menyebut tidak perlu dibilas).',
-      'Lanjut ke <b>pembersih kedua</b> (gel asam lemah): busakan 30–60 detik, bilas tuntas, keringkan dengan tepukan lembut, lalu lanjut skincare.'
+      'Lanjut ke <b>pembersih kedua</b> ({SECOND}): busakan 30–60 detik, bilas tuntas, keringkan dengan tepukan lembut, lalu lanjut skincare.'
     ],
     none: [
       'Basahi wajah dengan air hangat.',
-      'Tuang <b>gel pembersih asam lemah</b> (pH 5,5–6,5) seukuran kacang almond, busakan di telapak tangan, lalu pijat wajah 30–60 detik.',
+      'Tuang <b>{SECOND}</b> secukupnya, pijat wajah 30–60 detik (busakan dulu bila berbentuk gel), lalu bilas tuntas.',
       'Bilas sampai tidak licin, keringkan dengan tepukan lembut, lalu lanjut skincare. <b>Pagi cukup bilas air hangat.</b>'
     ]
   };
@@ -2227,8 +2227,9 @@
         ro.innerHTML = '<li>Jawab pertanyaan 1–5 di atas untuk melihat urutan pembersihan wajah Anda.</li>';
       } else {
         var steps = ORDER[r.first] || ORDER.none;
+        var secName = r.second === 'cream' ? 'pembersih krim lembut' : (r.second === 'gel' ? 'gel asam lemah' : 'pembersih kedua pH rendah');
         var html = '';
-        for (var i = 0; i < steps.length; i++) html += '<li>' + steps[i] + '</li>';
+        for (var i = 0; i < steps.length; i++) html += '<li>' + steps[i].replace('{SECOND}', secName) + '</li>';
         ro.innerHTML = html;
       }
     }
@@ -2334,7 +2335,8 @@
     if (S) lines.push('Langkah 2: ' + S.name + ' — ' + S.how);
     if (r.first) {
       var steps = ORDER[r.first] || ORDER.none;
-      for (var i = 0; i < steps.length; i++) lines.push((i + 1) + '. ' + steps[i].replace(/<[^>]+>/g, ''));
+      var secName2 = r.second === 'cream' ? 'pembersih krim lembut' : (r.second === 'gel' ? 'gel asam lemah' : 'pembersih kedua pH rendah');
+      for (var i = 0; i < steps.length; i++) lines.push((i + 1) + '. ' + steps[i].replace('{SECOND}', secName2).replace(/<[^>]+>/g, ''));
     } else {
       lines.push('Jawab pertanyaan 1–5 untuk urutan pembersihan.');
     }
