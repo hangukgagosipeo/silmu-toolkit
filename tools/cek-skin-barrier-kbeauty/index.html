@@ -1848,7 +1848,7 @@
     if (ral) { ral.className = V.alertCls; ral.innerHTML = alertHtml(r); }
 
     var k = '', none = (r.verdict === 'none');
-    k += kvRow('Kondisi', none ? '—' : (V.name + ' — ' + V.short), none ? '' : (r.verdict === 'stop' ? 'warn' : 'accent'));
+    k += kvRow('Kondisi', none ? '—' : V.name, none ? '' : (r.verdict === 'stop' ? 'warn' : 'accent'));
     k += kvRow('Skor gejala', none ? '—' : (r.score + ' / 13'));
     k += kvRow('Gejala dipilih', none ? '—' : (r.symCount + ' / 8'));
     k += kvRow('Tanda bahaya', none ? '—' : (r.dangerCount > 0 ? (r.dangerCount + ' / 5 — segera ke dokter') : 'tidak ada'), (!none && r.dangerCount > 0) ? 'warn' : '');
