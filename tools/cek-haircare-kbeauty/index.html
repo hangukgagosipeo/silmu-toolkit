@@ -1739,13 +1739,14 @@
       </div>
       <div class="hair-use-card">
         <div class="pk">Keramas per minggu</div>
-        <div class="money"><input type="text" id="use-freq" inputmode="decimal" autocomplete="off" placeholder="3" value="3" aria-label="Keramas per minggu"><span class="unit">×/minggu</span></div>
+        <div class="money"><input type="text" id="use-freq" inputmode="decimal" autocomplete="off" placeholder="3" value="3" aria-label="Keramas per minggu"><span class="unit">×</span></div>
         <div class="qbtns" role="group" aria-label="Contoh frekuensi keramas per minggu">
           <button class="qbtn" type="button" data-freq="2">2×</button>
           <button class="qbtn" type="button" data-freq="3">3×</button>
           <button class="qbtn" type="button" data-freq="5">5×</button>
           <button class="qbtn" type="button" data-freq="7">7× (tiap hari)</button>
         </div>
+        <span class="hint">3× = tiga kali seminggu; 7× = setiap hari.</span>
       </div>
     </div>
 
@@ -2369,7 +2370,7 @@
     if (F) parts.push('<b>Frekuensi keramas — ' + esc(F.n) + ':</b> ' + esc(F.d));
     if (S) parts.push('<b>Catatan kulit kepala:</b> ' + esc(S.tip));
     if (!parts.length) parts.push('Catatan lingkungan dan frekuensi keramas akan muncul setelah pertanyaan 3–4 dijawab. Apa pun kondisinya: gunakan air hangat, bilas sampai bersih, dan jangan tidur dengan rambut basah.');
-    $('hair-note').innerHTML = parts.join('<br>');
+    $('hair-note').innerHTML = parts.join('<br> ');
 
     if (S) setAreaList('area-scalp-list', S.list);
     else setAreaList('area-scalp-list', ['<b>Sampo asam lemah</b> (pH 5,5) sesuai kondisi kulit kepala', '<b>Scalp scaler / toner</b> bila perlu', '<b>Sampo ketombe</b> 2–3× seminggu bila berketombe']);
