@@ -2177,7 +2177,7 @@
   function quizTax(a) {
     if (!a.q1 || !a.q2 || !a.q4) return null;
     if (a.q1 === 'local_official') {
-      return { big: 'Termasuk harga', d: 'Pajak impor sudah termasuk dalam harga jual di official mall atau official store.' };
+      return { big: 'Termasuk harga', d: 'sudah termasuk dalam harga jual — tidak ada tagihan tambahan dari kurir.' };
     }
     if (a.q2 === 'under3') {
       return { big: '±11%', d: 'dari nilai pabean: PPN efektif 11% saja — BM dan PPh dikecualikan untuk FOB sampai US$3 per penerima per kiriman.' };
@@ -2257,7 +2257,7 @@
       k += kvRow('Kedaluwarsa & label', esc(ch.exp));
       k += kvRow('Retur / refund', esc(ch.refund));
       var taxTxt = esc(ch.taxNote);
-      if (tax) taxTxt += '<small><b>Perkiraan pungutan: ' + esc(tax.big) + '</b> ' + esc(tax.d) + '</small>';
+      if (tax) taxTxt += (tax.big === 'Termasuk harga') ? ('<small><b>Pajak impor:</b> ' + esc(tax.d) + '</small>') : ('<small><b>Perkiraan pungutan: ' + esc(tax.big) + '</b> ' + esc(tax.d) + '</small>');
       k += kvRow('Pajak & ongkir', taxTxt);
       k += kvRow('Batas jumlah (BPOM)', esc(ch.limit));
       var tip = ch.tip + (a.q5 ? ' ' + PLAN[a.q5].tip : '');
@@ -2269,7 +2269,7 @@
     kv.innerHTML = k;
 
     $('mini1v').textContent = tax ? tax.big : '—';
-    $('mini1d').textContent = tax ? 'dari nilai pabean atau harga jual' : 'dari nilai pabean';
+    $('mini1d').textContent = tax ? (tax.big === 'Termasuk harga' ? 'sudah termasuk harga jual' : 'dari nilai pabean') : 'dari nilai pabean';
     $('mini2v').textContent = lim.v;
     $('mini2d').textContent = lim.d;
     $('mini3v').textContent = nx.v;
@@ -2540,7 +2540,7 @@
       L.push('- Batas BPOM: ' + CHANNEL[a.q1].limit);
     }
     var tax = quizTax(a);
-    if (tax) L.push('- Perkiraan pungutan impor: ' + tax.big + ' ' + tax.d);
+    if (tax) L.push(tax.big === 'Termasuk harga' ? ('- Pajak impor: ' + tax.d) : ('- Perkiraan pungutan impor: ' + tax.big + ' ' + tax.d));
     if (a.q3) L.push('- Tips prioritas: ' + PRIOR[a.q3].tip);
     if (a.q5) L.push('- Tips paket: ' + PLAN[a.q5].tip);
     L.push('');
