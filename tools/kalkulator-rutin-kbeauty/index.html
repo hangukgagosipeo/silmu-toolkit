@@ -776,7 +776,7 @@
     .grid.two { grid-template-columns: 1fr; }
     .hero { background: #f4f6f5; }
   }
-  /* ===== 9호(대출 이자·중도상환수수료) 추가 ===== */
+  /* ===== Tool 9 components: loan interest & early repayment fee ===== */
   .lbl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
   .lbl-row label { margin-bottom: 0; }
   .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--bg); flex: 0 0 auto; }
@@ -811,7 +811,7 @@
     .method { break-inside: avoid; }
   }
 
-  /* ===== 10호(전월세 전환·중개보수) 추가 ===== */
+  /* ===== Tool 10 components: rent-to-lease conversion & broker fee ===== */
   .chkbox { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink); margin-top: 10px; cursor: pointer; line-height: 1.45; }
   .chkbox input[type="checkbox"] { flex: 0 0 auto; width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--accent); }
   .chkbox > span { font-weight: 700; }
@@ -823,7 +823,7 @@
     .seg.full button { font-size: 11px; padding: 8px 3px; }
   }
 
-  /* ===== 11호(부동산 취득세) 추가 ===== */
+  /* ===== Tool 11 components: property acquisition tax ===== */
   .mini-grid.three .mini .v { font-size: 16.5px; }
   .subblock { border: 1px dashed var(--line); border-radius: 12px; padding: 11px 12px; margin-top: 10px; background: var(--bg); }
   .subblock .sb-t { font-size: 11.5px; font-weight: 800; color: var(--muted); margin: 0 0 6px; letter-spacing: 0.02em; }
@@ -834,7 +834,7 @@
     .modetab .mt-s { font-size: 9.5px; }
   }
 
-  /* ===== 12호(실업급여·조기재취업수당) 추가 ===== */
+  /* ===== Tool 12 components: unemployment benefit & early reemployment allowance ===== */
   table.daytable th.num, table.daytable td.num { text-align: center; }
   table.daytable td.cur { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
   table.daytable tr.cur td { background: transparent; color: inherit; font-weight: inherit; }
@@ -844,7 +844,7 @@
   }
 
 
-  /* ===== 13호(양도소득세) 추가 ===== */
+  /* ===== Tool 13 components: capital gains tax ===== */
   .date-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .period-line { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 2px; }
   .period-line span { font-size: 11px; font-weight: 700; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; }
@@ -868,7 +868,7 @@
   }
 
 
-  /* ===== 14호(주택 재산세) 추가 ===== */
+  /* ===== Tool 14 components: property tax ===== */
   select:disabled { opacity: .55; cursor: not-allowed; }
   .chkbox { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink); margin-top: 4px; cursor: pointer; line-height: 1.45; }
   .chkbox input[type="checkbox"] { flex: 0 0 auto; width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--accent); }
@@ -886,7 +886,7 @@
     table.ledger.rates { min-width: 390px; font-size: 12px; }
   }
 
-  /* ===== 15호(증여세) 추가 ===== */
+  /* ===== Tool 15 components: gift tax ===== */
   .kv .v .warn { color: var(--warn); }
   table.ledger.rates td.cur, table.ledger.rates tr.cur td.num { color: var(--accent); }
   table.ledger.cmp { min-width: 520px; }
@@ -895,7 +895,7 @@
     table.ledger.rates { min-width: 390px; font-size: 12px; }
   }
 
-  /* ===== 18호(상속세) 추가 ===== */
+  /* ===== Tool 18 components: inheritance tax ===== */
   table.ledger.cmp { min-width: 540px; }
   table.ledger.cmp td.num, table.ledger.cmp th.num { white-space: nowrap; }
   table.ledger td.stage { white-space: nowrap; }
@@ -905,7 +905,7 @@
     table.ledger.rates { min-width: 390px; font-size: 12px; }
   }
 
-  /* ===== 24호(해외주식·국내주식 양도소득세) 추가 ===== */
+  /* ===== Tool 24 components: foreign & domestic stock capital gains tax ===== */
   .stockrow { border: 1px dashed var(--line); border-radius: 13px; padding: 12px; margin-bottom: 10px; background: var(--bg); }
   .stockrow .sr-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
   .stockrow .sr-no { flex: 0 0 auto; font-size: 10.5px; font-weight: 800; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 4px 9px; white-space: nowrap; }
@@ -917,7 +917,7 @@
   @media (max-width: 420px) { .stockrow { padding: 10px; } .stockrow .field .sr-out { padding-top: 0; } }
   table.ledger td.name em { white-space: normal; }
 
-  /* ===== 25호(주택용 전기요금) 추가 ===== */
+  /* ===== Tool 25 components: residential electricity bill ===== */
   .kwh-quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .kwh-quick button { font-family: inherit; font-size: 11.5px; font-weight: 700; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; cursor: pointer; }
   .kwh-quick button:hover, .kwh-quick button.active { border-color: var(--accent); color: var(--accent); }
@@ -931,7 +931,7 @@
     table.ledger.tiers { min-width: 560px; font-size: 11.5px; }
   }
 
-  /* ===== 26호(사업주 인건비·4대보험 부담) 추가 ===== */
+  /* ===== Tool 26 components: employer payroll & social insurance ===== */
   table.ledger th.cur, table.ledger td.cur { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
   table.ledger.sanjae { min-width: 520px; }
   table.ledger.sanjae td.name { min-width: 230px; white-space: normal; }
@@ -945,7 +945,7 @@
     table.ledger.rates { min-width: 560px; font-size: 11.5px; }
   }
 
-  /* ===== 27호(전세보증금 반환보증 보험료) 추가 ===== */
+  /* ===== Tool 27 components: jeonse deposit return guarantee insurance ===== */
   table.ledger.cmp { min-width: 540px; font-size: 12px; }
   table.ledger.cmp td, table.ledger.cmp th { white-space: normal; vertical-align: top; }
   table.ledger.cmp td.num, table.ledger.cmp th.num { white-space: nowrap; vertical-align: middle; }
@@ -985,7 +985,7 @@
     .grid.two > .col { min-width: 0; }
   }
 
-  /* ===== 28호(근로장려금·자녀장려금) 추가 ===== */
+  /* ===== Tool 28 components: earned income & child tax credit ===== */
   table.ledger.housecmp { min-width: 480px; font-size: 11.5px; }
   table.ledger.housecmp td, table.ledger.housecmp th { white-space: normal; vertical-align: top; }
   table.ledger.housecmp td.num, table.ledger.housecmp th.num { white-space: nowrap; }
@@ -1017,7 +1017,7 @@
   }
 
 
-  /* ===== 29호 BPOM·할랄 체크리스트 전용 ===== */
+  /* ===== Tool 29 components: BPOM & halal checklist ===== */
   .cl { display: grid; gap: 6px; }
   .cl-item {
     display: flex; align-items: flex-start; gap: 9px;
@@ -1055,7 +1055,7 @@
   .cfoot-note b { color: var(--ink); }
 
 
-  /* ===== 31호 K-뷰티 루틴 계산기 전용 ===== */
+  /* ===== Tool 31 components: K-beauty routine calculator ===== */
   .quiz-q { border: 1px solid var(--line); border-radius: 13px; padding: 12px; background: var(--bg); }
   .quiz-q + .quiz-q { margin-top: 10px; }
   .qq-t { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 9px; font-size: 13px; font-weight: 800; line-height: 1.5; }
