@@ -78,7 +78,7 @@
       "name": "Bagaimana ciri Label Halal Indonesia BPJPH yang sah?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Label Halal Indonesia terdiri atas Logo Halal Indonesia (segi delapan dengan kaligrafi, warna ungu) dan nomor sertifikat halal sebanyak 17 digit dalam satu kesatuan (Keputusan Kepala BPJPH No. 88 Tahun 2022). Label ditempatkan di bagian depan atau belakang kemasan yang mudah dilihat. Kecocokan nomor sertifikat dapat diperiksa di bpjph.halal.go.id melalui fitur Cek Produk Halal. Label halal lama (MUI) hanya boleh digunakan sampai 2 Februari 2026 untuk menghabiskan stok kemasan."
+        "text": "Label Halal Indonesia terdiri atas Logo Halal Indonesia (segi delapan dengan kaligrafi, warna ungu) dan nomor sertifikat halal sebanyak 17 digit dalam satu kesatuan (Keputusan Kepala BPJPH No. 145 Tahun 2022 tentang Penggunaan Logo Halal dan Label Halal pada Produk yang Telah Memperoleh Sertifikat Halal). Label ditempatkan di bagian depan atau belakang kemasan yang mudah dilihat. Kecocokan nomor sertifikat dapat diperiksa di bpjph.halal.go.id melalui fitur Cek Produk Halal. Logo halal lama MUI boleh dipakai pada stok kemasan paling lambat sampai 2 Februari 2026; setelah itu wajib memakai Label Halal Indonesia BPJPH."
       }
     },
     {
@@ -775,7 +775,7 @@
     .grid.two { grid-template-columns: 1fr; }
     .hero { background: #f4f6f5; }
   }
-  /* ===== 9호(대출 이자·중도상환수수료) 추가 ===== */
+  /* ===== Tool 9 components: loan interest & early repayment fee ===== */
   .lbl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
   .lbl-row label { margin-bottom: 0; }
   .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--bg); flex: 0 0 auto; }
@@ -810,7 +810,7 @@
     .method { break-inside: avoid; }
   }
 
-  /* ===== 10호(전월세 전환·중개보수) 추가 ===== */
+  /* ===== Tool 10 components: rent-to-lease conversion & broker fee ===== */
   .chkbox { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink); margin-top: 10px; cursor: pointer; line-height: 1.45; }
   .chkbox input[type="checkbox"] { flex: 0 0 auto; width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--accent); }
   .chkbox > span { font-weight: 700; }
@@ -822,7 +822,7 @@
     .seg.full button { font-size: 11px; padding: 8px 3px; }
   }
 
-  /* ===== 11호(부동산 취득세) 추가 ===== */
+  /* ===== Tool 11 components: property acquisition tax ===== */
   .mini-grid.three .mini .v { font-size: 16.5px; }
   .subblock { border: 1px dashed var(--line); border-radius: 12px; padding: 11px 12px; margin-top: 10px; background: var(--bg); }
   .subblock .sb-t { font-size: 11.5px; font-weight: 800; color: var(--muted); margin: 0 0 6px; letter-spacing: 0.02em; }
@@ -833,7 +833,7 @@
     .modetab .mt-s { font-size: 9.5px; }
   }
 
-  /* ===== 12호(실업급여·조기재취업수당) 추가 ===== */
+  /* ===== Tool 12 components: unemployment benefit & early reemployment allowance ===== */
   table.daytable th.num, table.daytable td.num { text-align: center; }
   table.daytable td.cur { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
   table.daytable tr.cur td { background: transparent; color: inherit; font-weight: inherit; }
@@ -843,7 +843,7 @@
   }
 
 
-  /* ===== 13호(양도소득세) 추가 ===== */
+  /* ===== Tool 13 components: capital gains tax ===== */
   .date-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .period-line { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 2px; }
   .period-line span { font-size: 11px; font-weight: 700; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; }
@@ -867,7 +867,7 @@
   }
 
 
-  /* ===== 14호(주택 재산세) 추가 ===== */
+  /* ===== Tool 14 components: property tax ===== */
   select:disabled { opacity: .55; cursor: not-allowed; }
   .chkbox { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink); margin-top: 4px; cursor: pointer; line-height: 1.45; }
   .chkbox input[type="checkbox"] { flex: 0 0 auto; width: 17px; height: 17px; margin: 1px 0 0; accent-color: var(--accent); }
@@ -885,7 +885,7 @@
     table.ledger.rates { min-width: 390px; font-size: 12px; }
   }
 
-  /* ===== 15호(증여세) 추가 ===== */
+  /* ===== Tool 15 components: gift tax ===== */
   .kv .v .warn { color: var(--warn); }
   table.ledger.rates td.cur, table.ledger.rates tr.cur td.num { color: var(--accent); }
   table.ledger.cmp { min-width: 520px; }
@@ -894,7 +894,7 @@
     table.ledger.rates { min-width: 390px; font-size: 12px; }
   }
 
-  /* ===== 18호(상속세) 추가 ===== */
+  /* ===== Tool 18 components: inheritance tax ===== */
   table.ledger.cmp { min-width: 540px; }
   table.ledger.cmp td.num, table.ledger.cmp th.num { white-space: nowrap; }
   table.ledger td.stage { white-space: nowrap; }
@@ -904,7 +904,7 @@
     table.ledger.rates { min-width: 390px; font-size: 12px; }
   }
 
-  /* ===== 24호(해외주식·국내주식 양도소득세) 추가 ===== */
+  /* ===== Tool 24 components: foreign & domestic stock capital gains tax ===== */
   .stockrow { border: 1px dashed var(--line); border-radius: 13px; padding: 12px; margin-bottom: 10px; background: var(--bg); }
   .stockrow .sr-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
   .stockrow .sr-no { flex: 0 0 auto; font-size: 10.5px; font-weight: 800; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 4px 9px; white-space: nowrap; }
@@ -916,7 +916,7 @@
   @media (max-width: 420px) { .stockrow { padding: 10px; } .stockrow .field .sr-out { padding-top: 0; } }
   table.ledger td.name em { white-space: normal; }
 
-  /* ===== 25호(주택용 전기요금) 추가 ===== */
+  /* ===== Tool 25 components: residential electricity bill ===== */
   .kwh-quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .kwh-quick button { font-family: inherit; font-size: 11.5px; font-weight: 700; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; cursor: pointer; }
   .kwh-quick button:hover, .kwh-quick button.active { border-color: var(--accent); color: var(--accent); }
@@ -930,7 +930,7 @@
     table.ledger.tiers { min-width: 560px; font-size: 11.5px; }
   }
 
-  /* ===== 26호(사업주 인건비·4대보험 부담) 추가 ===== */
+  /* ===== Tool 26 components: employer payroll & social insurance ===== */
   table.ledger th.cur, table.ledger td.cur { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
   table.ledger.sanjae { min-width: 520px; }
   table.ledger.sanjae td.name { min-width: 230px; white-space: normal; }
@@ -944,7 +944,7 @@
     table.ledger.rates { min-width: 560px; font-size: 11.5px; }
   }
 
-  /* ===== 27호(전세보증금 반환보증 보험료) 추가 ===== */
+  /* ===== Tool 27 components: jeonse deposit return guarantee insurance ===== */
   table.ledger.cmp { min-width: 540px; font-size: 12px; }
   table.ledger.cmp td, table.ledger.cmp th { white-space: normal; vertical-align: top; }
   table.ledger.cmp td.num, table.ledger.cmp th.num { white-space: nowrap; vertical-align: middle; }
@@ -984,7 +984,7 @@
     .grid.two > .col { min-width: 0; }
   }
 
-  /* ===== 28호(근로장려금·자녀장려금) 추가 ===== */
+  /* ===== Tool 28 components: earned income & child tax credit ===== */
   table.ledger.housecmp { min-width: 480px; font-size: 11.5px; }
   table.ledger.housecmp td, table.ledger.housecmp th { white-space: normal; vertical-align: top; }
   table.ledger.housecmp td.num, table.ledger.housecmp th.num { white-space: nowrap; }
@@ -1016,7 +1016,7 @@
   }
 
 
-  /* ===== 29호 BPOM·할랄 체크리스트 전용 ===== */
+  /* ===== Tool 29 components: BPOM & halal checklist ===== */
   .cl { display: grid; gap: 6px; }
   .cl-item {
     display: flex; align-items: flex-start; gap: 9px;
@@ -1144,9 +1144,9 @@
         <p class="sub">Label Halal Indonesia = Logo Halal Indonesia (segi delapan, kaligrafi, ungu) + nomor sertifikat halal 17 digit. Cek nomornya di <b>bpjph.halal.go.id</b> → Cek Produk Halal.</p>
         <div class="cl">
           <label class="cl-item"><input type="checkbox" data-w="6" data-g="halal" data-t="Ada Logo Halal Indonesia (segi delapan, kaligrafi, warna ungu) di kemasan"><span><span class="t">Ada Logo Halal Indonesia (segi delapan, kaligrafi, warna ungu) di kemasan</span><span class="d">Label halal ditetapkan oleh BPJPH, bukan sekadar tulisan “Halal”.</span></span><span class="pt">6</span></label>
-          <label class="cl-item"><input type="checkbox" data-w="5" data-g="halal" data-t="Logo disertai nomor sertifikat halal 17 digit dalam satu kesatuan"><span><span class="t">Logo disertai nomor sertifikat halal 17 digit dalam satu kesatuan</span><span class="d">Label Halal Indonesia = logo + nomor sertifikat (Kep. Ka. BPJPH 88/2022).</span></span><span class="pt">5</span></label>
+          <label class="cl-item"><input type="checkbox" data-w="5" data-g="halal" data-t="Logo disertai nomor sertifikat halal 17 digit dalam satu kesatuan"><span><span class="t">Logo disertai nomor sertifikat halal 17 digit dalam satu kesatuan</span><span class="d">Label Halal Indonesia = logo + nomor sertifikat (Kep. Ka. BPJPH 145/2022).</span></span><span class="pt">5</span></label>
           <label class="cl-item"><input type="checkbox" data-w="8" data-g="halal" data-t="Nomor sertifikat ditemukan di bpjph.halal.go.id (Cek Produk Halal) dan produk cocok"><span><span class="t">Nomor sertifikat ditemukan di bpjph.halal.go.id (Cek Produk Halal) dan produk cocok</span><span class="d">Cocokkan nama produk, produsen, dan nomor sertifikat.</span></span><span class="pt">8</span></label>
-          <label class="cl-item"><input type="checkbox" data-w="4" data-g="halal" data-t="Bukan label halal lama (MUI) — label lama hanya boleh sampai 2 Februari 2026"><span><span class="t">Bukan label halal lama (MUI) — label lama hanya boleh sampai 2 Februari 2026</span><span class="d">Kep. Ka. BPJPH No. 88/2022; stok kemasan lama diberi masa peralihan.</span></span><span class="pt">4</span></label>
+          <label class="cl-item"><input type="checkbox" data-w="4" data-g="halal" data-t="Bukan label halal lama (MUI) — label lama hanya boleh dipakai sampai 2 Februari 2026"><span><span class="t">Bukan label halal lama (MUI) — label lama hanya boleh dipakai sampai 2 Februari 2026</span><span class="d">Kep. Ka. BPJPH No. 145/2022; stok kemasan berlogo lama MUI paling lambat sampai 2 Februari 2026.</span></span><span class="pt">4</span></label>
           <label class="cl-item"><input type="checkbox" data-w="5" data-g="halal" data-t="Daftar bahan sudah dicek: tanpa babi/lard, atau bahan syubhat (gelatin, kolagen, emulsifier, enzim) bersertifikat halal"><span><span class="t">Daftar bahan sudah dicek: tanpa babi/lard, atau bahan syubhat (gelatin, kolagen, emulsifier, enzim) bersertifikat halal</span><span class="d">Perhatikan juga alkohol/etanol dan turunan hewani.</span></span><span class="pt">5</span></label>
           <label class="cl-item"><input type="checkbox" data-w="4" data-g="halal" data-t="Paham tenggat PP 40/2026: kosmetik wajib bersertifikat halal paling lambat 17 Oktober 2028"><span><span class="t">Paham tenggat PP 40/2026: kosmetik wajib bersertifikat halal paling lambat 17 Oktober 2028</span><span class="d">Penundaan tenggat, bukan pembebasan. Sebelum tenggat sudah bisa mengajukan.</span></span><span class="pt">4</span></label>
           <label class="cl-item"><input type="checkbox" data-w="3" data-g="halal" data-t="Tidak mengandalkan klaim 'No Pork No Lard' atau tulisan 'Halal' tanpa sertifikat BPJPH"><span><span class="t">Tidak mengandalkan klaim “No Pork No Lard” atau tulisan “Halal” tanpa sertifikat BPJPH</span><span class="d">Klaim tanpa sertifikat bukan jaminan halal.</span></span><span class="pt">3</span></label>
@@ -1312,11 +1312,11 @@
         <li><b>Membaca NIE.</b> Nomor notifikasi kosmetik = 2 huruf (N + kode benua A/B/C/D/E) + 11 digit: 2 digit kode negara, 2 digit tahun notifikasi, 2 digit kode jenis produk, 5 digit nomor urut. Kode negara pada tabel hanya beberapa contoh yang umum dikutip.</li>
         <li><b>Masa berlaku.</b> Notifikasi kosmetika berlaku 3 tahun dan dapat diperpanjang dengan nomor yang sama (PerBPOM 12/2020 Pasal 41–43). Karena itu perkiraan masa berlaku dari kode tahun bersifat indikatif: nomor dari tahun lama bisa masih berlaku bila sudah diperpanjang. Pembaharuan diajukan paling lambat 30 hari kalender sebelum habis; lewat dari itu pengajuan seperti notifikasi baru (nomor baru).</li>
         <li><b>PP 40/2026.</b> PP No. 40 Tahun 2026 tentang Perubahan atas PP No. 42 Tahun 2024 tentang Penyelenggaraan Bidang Jaminan Produk Halal, ditetapkan dan diundangkan 14 Oktober 2026 (LN 2026 No. 156, TLN No. 7202), berlaku 14 Oktober 2026. Kosmetik: masa penahapan sampai 17 Oktober 2028 (Pasal 161 ayat (1) huruf d). Ini penundaan tenggat, bukan pembebasan kewajiban.</li>
-        <li><b>Label halal.</b> UU No. 33 Tahun 2014 tentang Jaminan Produk Halal (sebagaimana telah diubah dengan UU No. 6 Tahun 2023); Keputusan Kepala BPJPH No. 88 Tahun 2022 tentang Label Halal Indonesia (logo + nomor sertifikat 17 digit; label lama sampai 2 Februari 2026); Surat Edaran BPJPH No. 7 Tahun 2025 tentang Publikasi Produk Halal dan Kewajiban Pencantuman Label Halal Indonesia pada Produk Bersertifikat Halal.</li>
+        <li><b>Label halal.</b> UU No. 33 Tahun 2014 tentang Jaminan Produk Halal (sebagaimana telah diubah dengan UU No. 6 Tahun 2023); Keputusan Kepala BPJPH No. 145 Tahun 2022 tentang Penggunaan Logo Halal dan Label Halal pada Produk yang Telah Memperoleh Sertifikat Halal (logo + nomor sertifikat 17 digit; logo lama MUI boleh dipakai pada stok kemasan paling lambat sampai 2 Februari 2026); Surat Edaran BPJPH No. 7 Tahun 2025 tentang Publikasi Produk Halal dan Kewajiban Pencantuman Label Halal Indonesia pada Produk Bersertifikat Halal.</li>
         <li><b>Label kosmetik.</b> PerBPOM No. 18 Tahun 2024 tentang Penandaan, Promosi, dan Iklan Kosmetik; PerBPOM No. 12 Tahun 2020 tentang Tata Cara Pengajuan Notifikasi Kosmetika; PerBPOM No. 33 Tahun 2018 tentang Penerapan 2D Barcode.</li>
         <li><b>Selalu periksa sumber resmi.</b> Peraturan dan basis data dapat berubah. Periksa ulang di bpom.go.id, bpjph.halal.go.id, dan JDIH masing-masing lembaga sebelum mengambil keputusan.</li>
       </ol>
-      <div class="src">Disusun dengan bantuan komputer · Diperiksa 19 Desember 2026 · Sumber: BPOM (cekbpom.pom.go.id, PerBPOM 12/2020, PerBPOM 18/2024, PerBPOM 33/2018, siaran pers 14 Februari 2025), BPJPH (bpjph.halal.go.id, PP 42/2024, PP 40/2026, Kep. Ka. BPJPH 88/2022, SE BPJPH 7/2025), UU 33/2014, UU 6/2023.</div>
+      <div class="src">Disusun dengan bantuan komputer · Diperiksa 22 Desember 2026 · Sumber: BPOM (cekbpom.pom.go.id, PerBPOM 12/2020, PerBPOM 18/2024, PerBPOM 33/2018, siaran pers 14 Februari 2025), BPJPH (bpjph.halal.go.id, PP 42/2024, PP 40/2026, Kep. Ka. BPJPH 145/2022, SE BPJPH 7/2025), UU 33/2014, UU 6/2023.</div>
     </div>
   </section>
 
@@ -1346,7 +1346,7 @@
 
     <details class="faq">
       <summary>Bagaimana ciri Label Halal Indonesia BPJPH yang sah?</summary>
-      <p>Label Halal Indonesia terdiri atas Logo Halal Indonesia (segi delapan dengan kaligrafi, warna ungu) dan nomor sertifikat halal sebanyak 17 digit dalam satu kesatuan (Keputusan Kepala BPJPH No. 88 Tahun 2022). Label ditempatkan di bagian depan atau belakang kemasan yang mudah dilihat. Kecocokan nomor sertifikat dapat diperiksa di bpjph.halal.go.id melalui fitur Cek Produk Halal. Label halal lama (MUI) hanya boleh digunakan sampai 2 Februari 2026 untuk menghabiskan stok kemasan.</p>
+      <p>Label Halal Indonesia terdiri atas Logo Halal Indonesia (segi delapan dengan kaligrafi, warna ungu) dan nomor sertifikat halal sebanyak 17 digit dalam satu kesatuan (Keputusan Kepala BPJPH No. 145 Tahun 2022 tentang Penggunaan Logo Halal dan Label Halal pada Produk yang Telah Memperoleh Sertifikat Halal). Label ditempatkan di bagian depan atau belakang kemasan yang mudah dilihat. Kecocokan nomor sertifikat dapat diperiksa di bpjph.halal.go.id melalui fitur Cek Produk Halal. Logo halal lama MUI boleh dipakai pada stok kemasan paling lambat sampai 2 Februari 2026; setelah itu wajib memakai Label Halal Indonesia BPJPH.</p>
     </details>
 
     <details class="faq">
@@ -1388,7 +1388,7 @@
         <span class="go">→</span>
       </a>
       <a class="lnk" href="../kalkulator-pao-skincare/">
-        <span>Alat terkait: <b>Kalkulator PAO, Masa Pakai &amp; Biaya Bulanan</b><span class="s">Hitung masa pakai 1 botol, kedaluwarsa efektif (PAO vs EXP), aturan 2 pinger, dan biaya bulanan skincare.</span></span>
+        <span>Alat terkait: <b>Kalkulator PAO, Masa Pakai &amp; Biaya Bulanan</b><span class="s">Hitung masa pakai 1 botol, kedaluwarsa efektif (PAO vs EXP), aturan 2 jari, dan biaya bulanan skincare.</span></span>
         <span class="go">→</span>
       </a>
       <a class="lnk" href="../cek-undertone-shade-kbeauty/">
