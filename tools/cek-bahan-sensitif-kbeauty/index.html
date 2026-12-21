@@ -2333,7 +2333,7 @@
       var pct = pctOf(raw);
       var rule = findRule(low, cands);
       var level = rule ? levelFor(rule, { idx: i, pct: pct, low: low }, tipe) : 0;
-      if (rule) ruleIds[rule.id] = true;
+      if (rule && (rule.id !== 'niacinamide_hi' || (pct !== null && pct >= 10))) ruleIds[rule.id] = true;
       var sup = null, supOn = false;
       if (level === 0) {
         sup = findSupport(cands);
