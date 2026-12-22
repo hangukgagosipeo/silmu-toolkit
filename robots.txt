@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://silmu-toolkit.netlify.app/sitemap.xml
+Sitemap: https://hangukgagosipeo.github.io/silmu-toolkit/sitemap.xml

@@ -3,8 +3,7 @@
 설치도, 서버도, 회원가입도 없이 브라우저에서 바로 쓰는 실무 계산·문구 도구 모음입니다.
 모든 입력값과 파일은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.
 
-**대표 주소 → https://silmu-toolkit.netlify.app/**
-**미러(GitHub Pages) → https://hangukgagosipeo.github.io/silmu-toolkit/**
+**주소 → https://hangukgagosipeo.github.io/silmu-toolkit/**
 
 ## 언어
 
